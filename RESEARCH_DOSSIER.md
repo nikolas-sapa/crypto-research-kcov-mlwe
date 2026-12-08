@@ -607,6 +607,8 @@ This is exact computational corroboration of Theorem 2. It does not rule out non
 
 `experiments/exact_mod2_information.py` and `experiments/exact_mod2_information_n8.c` measure exact statistical distance between full mod-2 real and random transcripts for the uniform-bit test distribution at `m=1`. At `n=1,2` the full statistical distance equals the augmentation marginal value 0.25. At `n=4` the values are 0.390625 versus 0.25, and at `n=8` they are 0.463226318359375 versus 0.25. Thus nonlinear information beyond augmentation exists information-theoretically in these small uniform-bit models. This is not an efficient attack and is not distribution-independent.
 
+The nonlinear leakage now has a mechanism, not just a statistical measurement. Modulo 2, the rank-one Gram residual is a norm of a hidden linear combination in the real branch. This gives a public norm-image support condition. The condition is real-complete and efficient in prototype form, and at `n=8` in the uniform-bit model the congruence/affine prototype has advantage 0.4462432861328125, close to exact consistency at 0.455413818359375. Zero and high-nilpotent covariance cases still prevent a strict worst-case improvement claim. Details and caveats are recorded in `notes/NORM_IMAGE_SUPPORT.md`; the prototype is `experiments/support_distinguisher.py`.
+
 ## V.8 Negative controls
 
 `experiments/negative_controls_direct.py` used `n=16` and 10,000 trials per branch.
