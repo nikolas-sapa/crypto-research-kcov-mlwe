@@ -1,0 +1,366 @@
+[
+  {
+    "n": 8,
+    "q": 2,
+    "d": 1,
+    "trials_per_branch": 20000,
+    "seed": 81821,
+    "distribution": "ternary",
+    "rows": [
+      {
+        "branch": "real",
+        "gate_events": 10058,
+        "equality": 10058,
+        "conditional_rate": 1.0,
+        "acceptance_rate": 0.5029,
+        "expected_gate_rate": 0.5
+      },
+      {
+        "branch": "random",
+        "gate_events": 10081,
+        "equality": 5070,
+        "conditional_rate": 0.5029262969943458,
+        "acceptance_rate": 0.2535,
+        "expected_gate_rate": 0.5
+      }
+    ],
+    "absolute_acceptance_gap": 0.2494,
+    "predicted_gap": 0.25
+  },
+  {
+    "n": 8,
+    "q": 256,
+    "d": 1,
+    "trials_per_branch": 20000,
+    "seed": 81822,
+    "distribution": "ternary",
+    "rows": [
+      {
+        "branch": "real",
+        "gate_events": 10009,
+        "equality": 10009,
+        "conditional_rate": 1.0,
+        "acceptance_rate": 0.50045,
+        "expected_gate_rate": 0.5
+      },
+      {
+        "branch": "random",
+        "gate_events": 10061,
+        "equality": 5037,
+        "conditional_rate": 0.5006460590398569,
+        "acceptance_rate": 0.25185,
+        "expected_gate_rate": 0.5
+      }
+    ],
+    "absolute_acceptance_gap": 0.24859999999999993,
+    "predicted_gap": 0.25
+  },
+  {
+    "n": 8,
+    "q": 6,
+    "d": 1,
+    "trials_per_branch": 20000,
+    "seed": 81823,
+    "distribution": "ternary",
+    "rows": [
+      {
+        "branch": "real",
+        "gate_events": 9909,
+        "equality": 9909,
+        "conditional_rate": 1.0,
+        "acceptance_rate": 0.49545,
+        "expected_gate_rate": 0.5
+      },
+      {
+        "branch": "random",
+        "gate_events": 9927,
+        "equality": 4964,
+        "conditional_rate": 0.5000503676840938,
+        "acceptance_rate": 0.2482,
+        "expected_gate_rate": 0.5
+      }
+    ],
+    "absolute_acceptance_gap": 0.24725,
+    "predicted_gap": 0.25
+  },
+  {
+    "n": 8,
+    "q": 2,
+    "d": 2,
+    "trials_per_branch": 20000,
+    "seed": 81824,
+    "distribution": "ternary",
+    "rows": [
+      {
+        "branch": "real",
+        "gate_events": 4931,
+        "equality": 4931,
+        "conditional_rate": 1.0,
+        "acceptance_rate": 0.24655,
+        "expected_gate_rate": 0.25
+      },
+      {
+        "branch": "random",
+        "gate_events": 4943,
+        "equality": 2477,
+        "conditional_rate": 0.5011126846044912,
+        "acceptance_rate": 0.12385,
+        "expected_gate_rate": 0.25
+      }
+    ],
+    "absolute_acceptance_gap": 0.12269999999999999,
+    "predicted_gap": 0.125
+  },
+  {
+    "n": 8,
+    "q": 256,
+    "d": 2,
+    "trials_per_branch": 20000,
+    "seed": 81825,
+    "distribution": "ternary",
+    "rows": [
+      {
+        "branch": "real",
+        "gate_events": 4918,
+        "equality": 4918,
+        "conditional_rate": 1.0,
+        "acceptance_rate": 0.2459,
+        "expected_gate_rate": 0.25
+      },
+      {
+        "branch": "random",
+        "gate_events": 4999,
+        "equality": 2564,
+        "conditional_rate": 0.5129025805161033,
+        "acceptance_rate": 0.1282,
+        "expected_gate_rate": 0.25
+      }
+    ],
+    "absolute_acceptance_gap": 0.1177,
+    "predicted_gap": 0.125
+  },
+  {
+    "n": 8,
+    "q": 6,
+    "d": 2,
+    "trials_per_branch": 20000,
+    "seed": 81826,
+    "distribution": "ternary",
+    "rows": [
+      {
+        "branch": "real",
+        "gate_events": 4977,
+        "equality": 4977,
+        "conditional_rate": 1.0,
+        "acceptance_rate": 0.24885,
+        "expected_gate_rate": 0.25
+      },
+      {
+        "branch": "random",
+        "gate_events": 4988,
+        "equality": 2545,
+        "conditional_rate": 0.5102245388933441,
+        "acceptance_rate": 0.12725,
+        "expected_gate_rate": 0.25
+      }
+    ],
+    "absolute_acceptance_gap": 0.12159999999999999,
+    "predicted_gap": 0.125
+  },
+  {
+    "n": 8,
+    "q": 2,
+    "d": 3,
+    "trials_per_branch": 20000,
+    "seed": 81827,
+    "distribution": "ternary",
+    "rows": [
+      {
+        "branch": "real",
+        "gate_events": 2476,
+        "equality": 2476,
+        "conditional_rate": 1.0,
+        "acceptance_rate": 0.1238,
+        "expected_gate_rate": 0.125
+      },
+      {
+        "branch": "random",
+        "gate_events": 2534,
+        "equality": 1226,
+        "conditional_rate": 0.48382004735595896,
+        "acceptance_rate": 0.0613,
+        "expected_gate_rate": 0.125
+      }
+    ],
+    "absolute_acceptance_gap": 0.06249999999999999,
+    "predicted_gap": 0.0625
+  },
+  {
+    "n": 8,
+    "q": 256,
+    "d": 3,
+    "trials_per_branch": 20000,
+    "seed": 81828,
+    "distribution": "ternary",
+    "rows": [
+      {
+        "branch": "real",
+        "gate_events": 2525,
+        "equality": 2525,
+        "conditional_rate": 1.0,
+        "acceptance_rate": 0.12625,
+        "expected_gate_rate": 0.125
+      },
+      {
+        "branch": "random",
+        "gate_events": 2522,
+        "equality": 1249,
+        "conditional_rate": 0.49524187153053134,
+        "acceptance_rate": 0.06245,
+        "expected_gate_rate": 0.125
+      }
+    ],
+    "absolute_acceptance_gap": 0.0638,
+    "predicted_gap": 0.0625
+  },
+  {
+    "n": 8,
+    "q": 6,
+    "d": 3,
+    "trials_per_branch": 20000,
+    "seed": 81829,
+    "distribution": "ternary",
+    "rows": [
+      {
+        "branch": "real",
+        "gate_events": 2544,
+        "equality": 2544,
+        "conditional_rate": 1.0,
+        "acceptance_rate": 0.1272,
+        "expected_gate_rate": 0.125
+      },
+      {
+        "branch": "random",
+        "gate_events": 2520,
+        "equality": 1326,
+        "conditional_rate": 0.5261904761904762,
+        "acceptance_rate": 0.0663,
+        "expected_gate_rate": 0.125
+      }
+    ],
+    "absolute_acceptance_gap": 0.06090000000000001,
+    "predicted_gap": 0.0625
+  },
+  {
+    "n": 8,
+    "q": 2,
+    "d": 4,
+    "trials_per_branch": 20000,
+    "seed": 81830,
+    "distribution": "ternary",
+    "rows": [
+      {
+        "branch": "real",
+        "gate_events": 1206,
+        "equality": 1206,
+        "conditional_rate": 1.0,
+        "acceptance_rate": 0.0603,
+        "expected_gate_rate": 0.0625
+      },
+      {
+        "branch": "random",
+        "gate_events": 1278,
+        "equality": 624,
+        "conditional_rate": 0.48826291079812206,
+        "acceptance_rate": 0.0312,
+        "expected_gate_rate": 0.0625
+      }
+    ],
+    "absolute_acceptance_gap": 0.0291,
+    "predicted_gap": 0.03125
+  },
+  {
+    "n": 8,
+    "q": 256,
+    "d": 4,
+    "trials_per_branch": 20000,
+    "seed": 81831,
+    "distribution": "ternary",
+    "rows": [
+      {
+        "branch": "real",
+        "gate_events": 1213,
+        "equality": 1213,
+        "conditional_rate": 1.0,
+        "acceptance_rate": 0.06065,
+        "expected_gate_rate": 0.0625
+      },
+      {
+        "branch": "random",
+        "gate_events": 1192,
+        "equality": 590,
+        "conditional_rate": 0.4949664429530201,
+        "acceptance_rate": 0.0295,
+        "expected_gate_rate": 0.0625
+      }
+    ],
+    "absolute_acceptance_gap": 0.031150000000000004,
+    "predicted_gap": 0.03125
+  },
+  {
+    "n": 8,
+    "q": 6,
+    "d": 4,
+    "trials_per_branch": 20000,
+    "seed": 81832,
+    "distribution": "ternary",
+    "rows": [
+      {
+        "branch": "real",
+        "gate_events": 1260,
+        "equality": 1260,
+        "conditional_rate": 1.0,
+        "acceptance_rate": 0.063,
+        "expected_gate_rate": 0.0625
+      },
+      {
+        "branch": "random",
+        "gate_events": 1255,
+        "equality": 597,
+        "conditional_rate": 0.4756972111553785,
+        "acceptance_rate": 0.02985,
+        "expected_gate_rate": 0.0625
+      }
+    ],
+    "absolute_acceptance_gap": 0.03315,
+    "predicted_gap": 0.03125
+  },
+  {
+    "n": 8,
+    "q": 256,
+    "d": 3,
+    "trials_per_branch": 20000,
+    "seed": 81833,
+    "distribution": "zero",
+    "rows": [
+      {
+        "branch": "real",
+        "gate_events": 2601,
+        "equality": 2601,
+        "conditional_rate": 1.0,
+        "acceptance_rate": 0.13005,
+        "expected_gate_rate": 0.125
+      },
+      {
+        "branch": "random",
+        "gate_events": 2472,
+        "equality": 1252,
+        "conditional_rate": 0.5064724919093851,
+        "acceptance_rate": 0.0626,
+        "expected_gate_rate": 0.125
+      }
+    ],
+    "absolute_acceptance_gap": 0.06745,
+    "predicted_gap": 0.0625
+  }
+]

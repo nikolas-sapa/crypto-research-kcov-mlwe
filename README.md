@@ -1,0 +1,67 @@
+# Even-modulus attacks on Known-Covariance Ring/Module-LWE
+
+This repository contains the reproducible artifacts for a cryptography research
+project studying Known-Covariance Ring-LWE and Module-LWE, especially the
+modulus families left open by the 2026 Gram-determinant attack of Bkakria.
+
+Main result: in the HNF-shaped decisional covariance game, reduction modulo 2
+and augmentation at `X=1` give an exact linear consistency test. For every even
+modulus, rank `d` and sample count `m`, the real branch satisfies the gated
+identity with probability one while the uniform branch satisfies it with
+probability 1/2. The resulting advantage is exactly `2^{-(d+1)}`. At ring rank
+one this is a constant 1/4 gap for every `m`, including the one-sample case.
+
+## Layout
+
+- `RESEARCH_DOSSIER.md` — frontier assessment, opportunity map, novelty audit,
+  mathematical derivation, experiments, conclusion and publication assessment.
+- `PROJECT_BRIEF.md` — two-paragraph external summary.
+- `PUBLICATION_STRATEGY.md` — publication positioning, venues and presentation plan.
+- `src/ringops.py` — negacyclic ring arithmetic.
+- `src/kcov.py` — rank-one KCov transcript generation and exploratory Gram residuals.
+- `experiments/validate_direct_even_modulus.py` — main rank-one validation grid.
+- `experiments/validate_module_hnf_even_modulus.py` — square HNF module-rank validation.
+- `experiments/exhaustive_direct_f2.py` — exact exhaustive verification for small `n`.
+- `experiments/negative_controls_direct.py` — falsification controls.
+- `experiments/validate_algebra.py` — ring/Gram implementation consistency checks.
+- `experiments/independent_pure_python.py` — second implementation without NumPy ringops.
+- `experiments/validate_padding_transfer.py` — covariance recovery from the padding-descriptor model.
+- `experiments/higher_order_linear_probe.py` — exact probe for extra affine-linear leakage in
+  higher-order mod-2 norm coefficients.
+- `experiments/validate_even_modulus.py` and `experiments/multisample_parity.py` —
+  retained scalar Gram-residual comparison experiments, not the main attack.
+- `experiments/discover_f2_invariants.py` — unsuccessful search for extra
+  unconditional scalar-residual linear invariants.
+- `experiments/exploratory/` — initial Gram/Cauchy-Binet probes retained for provenance,
+  not part of the main reproduction path.
+- `results/` — generated JSON and logs.
+- `bibliography/` — machine-generated bibliography metadata and BibTeX.
+- `notes/SESSION_STATE.md` — intermediate research memory and rejected leads.
+
+## Reproduction
+
+The experiments were run with Python 3.12 and NumPy 2.4.3 on macOS. No other
+package is required.
+
+```sh
+cd crypto-research-kcov-mlwe
+python3.12 experiments/validate_algebra.py
+python3.12 experiments/exhaustive_direct_f2.py
+python3.12 experiments/validate_direct_even_modulus.py --trials 5000
+python3.12 experiments/validate_module_hnf_even_modulus.py --trials 20000
+python3.12 experiments/negative_controls_direct.py --trials 10000
+python3.12 experiments/independent_pure_python.py --trials 5000
+python3.12 experiments/validate_padding_transfer.py --trials 5000
+python3.12 experiments/higher_order_linear_probe.py
+```
+
+If `python3.12` is unavailable, any Python interpreter with NumPy 2.x should be
+sufficient. The Monte Carlo scripts overwrite their JSON outputs in `results/`.
+Seeds are explicit in the scripts; the default validation seed is `20261208`.
+
+## Scope warning
+
+The result is an assumption-level decisional distinguisher. It does not by
+itself recover keys, break IND-CPA security of the complete Micciancio-Suhl
+threshold-PKE construction, contradict BJTW search hardness or prove anything
+about odd-modulus families outside its scope.

@@ -1,0 +1,128 @@
+[
+  {
+    "n": 16,
+    "q": 2,
+    "m": 1,
+    "trials": 5000,
+    "seed": 31340,
+    "rows": [
+      {
+        "real": true,
+        "odd_events": 2501,
+        "equality": 2501,
+        "conditional_rate": 1.0
+      },
+      {
+        "real": false,
+        "odd_events": 2476,
+        "equality": 1219,
+        "conditional_rate": 0.49232633279483035
+      }
+    ]
+  },
+  {
+    "n": 16,
+    "q": 2,
+    "m": 4,
+    "trials": 5000,
+    "seed": 31343,
+    "rows": [
+      {
+        "real": true,
+        "odd_events": 2532,
+        "equality": 2532,
+        "conditional_rate": 1.0
+      },
+      {
+        "real": false,
+        "odd_events": 2484,
+        "equality": 1261,
+        "conditional_rate": 0.5076489533011272
+      }
+    ]
+  },
+  {
+    "n": 16,
+    "q": 256,
+    "m": 1,
+    "trials": 5000,
+    "seed": 31594,
+    "rows": [
+      {
+        "real": true,
+        "odd_events": 2509,
+        "equality": 2509,
+        "conditional_rate": 1.0
+      },
+      {
+        "real": false,
+        "odd_events": 2461,
+        "equality": 1261,
+        "conditional_rate": 0.5123933360422592
+      }
+    ]
+  },
+  {
+    "n": 16,
+    "q": 256,
+    "m": 4,
+    "trials": 5000,
+    "seed": 31597,
+    "rows": [
+      {
+        "real": true,
+        "odd_events": 2521,
+        "equality": 2521,
+        "conditional_rate": 1.0
+      },
+      {
+        "real": false,
+        "odd_events": 2513,
+        "equality": 1250,
+        "conditional_rate": 0.4974134500596896
+      }
+    ]
+  },
+  {
+    "n": 16,
+    "q": 6,
+    "m": 1,
+    "trials": 5000,
+    "seed": 31344,
+    "rows": [
+      {
+        "real": true,
+        "odd_events": 2451,
+        "equality": 2451,
+        "conditional_rate": 1.0
+      },
+      {
+        "real": false,
+        "odd_events": 2513,
+        "equality": 1273,
+        "conditional_rate": 0.5065658575407879
+      }
+    ]
+  },
+  {
+    "n": 16,
+    "q": 6,
+    "m": 4,
+    "trials": 5000,
+    "seed": 31347,
+    "rows": [
+      {
+        "real": true,
+        "odd_events": 2465,
+        "equality": 2465,
+        "conditional_rate": 1.0
+      },
+      {
+        "real": false,
+        "odd_events": 2521,
+        "equality": 1287,
+        "conditional_rate": 0.5105117017056724
+      }
+    ]
+  }
+]

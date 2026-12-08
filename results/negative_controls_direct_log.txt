@@ -1,0 +1,5 @@
+even_q_baseline_m1 [('real', 1.0), ('random', 0.4957)]
+even_q_baseline_m4 [('real', 1.0), ('random', 0.5013)]
+odd_q_no_mod2_reduction [('real', 0.5114), ('random', 0.5109)]
+independent_covariance_even_q [('real', 0.5104), ('random', 0.5122)]
+flipped_covariance_bit_even_q [('real', 0.0), ('random', 0.5043)]

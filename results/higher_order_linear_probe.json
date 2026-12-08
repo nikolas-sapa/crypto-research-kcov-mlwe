@@ -1,0 +1,398 @@
+[
+  {
+    "n": 2,
+    "crossfree_dimension": 2,
+    "functionals": [
+      {
+        "coefficient_positions": [
+          0
+        ],
+        "induced_linear_indices": [
+          0
+        ]
+      },
+      {
+        "coefficient_positions": [
+          1
+        ],
+        "induced_linear_indices": []
+      }
+    ],
+    "informative_functionals": [
+      {
+        "coefficient_positions": [
+          0
+        ],
+        "induced_linear_indices": [
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "n": 4,
+    "crossfree_dimension": 3,
+    "functionals": [
+      {
+        "coefficient_positions": [
+          0
+        ],
+        "induced_linear_indices": [
+          0
+        ]
+      },
+      {
+        "coefficient_positions": [
+          1
+        ],
+        "induced_linear_indices": []
+      },
+      {
+        "coefficient_positions": [
+          2,
+          3
+        ],
+        "induced_linear_indices": []
+      }
+    ],
+    "informative_functionals": [
+      {
+        "coefficient_positions": [
+          0
+        ],
+        "induced_linear_indices": [
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "n": 8,
+    "crossfree_dimension": 5,
+    "functionals": [
+      {
+        "coefficient_positions": [
+          0
+        ],
+        "induced_linear_indices": [
+          0
+        ]
+      },
+      {
+        "coefficient_positions": [
+          1
+        ],
+        "induced_linear_indices": []
+      },
+      {
+        "coefficient_positions": [
+          2,
+          3
+        ],
+        "induced_linear_indices": []
+      },
+      {
+        "coefficient_positions": [
+          2,
+          5
+        ],
+        "induced_linear_indices": []
+      },
+      {
+        "coefficient_positions": [
+          2,
+          4,
+          6,
+          7
+        ],
+        "induced_linear_indices": []
+      }
+    ],
+    "informative_functionals": [
+      {
+        "coefficient_positions": [
+          0
+        ],
+        "induced_linear_indices": [
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "n": 16,
+    "crossfree_dimension": 9,
+    "functionals": [
+      {
+        "coefficient_positions": [
+          0
+        ],
+        "induced_linear_indices": [
+          0
+        ]
+      },
+      {
+        "coefficient_positions": [
+          1
+        ],
+        "induced_linear_indices": []
+      },
+      {
+        "coefficient_positions": [
+          2,
+          3
+        ],
+        "induced_linear_indices": []
+      },
+      {
+        "coefficient_positions": [
+          2,
+          5
+        ],
+        "induced_linear_indices": []
+      },
+      {
+        "coefficient_positions": [
+          2,
+          4,
+          6,
+          7
+        ],
+        "induced_linear_indices": []
+      },
+      {
+        "coefficient_positions": [
+          2,
+          9
+        ],
+        "induced_linear_indices": []
+      },
+      {
+        "coefficient_positions": [
+          2,
+          4,
+          10,
+          11
+        ],
+        "induced_linear_indices": []
+      },
+      {
+        "coefficient_positions": [
+          2,
+          6,
+          10,
+          13
+        ],
+        "induced_linear_indices": []
+      },
+      {
+        "coefficient_positions": [
+          2,
+          4,
+          6,
+          8,
+          10,
+          12,
+          14,
+          15
+        ],
+        "induced_linear_indices": []
+      }
+    ],
+    "informative_functionals": [
+      {
+        "coefficient_positions": [
+          0
+        ],
+        "induced_linear_indices": [
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "n": 32,
+    "crossfree_dimension": 17,
+    "functionals": [
+      {
+        "coefficient_positions": [
+          0
+        ],
+        "induced_linear_indices": [
+          0
+        ]
+      },
+      {
+        "coefficient_positions": [
+          1
+        ],
+        "induced_linear_indices": []
+      },
+      {
+        "coefficient_positions": [
+          2,
+          3
+        ],
+        "induced_linear_indices": []
+      },
+      {
+        "coefficient_positions": [
+          2,
+          5
+        ],
+        "induced_linear_indices": []
+      },
+      {
+        "coefficient_positions": [
+          2,
+          4,
+          6,
+          7
+        ],
+        "induced_linear_indices": []
+      },
+      {
+        "coefficient_positions": [
+          2,
+          9
+        ],
+        "induced_linear_indices": []
+      },
+      {
+        "coefficient_positions": [
+          2,
+          4,
+          10,
+          11
+        ],
+        "induced_linear_indices": []
+      },
+      {
+        "coefficient_positions": [
+          2,
+          6,
+          10,
+          13
+        ],
+        "induced_linear_indices": []
+      },
+      {
+        "coefficient_positions": [
+          2,
+          4,
+          6,
+          8,
+          10,
+          12,
+          14,
+          15
+        ],
+        "induced_linear_indices": []
+      },
+      {
+        "coefficient_positions": [
+          2,
+          17
+        ],
+        "induced_linear_indices": []
+      },
+      {
+        "coefficient_positions": [
+          2,
+          4,
+          18,
+          19
+        ],
+        "induced_linear_indices": []
+      },
+      {
+        "coefficient_positions": [
+          2,
+          6,
+          18,
+          21
+        ],
+        "induced_linear_indices": []
+      },
+      {
+        "coefficient_positions": [
+          2,
+          4,
+          6,
+          8,
+          18,
+          20,
+          22,
+          23
+        ],
+        "induced_linear_indices": []
+      },
+      {
+        "coefficient_positions": [
+          2,
+          10,
+          18,
+          25
+        ],
+        "induced_linear_indices": []
+      },
+      {
+        "coefficient_positions": [
+          2,
+          4,
+          10,
+          12,
+          18,
+          20,
+          26,
+          27
+        ],
+        "induced_linear_indices": []
+      },
+      {
+        "coefficient_positions": [
+          2,
+          6,
+          10,
+          14,
+          18,
+          22,
+          26,
+          29
+        ],
+        "induced_linear_indices": []
+      },
+      {
+        "coefficient_positions": [
+          2,
+          4,
+          6,
+          8,
+          10,
+          12,
+          14,
+          16,
+          18,
+          20,
+          22,
+          24,
+          26,
+          28,
+          30,
+          31
+        ],
+        "induced_linear_indices": []
+      }
+    ],
+    "informative_functionals": [
+      {
+        "coefficient_positions": [
+          0
+        ],
+        "induced_linear_indices": [
+          0
+        ]
+      }
+    ]
+  }
+]

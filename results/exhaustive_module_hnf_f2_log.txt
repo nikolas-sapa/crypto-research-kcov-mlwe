@@ -1,0 +1,2 @@
+{'n': 1, 'd': 1, 'real': {'gate': 4, 'eq': 4, 'total': 8, 'conditional_rate': 1.0, 'unconditional_acceptance_rate': 0.5}, 'random': {'gate': 8, 'eq': 4, 'total': 16, 'conditional_rate': 0.5, 'unconditional_acceptance_rate': 0.25}, 'acceptance_gap': 0.25, 'predicted_gap': 0.25}
+{'n': 1, 'd': 2, 'real': {'gate': 64, 'eq': 64, 'total': 256, 'conditional_rate': 1.0, 'unconditional_acceptance_rate': 0.25}, 'random': {'gate': 256, 'eq': 128, 'total': 1024, 'conditional_rate': 0.5, 'unconditional_acceptance_rate': 0.125}, 'acceptance_gap': 0.125, 'predicted_gap': 0.125}

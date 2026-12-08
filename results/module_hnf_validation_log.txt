@@ -1,0 +1,13 @@
+d 1 q 2 ternary gap 0.2494 pred 0.25 real 1.0 rand 0.5029
+d 1 q 256 ternary gap 0.2486 pred 0.25 real 1.0 rand 0.5006
+d 1 q 6 ternary gap 0.24725 pred 0.25 real 1.0 rand 0.5001
+d 2 q 2 ternary gap 0.1227 pred 0.125 real 1.0 rand 0.5011
+d 2 q 256 ternary gap 0.1177 pred 0.125 real 1.0 rand 0.5129
+d 2 q 6 ternary gap 0.1216 pred 0.125 real 1.0 rand 0.5102
+d 3 q 2 ternary gap 0.0625 pred 0.0625 real 1.0 rand 0.4838
+d 3 q 256 ternary gap 0.0638 pred 0.0625 real 1.0 rand 0.4952
+d 3 q 6 ternary gap 0.0609 pred 0.0625 real 1.0 rand 0.5262
+d 4 q 2 ternary gap 0.0291 pred 0.03125 real 1.0 rand 0.4883
+d 4 q 256 ternary gap 0.03115 pred 0.03125 real 1.0 rand 0.495
+d 4 q 6 ternary gap 0.03315 pred 0.03125 real 1.0 rand 0.4757
+d 3 q 256 zero gap 0.06745 pred 0.0625 real 1.0 rand 0.5065

@@ -1,0 +1,23 @@
+{
+  "n": 16,
+  "q": 256,
+  "m": 1,
+  "trials_per_branch": 5000,
+  "sigma2": 2,
+  "rows": [
+    {
+      "real": true,
+      "gate": 2461,
+      "equality": 2461,
+      "conditional_rate": 1.0,
+      "recovery_failures": 0
+    },
+    {
+      "real": false,
+      "gate": 2505,
+      "equality": 1283,
+      "conditional_rate": 0.5121756487025948,
+      "recovery_failures": 0
+    }
+  ]
+}

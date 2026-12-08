@@ -1,0 +1,90 @@
+[
+  {
+    "n": 8,
+    "q": 256,
+    "m": 1,
+    "trials": 20000,
+    "rows": [
+      {
+        "branch": "real",
+        "events": 10046,
+        "equality": 10046,
+        "conditional_rate": 1.0,
+        "event_rate": 0.5023
+      },
+      {
+        "branch": "random",
+        "events": 9977,
+        "equality": 5009,
+        "conditional_rate": 0.5020547258694998,
+        "event_rate": 0.49885
+      }
+    ]
+  },
+  {
+    "n": 8,
+    "q": 256,
+    "m": 2,
+    "trials": 20000,
+    "rows": [
+      {
+        "branch": "real",
+        "events": 4888,
+        "equality": 4888,
+        "conditional_rate": 1.0,
+        "event_rate": 0.2444
+      },
+      {
+        "branch": "random",
+        "events": 5003,
+        "equality": 5003,
+        "conditional_rate": 1.0,
+        "event_rate": 0.25015
+      }
+    ]
+  },
+  {
+    "n": 8,
+    "q": 256,
+    "m": 3,
+    "trials": 20000,
+    "rows": [
+      {
+        "branch": "real",
+        "events": 2545,
+        "equality": 2545,
+        "conditional_rate": 1.0,
+        "event_rate": 0.12725
+      },
+      {
+        "branch": "random",
+        "events": 2506,
+        "equality": 1260,
+        "conditional_rate": 0.5027932960893855,
+        "event_rate": 0.1253
+      }
+    ]
+  },
+  {
+    "n": 8,
+    "q": 256,
+    "m": 4,
+    "trials": 20000,
+    "rows": [
+      {
+        "branch": "real",
+        "events": 1249,
+        "equality": 1249,
+        "conditional_rate": 1.0,
+        "event_rate": 0.06245
+      },
+      {
+        "branch": "random",
+        "events": 1270,
+        "equality": 1270,
+        "conditional_rate": 1.0,
+        "event_rate": 0.0635
+      }
+    ]
+  }
+]

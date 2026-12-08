@@ -1,0 +1,536 @@
+[
+  {
+    "id": "2026/2638",
+    "title": "Decision Attacks on Known-Covariance Ring-LWE via Public Gram Determinants",
+    "authors": [
+      "Anis Bkakria"
+    ],
+    "year": null,
+    "published": null,
+    "venue": null,
+    "url": "https://eprint.iacr.org/2026/2638"
+  },
+  {
+    "id": "2025/1472",
+    "title": "Hardness of M-LWE with General Distributions and Applications to Leaky Variants",
+    "authors": [
+      "Katharina Boudgoust",
+      "Corentin Jeudy",
+      "Erkan Tairi",
+      "Weiqiang Wen"
+    ],
+    "year": null,
+    "published": null,
+    "venue": null,
+    "url": "https://eprint.iacr.org/2025/1472"
+  },
+  {
+    "id": "2023/1728",
+    "title": "Simulation-Secure Threshold PKE from LWE with Polynomial Modulus",
+    "authors": [
+      "Daniele Micciancio",
+      "Adam Suhl"
+    ],
+    "year": null,
+    "published": null,
+    "venue": null,
+    "url": "https://eprint.iacr.org/2023/1728"
+  },
+  {
+    "id": "2026/1022",
+    "title": "Thorns in Polynomial Convolution: Correlation, Large Deviations, and Applications",
+    "authors": [
+      "Dongshu Cai",
+      "Yijian Liu",
+      "Jiabo Wang",
+      "Xianhui Lu"
+    ],
+    "year": null,
+    "published": null,
+    "venue": null,
+    "url": "https://eprint.iacr.org/2026/1022"
+  },
+  {
+    "id": "2022/212",
+    "title": "Tight Analysis of Decrypton Failure Probability of Kyber in Reality",
+    "authors": [
+      "Boyue Fang",
+      "Weize Wang",
+      "Yunlei Zhao"
+    ],
+    "year": null,
+    "published": null,
+    "venue": null,
+    "url": "https://eprint.iacr.org/2022/212"
+  },
+  {
+    "id": "2025/1562",
+    "title": "Formally Verified Correctness Bounds for Lattice-Based Cryptography",
+    "authors": [
+      "Manuel Barbosa",
+      "Matthias J. Kannwischer",
+      "Thing-han Lim",
+      "Peter Schwabe",
+      "Pierre-Yves Strub"
+    ],
+    "year": null,
+    "published": null,
+    "venue": null,
+    "url": "https://eprint.iacr.org/2025/1562"
+  },
+  {
+    "id": "2026/3104",
+    "title": "ML-KEM\u2019s Failure Probability is Tiny, Provably",
+    "authors": [
+      "Damien Stehl\u00e9"
+    ],
+    "year": null,
+    "published": null,
+    "venue": null,
+    "url": "https://eprint.iacr.org/2026/3104"
+  },
+  {
+    "id": "2023/302",
+    "title": "Does the Dual-Sieve Attack on Learning with Errors even Work?",
+    "authors": [
+      "L\u00e9o Ducas",
+      "Ludo Pulles"
+    ],
+    "year": null,
+    "published": null,
+    "venue": null,
+    "url": "https://eprint.iacr.org/2023/302"
+  },
+  {
+    "id": "2023/1238",
+    "title": "On the Independence Heuristic in the Dual Attack",
+    "authors": [
+      "Andreas Wiemers",
+      "Kaveh Bashiri"
+    ],
+    "year": null,
+    "published": null,
+    "venue": null,
+    "url": "https://eprint.iacr.org/2023/1238"
+  },
+  {
+    "id": "2026/366",
+    "title": "Careful with the Ring: Enhanced Hybrid Decoding Attacks against Module/Ring-LWE",
+    "authors": [
+      "Jianhua Hou",
+      "Haodong Jiang"
+    ],
+    "year": null,
+    "published": null,
+    "venue": null,
+    "url": "https://eprint.iacr.org/2026/366"
+  },
+  {
+    "id": "2025/1990",
+    "title": "Accelerating the Primal Hybrid Attack against Sparse LWE using GPUs",
+    "authors": [
+      "Ludo N. Pulles",
+      "Paul Vi\u00e9"
+    ],
+    "year": null,
+    "published": null,
+    "venue": null,
+    "url": "https://eprint.iacr.org/2025/1990"
+  },
+  {
+    "id": "2024/1161",
+    "title": "On the Concrete Security of Non-interactive FRI",
+    "authors": [
+      "Alexander R. Block",
+      "Pratyush Ranjan Tiwari"
+    ],
+    "year": null,
+    "published": null,
+    "venue": null,
+    "url": "https://eprint.iacr.org/2024/1161"
+  },
+  {
+    "id": "2025/118",
+    "title": "How to Prove False Statements: Practical Attacks on Fiat-Shamir",
+    "authors": [
+      "Dmitry Khovratovich",
+      "Ron D. Rothblum",
+      "Lev Soukhanov"
+    ],
+    "year": null,
+    "published": null,
+    "venue": null,
+    "url": "https://eprint.iacr.org/2025/118"
+  },
+  {
+    "id": "2024/1565",
+    "title": "Fiat-Shamir in the Wild",
+    "authors": [
+      "Hieu Nguyen",
+      "Uyen Ho",
+      "Alex Biryukov"
+    ],
+    "year": null,
+    "published": null,
+    "venue": null,
+    "url": "https://eprint.iacr.org/2024/1565"
+  },
+  {
+    "id": "2024/523",
+    "title": "Unbindable Kemmy Schmidt: ML-KEM is neither MAL-BIND-K-CT nor MAL-BIND-K-PK",
+    "authors": [
+      "Sophie Schmieg"
+    ],
+    "year": null,
+    "published": null,
+    "venue": null,
+    "url": "https://eprint.iacr.org/2024/523"
+  },
+  {
+    "id": "2025/1416",
+    "title": "Binding Security of Combined KEMs: An Analysis of Real-World KEM Combiners",
+    "authors": [
+      "Juliane Kr\u00e4mer",
+      "Patrick Struck",
+      "Maximiliane Weish\u00e4upl"
+    ],
+    "year": null,
+    "published": null,
+    "venue": null,
+    "url": "https://eprint.iacr.org/2025/1416"
+  },
+  {
+    "id": "2024/039",
+    "title": "X-Wing: The Hybrid KEM You\u2019ve Been Looking For",
+    "authors": [
+      "Manuel Barbosa",
+      "Deirdre Connolly",
+      "Jo\u00e3o Diogo Duarte",
+      "Aaron Kaiser",
+      "Peter Schwabe",
+      "Karolin Varner",
+      "Bas Westerbaan"
+    ],
+    "year": null,
+    "published": null,
+    "venue": null,
+    "url": "https://eprint.iacr.org/2024/039"
+  },
+  {
+    "id": "2025/1444",
+    "title": "The Best of Both KEMs: Securely Combining KEMs in Post-Quantum Hybrid Schemes",
+    "authors": [
+      "Gorjan Alagic",
+      "Fahran Bajaj",
+      "Aybars Kocoglu"
+    ],
+    "year": null,
+    "published": null,
+    "venue": null,
+    "url": "https://eprint.iacr.org/2025/1444"
+  },
+  {
+    "id": "2025/1241",
+    "title": "Public Key Linting for ML-KEM and ML-DSA",
+    "authors": [
+      "Evangelos Karatsiolis",
+      "Franziskus Kiefer",
+      "Juliane Kr\u00e4mer",
+      "Mirjam Loiero",
+      "Christian Tobias",
+      "Maximiliane Weish\u00e4upl"
+    ],
+    "year": null,
+    "published": null,
+    "venue": null,
+    "url": "https://eprint.iacr.org/2025/1241"
+  },
+  {
+    "id": "2026/1682",
+    "title": "Incomplete Ciphertext Comparison in ML-KEM: From an IND-CCA2 Break to Key Recovery",
+    "authors": [
+      "Bhabani Sankar Das"
+    ],
+    "year": null,
+    "published": null,
+    "venue": null,
+    "url": "https://eprint.iacr.org/2026/1682"
+  },
+  {
+    "id": "2025/820",
+    "title": "Less Than a Bit to Rule Them All \u2013 Key Recovery from Randomness Leakage in ML-DSA",
+    "authors": [
+      "Simon Damm",
+      "Nicolai Kraus",
+      "Alexander May",
+      "Julian Nowakowski",
+      "Jonas Thietke"
+    ],
+    "year": null,
+    "published": null,
+    "venue": null,
+    "url": "https://eprint.iacr.org/2025/820"
+  },
+  {
+    "id": "2026/580",
+    "title": "Exploiting noisy single-bit leakage in ML-DSA",
+    "authors": [
+      "Kaveh Bashiri",
+      "Jan Geuenich",
+      "Johannes Mittmann"
+    ],
+    "year": null,
+    "published": null,
+    "venue": null,
+    "url": "https://eprint.iacr.org/2026/580"
+  },
+  {
+    "id": "2026/2091",
+    "title": "Keep Track of Your Errors: Solving ILWE and Improving Attacks on ML-DSA",
+    "authors": [
+      "Mohamed ElGhamrawy",
+      "Thomas Eisenbarth",
+      "Julius Hermelink",
+      "Anja Rabich",
+      "Florian Sieck",
+      "Silvan Streit",
+      "Jonas Thietke",
+      "Zhiyuan Zhang"
+    ],
+    "year": null,
+    "published": null,
+    "venue": null,
+    "url": "https://eprint.iacr.org/2026/2091"
+  },
+  {
+    "id": "2025/904",
+    "title": "The Security of ML-DSA against Fault-Injection Attacks",
+    "authors": [
+      "Haruhisa Kosuge",
+      "Keita Xagawa"
+    ],
+    "year": null,
+    "published": null,
+    "venue": null,
+    "url": "https://eprint.iacr.org/2025/904"
+  },
+  {
+    "id": "2026/1448",
+    "title": "Improving Skipping Fault Correction Attacks on Randomized Dilithium via MILP",
+    "authors": [
+      "Haobo Ouyang",
+      "Chaoran Wang",
+      "Guowei Liu",
+      "Lixuan Wu",
+      "Meiqin Wang",
+      "Yanhong Fan"
+    ],
+    "year": null,
+    "published": null,
+    "venue": null,
+    "url": "https://eprint.iacr.org/2026/1448"
+  },
+  {
+    "id": "2025/018",
+    "title": "On the Independence Assumption in Quasi-Cyclic Code-Based Cryptography",
+    "authors": [
+      "Maxime Bombar",
+      "Nicolas Resch",
+      "Emiel Wiedijk"
+    ],
+    "year": null,
+    "published": null,
+    "venue": null,
+    "url": "https://eprint.iacr.org/2025/018"
+  },
+  {
+    "id": "2026/795",
+    "title": "On the Decoding Failure Rate of HQC",
+    "authors": [
+      "Alessandro Annechini",
+      "Alessandro Barenghi",
+      "Gerardo Pelosi"
+    ],
+    "year": null,
+    "published": null,
+    "venue": null,
+    "url": "https://eprint.iacr.org/2026/795"
+  },
+  {
+    "id": "2025/2259",
+    "title": "HQC Beyond the Standard: Ciphertext Compression and Refined DFR Analysis",
+    "authors": [
+      "Sebastian Bitzer",
+      "Jean-Christophe Deneuville",
+      "Emma Munisamy",
+      "Bharath Purtipli",
+      "Stefan Ritterhoff",
+      "Antonia Wachter-Zeh"
+    ],
+    "year": null,
+    "published": null,
+    "venue": null,
+    "url": "https://eprint.iacr.org/2025/2259"
+  },
+  {
+    "id": "2025/2218",
+    "title": "The Syndrome Weight Distribution in Quasi-Cyclic Codes, Applications to BIKE and HQC",
+    "authors": [
+      "Antoine Mesnard",
+      "Jean-Pierre Tillich",
+      "Valentin Vasseur"
+    ],
+    "year": null,
+    "published": null,
+    "venue": null,
+    "url": "https://eprint.iacr.org/2025/2218"
+  },
+  {
+    "id": "2023/1905",
+    "title": "Oops, I did it again revisited: another look at reusing one-time signatures",
+    "authors": [
+      "Scott Fluhrer"
+    ],
+    "year": null,
+    "published": null,
+    "venue": null,
+    "url": "https://eprint.iacr.org/2023/1905"
+  },
+  {
+    "id": "2024/910",
+    "title": "A Tight Security Proof for $\\mathrm{SPHINCS^{+}}$, Formally Verified",
+    "authors": [
+      "Manuel Barbosa",
+      "Fran\u00e7ois Dupressoir",
+      "Andreas H\u00fclsing",
+      "Matthias Meijers",
+      "Pierre-Yves Strub"
+    ],
+    "year": null,
+    "published": null,
+    "venue": null,
+    "url": "https://eprint.iacr.org/2024/910"
+  },
+  {
+    "id": "2026/632",
+    "title": "A tight security analysis of the FIPS-205 standard (SLH-DSA)",
+    "authors": [
+      "Dai Chi Do",
+      "Quoc Toan Nguyen",
+      "Phong Quang Trieu",
+      "Ba Danh Vu"
+    ],
+    "year": null,
+    "published": null,
+    "venue": null,
+    "url": "https://eprint.iacr.org/2026/632"
+  },
+  {
+    "id": "2024/393",
+    "title": "Solving McEliece-1409 in One Day --- Cryptanalysis with the Improved BJMM Algorithm",
+    "authors": [
+      "Shintaro Narisada",
+      "Shusaku Uemura",
+      "Hiroki Okada",
+      "Hiroki Furue",
+      "Yusuke Aikawa",
+      "Kazuhide Fukushima"
+    ],
+    "year": null,
+    "published": null,
+    "venue": null,
+    "url": "https://eprint.iacr.org/2024/393"
+  },
+  {
+    "id": "2023/428",
+    "title": "Security analysis of the Classic McEliece, HQC and BIKE schemes in low memory",
+    "authors": [
+      "Yu Li",
+      "Li-Ping Wang"
+    ],
+    "year": null,
+    "published": null,
+    "venue": null,
+    "url": "https://eprint.iacr.org/2023/428"
+  },
+  {
+    "id": "2025/954",
+    "title": "Poseidon and Neptune: Gr\u00f6bner Basis Cryptanalysis Exploiting Subspace Trails",
+    "authors": [
+      "Lorenzo Grassi",
+      "Katharina Koschatko",
+      "Christian Rechberger"
+    ],
+    "year": null,
+    "published": null,
+    "venue": null,
+    "url": "https://eprint.iacr.org/2025/954"
+  },
+  {
+    "id": "2026/306",
+    "title": "Skipping Class: Algebraic Attacks exploiting weak matrices and operation modes of Poseidon2(b)",
+    "authors": [
+      "Simon-Philipp Merz",
+      "\u00c0lex Rodr\u00edguez Garc\u00eda"
+    ],
+    "year": null,
+    "published": null,
+    "venue": null,
+    "url": "https://eprint.iacr.org/2026/306"
+  },
+  {
+    "id": "2024/1229",
+    "title": "Benchmarking Attacks on Learning with Errors",
+    "authors": [
+      "Emily Wenger",
+      "Eshika Saxena",
+      "Mohamed Malhou",
+      "Ellie Thieu",
+      "Kristin Lauter"
+    ],
+    "year": null,
+    "published": null,
+    "venue": null,
+    "url": "https://eprint.iacr.org/2024/1229"
+  },
+  {
+    "id": "2026/3182",
+    "title": "Combining Securely Is Hard: Understanding Security Risks in Hybrid Post-Quantum KEM Implementations",
+    "authors": [
+      "Yue Li",
+      "Lei Wang",
+      "Kaixuan Wang",
+      "Zhi Guan",
+      "Ke Wang",
+      "Jianbo Gao"
+    ],
+    "year": null,
+    "published": null,
+    "venue": null,
+    "url": "https://eprint.iacr.org/2026/3182"
+  },
+  {
+    "id": "2025/1844",
+    "title": "Bird of Prey: Practical Signature Combiners Preserving Strong Unforgeability",
+    "authors": [
+      "Jonas Janneck"
+    ],
+    "year": null,
+    "published": null,
+    "venue": null,
+    "url": "https://eprint.iacr.org/2025/1844"
+  },
+  {
+    "id": "2025/900",
+    "title": "Exclusive Ownership of Fiat-Shamir Signatures: ML-DSA, SQIsign, LESS, and More",
+    "authors": [
+      "Michael Meyer",
+      "Patrick Struck",
+      "Maximiliane Weish\u00e4upl"
+    ],
+    "year": null,
+    "published": null,
+    "venue": null,
+    "url": "https://eprint.iacr.org/2025/900"
+  }
+]

@@ -1,0 +1,107 @@
+[
+  {
+    "label": "even_q_baseline_m1",
+    "n": 16,
+    "q": 256,
+    "m": 1,
+    "control": "none",
+    "rows": [
+      {
+        "branch": "real",
+        "odd_alpha_events": 5080,
+        "equality": 5080,
+        "rate": 1.0
+      },
+      {
+        "branch": "random",
+        "odd_alpha_events": 5021,
+        "equality": 2489,
+        "rate": 0.49571798446524595
+      }
+    ]
+  },
+  {
+    "label": "even_q_baseline_m4",
+    "n": 16,
+    "q": 256,
+    "m": 4,
+    "control": "none",
+    "rows": [
+      {
+        "branch": "real",
+        "odd_alpha_events": 5046,
+        "equality": 5046,
+        "rate": 1.0
+      },
+      {
+        "branch": "random",
+        "odd_alpha_events": 5097,
+        "equality": 2555,
+        "rate": 0.5012752599568373
+      }
+    ]
+  },
+  {
+    "label": "odd_q_no_mod2_reduction",
+    "n": 16,
+    "q": 17,
+    "m": 1,
+    "control": "none",
+    "rows": [
+      {
+        "branch": "real",
+        "odd_alpha_events": 4920,
+        "equality": 2516,
+        "rate": 0.5113821138211382
+      },
+      {
+        "branch": "random",
+        "odd_alpha_events": 5068,
+        "equality": 2589,
+        "rate": 0.510852407261247
+      }
+    ]
+  },
+  {
+    "label": "independent_covariance_even_q",
+    "n": 16,
+    "q": 256,
+    "m": 1,
+    "control": "independent_covariance",
+    "rows": [
+      {
+        "branch": "real",
+        "odd_alpha_events": 4971,
+        "equality": 2537,
+        "rate": 0.5103600885133776
+      },
+      {
+        "branch": "random",
+        "odd_alpha_events": 5061,
+        "equality": 2592,
+        "rate": 0.5121517486662714
+      }
+    ]
+  },
+  {
+    "label": "flipped_covariance_bit_even_q",
+    "n": 16,
+    "q": 256,
+    "m": 1,
+    "control": "flip_covariance_bit",
+    "rows": [
+      {
+        "branch": "real",
+        "odd_alpha_events": 5080,
+        "equality": 0,
+        "rate": 0.0
+      },
+      {
+        "branch": "random",
+        "odd_alpha_events": 5021,
+        "equality": 2532,
+        "rate": 0.504282015534754
+      }
+    ]
+  }
+]

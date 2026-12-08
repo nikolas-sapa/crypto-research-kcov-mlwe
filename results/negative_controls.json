@@ -1,0 +1,82 @@
+[
+  {
+    "label": "even_q_baseline",
+    "n": 16,
+    "q": 256,
+    "control": "none",
+    "rows": [
+      {
+        "branch": "real",
+        "alpha_one_events": 5080,
+        "equality": 5080,
+        "rate": 1.0
+      },
+      {
+        "branch": "random",
+        "alpha_one_events": 5021,
+        "equality": 2489,
+        "rate": 0.49571798446524595
+      }
+    ]
+  },
+  {
+    "label": "odd_q_no_mod2_reduction",
+    "n": 16,
+    "q": 17,
+    "control": "none",
+    "rows": [
+      {
+        "branch": "real",
+        "alpha_one_events": 4920,
+        "equality": 2512,
+        "rate": 0.510569105691057
+      },
+      {
+        "branch": "random",
+        "alpha_one_events": 5068,
+        "equality": 2518,
+        "rate": 0.4968429360694554
+      }
+    ]
+  },
+  {
+    "label": "independent_covariance_even_q",
+    "n": 16,
+    "q": 256,
+    "control": "independent_covariance",
+    "rows": [
+      {
+        "branch": "real",
+        "alpha_one_events": 4971,
+        "equality": 2537,
+        "rate": 0.5103600885133776
+      },
+      {
+        "branch": "random",
+        "alpha_one_events": 5061,
+        "equality": 2592,
+        "rate": 0.5121517486662714
+      }
+    ]
+  },
+  {
+    "label": "flipped_covariance_bit_even_q",
+    "n": 16,
+    "q": 256,
+    "control": "flip_covariance_bit",
+    "rows": [
+      {
+        "branch": "real",
+        "alpha_one_events": 5080,
+        "equality": 0,
+        "rate": 0.0
+      },
+      {
+        "branch": "random",
+        "alpha_one_events": 5021,
+        "equality": 2532,
+        "rate": 0.504282015534754
+      }
+    ]
+  }
+]

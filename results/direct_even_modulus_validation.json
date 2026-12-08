@@ -1,0 +1,1506 @@
+[
+  {
+    "n": 4,
+    "q": 2,
+    "m": 1,
+    "trials_per_branch": 5000,
+    "seed": 20261208,
+    "distribution": "ternary",
+    "rows": [
+      {
+        "branch": "real",
+        "odd_alpha_events": 2461,
+        "equality_given_odd_alpha": 2461,
+        "conditional_equality_rate": 1.0,
+        "accepts": 2461,
+        "acceptance_rate": 0.4922,
+        "even_alpha_events": 2539,
+        "equality_given_even_alpha_rate": 0.5112248916896416
+      },
+      {
+        "branch": "random",
+        "odd_alpha_events": 2483,
+        "equality_given_odd_alpha": 1223,
+        "conditional_equality_rate": 0.49254933548127267,
+        "accepts": 1223,
+        "acceptance_rate": 0.2446,
+        "even_alpha_events": 2517,
+        "equality_given_even_alpha_rate": 0.49304727850615815
+      }
+    ],
+    "absolute_acceptance_gap": 0.24760000000000001,
+    "predicted_gap": 0.25
+  },
+  {
+    "n": 4,
+    "q": 4,
+    "m": 1,
+    "trials_per_branch": 5000,
+    "seed": 20261209,
+    "distribution": "ternary",
+    "rows": [
+      {
+        "branch": "real",
+        "odd_alpha_events": 2507,
+        "equality_given_odd_alpha": 2507,
+        "conditional_equality_rate": 1.0,
+        "accepts": 2507,
+        "acceptance_rate": 0.5014,
+        "even_alpha_events": 2493,
+        "equality_given_even_alpha_rate": 0.48896911351785
+      },
+      {
+        "branch": "random",
+        "odd_alpha_events": 2494,
+        "equality_given_odd_alpha": 1262,
+        "conditional_equality_rate": 0.5060144346431436,
+        "accepts": 1262,
+        "acceptance_rate": 0.2524,
+        "even_alpha_events": 2506,
+        "equality_given_even_alpha_rate": 0.4736632083000798
+      }
+    ],
+    "absolute_acceptance_gap": 0.24899999999999994,
+    "predicted_gap": 0.25
+  },
+  {
+    "n": 4,
+    "q": 16,
+    "m": 1,
+    "trials_per_branch": 5000,
+    "seed": 20261210,
+    "distribution": "ternary",
+    "rows": [
+      {
+        "branch": "real",
+        "odd_alpha_events": 2473,
+        "equality_given_odd_alpha": 2473,
+        "conditional_equality_rate": 1.0,
+        "accepts": 2473,
+        "acceptance_rate": 0.4946,
+        "even_alpha_events": 2527,
+        "equality_given_even_alpha_rate": 0.4974277799762564
+      },
+      {
+        "branch": "random",
+        "odd_alpha_events": 2487,
+        "equality_given_odd_alpha": 1223,
+        "conditional_equality_rate": 0.4917571371129875,
+        "accepts": 1223,
+        "acceptance_rate": 0.2446,
+        "even_alpha_events": 2513,
+        "equality_given_even_alpha_rate": 0.49621965777954635
+      }
+    ],
+    "absolute_acceptance_gap": 0.24999999999999997,
+    "predicted_gap": 0.25
+  },
+  {
+    "n": 4,
+    "q": 256,
+    "m": 1,
+    "trials_per_branch": 5000,
+    "seed": 20261211,
+    "distribution": "ternary",
+    "rows": [
+      {
+        "branch": "real",
+        "odd_alpha_events": 2500,
+        "equality_given_odd_alpha": 2500,
+        "conditional_equality_rate": 1.0,
+        "accepts": 2500,
+        "acceptance_rate": 0.5,
+        "even_alpha_events": 2500,
+        "equality_given_even_alpha_rate": 0.508
+      },
+      {
+        "branch": "random",
+        "odd_alpha_events": 2482,
+        "equality_given_odd_alpha": 1235,
+        "conditional_equality_rate": 0.4975825946817083,
+        "accepts": 1235,
+        "acceptance_rate": 0.247,
+        "even_alpha_events": 2518,
+        "equality_given_even_alpha_rate": 0.5015885623510723
+      }
+    ],
+    "absolute_acceptance_gap": 0.253,
+    "predicted_gap": 0.25
+  },
+  {
+    "n": 4,
+    "q": 65536,
+    "m": 1,
+    "trials_per_branch": 5000,
+    "seed": 20261212,
+    "distribution": "ternary",
+    "rows": [
+      {
+        "branch": "real",
+        "odd_alpha_events": 2455,
+        "equality_given_odd_alpha": 2455,
+        "conditional_equality_rate": 1.0,
+        "accepts": 2455,
+        "acceptance_rate": 0.491,
+        "even_alpha_events": 2545,
+        "equality_given_even_alpha_rate": 0.5053045186640471
+      },
+      {
+        "branch": "random",
+        "odd_alpha_events": 2484,
+        "equality_given_odd_alpha": 1224,
+        "conditional_equality_rate": 0.4927536231884058,
+        "accepts": 1224,
+        "acceptance_rate": 0.2448,
+        "even_alpha_events": 2516,
+        "equality_given_even_alpha_rate": 0.5151033386327504
+      }
+    ],
+    "absolute_acceptance_gap": 0.2462,
+    "predicted_gap": 0.25
+  },
+  {
+    "n": 4,
+    "q": 6,
+    "m": 1,
+    "trials_per_branch": 5000,
+    "seed": 20261213,
+    "distribution": "ternary",
+    "rows": [
+      {
+        "branch": "real",
+        "odd_alpha_events": 2470,
+        "equality_given_odd_alpha": 2470,
+        "conditional_equality_rate": 1.0,
+        "accepts": 2470,
+        "acceptance_rate": 0.494,
+        "even_alpha_events": 2530,
+        "equality_given_even_alpha_rate": 0.5071146245059288
+      },
+      {
+        "branch": "random",
+        "odd_alpha_events": 2477,
+        "equality_given_odd_alpha": 1236,
+        "conditional_equality_rate": 0.49899071457408156,
+        "accepts": 1236,
+        "acceptance_rate": 0.2472,
+        "even_alpha_events": 2523,
+        "equality_given_even_alpha_rate": 0.5037653586999604
+      }
+    ],
+    "absolute_acceptance_gap": 0.2468,
+    "predicted_gap": 0.25
+  },
+  {
+    "n": 4,
+    "q": 10,
+    "m": 1,
+    "trials_per_branch": 5000,
+    "seed": 20261214,
+    "distribution": "ternary",
+    "rows": [
+      {
+        "branch": "real",
+        "odd_alpha_events": 2544,
+        "equality_given_odd_alpha": 2544,
+        "conditional_equality_rate": 1.0,
+        "accepts": 2544,
+        "acceptance_rate": 0.5088,
+        "even_alpha_events": 2456,
+        "equality_given_even_alpha_rate": 0.4971498371335505
+      },
+      {
+        "branch": "random",
+        "odd_alpha_events": 2471,
+        "equality_given_odd_alpha": 1208,
+        "conditional_equality_rate": 0.4888709024686362,
+        "accepts": 1208,
+        "acceptance_rate": 0.2416,
+        "even_alpha_events": 2529,
+        "equality_given_even_alpha_rate": 0.48359035191775407
+      }
+    ],
+    "absolute_acceptance_gap": 0.2672,
+    "predicted_gap": 0.25
+  },
+  {
+    "n": 4,
+    "q": 131074,
+    "m": 1,
+    "trials_per_branch": 5000,
+    "seed": 20261215,
+    "distribution": "ternary",
+    "rows": [
+      {
+        "branch": "real",
+        "odd_alpha_events": 2463,
+        "equality_given_odd_alpha": 2463,
+        "conditional_equality_rate": 1.0,
+        "accepts": 2463,
+        "acceptance_rate": 0.4926,
+        "even_alpha_events": 2537,
+        "equality_given_even_alpha_rate": 0.49349625541978714
+      },
+      {
+        "branch": "random",
+        "odd_alpha_events": 2515,
+        "equality_given_odd_alpha": 1267,
+        "conditional_equality_rate": 0.5037773359840955,
+        "accepts": 1267,
+        "acceptance_rate": 0.2534,
+        "even_alpha_events": 2485,
+        "equality_given_even_alpha_rate": 0.48611670020120723
+      }
+    ],
+    "absolute_acceptance_gap": 0.23919999999999997,
+    "predicted_gap": 0.25
+  },
+  {
+    "n": 8,
+    "q": 2,
+    "m": 1,
+    "trials_per_branch": 5000,
+    "seed": 20261216,
+    "distribution": "ternary",
+    "rows": [
+      {
+        "branch": "real",
+        "odd_alpha_events": 2460,
+        "equality_given_odd_alpha": 2460,
+        "conditional_equality_rate": 1.0,
+        "accepts": 2460,
+        "acceptance_rate": 0.492,
+        "even_alpha_events": 2540,
+        "equality_given_even_alpha_rate": 0.4948818897637795
+      },
+      {
+        "branch": "random",
+        "odd_alpha_events": 2451,
+        "equality_given_odd_alpha": 1224,
+        "conditional_equality_rate": 0.49938800489596086,
+        "accepts": 1224,
+        "acceptance_rate": 0.2448,
+        "even_alpha_events": 2549,
+        "equality_given_even_alpha_rate": 0.5017653981953707
+      }
+    ],
+    "absolute_acceptance_gap": 0.2472,
+    "predicted_gap": 0.25
+  },
+  {
+    "n": 8,
+    "q": 4,
+    "m": 1,
+    "trials_per_branch": 5000,
+    "seed": 20261217,
+    "distribution": "ternary",
+    "rows": [
+      {
+        "branch": "real",
+        "odd_alpha_events": 2467,
+        "equality_given_odd_alpha": 2467,
+        "conditional_equality_rate": 1.0,
+        "accepts": 2467,
+        "acceptance_rate": 0.4934,
+        "even_alpha_events": 2533,
+        "equality_given_even_alpha_rate": 0.48795894196604817
+      },
+      {
+        "branch": "random",
+        "odd_alpha_events": 2484,
+        "equality_given_odd_alpha": 1241,
+        "conditional_equality_rate": 0.499597423510467,
+        "accepts": 1241,
+        "acceptance_rate": 0.2482,
+        "even_alpha_events": 2516,
+        "equality_given_even_alpha_rate": 0.4908585055643879
+      }
+    ],
+    "absolute_acceptance_gap": 0.2452,
+    "predicted_gap": 0.25
+  },
+  {
+    "n": 8,
+    "q": 16,
+    "m": 1,
+    "trials_per_branch": 5000,
+    "seed": 20261218,
+    "distribution": "ternary",
+    "rows": [
+      {
+        "branch": "real",
+        "odd_alpha_events": 2538,
+        "equality_given_odd_alpha": 2538,
+        "conditional_equality_rate": 1.0,
+        "accepts": 2538,
+        "acceptance_rate": 0.5076,
+        "even_alpha_events": 2462,
+        "equality_given_even_alpha_rate": 0.5069049553208773
+      },
+      {
+        "branch": "random",
+        "odd_alpha_events": 2504,
+        "equality_given_odd_alpha": 1275,
+        "conditional_equality_rate": 0.509185303514377,
+        "accepts": 1275,
+        "acceptance_rate": 0.255,
+        "even_alpha_events": 2496,
+        "equality_given_even_alpha_rate": 0.5
+      }
+    ],
+    "absolute_acceptance_gap": 0.25260000000000005,
+    "predicted_gap": 0.25
+  },
+  {
+    "n": 8,
+    "q": 256,
+    "m": 1,
+    "trials_per_branch": 5000,
+    "seed": 20261219,
+    "distribution": "ternary",
+    "rows": [
+      {
+        "branch": "real",
+        "odd_alpha_events": 2519,
+        "equality_given_odd_alpha": 2519,
+        "conditional_equality_rate": 1.0,
+        "accepts": 2519,
+        "acceptance_rate": 0.5038,
+        "even_alpha_events": 2481,
+        "equality_given_even_alpha_rate": 0.5030229746070133
+      },
+      {
+        "branch": "random",
+        "odd_alpha_events": 2542,
+        "equality_given_odd_alpha": 1282,
+        "conditional_equality_rate": 0.5043273013375295,
+        "accepts": 1282,
+        "acceptance_rate": 0.2564,
+        "even_alpha_events": 2458,
+        "equality_given_even_alpha_rate": 0.49227013832384053
+      }
+    ],
+    "absolute_acceptance_gap": 0.2474,
+    "predicted_gap": 0.25
+  },
+  {
+    "n": 8,
+    "q": 65536,
+    "m": 1,
+    "trials_per_branch": 5000,
+    "seed": 20261220,
+    "distribution": "ternary",
+    "rows": [
+      {
+        "branch": "real",
+        "odd_alpha_events": 2475,
+        "equality_given_odd_alpha": 2475,
+        "conditional_equality_rate": 1.0,
+        "accepts": 2475,
+        "acceptance_rate": 0.495,
+        "even_alpha_events": 2525,
+        "equality_given_even_alpha_rate": 0.5017821782178218
+      },
+      {
+        "branch": "random",
+        "odd_alpha_events": 2470,
+        "equality_given_odd_alpha": 1211,
+        "conditional_equality_rate": 0.4902834008097166,
+        "accepts": 1211,
+        "acceptance_rate": 0.2422,
+        "even_alpha_events": 2530,
+        "equality_given_even_alpha_rate": 0.4857707509881423
+      }
+    ],
+    "absolute_acceptance_gap": 0.2528,
+    "predicted_gap": 0.25
+  },
+  {
+    "n": 8,
+    "q": 6,
+    "m": 1,
+    "trials_per_branch": 5000,
+    "seed": 20261221,
+    "distribution": "ternary",
+    "rows": [
+      {
+        "branch": "real",
+        "odd_alpha_events": 2505,
+        "equality_given_odd_alpha": 2505,
+        "conditional_equality_rate": 1.0,
+        "accepts": 2505,
+        "acceptance_rate": 0.501,
+        "even_alpha_events": 2495,
+        "equality_given_even_alpha_rate": 0.507815631262525
+      },
+      {
+        "branch": "random",
+        "odd_alpha_events": 2569,
+        "equality_given_odd_alpha": 1279,
+        "conditional_equality_rate": 0.4978590891397431,
+        "accepts": 1279,
+        "acceptance_rate": 0.2558,
+        "even_alpha_events": 2431,
+        "equality_given_even_alpha_rate": 0.49526943644590704
+      }
+    ],
+    "absolute_acceptance_gap": 0.24519999999999997,
+    "predicted_gap": 0.25
+  },
+  {
+    "n": 8,
+    "q": 10,
+    "m": 1,
+    "trials_per_branch": 5000,
+    "seed": 20261222,
+    "distribution": "ternary",
+    "rows": [
+      {
+        "branch": "real",
+        "odd_alpha_events": 2511,
+        "equality_given_odd_alpha": 2511,
+        "conditional_equality_rate": 1.0,
+        "accepts": 2511,
+        "acceptance_rate": 0.5022,
+        "even_alpha_events": 2489,
+        "equality_given_even_alpha_rate": 0.4917637605464042
+      },
+      {
+        "branch": "random",
+        "odd_alpha_events": 2502,
+        "equality_given_odd_alpha": 1280,
+        "conditional_equality_rate": 0.5115907274180655,
+        "accepts": 1280,
+        "acceptance_rate": 0.256,
+        "even_alpha_events": 2498,
+        "equality_given_even_alpha_rate": 0.5096076861489192
+      }
+    ],
+    "absolute_acceptance_gap": 0.24619999999999997,
+    "predicted_gap": 0.25
+  },
+  {
+    "n": 8,
+    "q": 131074,
+    "m": 1,
+    "trials_per_branch": 5000,
+    "seed": 20261223,
+    "distribution": "ternary",
+    "rows": [
+      {
+        "branch": "real",
+        "odd_alpha_events": 2393,
+        "equality_given_odd_alpha": 2393,
+        "conditional_equality_rate": 1.0,
+        "accepts": 2393,
+        "acceptance_rate": 0.4786,
+        "even_alpha_events": 2607,
+        "equality_given_even_alpha_rate": 0.48484848484848486
+      },
+      {
+        "branch": "random",
+        "odd_alpha_events": 2505,
+        "equality_given_odd_alpha": 1276,
+        "conditional_equality_rate": 0.5093812375249501,
+        "accepts": 1276,
+        "acceptance_rate": 0.2552,
+        "even_alpha_events": 2495,
+        "equality_given_even_alpha_rate": 0.48697394789579157
+      }
+    ],
+    "absolute_acceptance_gap": 0.22340000000000004,
+    "predicted_gap": 0.25
+  },
+  {
+    "n": 16,
+    "q": 2,
+    "m": 1,
+    "trials_per_branch": 5000,
+    "seed": 20261224,
+    "distribution": "ternary",
+    "rows": [
+      {
+        "branch": "real",
+        "odd_alpha_events": 2511,
+        "equality_given_odd_alpha": 2511,
+        "conditional_equality_rate": 1.0,
+        "accepts": 2511,
+        "acceptance_rate": 0.5022,
+        "even_alpha_events": 2489,
+        "equality_given_even_alpha_rate": 0.48654077942948976
+      },
+      {
+        "branch": "random",
+        "odd_alpha_events": 2468,
+        "equality_given_odd_alpha": 1264,
+        "conditional_equality_rate": 0.5121555915721232,
+        "accepts": 1264,
+        "acceptance_rate": 0.2528,
+        "even_alpha_events": 2532,
+        "equality_given_even_alpha_rate": 0.5138230647709321
+      }
+    ],
+    "absolute_acceptance_gap": 0.24939999999999996,
+    "predicted_gap": 0.25
+  },
+  {
+    "n": 16,
+    "q": 4,
+    "m": 1,
+    "trials_per_branch": 5000,
+    "seed": 20261225,
+    "distribution": "ternary",
+    "rows": [
+      {
+        "branch": "real",
+        "odd_alpha_events": 2514,
+        "equality_given_odd_alpha": 2514,
+        "conditional_equality_rate": 1.0,
+        "accepts": 2514,
+        "acceptance_rate": 0.5028,
+        "even_alpha_events": 2486,
+        "equality_given_even_alpha_rate": 0.5092518101367659
+      },
+      {
+        "branch": "random",
+        "odd_alpha_events": 2451,
+        "equality_given_odd_alpha": 1258,
+        "conditional_equality_rate": 0.5132598939208486,
+        "accepts": 1258,
+        "acceptance_rate": 0.2516,
+        "even_alpha_events": 2549,
+        "equality_given_even_alpha_rate": 0.48803452334248726
+      }
+    ],
+    "absolute_acceptance_gap": 0.25120000000000003,
+    "predicted_gap": 0.25
+  },
+  {
+    "n": 16,
+    "q": 16,
+    "m": 1,
+    "trials_per_branch": 5000,
+    "seed": 20261226,
+    "distribution": "ternary",
+    "rows": [
+      {
+        "branch": "real",
+        "odd_alpha_events": 2505,
+        "equality_given_odd_alpha": 2505,
+        "conditional_equality_rate": 1.0,
+        "accepts": 2505,
+        "acceptance_rate": 0.501,
+        "even_alpha_events": 2495,
+        "equality_given_even_alpha_rate": 0.5026052104208417
+      },
+      {
+        "branch": "random",
+        "odd_alpha_events": 2509,
+        "equality_given_odd_alpha": 1241,
+        "conditional_equality_rate": 0.49461937026703867,
+        "accepts": 1241,
+        "acceptance_rate": 0.2482,
+        "even_alpha_events": 2491,
+        "equality_given_even_alpha_rate": 0.5006021678040947
+      }
+    ],
+    "absolute_acceptance_gap": 0.2528,
+    "predicted_gap": 0.25
+  },
+  {
+    "n": 16,
+    "q": 256,
+    "m": 1,
+    "trials_per_branch": 5000,
+    "seed": 20261227,
+    "distribution": "ternary",
+    "rows": [
+      {
+        "branch": "real",
+        "odd_alpha_events": 2434,
+        "equality_given_odd_alpha": 2434,
+        "conditional_equality_rate": 1.0,
+        "accepts": 2434,
+        "acceptance_rate": 0.4868,
+        "even_alpha_events": 2566,
+        "equality_given_even_alpha_rate": 0.5062353858144972
+      },
+      {
+        "branch": "random",
+        "odd_alpha_events": 2453,
+        "equality_given_odd_alpha": 1247,
+        "conditional_equality_rate": 0.5083571137382796,
+        "accepts": 1247,
+        "acceptance_rate": 0.2494,
+        "even_alpha_events": 2547,
+        "equality_given_even_alpha_rate": 0.5009815469179427
+      }
+    ],
+    "absolute_acceptance_gap": 0.2374,
+    "predicted_gap": 0.25
+  },
+  {
+    "n": 16,
+    "q": 65536,
+    "m": 1,
+    "trials_per_branch": 5000,
+    "seed": 20261228,
+    "distribution": "ternary",
+    "rows": [
+      {
+        "branch": "real",
+        "odd_alpha_events": 2527,
+        "equality_given_odd_alpha": 2527,
+        "conditional_equality_rate": 1.0,
+        "accepts": 2527,
+        "acceptance_rate": 0.5054,
+        "even_alpha_events": 2473,
+        "equality_given_even_alpha_rate": 0.4989890820865346
+      },
+      {
+        "branch": "random",
+        "odd_alpha_events": 2485,
+        "equality_given_odd_alpha": 1273,
+        "conditional_equality_rate": 0.5122736418511067,
+        "accepts": 1273,
+        "acceptance_rate": 0.2546,
+        "even_alpha_events": 2515,
+        "equality_given_even_alpha_rate": 0.5053677932405567
+      }
+    ],
+    "absolute_acceptance_gap": 0.25079999999999997,
+    "predicted_gap": 0.25
+  },
+  {
+    "n": 16,
+    "q": 6,
+    "m": 1,
+    "trials_per_branch": 5000,
+    "seed": 20261229,
+    "distribution": "ternary",
+    "rows": [
+      {
+        "branch": "real",
+        "odd_alpha_events": 2557,
+        "equality_given_odd_alpha": 2557,
+        "conditional_equality_rate": 1.0,
+        "accepts": 2557,
+        "acceptance_rate": 0.5114,
+        "even_alpha_events": 2443,
+        "equality_given_even_alpha_rate": 0.5083913221449038
+      },
+      {
+        "branch": "random",
+        "odd_alpha_events": 2509,
+        "equality_given_odd_alpha": 1275,
+        "conditional_equality_rate": 0.5081705858907931,
+        "accepts": 1275,
+        "acceptance_rate": 0.255,
+        "even_alpha_events": 2491,
+        "equality_given_even_alpha_rate": 0.483741469289442
+      }
+    ],
+    "absolute_acceptance_gap": 0.25639999999999996,
+    "predicted_gap": 0.25
+  },
+  {
+    "n": 16,
+    "q": 10,
+    "m": 1,
+    "trials_per_branch": 5000,
+    "seed": 20261230,
+    "distribution": "ternary",
+    "rows": [
+      {
+        "branch": "real",
+        "odd_alpha_events": 2544,
+        "equality_given_odd_alpha": 2544,
+        "conditional_equality_rate": 1.0,
+        "accepts": 2544,
+        "acceptance_rate": 0.5088,
+        "even_alpha_events": 2456,
+        "equality_given_even_alpha_rate": 0.496742671009772
+      },
+      {
+        "branch": "random",
+        "odd_alpha_events": 2496,
+        "equality_given_odd_alpha": 1225,
+        "conditional_equality_rate": 0.4907852564102564,
+        "accepts": 1225,
+        "acceptance_rate": 0.245,
+        "even_alpha_events": 2504,
+        "equality_given_even_alpha_rate": 0.48801916932907347
+      }
+    ],
+    "absolute_acceptance_gap": 0.26380000000000003,
+    "predicted_gap": 0.25
+  },
+  {
+    "n": 16,
+    "q": 131074,
+    "m": 1,
+    "trials_per_branch": 5000,
+    "seed": 20261231,
+    "distribution": "ternary",
+    "rows": [
+      {
+        "branch": "real",
+        "odd_alpha_events": 2470,
+        "equality_given_odd_alpha": 2470,
+        "conditional_equality_rate": 1.0,
+        "accepts": 2470,
+        "acceptance_rate": 0.494,
+        "even_alpha_events": 2530,
+        "equality_given_even_alpha_rate": 0.5154150197628459
+      },
+      {
+        "branch": "random",
+        "odd_alpha_events": 2500,
+        "equality_given_odd_alpha": 1256,
+        "conditional_equality_rate": 0.5024,
+        "accepts": 1256,
+        "acceptance_rate": 0.2512,
+        "even_alpha_events": 2500,
+        "equality_given_even_alpha_rate": 0.494
+      }
+    ],
+    "absolute_acceptance_gap": 0.24280000000000002,
+    "predicted_gap": 0.25
+  },
+  {
+    "n": 32,
+    "q": 2,
+    "m": 1,
+    "trials_per_branch": 5000,
+    "seed": 20261232,
+    "distribution": "ternary",
+    "rows": [
+      {
+        "branch": "real",
+        "odd_alpha_events": 2509,
+        "equality_given_odd_alpha": 2509,
+        "conditional_equality_rate": 1.0,
+        "accepts": 2509,
+        "acceptance_rate": 0.5018,
+        "even_alpha_events": 2491,
+        "equality_given_even_alpha_rate": 0.49257326374949817
+      },
+      {
+        "branch": "random",
+        "odd_alpha_events": 2506,
+        "equality_given_odd_alpha": 1234,
+        "conditional_equality_rate": 0.49241819632881084,
+        "accepts": 1234,
+        "acceptance_rate": 0.2468,
+        "even_alpha_events": 2494,
+        "equality_given_even_alpha_rate": 0.491579791499599
+      }
+    ],
+    "absolute_acceptance_gap": 0.255,
+    "predicted_gap": 0.25
+  },
+  {
+    "n": 32,
+    "q": 4,
+    "m": 1,
+    "trials_per_branch": 5000,
+    "seed": 20261233,
+    "distribution": "ternary",
+    "rows": [
+      {
+        "branch": "real",
+        "odd_alpha_events": 2466,
+        "equality_given_odd_alpha": 2466,
+        "conditional_equality_rate": 1.0,
+        "accepts": 2466,
+        "acceptance_rate": 0.4932,
+        "even_alpha_events": 2534,
+        "equality_given_even_alpha_rate": 0.5067087608524072
+      },
+      {
+        "branch": "random",
+        "odd_alpha_events": 2460,
+        "equality_given_odd_alpha": 1199,
+        "conditional_equality_rate": 0.48739837398373986,
+        "accepts": 1199,
+        "acceptance_rate": 0.2398,
+        "even_alpha_events": 2540,
+        "equality_given_even_alpha_rate": 0.49606299212598426
+      }
+    ],
+    "absolute_acceptance_gap": 0.2534,
+    "predicted_gap": 0.25
+  },
+  {
+    "n": 32,
+    "q": 16,
+    "m": 1,
+    "trials_per_branch": 5000,
+    "seed": 20261234,
+    "distribution": "ternary",
+    "rows": [
+      {
+        "branch": "real",
+        "odd_alpha_events": 2463,
+        "equality_given_odd_alpha": 2463,
+        "conditional_equality_rate": 1.0,
+        "accepts": 2463,
+        "acceptance_rate": 0.4926,
+        "even_alpha_events": 2537,
+        "equality_given_even_alpha_rate": 0.5053212455656287
+      },
+      {
+        "branch": "random",
+        "odd_alpha_events": 2577,
+        "equality_given_odd_alpha": 1292,
+        "conditional_equality_rate": 0.5013581684128832,
+        "accepts": 1292,
+        "acceptance_rate": 0.2584,
+        "even_alpha_events": 2423,
+        "equality_given_even_alpha_rate": 0.5002063557573256
+      }
+    ],
+    "absolute_acceptance_gap": 0.23419999999999996,
+    "predicted_gap": 0.25
+  },
+  {
+    "n": 32,
+    "q": 256,
+    "m": 1,
+    "trials_per_branch": 5000,
+    "seed": 20261235,
+    "distribution": "ternary",
+    "rows": [
+      {
+        "branch": "real",
+        "odd_alpha_events": 2523,
+        "equality_given_odd_alpha": 2523,
+        "conditional_equality_rate": 1.0,
+        "accepts": 2523,
+        "acceptance_rate": 0.5046,
+        "even_alpha_events": 2477,
+        "equality_given_even_alpha_rate": 0.5054501412999596
+      },
+      {
+        "branch": "random",
+        "odd_alpha_events": 2559,
+        "equality_given_odd_alpha": 1291,
+        "conditional_equality_rate": 0.5044939429464634,
+        "accepts": 1291,
+        "acceptance_rate": 0.2582,
+        "even_alpha_events": 2441,
+        "equality_given_even_alpha_rate": 0.49815649324047523
+      }
+    ],
+    "absolute_acceptance_gap": 0.24640000000000006,
+    "predicted_gap": 0.25
+  },
+  {
+    "n": 32,
+    "q": 65536,
+    "m": 1,
+    "trials_per_branch": 5000,
+    "seed": 20261236,
+    "distribution": "ternary",
+    "rows": [
+      {
+        "branch": "real",
+        "odd_alpha_events": 2493,
+        "equality_given_odd_alpha": 2493,
+        "conditional_equality_rate": 1.0,
+        "accepts": 2493,
+        "acceptance_rate": 0.4986,
+        "even_alpha_events": 2507,
+        "equality_given_even_alpha_rate": 0.4954128440366973
+      },
+      {
+        "branch": "random",
+        "odd_alpha_events": 2504,
+        "equality_given_odd_alpha": 1264,
+        "conditional_equality_rate": 0.5047923322683706,
+        "accepts": 1264,
+        "acceptance_rate": 0.2528,
+        "even_alpha_events": 2496,
+        "equality_given_even_alpha_rate": 0.49599358974358976
+      }
+    ],
+    "absolute_acceptance_gap": 0.24579999999999996,
+    "predicted_gap": 0.25
+  },
+  {
+    "n": 32,
+    "q": 6,
+    "m": 1,
+    "trials_per_branch": 5000,
+    "seed": 20261237,
+    "distribution": "ternary",
+    "rows": [
+      {
+        "branch": "real",
+        "odd_alpha_events": 2538,
+        "equality_given_odd_alpha": 2538,
+        "conditional_equality_rate": 1.0,
+        "accepts": 2538,
+        "acceptance_rate": 0.5076,
+        "even_alpha_events": 2462,
+        "equality_given_even_alpha_rate": 0.5134037367993501
+      },
+      {
+        "branch": "random",
+        "odd_alpha_events": 2550,
+        "equality_given_odd_alpha": 1234,
+        "conditional_equality_rate": 0.483921568627451,
+        "accepts": 1234,
+        "acceptance_rate": 0.2468,
+        "even_alpha_events": 2450,
+        "equality_given_even_alpha_rate": 0.48612244897959184
+      }
+    ],
+    "absolute_acceptance_gap": 0.26080000000000003,
+    "predicted_gap": 0.25
+  },
+  {
+    "n": 32,
+    "q": 10,
+    "m": 1,
+    "trials_per_branch": 5000,
+    "seed": 20261238,
+    "distribution": "ternary",
+    "rows": [
+      {
+        "branch": "real",
+        "odd_alpha_events": 2501,
+        "equality_given_odd_alpha": 2501,
+        "conditional_equality_rate": 1.0,
+        "accepts": 2501,
+        "acceptance_rate": 0.5002,
+        "even_alpha_events": 2499,
+        "equality_given_even_alpha_rate": 0.5186074429771909
+      },
+      {
+        "branch": "random",
+        "odd_alpha_events": 2483,
+        "equality_given_odd_alpha": 1284,
+        "conditional_equality_rate": 0.5171163914619412,
+        "accepts": 1284,
+        "acceptance_rate": 0.2568,
+        "even_alpha_events": 2517,
+        "equality_given_even_alpha_rate": 0.5109257052046087
+      }
+    ],
+    "absolute_acceptance_gap": 0.2434,
+    "predicted_gap": 0.25
+  },
+  {
+    "n": 32,
+    "q": 131074,
+    "m": 1,
+    "trials_per_branch": 5000,
+    "seed": 20261239,
+    "distribution": "ternary",
+    "rows": [
+      {
+        "branch": "real",
+        "odd_alpha_events": 2520,
+        "equality_given_odd_alpha": 2520,
+        "conditional_equality_rate": 1.0,
+        "accepts": 2520,
+        "acceptance_rate": 0.504,
+        "even_alpha_events": 2480,
+        "equality_given_even_alpha_rate": 0.48588709677419356
+      },
+      {
+        "branch": "random",
+        "odd_alpha_events": 2550,
+        "equality_given_odd_alpha": 1293,
+        "conditional_equality_rate": 0.5070588235294118,
+        "accepts": 1293,
+        "acceptance_rate": 0.2586,
+        "even_alpha_events": 2450,
+        "equality_given_even_alpha_rate": 0.5142857142857142
+      }
+    ],
+    "absolute_acceptance_gap": 0.2454,
+    "predicted_gap": 0.25
+  },
+  {
+    "n": 64,
+    "q": 2,
+    "m": 1,
+    "trials_per_branch": 5000,
+    "seed": 20261240,
+    "distribution": "ternary",
+    "rows": [
+      {
+        "branch": "real",
+        "odd_alpha_events": 2573,
+        "equality_given_odd_alpha": 2573,
+        "conditional_equality_rate": 1.0,
+        "accepts": 2573,
+        "acceptance_rate": 0.5146,
+        "even_alpha_events": 2427,
+        "equality_given_even_alpha_rate": 0.4919653893695921
+      },
+      {
+        "branch": "random",
+        "odd_alpha_events": 2428,
+        "equality_given_odd_alpha": 1229,
+        "conditional_equality_rate": 0.5061779242174629,
+        "accepts": 1229,
+        "acceptance_rate": 0.2458,
+        "even_alpha_events": 2572,
+        "equality_given_even_alpha_rate": 0.49494556765163294
+      }
+    ],
+    "absolute_acceptance_gap": 0.26879999999999993,
+    "predicted_gap": 0.25
+  },
+  {
+    "n": 64,
+    "q": 4,
+    "m": 1,
+    "trials_per_branch": 5000,
+    "seed": 20261241,
+    "distribution": "ternary",
+    "rows": [
+      {
+        "branch": "real",
+        "odd_alpha_events": 2512,
+        "equality_given_odd_alpha": 2512,
+        "conditional_equality_rate": 1.0,
+        "accepts": 2512,
+        "acceptance_rate": 0.5024,
+        "even_alpha_events": 2488,
+        "equality_given_even_alpha_rate": 0.4895498392282958
+      },
+      {
+        "branch": "random",
+        "odd_alpha_events": 2462,
+        "equality_given_odd_alpha": 1282,
+        "conditional_equality_rate": 0.5207148659626321,
+        "accepts": 1282,
+        "acceptance_rate": 0.2564,
+        "even_alpha_events": 2538,
+        "equality_given_even_alpha_rate": 0.4944838455476753
+      }
+    ],
+    "absolute_acceptance_gap": 0.24599999999999994,
+    "predicted_gap": 0.25
+  },
+  {
+    "n": 64,
+    "q": 16,
+    "m": 1,
+    "trials_per_branch": 5000,
+    "seed": 20261242,
+    "distribution": "ternary",
+    "rows": [
+      {
+        "branch": "real",
+        "odd_alpha_events": 2484,
+        "equality_given_odd_alpha": 2484,
+        "conditional_equality_rate": 1.0,
+        "accepts": 2484,
+        "acceptance_rate": 0.4968,
+        "even_alpha_events": 2516,
+        "equality_given_even_alpha_rate": 0.503577106518283
+      },
+      {
+        "branch": "random",
+        "odd_alpha_events": 2433,
+        "equality_given_odd_alpha": 1212,
+        "conditional_equality_rate": 0.49815043156596794,
+        "accepts": 1212,
+        "acceptance_rate": 0.2424,
+        "even_alpha_events": 2567,
+        "equality_given_even_alpha_rate": 0.5005843396961434
+      }
+    ],
+    "absolute_acceptance_gap": 0.2544,
+    "predicted_gap": 0.25
+  },
+  {
+    "n": 64,
+    "q": 256,
+    "m": 1,
+    "trials_per_branch": 5000,
+    "seed": 20261243,
+    "distribution": "ternary",
+    "rows": [
+      {
+        "branch": "real",
+        "odd_alpha_events": 2502,
+        "equality_given_odd_alpha": 2502,
+        "conditional_equality_rate": 1.0,
+        "accepts": 2502,
+        "acceptance_rate": 0.5004,
+        "even_alpha_events": 2498,
+        "equality_given_even_alpha_rate": 0.5
+      },
+      {
+        "branch": "random",
+        "odd_alpha_events": 2524,
+        "equality_given_odd_alpha": 1249,
+        "conditional_equality_rate": 0.4948494453248811,
+        "accepts": 1249,
+        "acceptance_rate": 0.2498,
+        "even_alpha_events": 2476,
+        "equality_given_even_alpha_rate": 0.48263327948303714
+      }
+    ],
+    "absolute_acceptance_gap": 0.25059999999999993,
+    "predicted_gap": 0.25
+  },
+  {
+    "n": 64,
+    "q": 65536,
+    "m": 1,
+    "trials_per_branch": 5000,
+    "seed": 20261244,
+    "distribution": "ternary",
+    "rows": [
+      {
+        "branch": "real",
+        "odd_alpha_events": 2424,
+        "equality_given_odd_alpha": 2424,
+        "conditional_equality_rate": 1.0,
+        "accepts": 2424,
+        "acceptance_rate": 0.4848,
+        "even_alpha_events": 2576,
+        "equality_given_even_alpha_rate": 0.48020186335403725
+      },
+      {
+        "branch": "random",
+        "odd_alpha_events": 2449,
+        "equality_given_odd_alpha": 1246,
+        "conditional_equality_rate": 0.5087790935075541,
+        "accepts": 1246,
+        "acceptance_rate": 0.2492,
+        "even_alpha_events": 2551,
+        "equality_given_even_alpha_rate": 0.5194041552332419
+      }
+    ],
+    "absolute_acceptance_gap": 0.2356,
+    "predicted_gap": 0.25
+  },
+  {
+    "n": 64,
+    "q": 6,
+    "m": 1,
+    "trials_per_branch": 5000,
+    "seed": 20261245,
+    "distribution": "ternary",
+    "rows": [
+      {
+        "branch": "real",
+        "odd_alpha_events": 2566,
+        "equality_given_odd_alpha": 2566,
+        "conditional_equality_rate": 1.0,
+        "accepts": 2566,
+        "acceptance_rate": 0.5132,
+        "even_alpha_events": 2434,
+        "equality_given_even_alpha_rate": 0.5139687756778965
+      },
+      {
+        "branch": "random",
+        "odd_alpha_events": 2483,
+        "equality_given_odd_alpha": 1303,
+        "conditional_equality_rate": 0.5247684252919855,
+        "accepts": 1303,
+        "acceptance_rate": 0.2606,
+        "even_alpha_events": 2517,
+        "equality_given_even_alpha_rate": 0.5001986491855384
+      }
+    ],
+    "absolute_acceptance_gap": 0.2526,
+    "predicted_gap": 0.25
+  },
+  {
+    "n": 64,
+    "q": 10,
+    "m": 1,
+    "trials_per_branch": 5000,
+    "seed": 20261246,
+    "distribution": "ternary",
+    "rows": [
+      {
+        "branch": "real",
+        "odd_alpha_events": 2511,
+        "equality_given_odd_alpha": 2511,
+        "conditional_equality_rate": 1.0,
+        "accepts": 2511,
+        "acceptance_rate": 0.5022,
+        "even_alpha_events": 2489,
+        "equality_given_even_alpha_rate": 0.4969867416633186
+      },
+      {
+        "branch": "random",
+        "odd_alpha_events": 2489,
+        "equality_given_odd_alpha": 1264,
+        "conditional_equality_rate": 0.5078344716753717,
+        "accepts": 1264,
+        "acceptance_rate": 0.2528,
+        "even_alpha_events": 2511,
+        "equality_given_even_alpha_rate": 0.5001991238550378
+      }
+    ],
+    "absolute_acceptance_gap": 0.24939999999999996,
+    "predicted_gap": 0.25
+  },
+  {
+    "n": 64,
+    "q": 131074,
+    "m": 1,
+    "trials_per_branch": 5000,
+    "seed": 20261247,
+    "distribution": "ternary",
+    "rows": [
+      {
+        "branch": "real",
+        "odd_alpha_events": 2569,
+        "equality_given_odd_alpha": 2569,
+        "conditional_equality_rate": 1.0,
+        "accepts": 2569,
+        "acceptance_rate": 0.5138,
+        "even_alpha_events": 2431,
+        "equality_given_even_alpha_rate": 0.4858083093377211
+      },
+      {
+        "branch": "random",
+        "odd_alpha_events": 2448,
+        "equality_given_odd_alpha": 1246,
+        "conditional_equality_rate": 0.5089869281045751,
+        "accepts": 1246,
+        "acceptance_rate": 0.2492,
+        "even_alpha_events": 2552,
+        "equality_given_even_alpha_rate": 0.4835423197492163
+      }
+    ],
+    "absolute_acceptance_gap": 0.26460000000000006,
+    "predicted_gap": 0.25
+  },
+  {
+    "n": 32,
+    "q": 65536,
+    "m": 2,
+    "trials_per_branch": 5000,
+    "seed": 20261248,
+    "distribution": "ternary",
+    "rows": [
+      {
+        "branch": "real",
+        "odd_alpha_events": 2514,
+        "equality_given_odd_alpha": 2514,
+        "conditional_equality_rate": 1.0,
+        "accepts": 2514,
+        "acceptance_rate": 0.5028,
+        "even_alpha_events": 2486,
+        "equality_given_even_alpha_rate": 0.503218020917136
+      },
+      {
+        "branch": "random",
+        "odd_alpha_events": 2469,
+        "equality_given_odd_alpha": 1252,
+        "conditional_equality_rate": 0.5070878898339408,
+        "accepts": 1252,
+        "acceptance_rate": 0.2504,
+        "even_alpha_events": 2531,
+        "equality_given_even_alpha_rate": 0.5104701698933228
+      }
+    ],
+    "absolute_acceptance_gap": 0.2524,
+    "predicted_gap": 0.25
+  },
+  {
+    "n": 32,
+    "q": 65536,
+    "m": 3,
+    "trials_per_branch": 5000,
+    "seed": 20261249,
+    "distribution": "ternary",
+    "rows": [
+      {
+        "branch": "real",
+        "odd_alpha_events": 2463,
+        "equality_given_odd_alpha": 2463,
+        "conditional_equality_rate": 1.0,
+        "accepts": 2463,
+        "acceptance_rate": 0.4926,
+        "even_alpha_events": 2537,
+        "equality_given_even_alpha_rate": 0.5092629089475759
+      },
+      {
+        "branch": "random",
+        "odd_alpha_events": 2537,
+        "equality_given_odd_alpha": 1223,
+        "conditional_equality_rate": 0.4820654316121403,
+        "accepts": 1223,
+        "acceptance_rate": 0.2446,
+        "even_alpha_events": 2463,
+        "equality_given_even_alpha_rate": 0.5058871295168493
+      }
+    ],
+    "absolute_acceptance_gap": 0.24799999999999997,
+    "predicted_gap": 0.25
+  },
+  {
+    "n": 32,
+    "q": 65536,
+    "m": 4,
+    "trials_per_branch": 5000,
+    "seed": 20261250,
+    "distribution": "ternary",
+    "rows": [
+      {
+        "branch": "real",
+        "odd_alpha_events": 2467,
+        "equality_given_odd_alpha": 2467,
+        "conditional_equality_rate": 1.0,
+        "accepts": 2467,
+        "acceptance_rate": 0.4934,
+        "even_alpha_events": 2533,
+        "equality_given_even_alpha_rate": 0.5057244374259771
+      },
+      {
+        "branch": "random",
+        "odd_alpha_events": 2505,
+        "equality_given_odd_alpha": 1236,
+        "conditional_equality_rate": 0.4934131736526946,
+        "accepts": 1236,
+        "acceptance_rate": 0.2472,
+        "even_alpha_events": 2495,
+        "equality_given_even_alpha_rate": 0.5110220440881763
+      }
+    ],
+    "absolute_acceptance_gap": 0.2462,
+    "predicted_gap": 0.25
+  },
+  {
+    "n": 32,
+    "q": 65536,
+    "m": 5,
+    "trials_per_branch": 5000,
+    "seed": 20261251,
+    "distribution": "ternary",
+    "rows": [
+      {
+        "branch": "real",
+        "odd_alpha_events": 2459,
+        "equality_given_odd_alpha": 2459,
+        "conditional_equality_rate": 1.0,
+        "accepts": 2459,
+        "acceptance_rate": 0.4918,
+        "even_alpha_events": 2541,
+        "equality_given_even_alpha_rate": 0.48760330578512395
+      },
+      {
+        "branch": "random",
+        "odd_alpha_events": 2530,
+        "equality_given_odd_alpha": 1260,
+        "conditional_equality_rate": 0.4980237154150198,
+        "accepts": 1260,
+        "acceptance_rate": 0.252,
+        "even_alpha_events": 2470,
+        "equality_given_even_alpha_rate": 0.5060728744939271
+      }
+    ],
+    "absolute_acceptance_gap": 0.2398,
+    "predicted_gap": 0.25
+  },
+  {
+    "n": 32,
+    "q": 65536,
+    "m": 1,
+    "trials_per_branch": 5000,
+    "seed": 20261252,
+    "distribution": "binary",
+    "rows": [
+      {
+        "branch": "real",
+        "odd_alpha_events": 2538,
+        "equality_given_odd_alpha": 2538,
+        "conditional_equality_rate": 1.0,
+        "accepts": 2538,
+        "acceptance_rate": 0.5076,
+        "even_alpha_events": 2462,
+        "equality_given_even_alpha_rate": 0.512591389114541
+      },
+      {
+        "branch": "random",
+        "odd_alpha_events": 2508,
+        "equality_given_odd_alpha": 1243,
+        "conditional_equality_rate": 0.4956140350877193,
+        "accepts": 1243,
+        "acceptance_rate": 0.2486,
+        "even_alpha_events": 2492,
+        "equality_given_even_alpha_rate": 0.4959871589085072
+      }
+    ],
+    "absolute_acceptance_gap": 0.25900000000000006,
+    "predicted_gap": 0.25
+  },
+  {
+    "n": 32,
+    "q": 65536,
+    "m": 1,
+    "trials_per_branch": 5000,
+    "seed": 20261253,
+    "distribution": "rounded_gaussian",
+    "rows": [
+      {
+        "branch": "real",
+        "odd_alpha_events": 2533,
+        "equality_given_odd_alpha": 2533,
+        "conditional_equality_rate": 1.0,
+        "accepts": 2533,
+        "acceptance_rate": 0.5066,
+        "even_alpha_events": 2467,
+        "equality_given_even_alpha_rate": 0.4965545196595055
+      },
+      {
+        "branch": "random",
+        "odd_alpha_events": 2484,
+        "equality_given_odd_alpha": 1234,
+        "conditional_equality_rate": 0.4967793880837359,
+        "accepts": 1234,
+        "acceptance_rate": 0.2468,
+        "even_alpha_events": 2516,
+        "equality_given_even_alpha_rate": 0.503577106518283
+      }
+    ],
+    "absolute_acceptance_gap": 0.25980000000000003,
+    "predicted_gap": 0.25
+  },
+  {
+    "n": 32,
+    "q": 65536,
+    "m": 1,
+    "trials_per_branch": 5000,
+    "seed": 20261254,
+    "distribution": "zero",
+    "rows": [
+      {
+        "branch": "real",
+        "odd_alpha_events": 2464,
+        "equality_given_odd_alpha": 2464,
+        "conditional_equality_rate": 1.0,
+        "accepts": 2464,
+        "acceptance_rate": 0.4928,
+        "even_alpha_events": 2536,
+        "equality_given_even_alpha_rate": 1.0
+      },
+      {
+        "branch": "random",
+        "odd_alpha_events": 2558,
+        "equality_given_odd_alpha": 1278,
+        "conditional_equality_rate": 0.49960906958561374,
+        "accepts": 1278,
+        "acceptance_rate": 0.2556,
+        "even_alpha_events": 2442,
+        "equality_given_even_alpha_rate": 0.49303849303849306
+      }
+    ],
+    "absolute_acceptance_gap": 0.23720000000000002,
+    "predicted_gap": 0.25
+  }
+]

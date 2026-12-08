@@ -1,0 +1,56 @@
+[
+  {
+    "n": 1,
+    "real": {
+      "odd": 4,
+      "eq": 4,
+      "total": 8,
+      "conditional_rate": 1.0,
+      "unconditional_acceptance_rate": 0.5
+    },
+    "random": {
+      "odd": 8,
+      "eq": 4,
+      "total": 16,
+      "conditional_rate": 0.5,
+      "unconditional_acceptance_rate": 0.25
+    },
+    "acceptance_gap": 0.25
+  },
+  {
+    "n": 2,
+    "real": {
+      "odd": 32,
+      "eq": 32,
+      "total": 64,
+      "conditional_rate": 1.0,
+      "unconditional_acceptance_rate": 0.5
+    },
+    "random": {
+      "odd": 128,
+      "eq": 64,
+      "total": 256,
+      "conditional_rate": 0.5,
+      "unconditional_acceptance_rate": 0.25
+    },
+    "acceptance_gap": 0.25
+  },
+  {
+    "n": 4,
+    "real": {
+      "odd": 2048,
+      "eq": 2048,
+      "total": 4096,
+      "conditional_rate": 1.0,
+      "unconditional_acceptance_rate": 0.5
+    },
+    "random": {
+      "odd": 32768,
+      "eq": 16384,
+      "total": 65536,
+      "conditional_rate": 0.5,
+      "unconditional_acceptance_rate": 0.25
+    },
+    "acceptance_gap": 0.25
+  }
+]

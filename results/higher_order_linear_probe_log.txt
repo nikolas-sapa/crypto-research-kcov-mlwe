@@ -1,0 +1,72 @@
+[
+  {
+    "n": 2,
+    "crossfree_dimension": 2,
+    "informative_functionals": [
+      {
+        "coefficient_positions": [
+          0
+        ],
+        "induced_linear_indices": [
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "n": 4,
+    "crossfree_dimension": 3,
+    "informative_functionals": [
+      {
+        "coefficient_positions": [
+          0
+        ],
+        "induced_linear_indices": [
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "n": 8,
+    "crossfree_dimension": 5,
+    "informative_functionals": [
+      {
+        "coefficient_positions": [
+          0
+        ],
+        "induced_linear_indices": [
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "n": 16,
+    "crossfree_dimension": 9,
+    "informative_functionals": [
+      {
+        "coefficient_positions": [
+          0
+        ],
+        "induced_linear_indices": [
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "n": 32,
+    "crossfree_dimension": 17,
+    "informative_functionals": [
+      {
+        "coefficient_positions": [
+          0
+        ],
+        "induced_linear_indices": [
+          0
+        ]
+      }
+    ]
+  }
+]

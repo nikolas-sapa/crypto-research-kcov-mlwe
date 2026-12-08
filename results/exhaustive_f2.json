@@ -1,0 +1,50 @@
+[
+  {
+    "n": 1,
+    "real": {
+      "alpha_one_events": 4,
+      "equality": 4,
+      "rate": 1.0,
+      "unconditional_acceptance_rate": 0.5
+    },
+    "random": {
+      "alpha_one_events": 8,
+      "equality": 4,
+      "rate": 0.5,
+      "unconditional_acceptance_rate": 0.25
+    },
+    "acceptance_gap": 0.25
+  },
+  {
+    "n": 2,
+    "real": {
+      "alpha_one_events": 32,
+      "equality": 32,
+      "rate": 1.0,
+      "unconditional_acceptance_rate": 0.5
+    },
+    "random": {
+      "alpha_one_events": 128,
+      "equality": 64,
+      "rate": 0.5,
+      "unconditional_acceptance_rate": 0.25
+    },
+    "acceptance_gap": 0.25
+  },
+  {
+    "n": 4,
+    "real": {
+      "alpha_one_events": 2048,
+      "equality": 2048,
+      "rate": 1.0,
+      "unconditional_acceptance_rate": 0.5
+    },
+    "random": {
+      "alpha_one_events": 32768,
+      "equality": 16384,
+      "rate": 0.5,
+      "unconditional_acceptance_rate": 0.25
+    },
+    "acceptance_gap": 0.25
+  }
+]

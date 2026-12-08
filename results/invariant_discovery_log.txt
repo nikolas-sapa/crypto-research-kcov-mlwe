@@ -1,0 +1,8 @@
+n 2 real matrix shape (64, 8) kernel dimension 2
+['W1'] random violation rate 0.0
+['E1'] random violation rate 0.0
+n 4 real matrix shape (4096, 16) kernel dimension 4
+['W2'] random violation rate 0.0
+['W1', 'W3'] random violation rate 0.0
+['E2'] random violation rate 0.0
+['E1', 'E3'] random violation rate 0.0
