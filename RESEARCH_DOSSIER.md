@@ -462,6 +462,10 @@ hence absolute advantage exactly `2^{-(d+1)}`. It runs in polynomial time, using
 
 **Corollary 3.** No factorization of `q` is needed. The result covers pure powers of two and even composite moduli alike.
 
+**Theorem 2 (affine-linear exhaustion).** In the local coordinate `t=X+1` on `R_2`, augmentation is the only nonzero affine-linear secret-coordinate leakage contained in the norm `x sigma(x)`. Formally, for every `F2`-linear functional `L`, if `L(x sigma(x))` is affine-linear in the coefficients of `x`, then it is a scalar multiple of the constant coefficient in the `t`-basis. The full proof is recorded in `notes/AFFINE_LINEAR_EXHAUSTION_PROOF.md`; it uses the identity `t+sigma(t)=t sigma(t)` and the triangular power-sum recurrence for `t^i+sigma(t)^i`. For a sum of covariance norms, the only exact affine-linear leakage is therefore the sum of the coordinate augmentations already used by Theorem 1.
+
+Theorem 2 does not rule out nonlinear leakage. Exact finite measurements below show that additional nonlinear information is present for a uniform-bit test distribution.
+
 ## IV.4 Linear-system interpretation
 
 The attack can be viewed as consistency testing for the augmented linear system
@@ -514,7 +518,7 @@ Before the direct consistency proof was isolated, the project investigated Gram-
 
 A brute-force search for unconditional linear invariants in the public mod-2 variables `(W,E,a,b)` of the scalar residual was also performed exhaustively for `n=2,4`. The only exact linear relations found were self-conjugacy constraints already present in both branches. No extra unconditional linear distinguisher was discovered in that restricted scalar-residual class. This does not constrain the direct consistency attack, which uses the individual `b_i` augmentations rather than only `W`.
 
-A separate higher-order probe analyzed the norm map in the local coordinate `t=X+1`. It asked which linear functionals of norm coefficients are affine-linear functions of the input coefficients after cancellation of all cross-quadratic monomials. For `n=2,4,8,16,32`, exactly one independent nonzero informative functional was found: the constant coefficient in the `t`-basis, equivalent to augmentation. The other surviving functionals are linear relations satisfied by every norm output and therefore leak no additional affine-linear input information. This is finite algebraic evidence, not a proof for all `n`, but it supports the conjecture that augmentation exhausts the exact affine-linear leakage of the covariance norm. Nonlinear higher-order ramification data remains open.
+A separate higher-order probe analyzed the norm map in the local coordinate `t=X+1`. It asked which linear functionals of norm coefficients are affine-linear functions of the input coefficients after cancellation of all cross-quadratic monomials. For `n=2,4,8,16,32`, exactly one independent nonzero informative functional was found: the constant coefficient in the `t`-basis, equivalent to augmentation. This computation now corroborates Theorem 2 rather than standing as the main evidence. Nonlinear higher-order ramification data is separate and was measured exactly below.
 
 ---
 
@@ -599,7 +603,11 @@ This validates the transfer mechanism only. It is not a complete implementation 
 
 `experiments/higher_order_linear_probe.py` performs exact linear algebra over `F2` in the local coordinate `t=X+1`. For `n∈{2,4,8,16,32}`, the dimension of coefficient functionals with vanishing cross-quadratic part was `n/2+1`, but only one independent functional induced nonzero affine-linear information about the input: coefficient position 0, equivalent to augmentation. Every other such functional vanished on all norm outputs. Data: `results/higher_order_linear_probe.json`.
 
-This is evidence against a simple higher-order linear improvement. It does not rule out nonlinear attacks.
+This is exact computational corroboration of Theorem 2. It does not rule out nonlinear attacks.
+
+`experiments/exact_mod2_information.py` and `experiments/exact_mod2_information_n8.c` measure exact statistical distance between full mod-2 real and random transcripts for the uniform-bit test distribution at `m=1`. At `n=1,2` the full statistical distance equals the augmentation marginal value 0.25. At `n=4` the values are 0.390625 versus 0.25, and at `n=8` they are 0.463226318359375 versus 0.25. Thus nonlinear information beyond augmentation exists information-theoretically in these small uniform-bit models. This is not an efficient attack and is not distribution-independent.
+
+The nonlinear leakage now has a mechanism, not just a statistical measurement. Modulo 2, the rank-one Gram residual is a norm of a hidden linear combination in the real branch. This gives a public norm-image support condition. The condition is real-complete and efficient in prototype form, and at `n=8` in the uniform-bit model the congruence/affine prototype has advantage 0.4462432861328125, close to exact consistency at 0.455413818359375. Zero and high-nilpotent covariance cases still prevent a strict worst-case improvement claim. Details and caveats are recorded in `notes/NORM_IMAGE_SUPPORT.md`; the prototype is `experiments/support_distinguisher.py`.
 
 ## V.8 Negative controls
 
@@ -663,7 +671,7 @@ The scripts use fixed default seeds and regenerate JSON outputs. Exact package v
 ## VI.2 What remains uncertain
 
 - Whether odd moduli outside Bkakria's attacked families are decisionally secure.
-- Whether nonlinear higher-order ramification coefficients modulo 2 give stronger or gate-free attacks. Finite experiments up to `n=32` found no additional affine-linear leakage beyond augmentation, but this is not a proof for all `n` and does not rule out nonlinear attacks.
+- Whether nonlinear higher-order ramification coefficients modulo 2 yield efficient stronger or gate-free attacks. The affine-linear part is now proved exhausted by augmentation, but exact small-dimension measurements establish additional information-theoretic nonlinear leakage for the uniform-bit test distribution.
 - Whether the attack can be lifted to key recovery or a complete encryption/simulation-security attack.
 - Whether covariance randomization, modulus restrictions or alternate padding descriptors yield a defensible repaired assumption.
 
@@ -692,7 +700,7 @@ The contribution appears genuinely novel as a specific result. Bkakria explicitl
 1. Independent line-by-line verification of the exact KCov game definitions in Micciancio-Suhl, BJTW and Bkakria.
 2. A careful comparison with other known-norm variants cited by Bkakria.
 3. Explicit separation of the natural decisional HNF experiment from BJTW's search-hardness theorem.
-4. A rigorous general-`n` proof or refutation of the conjectured affine-linear exhaustion boundary suggested by the higher-order probe.
+4. Determine whether the measured nonlinear mod-2 information yields an efficient asymptotic distinguisher or is a small-dimension/statistical artifact.
 5. Exact definitions of advantage conventions and clear statements that no key recovery is claimed.
 6. Optional further independent review; a second pure-Python implementation is already included here.
 

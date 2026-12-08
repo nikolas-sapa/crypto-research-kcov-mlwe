@@ -28,6 +28,8 @@ one this is a constant 1/4 gap for every `m`, including the one-sample case.
 - `experiments/validate_padding_transfer.py` — covariance recovery from the padding-descriptor model.
 - `experiments/higher_order_linear_probe.py` — exact probe for extra affine-linear leakage in
   higher-order mod-2 norm coefficients.
+- `experiments/support_distinguisher.py` — norm-image/support prototype for nonlinear
+  mod-2 leakage at rank one.
 - `experiments/validate_even_modulus.py` and `experiments/multisample_parity.py` —
   retained scalar Gram-residual comparison experiments, not the main attack.
 - `experiments/discover_f2_invariants.py` — unsuccessful search for extra
@@ -41,7 +43,7 @@ one this is a constant 1/4 gap for every `m`, including the one-sample case.
 ## Reproduction
 
 The experiments were run with Python 3.12 and NumPy 2.4.3 on macOS. No other
-package is required.
+package is required for the original validation scripts. The norm-support prototype also uses SymPy for exact integer lattice routines.
 
 ```sh
 cd crypto-research-kcov-mlwe
@@ -53,6 +55,7 @@ python3.12 experiments/negative_controls_direct.py --trials 10000
 python3.12 experiments/independent_pure_python.py --trials 5000
 python3.12 experiments/validate_padding_transfer.py --trials 5000
 python3.12 experiments/higher_order_linear_probe.py
+python3.12 experiments/support_distinguisher.py --n 8 --m 1 --trials 1000
 ```
 
 If `python3.12` is unavailable, any Python interpreter with NumPy 2.x should be
