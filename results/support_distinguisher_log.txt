@@ -1,0 +1,10 @@
+{'n': 8, 'm': 1, 'trials': 1000, 'mismatches': 0}
+random_advanced 542 0.542
+random_c0 495 0.495
+random_c0_exists 319 0.319
+random_c0_support 319 0.319
+random_parity 233 0.233
+random_support 552 0.552
+real_advanced 1000 1.0
+real_parity 512 0.512
+real_support 1000 1.0
