@@ -1,0 +1,23 @@
+[
+  {
+    "n": 1,
+    "transcripts": 8,
+    "full_statistical_distance": 0.25,
+    "augmentation_marginal_statistical_distance": 0.25,
+    "nonlinear_information_gap": 0.0
+  },
+  {
+    "n": 2,
+    "transcripts": 64,
+    "full_statistical_distance": 0.25,
+    "augmentation_marginal_statistical_distance": 0.25,
+    "nonlinear_information_gap": 0.0
+  },
+  {
+    "n": 4,
+    "transcripts": 4096,
+    "full_statistical_distance": 0.390625,
+    "augmentation_marginal_statistical_distance": 0.25,
+    "nonlinear_information_gap": 0.140625
+  }
+]
