@@ -1,0 +1,18 @@
+residual identity random-check failures: n=4:0, n=8:0, n=16:0, n=32:0
+exact n=1: p0(norm)=1, support_adv=0.25, W_TV=0, mismatches=0
+exact n=2: p0(norm)=1, support_adv=0.25, W_TV=0, mismatches=0
+exact n=4: p0(norm)=0.8125, support_adv=0.34375, W_TV=0.1875, mismatches=0
+  lowbit coefficient2: real P[1]=0.25, random P[1]=0.4375, consistency advantage=0.34375
+exact n=8: p0(norm)=0.6337890625, support_adv=0.43310546875, W_TV=0.3662109375, mismatches=0
+  lowbit coefficient2: real P[1]=0.25, random P[1]=0.4375, consistency advantage=0.34375
+exact n=16: p0(norm)=0.575334787368774, support_adv=0.462332606315613, W_TV=0.424665212631226, mismatches=0
+  lowbit coefficient2: real P[1]=0.25, random P[1]=0.4375, consistency advantage=0.34375
+lowbit MC n=4: real=1.000000, random=0.655000, advantage=0.345000
+lowbit MC n=8: real=1.000000, random=0.652450, advantage=0.347550
+lowbit MC n=16: real=1.000000, random=0.662750, advantage=0.337250
+lowbit MC n=32: real=1.000000, random=0.658400, advantage=0.341600
+lowbit MC n=64: real=1.000000, random=0.658800, advantage=0.341200
+norm MC n=32: c0 pass=0.581800 +/- 0.006976, support_adv=0.459100, seconds=10.531
+norm MC n=64: c0 pass=0.577667 +/- 0.009018, support_adv=0.461167, seconds=31.310
+norm MC n=128: c0 pass=0.609333 +/- 0.017816, support_adv=0.445333, seconds=72.175
+sensitivity: zero covariance gives norm-support advantage 0.25; s=t,e=0 consistency advantage=0.499100, zero-coefficient advantage=0.118100

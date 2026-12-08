@@ -30,6 +30,10 @@ one this is a constant 1/4 gap for every `m`, including the one-sample case.
   higher-order mod-2 norm coefficients.
 - `experiments/support_distinguisher.py` — norm-image/support prototype for nonlinear
   mod-2 leakage at rank one.
+- `experiments/nonlinear_probe.py` — exact and Monte Carlo validation of the order-three
+  nonlinear consistency test.
+- `experiments/nonlinear_distribution_probe.py` — distribution sensitivity of that test
+  for binary, ternary, rounded-Gaussian and zero noise.
 - `experiments/validate_even_modulus.py` and `experiments/multisample_parity.py` —
   retained scalar Gram-residual comparison experiments, not the main attack.
 - `experiments/discover_f2_invariants.py` — unsuccessful search for extra
@@ -56,6 +60,7 @@ python3.12 experiments/independent_pure_python.py --trials 5000
 python3.12 experiments/validate_padding_transfer.py --trials 5000
 python3.12 experiments/higher_order_linear_probe.py
 python3.12 experiments/support_distinguisher.py --n 8 --m 1 --trials 1000
+python3.12 experiments/nonlinear_distribution_probe.py
 ```
 
 If `python3.12` is unavailable, any Python interpreter with NumPy 2.x should be
