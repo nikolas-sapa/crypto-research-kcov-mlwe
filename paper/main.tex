@@ -1,0 +1,738 @@
+\documentclass[10pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Rring}{R}
+\newcommand{\aug}{\operatorname{aug}}
+\newcommand{\Norm}{N}
+\newcommand{\adv}{\mathsf{Adv}}
+\newcommand{\real}{\mathsf{real}}
+\newcommand{\rand}{\mathsf{rand}}
+\newcommand{\concat}{\mathbin{\|}}
+
+\title{Exact Covariance Leakage at Ramified Points:\\
+Decision Attacks on Known-Covariance Ring/Module-LWE at Even Moduli}
+\author{Anonymous submission draft}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Known-Covariance Ring-LWE strengthens ordinary Ring-LWE by revealing the exact covariance of the hidden secret and errors. Recent Gram-determinant attacks invalidate its decisional pseudorandomness for broad odd-prime modulus families, but pure power-of-two moduli remain outside that analysis. We study the complementary even-modulus regime. Reduction modulo 2 followed by augmentation at the maximally ramified point \(X=1\) gives an exact parity-consistency distinguisher. At module rank \(d\), its acceptance probabilities are exactly \(2^{-d}\) and \(2^{-(d+1)}\) in the real and uniform branches, hence advantage \(2^{-(d+1)}\). At ring rank one this is advantage \(1/4\) for every even modulus, every sample count, and every secret/error distribution. We prove that augmentation exhausts all affine-linear secret-coordinate information obtainable by a linear readout of the modulus-2 covariance norm. We also prove an order-three nonlinear consistency theorem: in the rank-one one-sample game the test is real-complete for every distribution, has exact distribution-dependent advantage, and has advantage \(11/32\) in the uniform-bit modulus-2 test model. We further prove that exact rank-one modulus-2 quadratic consistency is decidable in deterministic polynomial time. At exactly two samples, a precision-two finite analysis gives the distribution-independent random-branch bound \(21/32\), hence advantage at least \(11/32\) for every covariance distribution and every power-of-two dimension \(n\ge4\). Measurements with the prototype implementation indicate still larger leakage for nondegenerate test distributions; those measurements are not proofs of asymptotic random-pass rates. The results are decision-level: we do not claim key recovery, a complete encryption attack, or a contradiction of existing search-hardness evidence.
+\end{abstract}
+
+\section{Introduction}
+
+Micciancio and Suhl introduced Known-Covariance Ring-LWE (KCov-RLWE) as a leakage-strengthened assumption supporting a ring-based sketch of simulation-secure threshold encryption~\cite{MS25}. The assumption intentionally reveals the quadratic covariance of the hidden secret and error vector. Bkakria subsequently gave polynomial-time decision attacks at ring rank one for broad odd-prime modulus families, using a public bordered Gram determinant and finite-field decomposition~\cite{Bka26}. That work also gives a divisor-transfer principle for composite moduli with suitable odd prime divisors. Pure power-of-two moduli are explicitly outside the analyzed extension.
+
+This paper studies the missing ramified modulus regime. For the power-of-two cyclotomic ring,
+\[
+  \F_2[X]/(X^n+1)=\F_2[X]/((X+1)^n)\cong \F_2[t]/(t^n),
+  \qquad t=X+1 .
+\]
+Thus reduction modulo 2 is maximally ramified: over an algebraic closure of \(\F_2\), the only root of \(X^n+1\) is \(X=1\), with multiplicity \(n\). At that point conjugation is invisible. Exact covariance consequently becomes exact linear parity information, rather than a merely statistical bias. The same binary local ring also exposes nonlinear norm structure beyond parity.
+
+\subsection{Contributions}
+
+\begin{enumerate}
+  \item \textbf{Exact even-modulus parity attack.} For every even modulus \(q\), positive degree \(n\), sample count \(m\), module rank \(d\), and secret/error distribution, we prove that a public parity-consistency test has acceptance probabilities exactly \(2^{-d}\) and \(2^{-(d+1)}\) in the real and uniform branches. Its absolute advantage is exactly \(2^{-(d+1)}\) (Theorem~\ref{thm:parity}).
+  \item \textbf{Ring rank one and HNF modules.} At \(d=1\) the advantage is the constant \(1/4\) for every \(m\), including \(m=1\). For the square HNF module game at fixed rank \(d\), the advantage is nonzero but exponentially small in \(d\).
+  \item \textbf{Row-space characterization.} We show that the all-ones parity gate is exactly the condition for the covariance functional to lie in the row space of the binary sample matrix.
+  \item \textbf{Affine-linear exhaustion.} In the local ring \(\F_2[t]/(t^n)\), augmentation is the only nonzero affine-linear input coordinate obtainable by a linear functional of the coefficients of \(x\sigma(x)\) (Theorem~\ref{thm:affine}). This is a classification of linearly read affine leakage only; it does not rule out nonlinear postprocessing.
+  \item \textbf{Order-three nonlinear leakage.} At ring rank one with one sample, we prove a real-complete nonlinear consistency test with exact distribution-dependent advantage. In the uniform-bit modulus-2 test model its advantage is exactly \(11/32\) (Theorem~\ref{thm:order3}).
+  \item \textbf{Exact quadratic-consistency algorithm.} At ring rank one we prove that exact mod-2 quadratic consistency is decidable in deterministic polynomial time (Theorem~\ref{thm:exact-consistency}). The test is real-complete for every distribution. At exactly two samples, a machine-checked precision-two enumeration proves the distribution-independent random-branch bound \(21/32\), hence advantage at least \(11/32\) for every covariance distribution and every power-of-two dimension \(n\ge4\) (Theorem~\ref{thm:m2-bound}). Measurements from the prototype implementation often give advantages near one-half for nondegenerate test distributions; those measurements are validation and distribution-dependent evidence, not proved asymptotic advantages.
+  \item \textbf{Construction-level transfer.} When the padding descriptor in the Micciancio--Suhl ring-PKE sketch exposes the exact covariance, existing transfer logic applies to the distinguishers here. This is a decisional key-hybrid consequence, not an IND-CPA attack.
+\end{enumerate}
+
+\subsection{Non-claims and scope}
+
+We do not claim key recovery, error recovery, a complete IND-CPA or simulation-security attack, or a break of any standardized lattice scheme. We do not contradict the search-hardness evidence of Boudgoust, Jeudy, Tairi and Wen~\cite{BJTW26}: that work addresses search hardness under different parameter restrictions, does not cover ring rank one, and explicitly leaves decision extensions open. Apart from the exactly-two-sample bound in Theorem~\ref{thm:m2-bound}, we do not claim a distribution-independent improvement over the rank-one advantage \(1/4\). The exact-consistency theorem is a decision procedure and real-completeness result; outside that finite two-sample bound its distinguishing advantage remains distribution-dependent, and the larger measured advantages are not proved asymptotics. Finally, we do not claim novelty for ramified evaluation maps, binary row-space algebra, or the classical involution/autocorrelation structure of binary cyclic group algebras; the contribution is their precise instantiation and quantification for exact-covariance leakage.
+
+\section{Preliminaries}
+
+\subsection{Rings, covariance, and the decision game}
+
+Let \(n\) be a positive integer and
+\[
+  \Rring=\Z[X]/(X^n+1), \qquad \Rring_q=(\Z/q\Z)[X]/(X^n+1).
+\]
+Conjugation, written \(z\mapsto\bar z\), is the involution induced by \(X\mapsto X^{-1}\). In the power-of-two cyclotomic setting this is the usual conjugation map. For \(x=(x_1,\ldots,x_r)\in \Rring^r\), define
+\[
+  \Norm(x_i)=x_i\bar x_i,
+  \qquad
+  x^\star x=\sum_{i=1}^r x_i\bar x_i .
+\]
+
+\begin{definition}[HNF covariance game]\label{def:game}
+Fix \(q,m,d\) and a distribution \(\chi\) on \(\Rring^{d+m}\). In the real branch, sample \(x\leftarrow\chi\) and uniform \(A\leftarrow \Rring_q^{m\times d}\), set
+\[
+  b=[A\mid I_m]x\in \Rring_q^m,
+  \qquad E=x^\star x\in \Rring,
+\]
+and output \((A,b,E)\). In the random branch, independently sample \(x'\leftarrow\chi\), uniform \(A\leftarrow \Rring_q^{m\times d}\), and uniform \(b\leftarrow \Rring_q^m\), set \(E=(x')^\star x'\), and output \((A,b,E)\). Rank-one KCov-RLWE is the case \(d=1\); the square HNF module form is the case \(m=d\). The advantage of a distinguisher \(D\) is
+\[
+  \adv(D)=\left|\Pr[D(\real)=1]-\Pr[D(\rand)=1]\right|.
+\]
+\end{definition}
+
+This advantage convention is the absolute acceptance gap, not the factor-\(1/2\) guessing-probability convention. The covariance in the motivating assumption is integral; if a variant exposes only its residue modulo an even \(q\), the same proofs apply after further reduction modulo 2.
+
+\subsection{Reduction modulo 2 and augmentation}
+
+Suppose \(q\) is even. The canonical map \(\Z/q\Z\to\Z/2\Z\) induces a reduction \(\Rring_q\to \Rring_2\). Because \(1^n+1=0\) in \(\F_2\), evaluation at \(X=1\) is a ring homomorphism
+\[
+  \aug:\Rring_2\to\F_2.
+\]
+It satisfies \(\aug(\bar z)=\aug(z)\), since \(1^{-1}=1\). Consequently, for every \(z\in \Rring_2\),
+\[
+  \aug(z\bar z)=\aug(z)\aug(\bar z)=\aug(z)^2=\aug(z).
+\]
+
+When \(n\) is a power of two, write \(t=X+1\). Then
+\[
+  \Rring_2=\F_2[X]/((X+1)^n)\cong \F_2[t]/(t^n).
+\]
+The constant coefficient in the \(t\)-basis is evaluation at \(t=0\), equivalently augmentation at \(X=1\). The involution induces
+\[
+  \sigma(t)=X^{-1}+1=\frac{t}{1+t}.
+\]
+We write \(g_i\), or \([t^i]g\), for the coefficient of \(t^i\) in this local basis. The change between the power basis and the \(t\)-basis is an \(\F_2\)-linear bijection, so uniform ring elements remain uniform after the coordinate change.
+
+\section{Exact parity consistency at even moduli}
+
+Given a transcript \((A,b,E)\), reduce all ring elements modulo 2 and define
+\[
+  \alpha_{ij}=\aug(A_{ij}),\qquad
+  \beta_i=\aug(b_i),\qquad
+  \varepsilon=\aug(E),
+\]
+together with the column parities and aggregated output parity
+\[
+  c_j=\sum_{i=1}^m \alpha_{ij}\in\F_2,
+  \qquad
+  \beta=\sum_{i=1}^m \beta_i\in\F_2.
+\]
+The parity distinguisher \(D_{\aug}\) accepts exactly when
+\[
+  c_1=\cdots=c_d=1
+  \qquad\text{and}\qquad
+  \beta=\varepsilon.
+\]
+
+\begin{theorem}[Even-modulus covariance consistency]\label{thm:parity}
+For every even \(q\), positive \(n\), \(m,d\ge1\), and every distribution \(\chi\) in Definition~\ref{def:game},
+\[
+  \Pr[D_{\aug}(\real)=1]=2^{-d},
+  \qquad
+  \Pr[D_{\aug}(\rand)=1]=2^{-(d+1)}.
+\]
+Hence \(\adv(D_{\aug})=2^{-(d+1)}\). The test runs in time linear in the transcript size.
+\end{theorem}
+
+\begin{proof}
+Work after reduction modulo 2 and put \(X_j=\aug(x_j)\in\F_2\) for \(j=1,\ldots,d+m\). Since augmentation is a ring homomorphism and conjugation is invisible at \(X=1\),
+\[
+  \aug(\Norm(x_j))
+   =\aug(x_j\bar x_j)
+   =X_j^2=X_j.
+\]
+Therefore
+\begin{equation}\label{eq:covariance-parity}
+  \varepsilon=\aug(E)=\sum_{j=1}^{d+m}X_j .
+\end{equation}
+In the real branch, augmenting the \(i\)-th row of \(b=[A\mid I_m]x\) gives
+\[
+  \beta_i=\sum_{j=1}^d \alpha_{ij}X_j+X_{d+i}.
+\]
+Summing over \(i\) yields
+\begin{equation}\label{eq:sample-parity}
+  \beta=\sum_{j=1}^d c_jX_j+\sum_{i=1}^mX_{d+i}.
+\end{equation}
+On the event \(c_1=\cdots=c_d=1\), equations \eqref{eq:covariance-parity} and \eqref{eq:sample-parity} imply \(\beta=\varepsilon\) deterministically. Thus every gated real transcript is accepted.
+
+Because \(q\) is even, reduction modulo 2 maps independent uniform ring elements in \(\Rring_q\) to independent uniform elements of \(\Rring_2\). Consequently the bits \(\alpha_{ij}\) are independent and uniform. The column parities \(c_j\) are therefore independent uniform bits, and the gate occurs with probability exactly \(2^{-d}\). This proves the real-branch acceptance probability.
+
+In the random branch, \(b\) is independent uniform and independent of \(A\) and \(E\). Hence \(\beta\) is uniform even conditioned on \((A,E)\), so
+\[
+  \Pr[\beta=\varepsilon\mid c_1=\cdots=c_d=1]=\frac12.
+\]
+The random-branch acceptance probability is therefore \(2^{-d}\cdot 2^{-1}=2^{-(d+1)}\). The advantage is the difference \(2^{-d}-2^{-(d+1)}=2^{-(d+1)}\). Finally, the computation consists only of coefficientwise reductions, augmentations, and binary additions, so it is linear in the input transcript size.
+\end{proof}
+
+\begin{corollary}[Ring rank one]\label{cor:rankone}
+At \(d=1\), decisional KCov-RLWE is distinguishable for every even modulus and every \(m\ge1\) with exact advantage \(1/4\), independent of \(n\), \(q\), and the secret/error distribution.
+\end{corollary}
+
+\begin{corollary}[Square HNF module form]
+In the square HNF game \(m=d\), the natural decisional covariance experiment is distinguishable at every even modulus with exact advantage \(2^{-(d+1)}\). For fixed \(d\) this is a nonzero constant; it is exponentially small as \(d\) grows.
+\end{corollary}
+
+The power-of-two restriction on \(n\) is not needed in Theorem~\ref{thm:parity}: evaluation at \(X=1\) modulo 2 exists for every positive \(n\). It is essential only for the nilpotent local-ring coordinate used in the next two sections.
+
+\subsection{Row-space characterization}
+
+The gate is intrinsic to binary linear consistency. Let \(C\in\F_2^{m\times d}\) be the matrix with entries \(\alpha_{ij}\), let
+\[
+  P=[C\mid I_m],
+\]
+and let \(u=(1,\ldots,1)\in\F_2^{1\times(d+m)}\) be the covariance row. Write \(X=(X_1,\ldots,X_{d+m})^{\mathsf T}\) and \(\boldsymbol\beta=(\beta_1,\ldots,\beta_m)^{\mathsf T}\). In the real branch,
+\[
+  \boldsymbol\beta=PX,
+  \qquad
+  \varepsilon=uX.
+\]
+
+\begin{proposition}\label{prop:rowspace}
+A deterministic affine-linear consistency relation between the sample equations and the covariance equation exists exactly when \(u\) lies in the row space of \(P\). Equivalently, exactly when \(c_1=\cdots=c_d=1\).
+\end{proposition}
+
+\begin{proof}
+If \(\lambda P=u\) for some row vector \(\lambda\in\F_2^{1\times m}\), then \(\lambda\boldsymbol\beta=\lambda PX=uX=\varepsilon\) for every hidden \(X\). Conversely, a linear relation valid for every \(X\) must have coefficient vector \(\lambda\) satisfying \(\lambda P=u\). Because the last \(m\) columns of \(P\) are the identity matrix and the last \(m\) entries of \(u\) are all one, \(\lambda\) is forced to be the all-ones row vector. Its first \(d\) coordinates then give
+\[
+  u_j=\sum_{i=1}^m \alpha_{ij}=c_j.
+\]
+Thus the relation exists exactly when every column parity is one.
+\end{proof}
+
+This is elementary binary linear algebra, but it exactly identifies the cost of the KCov parity gate. It also explains why direct vector augmentations are necessary: compression to one scalar Gram residual can discard the individual \(b_i\) parity information, particularly for even \(m\).
+
+\section{Affine-linear exhaustion of the covariance norm}
+
+For the rest of the paper, \(n\) is a power of two and
+\[
+  \mathcal A=\F_2[t]/(t^n),
+\]
+with \(\sigma(t)=t/(1+t)\) and \(\Norm(x)=x\sigma(x)\). This section classifies only affine-linear hidden-coordinate information obtained by an \(\F_2\)-linear readout of the coefficients of \(\Norm(x)\).
+
+\begin{lemma}\label{lem:polar}
+Let \(L:\mathcal A\to\F_2\) be an \(\F_2\)-linear functional and define
+\[
+  \phi(x)=L(x\sigma(x)).
+\]
+Then \(\phi\) is affine-linear on the \(\F_2\)-vector space \(\mathcal A\) if and only if \(L\) is \(\sigma\)-invariant.
+\end{lemma}
+
+\begin{proof}
+Since \(\phi(0)=0\), affine-linearity is ordinary linearity. The polar form is
+\[
+  \phi(x+y)+\phi(x)+\phi(y)
+   =L\bigl(x\sigma(y)+y\sigma(x)\bigr).
+\]
+If \(\phi\) is linear, the left side vanishes for all \(x,y\). Setting \(y=1\) gives
+\[
+  L(x+\sigma(x))=0
+\]
+for every \(x\), hence \(L(\sigma(x))=L(x)\). Conversely, if \(L\) is \(\sigma\)-invariant, then
+\[
+  L(x\sigma(y))
+   =L\bigl(\sigma(x\sigma(y))\bigr)
+   =L(y\sigma(x)),
+\]
+so the two terms in the polar form cancel in characteristic two.
+\end{proof}
+
+\begin{lemma}\label{lem:trace-norms}
+For every integer \(i\ge1\),
+\[
+  \Norm(t^i)\in \operatorname{im}(1+\sigma).
+\]
+\end{lemma}
+
+\begin{proof}
+Put
+\[
+  u=\sigma(t)=\frac{t}{1+t},
+  \qquad v=t+u.
+\]
+Direct calculation gives
+\[
+  t+u=tu=v.
+\]
+Hence \(t\) and \(u\) are roots of \(z^2+vz+v=0\). Let \(p_i=t^i+u^i\). Then \(p_0=0\), \(p_1=v\), and multiplication of the root equation by \(t^{i-2}\) and \(u^{i-2}\) gives the characteristic-two recurrence
+\[
+  p_i=vp_{i-1}+vp_{i-2}.
+\]
+
+To make the triangularity argument rigorous despite nilpotency, first work in the formal polynomial ring \(\F_2[V]\). Define
+\[
+  P_0=0,\qquad P_1=V,\qquad P_i=VP_{i-1}+VP_{i-2}.
+\]
+By induction, \(P_i\) is monic of degree \(i\): the degree-\(i\) term comes only from \(VP_{i-1}\), while \(VP_{i-2}\) has degree at most \(i-1\). Thus the transformation from \((P_1,\ldots,P_r)\) to \((V,\ldots,V^r)\) is triangular unipotent over \(\F_2\), and every \(V^i\) is an \(\F_2\)-linear combination of \(P_1,\ldots,P_i\). Specializing \(V\) to \(v\) gives the same relations in \(\mathcal A\). Since
+\[
+  p_j=t^j+\sigma(t)^j=(1+\sigma)(t^j),
+\]
+every positive power \(v^i\) lies in \(\operatorname{im}(1+\sigma)\). Finally,
+\[
+  \Norm(t^i)=t^i\sigma(t)^i=(t\sigma(t))^i=v^i,
+\]
+which completes the proof. If \(v^i=0\) because of nilpotency, the membership is trivial.
+\end{proof}
+
+\begin{theorem}[Affine-linear exhaustion]\label{thm:affine}
+Let \(L:\mathcal A\to\F_2\) be \(\F_2\)-linear and suppose that
+\[
+  \phi(x)=L(x\sigma(x))
+\]
+is affine-linear in the coefficients of \(x=\sum_{i=0}^{n-1}x_it^i\). Then there is a constant \(c\in\F_2\) such that
+\[
+  \phi(x)=c\,x_0.
+\]
+Thus the constant coefficient in the ramified \(t\)-basis, equivalently augmentation at \(X=1\), is the only nonzero affine-linear secret coordinate obtainable by a linear functional of the coefficients of the norm.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:polar}, \(L\) is \(\sigma\)-invariant. It therefore vanishes on \(\operatorname{im}(1+\sigma)\), because
+\[
+  L(z+\sigma(z))=L(z)+L(\sigma(z))=0.
+\]
+Since \(\phi\) is linear and vanishing of the polar form removes all cross terms, the coefficient of the Boolean input coordinate \(x_i\) in \(\phi\) is \(\phi(t^i)=L(\Norm(t^i))\). For \(i\ge1\), Lemma~\ref{lem:trace-norms} places \(\Norm(t^i)\) in \(\operatorname{im}(1+\sigma)\), so this coefficient is zero. Only the constant-coordinate term survives:
+\[
+  \phi(x)=x_0L(\Norm(1))=x_0L(1).
+\]
+Taking \(c=L(1)\) proves the claim.
+\end{proof}
+
+\begin{corollary}[Aggregate covariance]\label{cor:aggregate-affine}
+For an aggregate covariance \(E=\sum_{k=1}^r x_k\sigma(x_k)\), if
+\[
+  \Phi(x_1,\ldots,x_r)=L(E)
+\]
+is affine-linear on \(\mathcal A^r\), then
+\[
+  \Phi(x_1,\ldots,x_r)=c\sum_{k=1}^r x_{k,0}.
+\]
+\end{corollary}
+
+\begin{proof}
+Set all coordinate blocks except one to zero. Each one-coordinate restriction is affine-linear, so Theorem~\ref{thm:affine} applies. The constant is \(L(1)\) in every coordinate. Summing the coordinates gives the displayed formula.
+\end{proof}
+
+\begin{remark}[Novelty boundary]
+In the binary cyclic group algebra, the expansion of \(xx^*\) into augmentation plus autocorrelation pair terms is classical; see, for example, Balogh and Bovdi~\cite[Lemma 3]{BB04}. Theorem~\ref{thm:affine} should therefore be read as a tailored exact linear-readout classification for the KCov setting, not as a new general theory of involutions or autocorrelations. It says nothing against nonlinear Boolean postprocessing of the covariance or of the full transcript.
+\end{remark}
+
+\section{Order-three nonlinear consistency}
+
+The affine exhaustion theorem does not exhaust nonlinear information. At ring rank one with one sample, a low-degree nonlinear consistency equation already gives a larger exact advantage in the uniform-bit test model.
+
+Reduce a rank-one one-sample transcript modulo 2 and write it as \((a,b,E)\). Define
+\[
+  W=(1+\Norm(a))E+\Norm(b).
+\]
+All additions below are in characteristic two.
+
+\begin{lemma}[Completed residual]\label{lem:completion-one}
+In the real branch,
+\[
+  W=\Norm(z),
+  \qquad z=s+\sigma(a)e.
+\]
+\end{lemma}
+
+\begin{proof}
+Write \(b=as+e\) and expand:
+\[
+  \Norm(b)=\Norm(a)\Norm(s)+\Norm(e)+D+\sigma(D),
+  \qquad D=as\,\sigma(e).
+\]
+Since \(E=\Norm(s)+\Norm(e)\), substitution in \(W\) cancels the repeated \(\Norm(a)\Norm(s)\) and \(\Norm(e)\) terms. The remaining expression is
+\[
+  \Norm(s)+\Norm(a)\Norm(e)+D+\sigma(D)
+   =\Norm\bigl(s+\sigma(a)e\bigr).
+\]
+\end{proof}
+
+For \(z=\sum_i z_it^i\), the expansion \(\sigma(t)=t+t^2+O(t^3)\) gives
+\[
+  \sigma(z)=z_0+z_1t+(z_1+z_2)t^2+O(t^3).
+\]
+Multiplying by \(z\), the \(t\)-coefficient cancels and the \(t^2\)-coefficient is \(z_0z_1+z_1\). Hence
+\begin{equation}\label{eq:norm-order3}
+  \Norm(z)=z_0+(1+z_0)z_1t^2+O(t^3).
+\end{equation}
+Let \(a_0,a_1,b_0,b_1,E_0,E_2,W_2\) denote the corresponding public coefficients in the \(t\)-basis. The order-three distinguisher \(D_3\) is:
+\[
+\boxed{
+\begin{aligned}
+&\text{if } a_0=1: &&\text{accept iff } b_0=E_0;\\
+&\text{if } a_0=0: &&r=b_0+E_0;\\
+& &&\text{if }r=1,\text{ accept iff }W_2=0;\\
+& &&\text{if }r=0,\text{ accept iff }W_2=E_2+b_1(1+b_0)+a_1b_0.
+\end{aligned}}
+\]
+
+\begin{theorem}[Order-three consistency]\label{thm:order3}
+Let \(q\) be even, let \(n\ge4\) be a power of two, and consider the rank-one one-sample covariance game. For every secret/error distribution, \(D_3\) has real acceptance exactly \(1\). Let
+\[
+  p_1=\Pr[E_0=1],\qquad
+  p_{00}=\Pr[E_0=0,E_2=0],\qquad
+  p_{01}=\Pr[E_0=0,E_2=1].
+\]
+Then
+\[
+  \Pr[D_3(\rand)=1]
+   =\frac12+\frac18p_1+\frac14p_{00},
+\]
+and therefore
+\[
+  \adv(D_3)=\frac12-\frac18p_1-\frac14p_{00}.
+\]
+\end{theorem}
+
+\begin{proof}
+\textbf{Real completeness.}
+The coefficient \(E_0\) is augmentation:
+\[
+  E_0=\aug(E)=s_0+e_0.
+\]
+Similarly \(b_0=a_0s_0+e_0\). If \(a_0=1\), then \(b_0=s_0+e_0=E_0\) in the real branch, so the first branch always accepts.
+
+Now suppose \(a_0=0\). Then \(b_0=e_0\), hence
+\[
+  r=b_0+E_0=e_0+(s_0+e_0)=s_0.
+\]
+Lemma~\ref{lem:completion-one} gives \(W=\Norm(z)\) for \(z=s+\sigma(a)e\). Since augmentation is invariant under \(\sigma\),
+\[
+  z_0=\aug(z)=s_0+a_0e_0=s_0=r.
+\]
+If \(r=1\), equation \eqref{eq:norm-order3} gives \(W_2=(1+z_0)z_1=0\), so the second branch accepts.
+
+It remains to consider \(a_0=0\) and \(r=0\). Then \(s_0=0\). Both \(a\) and \(s\) have positive valuation in \(t\), so \(as\) has valuation at least two. Comparing \(t\)-coefficients in \(b=as+e\) gives \(b_1=e_1\). Applying \eqref{eq:norm-order3} to the two summands of \(E=\Norm(s)+\Norm(e)\) gives
+\[
+  E_2=(1+s_0)s_1+(1+e_0)e_1
+     =s_1+(1+b_0)b_1,
+\]
+hence
+\[
+  s_1=E_2+(1+b_0)b_1.
+\]
+Writing \(e=b+as\), we may also write
+\[
+  z=s+\sigma(a)e=(1+\Norm(a))s+\sigma(a)b.
+\]
+Because \(a_0=0\), \(\Norm(a)\) has valuation at least two; since \(s_0=0\), the term \(\Norm(a)s\) has no \(t\)-coefficient. Moreover \([t]\sigma(a)=a_1\), so
+\[
+  z_1=s_1+a_1b_0
+     =E_2+b_1(1+b_0)+a_1b_0.
+\]
+As \(z_0=r=0\), equation \eqref{eq:norm-order3} gives \(W_2=z_1\). Thus the displayed public prediction is exact in the real branch. This proves real acceptance one for every distribution.
+
+\textbf{Random-branch acceptance.}
+In the random branch, \(a\) and \(b\) are independent of the independently generated covariance \(E\). Condition first on \(a_0=0\). Since \(a\) has no constant term,
+\[
+  \Norm(a)=a_1t^2+O(t^3)
+\]
+(the coefficient of \(t^2\) is \(a_1^2=a_1\)), and therefore
+\begin{equation}\label{eq:W2-random}
+  W_2=E_2+a_1E_0+(1+b_0)b_1.
+\end{equation}
+Conditioned on \(a_0=0\), the bits \(a_1,b_0,b_1\) are independent uniform bits. Let
+\[
+  P=E_2+b_1(1+b_0)+a_1b_0
+\]
+be the prediction used when \(r=0\). Comparing \eqref{eq:W2-random} with \(P\),
+\[
+  W_2+P=a_1(E_0+b_0).
+\]
+Thus, whenever \(r=0\), we have \(b_0=E_0\), so \(W_2=P\) automatically and the test always passes. When \(r=1\), the test instead requires \(W_2=0\). The resulting covariance-conditioned pass probabilities are:
+\[
+\begin{array}{c|c}
+\text{covariance low bits} & \Pr[\text{pass}\mid a_0=0,E_0,E_2]\\ \midrule
+E_0=1 & 3/4\\
+E_0=0,\ E_2=0 & 1\\
+E_0=0,\ E_2=1 & 1/2
+\end{array}
+\]
+Indeed, for \(E_0=1\), the \(r=0\) half passes always, while the \(r=1\) half passes when the independent uniform linear combination \(E_2+a_1+b_1\) vanishes. For \(E_0=0,E_2=0\), both cases pass always. For \(E_0=0,E_2=1\), the \(r=0\) half passes and the \(r=1\) half fails.
+
+Consequently,
+\[
+  \Pr[\text{pass}\mid a_0=0]
+   =\frac34p_1+p_{00}+\frac12p_{01}.
+\]
+On the branch \(a_0=1\), which has probability \(1/2\), acceptance is the independent equality \(b_0=E_0\), hence has probability \(1/2\). Therefore
+\[
+\begin{aligned}
+  \Pr[D_3(\rand)=1]
+   &=\frac14+\frac12\left(\frac34p_1+p_{00}+\frac12p_{01}\right)\\
+   &=\frac12+\frac18p_1+\frac14p_{00},
+\end{aligned}
+\]
+using \(p_1+p_{00}+p_{01}=1\). Since real acceptance is one, subtracting gives the stated advantage.
+\end{proof}
+
+\begin{corollary}[Uniform-bit modulus-2 model]\label{cor:uniform-bit}
+Suppose the reduced secret and error coefficients are independent uniform bits. Then
+\[
+  (p_1,p_{00},p_{01})=\left(\frac12,\frac38,\frac18\right),
+\]
+so
+\[
+  \Pr[D_3(\real)=1]=1,\qquad
+  \Pr[D_3(\rand)=1]=\frac{21}{32},\qquad
+  \adv(D_3)=\frac{11}{32}=0.34375.
+\]
+\end{corollary}
+
+\begin{proof}
+In this model,
+\[
+  E_0=s_0+e_0,
+  \qquad
+  E_2=(1+s_0)s_1+(1+e_0)e_1,
+\]
+with \(s_0,s_1,e_0,e_1\) independent uniform bits. Direct enumeration of the sixteen possibilities gives the displayed probabilities, and Theorem~\ref{thm:order3} yields the acceptance probabilities and advantage.
+\end{proof}
+
+The uniform-bit model is a test distribution, not a claim about every practical Gaussian noise law. Monte Carlo measurements for binary, ternary, and rounded-Gaussian test distributions were close to the uniform-bit value through dimension 128, but those measurements are not exact distribution-specific theorems. Conversely, if the covariance distribution is concentrated on \(E_0=0,E_2=0\), then \(p_1=0\), \(p_{00}=1\), and the advantage is exactly the parity baseline \(1/4\). Theorem~\ref{thm:order3} therefore refines but does not replace the distribution-independent guarantee of Theorem~\ref{thm:parity}.
+
+\section{Validation of the proved tests}
+
+The algebraic theorems do not depend on experiments. Implementation checks were nevertheless used to catch modeling and arithmetic errors. Exhaustive rank-one modulus-2 checks at \(n=1,2,4\) gave real and random acceptance rates exactly \(1/2\) and \(1/4\), and exhaustive square-HNF checks at small rank matched \(2^{-(d+1)}\). Monte Carlo grids covered pure powers of two and even composite moduli, sample counts \(m=1,\ldots,5\), module ranks \(d=1,\ldots,4\), and binary, ternary, rounded-Gaussian, and zero-noise test distributions. Real consistency on the gate was always one, and measured rank-one gaps clustered around \(1/4\) with sampling error. A second independent implementation reproduced the same behavior.
+
+Negative controls behaved as required. A naive bit test at an odd modulus, where reduction modulo 2 is not valid, showed no separation. Replacing the covariance by an independently generated covariance removed the separation, and flipping one covariance bit destroyed real-branch consistency. For the order-three test, exact aggregation at \(n=4,8,16\) matched Theorem~\ref{thm:order3}; Monte Carlo rows for nondegenerate test distributions through \(n=128\) were approximately \(0.341\) to \(0.351\), while zero noise remained near \(0.25\).
+
+\section{Exact quadratic consistency}
+\label{sec:exact-consistency}
+
+At ring rank one, write the reduced multi-sample equations as
+\[
+  b_i=a_i z+e_i,
+  \qquad
+  E=\Norm(z)+\sum_{i=1}^m\Norm(e_i).
+\]
+The exact consistency question is whether the public equation has any solution \(z\), not whether the originally sampled secret is recovered.
+
+\begin{theorem}[Exact rank-one quadratic consistency]\label{thm:exact-consistency}
+Let \(n\) be a positive power of two and \(m\ge0\). There is a deterministic algorithm, polynomial in the binary input length \(\Theta((m+1)n)\) in the standard coefficient-encoding model, which given \(a_i,b_i,E\in\Rring_2\) decides whether there exists \(z\in\Rring_2\) such that
+\[
+  \Norm(z)+\sum_{i=1}^m\Norm(b_i+a_i z)=E.
+\]
+\end{theorem}
+
+\begin{proof}
+For every precision \(r\ge1\), write
+\[
+  \mathcal A_r=\F_2[t]/(t^r),\qquad
+  \sigma(t)=\frac{t}{1+t},\qquad
+  \Norm(x)=x\sigma(x).
+\]
+At precision \(n\) this is the local presentation of \(\Rring_2\). Define
+\[
+\begin{gathered}
+  H=1+\sum_{i=1}^m\Norm(a_i),\qquad
+  y=\sum_{i=1}^m\sigma(a_i)b_i,\qquad
+  D=E+\sum_{i=1}^m\Norm(b_i),\\
+  F(z)=H\Norm(z)+z\sigma(y)+\sigma(z)y+D,
+  \qquad
+  W=HD+\Norm(y).
+\end{gathered}
+\]
+Since \(\sigma(H)=H\), direct expansion in characteristic two gives
+\begin{equation}\label{eq:quadratic-completion}
+  \Norm(Hz+y)+W=HF(z).
+\end{equation}
+Moreover \(F(z)=0\) is exactly the input consistency equation.
+
+If \(H\) is a unit, the map \(z\mapsto Hz+y\) is invertible, so consistency is equivalent to \(W\in\Norm(\mathcal A_n)\). If \(H=0\), the equation is
+\[
+  z\sigma(y)+\sigma(z)y=D,
+\]
+an affine-linear system over \(\F_2\).
+
+The remaining case is a nonzero nonunit \(H\). Let \(k=v_t(H)\), the least nonzero \(t\)-adic degree of \(H\), and \(R=n+k\). Lift the canonical input representatives to the auxiliary involutive local ring \(\mathcal A_R\) and recompute the completion quantities there. The lift precision need not be a power of two. If \(H_R\) is the recomputed element, then \(v_t(H_R)=k\), so
+\[
+  H_R\mathcal A_R=t^k\mathcal A_R,
+  \qquad
+  \operatorname{ann}(H_R)=t^{R-k}\mathcal A_R=t^n\mathcal A_R.
+\]
+Consequently, a solution \(z\) at precision \(n\), lifted canonically to \(z_R\) and completed to \(v=H_Rz_R+y_R\), yields a solution of
+\begin{equation}\label{eq:lifted-constrained-norm}
+  \Norm(v)=W_R,
+  \qquad
+  v-y_R\in H_R\mathcal A_R
+\end{equation}
+at precision \(R\): the reduction of \(F_R(z_R)\) modulo \(t^n\) vanishes, so the completion identity is annihilated by \(H_R\). Conversely, write \(v-y_R=H_Rz_R\) using the coset condition in \eqref{eq:lifted-constrained-norm}. The completion identity and \(\Norm(v)=W_R\) imply \(H_RF_R(z_R)=0\); hence \(F_R(z_R)\in\operatorname{ann}(H_R)=t^n\mathcal A_R\), and reduction modulo \(t^n\) is a solution at the original precision. Thus exact consistency is exactly the constrained norm-preimage problem.
+
+It remains to solve that problem in \(\mathcal A_r\). The unit group has the cyclic decomposition
+\[
+  \mathcal A_r^\times
+   \cong\prod_{\substack{1\le i<r\\ i\ \mathrm{odd}}}
+   \langle 1+t^i\rangle,
+  \qquad
+  \left|\langle1+t^i\rangle\right|
+   =\min\{2^a:i2^a\ge r\}.
+\]
+Indeed, Frobenius gives \((1+t^i)^{2^a}=1+t^{i2^a}\), and unique decomposition of positive integers as an odd part times a power of two makes the resulting binary factors independent. Coordinates in this decomposition are computed exactly by recursive halving of the precision: extract the low coordinates modulo \(t^{\lceil r/2\rceil}\), cancel them in precision \(r\), and read the remaining high correction bits.
+
+Let \(c=(1+t)^{-1}\). If \(x=t^\ell u\) with \(u\) a unit, then
+\[
+  \Norm(x)=t^{2\ell}c^\ell\,u\sigma(u).
+\]
+Hence nonzero norms have even valuation. Factoring out \(t^{2\ell}\) is exact in the quotient \(\mathcal A_{r-2\ell}\), because multiplication by \(t^{2\ell}\) has annihilator \(t^{r-2\ell}\mathcal A_r\). If the target is \(t^{2\ell}U\), the reduced unit equation is \(u\sigma(u)=c^{-\ell}U\) in that quotient. Thus norm membership becomes membership in the image of the finite-abelian endomorphism \(u\mapsto u\sigma(u)\) of the cyclic-coordinate unit group. In coordinates this image is an integer congruence lattice: target coordinates must be integer combinations of the norm-matrix columns modulo the cyclic orders. After adjoining the modular vectors to the column lattice, Hermite-normal-form lattice membership decides it exactly.
+
+The constrained problem now follows by exact ideal arithmetic. If \(h\) is a unit, the coset constraint is vacuous; if \(h=0\), it forces \(v=y\). For nonzero nonunit \(h\) of valuation \(k\), the ideal is \(t^k\mathcal A_r\). A zero target has preimages exactly in \(t^{\lceil r/2\rceil}\mathcal A_r\), so the coset intersection test is membership in the sum of the two principal ideals. If the nonzero target has odd valuation it is not a norm. If its valuation is \(2\ell\), then every preimage has the form \(t^\ell u\). For \(\ell\ge k\), the congruence only requires \(y\in t^k\mathcal A_r\). For \(\ell<k\), it forces \(v_t(y)=\ell\) and, after writing \(y=t^\ell q\), imposes the unit congruence \(u\equiv q\pmod{t^{k-\ell}}\). Only precision
+\[
+  p=\min(k-\ell,r-2\ell)
+\]
+matters in the quotient determining the norm. These unit congruences add linear congruence rows to the same integer lattice problem.
+
+All steps are polynomial. The lift precision is at most \(2n-1\); binary ring arithmetic and recursive unit-coordinate extraction are polynomial in \(r\); and the integer lattice has dimension \(O(r)\), coordinate entries of bit length \(O(\log r)\), and determinant bound of polynomial bit length. Exact Hermite/Smith normal-form computation and lattice membership are polynomial in matrix dimension and input bit length~\cite{KB79}. Therefore the total running time is polynomial in the binary input length \(\Theta((m+1)n)\). The lattice citation refers to the abstract exact algorithm; it is not a correctness or complexity claim about any particular computer-algebra implementation.
+\end{proof}
+
+The resulting decision procedure is: compute the completion at precision \(n\); use norm membership for unit \(H\), Gaussian elimination for \(H=0\), and otherwise lift and solve the constrained norm-preimage problem \eqref{eq:lifted-constrained-norm}. It is a decision algorithm only; it does not return a witness.
+
+\begin{corollary}[Real completeness]\label{cor:exact-real-complete}
+Let \(q\) be even and let \(n\) be a power of two. In the rank-one covariance game, the exact quadratic-consistency test accepts the real branch with probability \(1\) for every secret/error distribution and every \(m\). It therefore gives a polynomial-time real-complete distinguisher. The theorem does not by itself imply any positive lower bound on its advantage.
+\end{corollary}
+
+\begin{proof}
+In the real branch the hidden secret itself satisfies the public consistency equation after exact reduction modulo 2. Theorem~\ref{thm:exact-consistency} consequently accepts. No distribution-independent random-branch rejection probability is asserted.
+\end{proof}
+
+\begin{theorem}[Two-sample precision-two bound]\label{thm:m2-bound}
+Let \(n\ge4\) be a power of two and let \(m=2\). In the random branch, suppose the public vectors \(a_i,b_i\) are uniform and independent of the covariance distribution. Then, for every covariance distribution, the exact quadratic-consistency test has random-branch acceptance probability at most
+\[
+  \frac{21}{32}.
+\]
+Consequently its advantage is at least
+\[
+  1-\frac{21}{32}=\frac{11}{32}
+\]
+for every covariance distribution.
+\end{theorem}
+
+\begin{proof}
+Work in the local coordinate \(t=X+1\). If a witness exists at precision \(n\ge4\), reduction modulo \(t^4\) gives a witness at precision four. At that precision,
+\[
+  v=t\sigma(t)=\frac{t^2}{1+t}=t^2+t^3,
+  \qquad
+  B=\F_2[v]/(v^2),
+\]
+direct expansion of \(N(f+tg)=f^2+vfg+vg^2\) shows that every norm, and therefore every sum of norms on the consistent side of the equation, lies in the two-dimensional subring \(B\). Every exact covariance reduction likewise lies in \(B\). A target outside \(B\) is inconsistent. Since the covariance is independent of the uniform public vectors, conditioning on its reduced class leaves the reduced public vectors uniform. It therefore suffices to bound acceptance for each of the four classes \(e_0+e_1v\), with \(e_0,e_1\in\F_2\), at precision four.
+
+Direct exhaustive enumeration over all \(2^{16}\) public tuples \((a_1,b_1,a_2,b_2)\in(\F_2[t]/(t^4))^4\), testing all \(2^4\) candidate witnesses, gives the exact counts in Table~\ref{tab:m2-precision2}. The maximum is \(21/32\). High-precision acceptance implies precision-four acceptance, so the same upper bound applies to every power-of-two \(n\ge4\). Real completeness is Corollary~\ref{cor:exact-real-complete}, giving the stated advantage lower bound.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Exact precision-four random-pass rates for rank-one two-sample consistency. Here \(v=t^2+t^3\). The zero-covariance class shows that the maximum \(21/32\) is tight.}
+\label{tab:m2-precision2}
+\begin{tabular}{cccc}
+\toprule
+\((e_0,e_1)\) & covariance class & accepting publics & rate\\
+\midrule
+\((0,0)\) & \(0\)   & \(43{,}008/65{,}536\) & \(21/32\)\\
+\((0,1)\) & \(v\)   & \(43{,}008/65{,}536\) & \(21/32\)\\
+\((1,0)\) & \(1\)   & \(40{,}960/65{,}536\) & \(5/8\)\\
+\((1,1)\) & \(1+v\) & \(28{,}672/65{,}536\) & \(7/16\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The finite enumeration is small and independent of the lattice-based implementation: it uses only multiplication and norm tables in \(\F_2[t]/(t^4)\). It is a machine-checked finite lemma rather than an asymptotic statistical measurement. An earlier hand-derived case split with the same maximum but different intermediate rates was corrected by this independent enumeration; the table above is the authoritative version.
+
+\paragraph{Implementation-audit caveat.}
+The mathematical theorem does not depend on experimental measurements. The measurements below, however, were produced by the prototype Python implementation. That implementation relies on exact integer lattice routines and, in particular, on the current SymPy column-Hermite-normal-form convention and modular determinant-bound behavior. Those implementation-specific assumptions are explicitly outside the proof. Correctness validation is now substantially stronger than the first prototype tests: the implementation agrees with brute force on all \(1{,}048{,}576\) rank-one two-sample instances at \(n=4\), including all three \(H\) branches and \(262{,}144\) nonzero-nonunit cases; the constrained norm oracle agrees exhaustively with brute force at non-power precisions \(r=5,6\); basis-conversion and affine microtests report zero failures; and omitting the precision lift in a negative control produces thousands of errors. A full independent line-by-line audit of third-party normal-form behavior remains prudent, but these tests cover the principal branch, lattice-orientation, and precision-lift failure modes. The measurements should still be read as validation of the prototype and as evidence about random-pass rates, not as part of the proof.
+
+\paragraph{Validation measurements.}
+The implementation was compared with brute-force existence in small dimensions. Exhaustive small tests at \(n=2,4\) and randomized brute-force comparisons at \(n=4,8\) for \(m=1,2\) reported zero mismatches. These are finite correctness checks of the software, not the source of the theorem.
+
+At \(m=1\), the implementation accepted every real transcript, as required by Corollary~\ref{cor:exact-real-complete}. Table~\ref{tab:exact-consistency} reproduces the random-branch measurements used in the research notes. The empirical advantage is one minus random acceptance because measured real acceptance was one.
+
+\begin{table}[t]
+\centering
+\caption{Monte Carlo random acceptance of the exact-consistency prototype implementation at \(m=1\). Each cell used 1{,}000 trials per branch at \(n=8,16\) and 333 trials per branch at \(n=32\). These rows validate the implementation and measure test distributions; they are not proved asymptotic acceptance rates.}
+\label{tab:exact-consistency}
+\begin{tabular}{crrrr}
+\toprule
+\(n\) & binary & ternary & rounded Gaussian & zero covariance\\
+\midrule
+8  & 0.543 & 0.551 & 0.553 & 0.735\\
+16 & 0.521 & 0.505 & 0.546 & 0.756\\
+32 & 0.541 & 0.505 & 0.465 & 0.775\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For the nondegenerate rows, measured advantages are roughly \(0.45\) to \(0.53\), far above the universal parity floor \(1/4\). A coefficientwise parity-bias sweep used \(1{,}000\) trials per branch for \(p_{\mathrm{odd}}\in\{0.2129,0.4152,0.5,2/3\}\). Real acceptance was again one. At \(n=16\), measured advantages ranged from \(0.482\) to \(0.490\) at \(m=1\), from \(0.531\) to \(0.563\) at \(m=2\), and from \(0.529\) to \(0.581\) at \(m=4\). In particular, even the highly biased narrow-Gaussian parity law \(p_{\mathrm{odd}}=0.2129\) gave advantage \(0.489\) at \(n=16,m=1\). Because the mod-2 observer sees only coefficient parity, these Bernoulli sweeps exactly represent the corresponding coefficientwise iid integer noise laws at this layer. They remain Monte Carlo measurements, not distribution-specific theorems.
+
+Multi-sample measurements at small \(n\) suggest amplification even for zero covariance, with advantages around \(0.46\) to \(0.54\) at \(m=2,3\) in the reported runs. Those multi-sample observations are not proved.
+
+A related conservative norm-image hybrid used augmentation on \(a_0=1\) and norm membership on \(a_0=0\). Exact small-dimension aggregation in the uniform-bit model gave advantages
+\[
+  0.34375\ (n=4),\qquad
+  0.43310546875\ (n=8),\qquad
+  0.462332606315613\ (n=16).
+\]
+A rigid valuation pattern fits the conjectural limiting value \(13/28\approx0.464286\), but that scaling law is unproved. Zero covariance is a clean obstruction to any worst-case improvement claim: at \(m=1\), the tested small-dimension zero-covariance rows remain near the parity floor. High-nilpotent nonzero covariances are also unfavorable.
+
+\section{Construction-level consequence}
+
+The ring-PKE sketch of Micciancio and Suhl exposes a padding descriptor derived from the same covariance. In matrix form, write
+\[
+  F=\lambda I_n-\varsigma^2 M_E,
+\]
+where \(M_E\) denotes negacyclic multiplication by the integral covariance \(E\), and \(\varsigma\) is the public positive Gaussian-width scale denoted \(\sigma_r\) in the source. Bkakria's covariance-recovery and hybrid-transfer propositions apply directly~\cite{Bka26}. In particular, multiplication by \(E\) sends the power-basis vector for \(1\) to the coefficient vector of \(E\). Hence the first column of
+\[
+  \lambda I_n-F=\varsigma^2M_E
+\]
+is \(\varsigma^2\) times that coefficient vector. If the descriptor is exactly represented and \(\varsigma^2\) is public and nonzero, exact division recovers the covariance.
+
+Once the covariance residue is recovered, the distinguishers in this paper apply to the covariance-coupled real-versus-uniform public-key hybrid with unchanged advantage. A model implementation at \(n=16,q=256,m=1\) recovered the covariance with zero failures in 5{,}000 trials per branch and reproduced the predicted real/random parity separation. This validates only the transfer mechanism. It is not a full implementation of the encryption construction, not an IND-CPA attack, and not a simulation-security attack. Approximate, rounded, or intentionally randomized descriptors require separate analysis.
+
+\section{Related work and novelty boundary}
+
+\subsection{Known-covariance assumptions}
+
+The immediate predecessor is Bkakria's public Gram-determinant framework~\cite{Bka26}. That work attacks broad odd-prime finite-field families and transfers attacks across suitable odd prime divisors. Pure power-of-two moduli are explicitly outside that divisor extension. The present paper does not extend the odd-prime CRT classification. It instead uses direct binary parity and nonlinear norm consistency at the ramified point \(X=1\). Some even composite moduli with suitable odd divisors are already reachable through Bkakria's transfer principle; the sharp new coverage is the unconditional even-modulus theorem, especially pure powers of two, together with the rank and sample-count quantification.
+
+Boudgoust, Jeudy, Tairi and Wen give search-hardness evidence for a square HNF module covariance form as an application of a general M-LWE framework~\cite{BJTW26}. Their primary result is for search, uses restrictive parameter hypotheses including suitable prime-modulus structure, requires module rank \(d>1\) for the covariance application, and explicitly leaves decision extensions open. The present decisional even-modulus attack operates in a different regime and does not contradict that positive evidence. Wang, Lai and Liu study decision Ring/Module-LWE under linear leakage and give hardness reductions in splitting regimes~\cite{WLL24}; the leakage there is linear, not the exact quadratic covariance norm studied here.
+
+\subsection{Ideal reduction in ordinary Ring-LWE cryptanalysis}
+
+Reduction modulo ideals, evaluation at small finite-field images, and ramified primes are established tools in ordinary Ring-LWE cryptanalysis. Weak-instance attacks use such reductions together with nonuniformity or skew of the reduced error distribution~\cite{EHL14,ELOS15,CIV16,CLS17}; Peikert's unified account explains the geometric error-spreading issue underlying those attacks~\cite{Pei16}. In contrast, the signal here is exact covariance consistency. It persists even when the reduced error coefficients are uniform, because the covariance hint supplies a deterministic algebraic relation. This distinction is important for novelty, but it does not make the reduction technique itself new. Foundational Ring-LWE hardness results and pseudorandomness reductions~\cite{LPR13,PRS17} concern ordinary Ring-LWE without this exact covariance leakage.
+
+\subsection{Binary group-algebra structure}
+
+The binary cyclic group algebra \(\F_2[C_n]\) is the ring \(\F_2[X]/(X^n+1)\) in characteristic two, with inversion as its classical involution. Its augmentation and autocorrelation expansion are classical; Balogh and Bovdi explicitly expand \(xx^*\) into augmentation plus pair-symmetric autocorrelation terms~\cite{BB04}. The row-space observation is likewise elementary coding and linear algebra. The new content claimed here is narrow: exact instantiation, quantitative decision advantage, affine-readout exhaustion, and order-three consistency in the KCov transcript distribution.
+
+\section{Limitations and open problems}
+
+The main limitations are explicit:
+\begin{enumerate}
+  \item The proved advantage is \(2^{-(d+1)}\), so the module result is constant only for fixed or slowly growing rank \(d\).
+  \item Theorem~\ref{thm:parity} proves the advantage of one exact parity distinguisher, not optimality among all distinguishers.
+  \item Theorem~\ref{thm:affine} covers affine-linear input information obtained through linear functionals of covariance coefficients. It does not classify arbitrary nonlinear postprocessing.
+  \item Theorem~\ref{thm:order3} is distribution-dependent. Degenerate and high-nilpotent covariance distributions can reduce it to the parity baseline.
+  \item The exact quadratic-consistency theorem is only a decision procedure. Its asymptotic random-pass probability, distribution-specific advantages outside Theorem~\ref{thm:m2-bound}, extension from exactly two samples to general multi-sample worst-case bounds, module-rank generalization, constructive/witness-leakage consequences, optimized implementation complexity, and full independent software audit remain open.
+  \item No key recovery, ciphertext-only attack, complete IND-CPA attack, or attack on standardized lattice schemes is established.
+  \item Construction-level transfer assumes exact covariance recovery from the descriptor. Approximate or randomized descriptors are outside the present analysis.
+\end{enumerate}
+
+Natural countermeasure directions include avoiding even moduli, removing or randomizing exact covariance leakage, and redesigning the padding descriptor. None is proved secure here. Open problems include proving or disproving the norm-support scaling law, extending the exactly-two-sample worst-case bound to \(m>2\), determining the asymptotic random-pass probability for nondegenerate covariance laws, extending nonlinear consistency to module rank, lifting low-bit leakage to higher 2-adic precision, and determining whether any witness information can be converted into key recovery. Exact small-rank experiments indicate that rank one is structurally exceptional: rank two retains only a small uniform-bit nonlinear residue, while rank three and higher are close to the parity-only boundary in current tests.
+
+\section{Conclusion}
+
+Exact covariance leakage is qualitatively different at ramified binary points. At \(X=1\), conjugation disappears after augmentation and the covariance hint becomes a deterministic parity consistency condition. This gives a simple proof of decisional failure for every even modulus, with constant advantage at ring rank one and exact fixed-rank module advantage. The affine exhaustion theorem shows that this parity coordinate is the end of linearly read affine leakage, while the order-three theorem shows that it is not the end of nonlinear leakage. Exact rank-one quadratic consistency is now a proved polynomial-time decision procedure and is real-complete for every distribution. At exactly two samples it already has a proved universal advantage of at least \(11/32\). Its measured near-one-half advantages for nondegenerate test distributions point to a still larger nonlinear effect, but those rates remain experimental rather than proved asymptotics, and independent software audit remains desirable.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

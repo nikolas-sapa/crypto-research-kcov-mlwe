@@ -4,12 +4,16 @@ This repository contains the reproducible artifacts for a cryptography research
 project studying Known-Covariance Ring-LWE and Module-LWE, especially the
 modulus families left open by the 2026 Gram-determinant attack of Bkakria.
 
-Main result: in the HNF-shaped decisional covariance game, reduction modulo 2
-and augmentation at `X=1` give an exact linear consistency test. For every even
-modulus, rank `d` and sample count `m`, the real branch satisfies the gated
-identity with probability one while the uniform branch satisfies it with
-probability 1/2. The resulting advantage is exactly `2^{-(d+1)}`. At ring rank
-one this is a constant 1/4 gap for every `m`, including the one-sample case.
+Main results: in the HNF-shaped decisional covariance game, reduction modulo 2
+and augmentation at `X=1` give an exact linear consistency test with advantage
+`2^{-(d+1)}`. At ring rank one this is a constant 1/4 gap for every `m`.
+The project now also contains a proof that rank-one mod-2 quadratic consistency
+is decidable in deterministic polynomial time. At exactly `m=2`, a machine-checked
+precision-four enumeration proves random acceptance at most `21/32` and hence a
+distribution-independent advantage of at least `11/32` for every power-of-two
+`n>=4`. Experiments for nondegenerate distributions often measure advantages near
+one-half, but those rates remain distribution-dependent evidence rather than
+asymptotic theorems.
 
 ## Layout
 
@@ -34,8 +38,13 @@ one this is a constant 1/4 gap for every `m`, including the one-sample case.
   nonlinear consistency test.
 - `experiments/nonlinear_distribution_probe.py` — distribution sensitivity of that test
   for binary, ternary, rounded-Gaussian and zero noise.
-- `experiments/validate_exact_consistency.py` — prototype exact mod-2 quadratic-consistency
+- `experiments/validate_exact_consistency.py` — exact mod-2 quadratic-consistency
   solver validation and distribution measurements.
+- `experiments/audit_exact_consistency.py` — decisive solver correctness audit:
+  exhaustive `n=4,m=2`, non-power precision constrained-norm tests, conversion
+  microtests and a precision-lift negative control.
+- `experiments/validate_m2_precision2.py` — machine-checked exact finite table
+  for the universal two-sample `21/32` random-pass bound.
 - `experiments/validate_even_modulus.py` and `experiments/multisample_parity.py` —
   retained scalar Gram-residual comparison experiments, not the main attack.
 - `experiments/discover_f2_invariants.py` — unsuccessful search for extra
@@ -64,7 +73,12 @@ python3.12 experiments/higher_order_linear_probe.py
 python3.12 experiments/support_distinguisher.py --n 8 --m 1 --trials 1000
 python3.12 experiments/nonlinear_distribution_probe.py
 python3.12 experiments/validate_exact_consistency.py --trials 1000
+python3.12 experiments/validate_m2_precision2.py
+python3.12 experiments/audit_exact_consistency.py --mode micro
 ```
+
+The full `audit_exact_consistency.py --mode all` run is exact but takes several
+minutes because it enumerates all 1,048,576 two-sample public instances at `n=4`.
 
 If `python3.12` is unavailable, any Python interpreter with NumPy 2.x should be
 sufficient. The Monte Carlo scripts overwrite their JSON outputs in `results/`.
@@ -75,4 +89,6 @@ Seeds are explicit in the scripts; the default validation seed is `20261208`.
 The result is an assumption-level decisional distinguisher. It does not by
 itself recover keys, break IND-CPA security of the complete Micciancio-Suhl
 threshold-PKE construction, contradict BJTW search hardness or prove anything
-about odd-modulus families outside its scope.
+about odd-modulus families outside its scope. Constructive witness recovery and
+partial linear leakage are active research prototypes, not established key-recovery
+claims.

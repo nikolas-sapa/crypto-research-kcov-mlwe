@@ -9,12 +9,14 @@ from local_units import (
     generator, norm, order_bound, tinverse_unit, tmul, tpow,
     unit_coordinates, valuation,
 )
-from norm_membership import _congruence_hnf, c_factor, norm_membership
+from norm_membership import _congruence_hnf, c_factor, norm_membership, unit_norm_membership_unit
 
 
 def _modular_system_decide(variable_columns, row_moduli, target):
     """Decide C*x = target mod row_moduli via the column congruence lattice."""
     nout = len(target)
+    if nout == 0:
+        return True
     columns = [list(map(int, col)) for col in variable_columns]
     H = _congruence_hnf(columns, row_moduli)
     y = [0] * nout
@@ -32,7 +34,7 @@ def _modular_system_decide(variable_columns, row_moduli, target):
 def _unit_norm_in_coset(U, q, p, r):
     """Decide N(u)=U and u=q (mod t^p), for units U,q in A_r."""
     if p <= 0:
-        return norm_membership(U, r)[0]
+        return unit_norm_membership_unit(U, r)
     gens = list(range(1, r, 2))
     orders_r = [order_bound(i, r) for i in gens]
     qc = unit_coordinates(q & ((1 << p) - 1), p)
@@ -88,7 +90,7 @@ def norm_preimage_congruence(w, y, h, r):
     if ell >= k:
         if not (y == 0 or valuation(y, r) >= k):
             return False
-        return norm_membership(Uprime, r - vw)[0]
+        return unit_norm_membership_unit(Uprime, r - vw)
 
     if valuation(y, r) != ell:
         return False

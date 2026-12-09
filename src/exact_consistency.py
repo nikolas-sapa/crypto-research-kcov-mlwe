@@ -96,8 +96,10 @@ def exact_consistency(A, B, E, n):
     """Decide consistency for canonical X-basis inputs in F2[X]/(X^n+1)."""
     if n < 1 or n & (n - 1):
         raise ValueError("n must be a positive power of two")
+    A = list(A)
+    B = list(B)
     limit = 1 << n
-    values = list(A) + list(B) + [E]
+    values = A + B + [E]
     if any(type(x) is not int or x < 0 or x >= limit for x in values):
         raise ValueError("inputs must be canonical nonnegative n-bit coefficient vectors")
     return exact_consistency_t(to_t_basis(A, n), to_t_basis(B, n), x_to_t(E, n), n)

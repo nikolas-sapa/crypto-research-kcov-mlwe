@@ -1,3 +1,7 @@
+<!--
+ARCHIVAL WORKING DRAFT. The canonical paper draft is paper/main.tex. This Markdown file is retained for provenance and may lag the TeX manuscript.
+-->
+
 # Exact Covariance Leakage at Ramified Points: Decision Attacks on Known-Covariance Ring/Module-LWE at Even Moduli
 
 Status: expanded working draft, not submission-ready.

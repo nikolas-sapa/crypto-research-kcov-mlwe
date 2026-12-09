@@ -1,0 +1,186 @@
+{
+  "theorem": "m=2 precision-2 random-pass maximum",
+  "dimension_model": "F2[t]/(t^4), v=t^2+t^3",
+  "covariance_classes": [
+    {
+      "t_basis_mask": 0,
+      "in_B": true,
+      "accepted": 43008,
+      "total": 65536,
+      "rate": 0.65625,
+      "rate_fraction": "43008/65536"
+    },
+    {
+      "t_basis_mask": 1,
+      "in_B": true,
+      "accepted": 40960,
+      "total": 65536,
+      "rate": 0.625,
+      "rate_fraction": "40960/65536"
+    },
+    {
+      "t_basis_mask": 2,
+      "in_B": false,
+      "accepted": 0,
+      "total": 65536,
+      "rate": 0.0,
+      "rate_fraction": "0/65536"
+    },
+    {
+      "t_basis_mask": 3,
+      "in_B": false,
+      "accepted": 0,
+      "total": 65536,
+      "rate": 0.0,
+      "rate_fraction": "0/65536"
+    },
+    {
+      "t_basis_mask": 4,
+      "in_B": false,
+      "accepted": 0,
+      "total": 65536,
+      "rate": 0.0,
+      "rate_fraction": "0/65536"
+    },
+    {
+      "t_basis_mask": 5,
+      "in_B": false,
+      "accepted": 0,
+      "total": 65536,
+      "rate": 0.0,
+      "rate_fraction": "0/65536"
+    },
+    {
+      "t_basis_mask": 6,
+      "in_B": false,
+      "accepted": 0,
+      "total": 65536,
+      "rate": 0.0,
+      "rate_fraction": "0/65536"
+    },
+    {
+      "t_basis_mask": 7,
+      "in_B": false,
+      "accepted": 0,
+      "total": 65536,
+      "rate": 0.0,
+      "rate_fraction": "0/65536"
+    },
+    {
+      "t_basis_mask": 8,
+      "in_B": false,
+      "accepted": 0,
+      "total": 65536,
+      "rate": 0.0,
+      "rate_fraction": "0/65536"
+    },
+    {
+      "t_basis_mask": 9,
+      "in_B": false,
+      "accepted": 0,
+      "total": 65536,
+      "rate": 0.0,
+      "rate_fraction": "0/65536"
+    },
+    {
+      "t_basis_mask": 10,
+      "in_B": false,
+      "accepted": 0,
+      "total": 65536,
+      "rate": 0.0,
+      "rate_fraction": "0/65536"
+    },
+    {
+      "t_basis_mask": 11,
+      "in_B": false,
+      "accepted": 0,
+      "total": 65536,
+      "rate": 0.0,
+      "rate_fraction": "0/65536"
+    },
+    {
+      "t_basis_mask": 12,
+      "in_B": true,
+      "accepted": 43008,
+      "total": 65536,
+      "rate": 0.65625,
+      "rate_fraction": "43008/65536"
+    },
+    {
+      "t_basis_mask": 13,
+      "in_B": true,
+      "accepted": 28672,
+      "total": 65536,
+      "rate": 0.4375,
+      "rate_fraction": "28672/65536"
+    },
+    {
+      "t_basis_mask": 14,
+      "in_B": false,
+      "accepted": 0,
+      "total": 65536,
+      "rate": 0.0,
+      "rate_fraction": "0/65536"
+    },
+    {
+      "t_basis_mask": 15,
+      "in_B": false,
+      "accepted": 0,
+      "total": 65536,
+      "rate": 0.0,
+      "rate_fraction": "0/65536"
+    }
+  ],
+  "maximum_rate": 0.65625,
+  "maximum_fraction": "21/32",
+  "nonzero_classes": [
+    {
+      "t_basis_mask": 0,
+      "in_B": true,
+      "accepted": 43008,
+      "total": 65536,
+      "rate": 0.65625,
+      "rate_fraction": "43008/65536"
+    },
+    {
+      "t_basis_mask": 1,
+      "in_B": true,
+      "accepted": 40960,
+      "total": 65536,
+      "rate": 0.625,
+      "rate_fraction": "40960/65536"
+    },
+    {
+      "t_basis_mask": 12,
+      "in_B": true,
+      "accepted": 43008,
+      "total": 65536,
+      "rate": 0.65625,
+      "rate_fraction": "43008/65536"
+    },
+    {
+      "t_basis_mask": 13,
+      "in_B": true,
+      "accepted": 28672,
+      "total": 65536,
+      "rate": 0.4375,
+      "rate_fraction": "28672/65536"
+    }
+  ],
+  "outside_B_acceptances": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "bound_matches_claim": true,
+  "seconds": 5.048533916473389
+}

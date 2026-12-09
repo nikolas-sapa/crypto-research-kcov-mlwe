@@ -16,9 +16,11 @@ The nonlinear result materially improves the paper:
 2. Affine-linear exhaustion now has a corrected general proof, with scope explicitly limited to linear readouts.
 3. The order-three nonlinear theorem gives exact uniform-bit advantage `11/32`, strictly above `1/4`, and is efficient.
 4. Distribution probes show the same approximate advantage for binary, ternary and rounded-Gaussian test distributions through `n=128`.
-5. Exact quadratic-consistency experiments now show advantages around one-half for nondegenerate test distributions and possible multi-sample amplification, but the solver remains a prototype requiring formal correctness and complexity analysis.
+5. Exact quadratic consistency is now supported by a written deterministic polynomial-time correctness/complexity proof. Branch-aware validation covers all `1,048,576` two-sample instances at `n=4`, exhaustive non-power precisions `r=5,6`, conversion and affine microtests, and a negative control showing that the precision lift is necessary.
+6. A machine-checked precision-four enumeration proves a universal two-sample random-pass bound of `21/32`, hence advantage at least `11/32` for every covariance distribution and every power-of-two `n>=4`. This is now the strongest distribution-independent nonlinear theorem.
+7. Measurements still show advantages around one-half for nondegenerate test distributions and possible multi-sample amplification, but those rates remain distribution-dependent experiments.
 
-This raises the contribution within its niche, but the same impact cap remains: no key recovery and no complete construction attack.
+This materially raises the contribution within its niche. The same impact cap remains: no key recovery and no complete construction attack. Constructive witness recovery and partial linear leakage are promising but not yet paper-grade key-recovery results.
 
 ## Two-paragraph brief
 
@@ -40,7 +42,7 @@ A realistic length is 10-14 pages plus appendices. The nonlinear material should
 4. **Linear-system view.** Row-space explanation and boundary for parity-linear tests.
 5. **Affine exhaustion.** Corrected local-ring proof, explicitly framed as linear-readout exhaustion.
 6. **Nonlinear refinement.** Completed residual, order-three consistency theorem, exact distribution-dependent advantage, uniform-bit `11/32` corollary.
-7. **Exact quadratic consistency.** Completion cases, prototype validation, measured advantages, and explicit proof/complexity caveats.
+7. **Exact quadratic consistency.** Completion cases, deterministic polynomial-time proof, universal two-sample precision-four bound, branch-aware validation, measured advantages, and explicit software-audit caveats.
 8. **Construction-level consequence.** Exact padding-descriptor recovery and hybrid transfer, carefully separated from IND-CPA.
 9. **Experimental validation.** Exhaustive tests, Monte Carlo summary, negative controls, independent implementation, distribution probes.
 10. **Countermeasure discussion.** Odd-modulus restrictions, covariance hiding/randomization, or avoiding exact covariance leakage, clearly labelled as unproven repair directions.
@@ -79,7 +81,9 @@ Use one simple progression:
 5. The linear boundary is exact.
 6. Beyond that boundary, the hidden residual is still a norm.
 7. Low-order nonlinear consistency raises the uniform-bit advantage to `11/32`.
-8. Full quadratic consistency may reveal more, but its asymptotic exploitation is open.
+8. Exact quadratic consistency is polynomial-time decidable.
+9. At exactly two samples, precision-four analysis proves a universal `11/32` advantage lower bound.
+10. Larger near-one-half rates are experimental and distribution-dependent; witness consequences remain open.
 
 The limitation slide remains essential: no key recovery, no full IND-CPA attack, no contradiction of BJTW search hardness.
 
@@ -93,12 +97,12 @@ Option 1 remains most accurate. Option 2 now reflects the strengthened nonlinear
 
 ## Publication readiness
 
-Not submission-ready yet. Before ePrint:
+Near submission-ready as a research note, subject to final review rather than new research. Before ePrint:
 
-1. Convert the draft to clean LaTeX-style notation.
-2. Complete primary-source bibliography, including ordinary Ring-LWE ideal-reduction literature and binary group-algebra/autocorrelation context.
-3. Recheck exact definitions against Micciancio-Suhl and Bkakria.
-4. Decide whether norm-support evidence is main-body or appendix material.
-5. Perform one final adversarial read of Theorem 3.
+1. Complete the independent adversarial review of the exact-consistency proof.
+2. Recheck exact definitions against Micciancio-Suhl and Bkakria.
+3. Perform one final consistency pass over theorem numbering, bibliography and experimental claims.
+4. Decide whether norm-support and witness-recovery evidence belongs in a short appendix or should be left to a follow-up.
+5. Obtain explicit human approval of authorship, affiliation, title and submission timing.
 
-The nonlinear investigation should now focus on one precise blocker: prove the correctness and polynomial-time complexity of the exact quadratic-consistency solver, then analyze its asymptotic random-pass probability. Multi-sample amplification and distribution-independent worst-case behavior are the next questions, but only after that proof audit.
+The remaining scientific blocker is no longer solver correctness evidence but asymptotic interpretation: prove or disprove the conjectured random-pass rate near one-half for nondegenerate distributions, and determine whether the two-sample worst-case bound extends to `m>2`. Those questions should not delay a carefully scoped first note indefinitely.
