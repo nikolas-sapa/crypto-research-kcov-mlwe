@@ -728,6 +728,13 @@ A related conservative norm-image hybrid used augmentation on \(a_0=1\) and norm
 \]
 A rigid valuation pattern fits the conjectural limiting value \(13/28\approx0.464286\), but that scaling law is unproved. Zero covariance is a clean obstruction to any worst-case improvement claim: at \(m=1\), the tested small-dimension zero-covariance rows remain near the parity floor. High-nilpotent nonzero covariances are also unfavorable.
 
+
+\subsection{Affine hull of the witness ambiguity set}
+
+The constructive version of the solver does not recover a unique secret: consistent instances never have unique witnesses, and the unit branch has exponential norm-kernel ambiguity. Nevertheless, the ambiguity set has additional structure. A prototype algorithm computes the affine hull of the witness set in polynomial time without enumerating witnesses. It compactly generates the congruence-restricted unitary kernel, computes its invariant linear span, transforms the resulting directions through the precision-lifting completion map, and obtains the common secret-linear functionals as the orthogonal complement.
+
+Small-dimension validation reproduces exhaustive affine-hull dimensions exactly. In the uniform-bit prototype measurements, the mean number of fixed independent secret-linear functionals remains roughly constant, around two to four, through dimension \(256\); an example at \(n=256,m=1\) extracted four exact functionals in under two seconds. Secret augmentation is fixed in a substantial fraction of transcripts. This is scalable partial parity leakage, not full key recovery: individual coefficient bits are not recovered uniquely, and the measured leakage rates are distribution-dependent. A complete paper proof of the affine-hull algorithm is left to the extended version; all use here is explicitly experimental.
+
 \section{Construction-level consequence}
 
 The ring-PKE sketch of Micciancio and Suhl exposes a padding descriptor derived from the same covariance. In matrix form, write
