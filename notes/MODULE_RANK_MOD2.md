@@ -30,3 +30,17 @@ where `p0` is consistency outside the gate and `p1` inside it. At rank three/fou
 > The exact nonlinear phenomenon is primarily a rank-one and small-rank effect. Multi-sample rank one is the important positive regime. Rank two retains a small uniform-bit residue, while rank three and higher are close to the parity-only boundary in current experiments. No efficient module-rank exact-consistency algorithm is claimed.
 
 Primary open problem: representation theory of the module Hermitian quadratic form over `F2[X]/(X^n+1)`, especially whether rectangular rank-three universality and the rank-two scaling residue are theorems rather than small-dimension phenomena.
+
+## Hermitian completion update
+
+The module system can be written as
+
+```text
+F(z)=z^dagger H z+z^dagger r+r^dagger z+D,   H=I+A^dagger A, r=A^dagger b.
+```
+
+Matrix completion generalizes. In the invertible-`H` case, exact consistency becomes a Hermitian representation problem. A new representation theorem, currently expert-proof-outline rather than fully audited paper proof, says nonalternating invertible forms represent all of `V`, while alternating forms represent exactly the zero-augmentation subspace. Thus the invertible-Gram stratum is polynomial-time decidable.
+
+For singular `H`, the adjugate identity uses `det H` as the correct scalar multiplier and precision lifting can sometimes help. No complete polynomial-time singular-Gram solver is known. This is the remaining algorithmic obstruction.
+
+Exact stratification confirms the collapse mechanism: at `n=8,d=2,m=1`, all nonlinear excess comes from singular-determinant publics. Unit-determinant publics sit exactly at the conditional parity ceiling.
