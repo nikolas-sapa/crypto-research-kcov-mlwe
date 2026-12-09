@@ -12,9 +12,15 @@ is decidable in deterministic polynomial time. At exactly `m=2`, a machine-check
 precision-four enumeration proves random acceptance at most `21/32` and hence a
 distribution-independent advantage of at least `11/32` for every power-of-two
 `n>=4`. A new exact finite-group random-walk analysis extends this to an
-asymptotic advantage lower bound of `13/32` as the sample count grows. Experiments for nondegenerate distributions often measure advantages near
-one-half, but those rates remain distribution-dependent evidence rather than
-asymptotic theorems.
+asymptotic advantage lower bound of `13/32` as the sample count grows. Higher-precision
+exact finite walks improve the proved asymptotic lower bound to `4213/8192`
+for `n>=8` and `69749/131072` for `n>=16`, subject to the stated random-branch
+independence condition. The repository also contains a validated affine-hull
+prototype that extracts a small number of exact linear functionals of the true
+secret-parity vector from real transcripts. This is partial parity leakage,
+not key recovery. Experiments for nondegenerate distributions often measure
+advantages near one-half, but those rates remain distribution-dependent evidence
+rather than asymptotic theorems.
 
 ## Layout
 
@@ -46,6 +52,16 @@ asymptotic theorems.
   microtests and a precision-lift negative control.
 - `experiments/validate_m2_precision2.py` — machine-checked exact finite table
   for the universal two-sample `21/32` random-pass bound.
+- `experiments/validate_precision2_random_walk.py` — exact precision-four
+  finite-group random-walk bounds through `m=6` and the stationary `19/32` rate.
+- `experiments/validate_precision5_random_walk.py` — precision-five/six
+  random-walk crosscheck.
+- `experiments/validate_residual_random_walk_ladder.py` — exact precision-seven
+  and precision-nine random-walk ladder artifact.
+- `experiments/audit_affine_hull.py` — brute-force correctness audit for
+  affine-hull extraction.
+- `experiments/affine_security_probe.py` — corrected distribution probe for
+  affine-hull secret-parity leakage.
 - `experiments/validate_even_modulus.py` and `experiments/multisample_parity.py` —
   retained scalar Gram-residual comparison experiments, not the main attack.
 - `experiments/discover_f2_invariants.py` — unsuccessful search for extra
@@ -58,11 +74,16 @@ asymptotic theorems.
 
 ## Reproduction
 
-The experiments were run with Python 3.12 and NumPy 2.4.3 on macOS. No other
-package is required for the original validation scripts. The norm-support prototype also uses SymPy for exact integer lattice routines.
+The experiments were run with Python 3.12, NumPy 2.4.3 and SymPy 1.14.0 on macOS.
+Install the pinned dependencies first; Python 3.15 is not currently a supported
+reproduction interpreter because the pinned NumPy build does not install cleanly
+there.
 
 ```sh
 cd crypto-research-kcov-mlwe
+python3.12 -m venv .venv
+. .venv/bin/activate
+pip install -r requirements.txt
 python3.12 experiments/validate_algebra.py
 python3.12 experiments/exhaustive_direct_f2.py
 python3.12 experiments/validate_direct_even_modulus.py --trials 5000
@@ -75,14 +96,17 @@ python3.12 experiments/support_distinguisher.py --n 8 --m 1 --trials 1000
 python3.12 experiments/nonlinear_distribution_probe.py
 python3.12 experiments/validate_exact_consistency.py --trials 1000
 python3.12 experiments/validate_m2_precision2.py
+python3.12 experiments/validate_precision2_random_walk.py
+python3.12 experiments/validate_residual_random_walk_ladder.py
+python3.12 experiments/audit_affine_hull.py
 python3.12 experiments/audit_exact_consistency.py --mode micro
 ```
 
 The full `audit_exact_consistency.py --mode all` run is exact but takes several
 minutes because it enumerates all 1,048,576 two-sample public instances at `n=4`.
 
-If `python3.12` is unavailable, any Python interpreter with NumPy 2.x should be
-sufficient. The Monte Carlo scripts overwrite their JSON outputs in `results/`.
+If `python3.12` is unavailable, use another interpreter for which the pinned
+NumPy and SymPy versions install cleanly. The Monte Carlo scripts overwrite their JSON outputs in `results/`.
 Seeds are explicit in the scripts; the default validation seed is `20261208`.
 
 ## Scope warning

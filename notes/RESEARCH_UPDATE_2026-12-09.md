@@ -41,3 +41,23 @@ Branch: `research/nonlinear-mod2`
 ## Canonical paper
 
 `paper/main.tex` is now the canonical manuscript. `paper/main.md` is archival provenance only. The TeX draft builds successfully with `tectonic`; current output is 15 pages.
+
+## Post-submission research update
+
+The ePrint submission `xxxx/113991` was confirmed before this additional work. None of the following post-submission changes has been submitted as an ePrint revision yet.
+
+1. **Higher-precision random-walk ladder.** Exact finite-group computations now extend the relaxation analysis to precision seven and nine. The stationary random-pass upper bounds are `3979/8192` for power-of-two `n>=8` and `61323/131072` for `n>=16`, yielding asymptotic advantage lower bounds `4213/8192` and `69749/131072`. Exact two-sample maxima improve to `2299/4096` and `36107/65536`, respectively. Reproducibility artifact: `experiments/validate_residual_random_walk_ladder.py`, output `results/residual_random_walk_ladder.json`; all one-sample crosschecks pass.
+
+2. **Affine-hull witness leakage validation.** The affine-hull prototype now has a repository-local brute-force audit: 500 targeted feasible constrained-norm instances at precisions 6, 8 and 10, exhaustive public consistency at `n=4,m=1` (4,096 cases), and 30 random real transcripts at `n=16`, all with zero failures. Corrected distribution probing covers 3,060 real transcripts at `n=8,16,32`, `m=1,2,4`, and parity laws `0.212901562805201,0.5,2/3`; no invalid witness, true-secret exclusion, or wrong functional constant was observed. Artifacts: `experiments/audit_affine_hull.py`, `results/affine_hull_audit.json`, `experiments/affine_security_probe.py`, `results/affine_security_probe_corrected.json`.
+
+3. **Paper integration status.** `paper/main.tex` now builds as an 18-page working draft. It includes the higher-precision ladder and a carefully scoped affine-hull prototype section. The complete lattice-kernel correctness proof is still deferred; the paper presents the affine-hull algorithm as a validated prototype, not a fully proved theorem.
+
+4. **Reproduction environment correction.** Python 3.15 is not a valid reproduction interpreter for the pinned NumPy version. Python 3.12 installs `numpy==2.4.3` and `sympy==1.14.0` cleanly. With that environment, `validate_witness_recovery.py` passes 4,296 checks with zero failures, and the exact-consistency microaudit passes with zero mismatches.
+
+## Current research boundary
+
+- Proved and revision-ready: parity theorem, affine-linear exhaustion, order-three theorem, exact rank-one consistency algorithm, finite precision-four bounds, higher-precision random-walk relaxation bounds.
+- Strongly validated but not fully proved: exact affine-hull lattice-kernel assembly and scalable partial parity leakage.
+- Partial asymptotic inverse-limit analysis: unit-`H` uniform-bit rate `4/7` and total bracket approximately `[0.473214,0.520089]`; exact total `1/2` remains conjectural because the nonunit-`H` rate is not proved.
+- Module-rank boundary: invertible Gram strata have a representation dichotomy in the scratch analysis, but singular Gram strata are the obstruction. No complete polynomial-time module-rank solver is claimed.
+- Still absent: key recovery, full encryption attack, and any claim about standardized deployed schemes.

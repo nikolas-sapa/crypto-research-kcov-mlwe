@@ -212,6 +212,7 @@ def mutation_control():
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--mode", choices=["integrated", "constrained", "micro", "mutation", "all"], default="all")
+    parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     rows = []
     if args.mode in ("micro", "all"):
@@ -225,7 +226,9 @@ def main():
     if args.mode in ("mutation", "all"):
         rows.append(mutation_control())
     output = {"rows": rows, "generated_at": time.time()}
-    (ROOT / "results" / "exact_consistency_correctness_audit.json").write_text(json.dumps(output, indent=2) + "\n")
+    output_name = "exact_consistency_correctness_audit.json" if args.mode == "all" else f"exact_consistency_{args.mode}_audit.json"
+    output_path = args.output or ROOT / "results" / output_name
+    output_path.write_text(json.dumps(output, indent=2) + "\n")
     for row in rows:
         failures = row.get(
             "mismatches",
