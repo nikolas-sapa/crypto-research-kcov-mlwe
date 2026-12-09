@@ -4,7 +4,7 @@ Status: expanded working draft, not submission-ready.
 
 ## Abstract
 
-Known-Covariance Ring-LWE strengthens ordinary Ring-LWE by exposing the exact covariance of the hidden secret and errors. Recent Gram-determinant attacks invalidate its decisional pseudorandomness for broad odd-prime modulus families, but pure power-of-two moduli remain outside that analysis. We give an exact decision attack for every even modulus through reduction modulo 2 and augmentation at the ramified point `X=1`. At module rank `d`, a public parity-consistency test has acceptance probabilities exactly `2^{-d}` and `2^{-(d+1)}` in the real and uniform branches, hence advantage `2^{-(d+1)}`. At ring rank one this yields advantage `1/4` for every sample count, independent of the noise distribution. We prove that augmentation exhausts all linearly read affine-linear information contained in the modulus-2 covariance norm. We then show that this is not the end of the leakage: a nonlinear order-three consistency test is real-complete for every distribution and has exact advantage `11/32` in the uniform-bit modulus-2 model, with matching Monte Carlo behavior for binary, ternary and rounded-Gaussian test distributions through dimension 128. Norm-image experiments indicate still larger nonlinear leakage, although their asymptotic scaling is unproved. The results do not give key recovery or a complete encryption attack. They establish a sharp even-modulus decisional failure of exact covariance leakage and separate universal parity leakage from distribution-dependent nonlinear leakage.
+Known-Covariance Ring-LWE strengthens ordinary Ring-LWE by exposing the exact covariance of the hidden secret and errors. Recent Gram-determinant attacks invalidate its decisional pseudorandomness for broad odd-prime modulus families, but pure power-of-two moduli remain outside that analysis. We give an exact decision attack for every even modulus through reduction modulo 2 and augmentation at the ramified point `X=1`. At module rank `d`, a public parity-consistency test has acceptance probabilities exactly `2^{-d}` and `2^{-(d+1)}` in the real and uniform branches, hence advantage `2^{-(d+1)}`. At ring rank one this yields advantage `1/4` for every sample count, independent of the noise distribution. We prove that augmentation exhausts all linearly read affine-linear information contained in the modulus-2 covariance norm. We then show that this is not the end of the leakage: a nonlinear order-three consistency test is real-complete for every distribution and has exact advantage `11/32` in the uniform-bit modulus-2 model, with matching Monte Carlo behavior for binary, ternary and rounded-Gaussian test distributions through dimension 128. Exact quadratic-consistency experiments indicate still larger nonlinear leakage, often near advantage one-half for nondegenerate test distributions, although the lattice-based solver remains a research prototype and its asymptotic scaling is unproved. The results do not give key recovery or a complete encryption attack. They establish a sharp even-modulus decisional failure of exact covariance leakage and separate universal parity leakage from distribution-dependent nonlinear leakage.
 
 ## 1. Introduction
 
@@ -25,7 +25,7 @@ At the point `X=1`, conjugation becomes invisible. Exact covariance therefore be
 3. A row-space characterization of the all-ones parity gate.
 4. A corrected affine-linear exhaustion theorem for linear functionals of the modulus-2 covariance norm.
 5. An order-three nonlinear consistency theorem with exact distribution-dependent advantage and uniform-bit advantage `11/32`.
-6. Norm-image support evidence showing still larger uniform-bit nonlinear leakage, explicitly separated from proved results.
+6. Exact mod-2 quadratic-consistency experiments showing advantages around one-half for nondegenerate test distributions, explicitly separated from proved results.
 7. Construction-level transfer when the Micciancio-Suhl padding descriptor exposes exact covariance.
 
 ### Non-claims
@@ -225,6 +225,18 @@ Monte Carlo rows do not indicate collapse through `n=128`. Exact valuation strat
 
 This section should remain clearly separated from the proved theorem until the scaling law and implementation complexity are rigorously established.
 
+## 7A. Exact quadratic-consistency prototype
+
+The completion identity
+
+```text
+N(Hz+y)+W=H F(z)
+```
+
+reduces exact mod-2 consistency to norm membership when `H` is a unit, congruence-restricted norm preimage when `H` is nonzero and nonunit, and affine linear algebra when `H=0`. A prototype solver implements all three cases. Randomized parent-agent audits against brute-force existence found zero mismatches at `n=4,8` for `m=1,2`.
+
+At `m=1`, real acceptance was exactly 1. Nondegenerate binary, ternary and rounded-Gaussian test distributions gave random acceptance roughly `0.47-0.55`, hence advantages roughly `0.45-0.53` through `n=32`. Multi-sample tests suggest amplification even for zero covariance, with advantages around `0.46-0.54` at `m=2,3`. These are experimental results using a research prototype. They should not be presented as a proved asymptotic algorithmic theorem until the local-unit lattice solver receives a formal correctness and complexity proof.
+
 ## 8. Construction-level consequence
 
 Micciancio-Suhl's ring-PKE sketch exposes a padding descriptor of the form
@@ -296,4 +308,4 @@ Principal open problems:
 2. Verify every definition against the primary sources.
 3. Complete bibliographic metadata.
 4. Perform one final adversarial read of Theorem 3.
-5. Decide whether norm-support evidence is main-body or appendix material.
+5. Decide whether exact-consistency evidence is main-body or appendix material, and whether the solver proof can be completed before submission.

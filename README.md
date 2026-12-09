@@ -34,6 +34,8 @@ one this is a constant 1/4 gap for every `m`, including the one-sample case.
   nonlinear consistency test.
 - `experiments/nonlinear_distribution_probe.py` — distribution sensitivity of that test
   for binary, ternary, rounded-Gaussian and zero noise.
+- `experiments/validate_exact_consistency.py` — prototype exact mod-2 quadratic-consistency
+  solver validation and distribution measurements.
 - `experiments/validate_even_modulus.py` and `experiments/multisample_parity.py` —
   retained scalar Gram-residual comparison experiments, not the main attack.
 - `experiments/discover_f2_invariants.py` — unsuccessful search for extra
@@ -61,6 +63,7 @@ python3.12 experiments/validate_padding_transfer.py --trials 5000
 python3.12 experiments/higher_order_linear_probe.py
 python3.12 experiments/support_distinguisher.py --n 8 --m 1 --trials 1000
 python3.12 experiments/nonlinear_distribution_probe.py
+python3.12 experiments/validate_exact_consistency.py --trials 1000
 ```
 
 If `python3.12` is unavailable, any Python interpreter with NumPy 2.x should be
