@@ -52,7 +52,7 @@ Error augmentation leakage is also substantial. For `m>=2`, roughly 82% of sampl
 
 ## Open algorithmic problem
 
-The polynomial-time machinery currently returns one witness and the exact count. It does not yet return the affine hull or common linear subspace without exponential witness enumeration. That is the key question for whether the measured linear leakage becomes a scalable partial key-recovery attack.
+The original polynomial-time machinery returned one witness and the exact count. The affine-hull problem is now solved in prototype form: `notes/AFFINE_HULL_LEAKAGE.md` gives a polynomial-time common-linear extraction algorithm with cryptographic-scale benchmarks. This turns the measured small-dimension linear leakage into a scalable partial-leakage primitive, though not full key recovery.
 
 Safe claim:
 
