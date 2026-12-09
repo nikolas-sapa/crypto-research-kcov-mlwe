@@ -165,9 +165,12 @@ Validation status:
   precision 11 and 12 (64 classes each);
 - zero-increment multiplicity is positive at every rung (lazy/aperiodic walk);
 - all covariance initial states lie in the generated subgroup;
-- the precision-13/14 chain-vs-direct crosscheck is in progress at the time of
-  writing; precision-13/14 rows should be treated as pairing-validated until it
-  completes.
+- the precision-13/14 chain-vs-direct crosscheck is complete: direct union
+  enumeration agrees exactly with the chain construction in every one of the
+  128 covariance classes at precision 13, and the precision-14 enumeration
+  reproduces the same increment law, subgroup, and stationary count exactly.
+  The 13/14 row is therefore validated at the same standard as the earlier
+  rungs.
 
 The two-sample exact maximum at precision eleven is `572299/1048576`, computed
 by exact integer Walsh-Hadamard xor-convolution over the generated subgroup.
@@ -175,6 +178,19 @@ The convolution machinery was cross-validated by exact agreement of the
 one-sample convolution rows with direct union enumeration in every covariance
 class. Hence for `n>=16` at `m=2` the advantage lower bound improves to
 `476277/1048576 ~= 0.4542`.
+
+At precision thirteen the same exact xor-convolution gives two-sample maximum
+
+```text
+9113483/16777216 ~= 0.5432059169,
+```
+
+again cross-validated by exact agreement of the one-sample convolution rows
+with direct union enumeration in all 128 covariance classes. Hence for `n>=16`
+at `m=2` the advantage lower bound improves to `7663733/16777216 ~= 0.4568`.
+For comparison, the asymptotic advantage lower bound at this precision is
+`18305141/33554432 ~= 0.5455`, so two samples already capture most of the
+asymptotic relaxation effect.
 
 ## Exact relaxation-rate formula (conjecture)
 
