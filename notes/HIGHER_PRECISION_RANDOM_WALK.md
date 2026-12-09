@@ -143,3 +143,78 @@ all_one_sample_crosschecks_pass          = true
 2. The proof writeup must distinguish relaxation acceptance from exact high-precision acceptance.
 3. The bounds are asymptotic in `m` at fixed precision, not a proof of the exact asymptotic random-pass rate of the full precision-`n` solver.
 4. No key-recovery or witness-recovery consequence follows directly.
+
+## 2026-12-09 extension: precision 11/12 and 13/14
+
+The ladder was extended in `/Users/nikolassapalidis/scratch/kcov-next/ladder-11/`
+(artifacts `ladder11_results.json`, `ladder13_results.json`,
+`ladder14_results.json`, `crosscheck11_results.json`,
+`chain_compare11_results.json`, `m2_convolution11_results.json`).
+
+New validated rows:
+
+| precision | k | closure | support | zero mult | rank | accepting | rate |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 11/12 | 10 | 64 | 18,729 | 256 | 21 | 962,443 / 2,097,152 | 0.4589285851 |
+| 13/14 | 12 | 128 | 149,801 | 1,024 | 25 | 15,249,291 / 33,554,432 | 0.4544642866 |
+
+Validation status:
+
+- precision 11 vs 12 agree exactly; precision 13 vs 14 agree exactly;
+- chain-vs-direct one-sample comparison passes in every covariance class at
+  precision 11 and 12 (64 classes each);
+- zero-increment multiplicity is positive at every rung (lazy/aperiodic walk);
+- all covariance initial states lie in the generated subgroup;
+- the precision-13/14 chain-vs-direct crosscheck is in progress at the time of
+  writing; precision-13/14 rows should be treated as pairing-validated until it
+  completes.
+
+The two-sample exact maximum at precision eleven is `572299/1048576`, computed
+by exact integer Walsh-Hadamard xor-convolution over the generated subgroup.
+The convolution machinery was cross-validated by exact agreement of the
+one-sample convolution rows with direct union enumeration in every covariance
+class. Hence for `n>=16` at `m=2` the advantage lower bound improves to
+`476277/1048576 ~= 0.4542`.
+
+## Exact relaxation-rate formula (conjecture)
+
+Write the stationary relaxation acceptance at rung `j` as `rho_j`, where
+`j=0` is precision four and `j>=1` is precision `2j+3` (equivalently `2j+4`,
+which pairs). The six computed rungs fit the exact formula
+
+```text
+rho_j = 9/20 + 1/(7 * 2^j) + 1/(1120 * 16^j)
+```
+
+with zero residual at every rung:
+
+| j | precision | exact rho | formula value |
+|---:|---|---|---|
+| 0 | 4 | 19/32 | 19/32 |
+| 1 | 5/6 | 267/512 | 267/512 |
+| 2 | 7/8 | 3979/8192 | 3979/8192 |
+| 3 | 9/10 | 61323/131072 | 61323/131072 |
+| 4 | 11/12 | 962443/2097152 | 962443/2097152 |
+| 5 | 13/14 | 15249291/33554432 | 15249291/33554432 |
+
+Equivalently, writing `eps_j = rho_j - 9/20`, the scaled residual
+`eps_j * 7 * 2^j - 1` is exactly `1/(160 * 8^j)` at every computed rung.
+
+Consequences if the formula persists:
+
+1. the relaxation rates converge to exactly `9/20` geometrically;
+2. the best asymptotic exact-consistency advantage provable purely through
+   finite-precision relaxation is `11/20 = 0.55`;
+3. the exact high-precision random acceptance could be lower still, so the
+   true advantage may exceed `11/20`.
+
+This is a machine-checked finite observation at six rungs, not a proof. The
+appearance of `7` may be related to the inverse-limit norm stratification in
+`notes/ASYMPTOTIC_CONSISTENCY_RATE.md` (unit-stratum rate `4/7`), but no
+structural derivation is currently known. Proving or disproving the formula
+is now the sharpest open problem in this direction.
+
+A further arithmetic observation: writing `A_j` for the accepting count and
+`S_j` for the increment support size, the recurrence residuals satisfy
+`16 A_j - A_{j+1} = S_j - 4` exactly at rungs `j=1..4`. No explanation is
+known.
