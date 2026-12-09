@@ -1,6 +1,6 @@
 # Exact mod-2 quadratic consistency at ring rank one
 
-Status: research prototype with very strong brute-force validation. The precision-lifting algebra has survived independent audit, including exhaustive noncanonical-lift checks. The end-to-end algorithm is still not publication-proved: the cyclic-unit basis, coordinate extraction, constrained-coset reduction, lattice correctness and bit complexity need formal writeup. Input encoding is strict: ring elements must be canonical `n`-bit coefficient masks.
+Status update, post-submission audit: the end-to-end decision algorithm now has a formal proof in `notes/EXACT_CONSISTENCY_PROOF.md`, and constructive search/exact counting are implemented in `src/witness_recovery.py`. The remainder of this note is historical derivation and validation context. Input encoding is strict: ring elements must be canonical `n`-bit coefficient masks.
 
 ## Derivation
 

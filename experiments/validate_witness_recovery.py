@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
-from witness_recovery import evaluate_t, recover_witness_t, to_t_basis
+from witness_recovery import evaluate_t, recover_witness_t, to_t_basis, witness_count_t
 from xcyclotomic import x_to_t
 
 
@@ -22,6 +22,16 @@ def check_case(A, B, E, n):
         return 'existence_mismatch'
     if z is not None and z not in brute:
         return 'invalid_witness'
+    count = witness_count_t(At, Bt, Et, n)
+    if count != len(brute):
+        return f'count_mismatch:{count}:{len(brute)}'
+    if brute and len(brute) % 4:
+        return 'count_not_divisible_by_four'
+    tail = [0, 1 << (n - 1), 1 << (n - 2), (1 << (n - 1)) | (1 << (n - 2))]
+    for witness in brute:
+        for delta in tail:
+            if witness ^ delta not in brute:
+                return 'tail_translation_failure'
     return None
 
 

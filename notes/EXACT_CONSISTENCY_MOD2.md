@@ -1,6 +1,8 @@
 # Exact rank-one mod-2 consistency
 
-This note records the current exact-consistency solver. The algebra is validated experimentally, but the proof is still being audited before the result is treated as paper-grade.
+Status update, post-submission audit: the decision proof is now written in `notes/EXACT_CONSISTENCY_PROOF.md`; constructive witness recovery and exact witness counting are implemented in `src/witness_recovery.py`; affine-hull extraction is implemented as a validated prototype in `src/affine_hull.py`. Sections below that call the solver decision-only or list those extensions as open are historical context.
+
+Original status note: this note records the exact-consistency solver while its proof was still being audited.
 
 ## Problem
 

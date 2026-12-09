@@ -61,3 +61,19 @@ The ePrint submission `xxxx/113991` was confirmed before this additional work. N
 - Partial asymptotic inverse-limit analysis: unit-`H` uniform-bit rate `4/7` and total bracket approximately `[0.473214,0.520089]`; exact total `1/2` remains conjectural because the nonunit-`H` rate is not proved.
 - Module-rank boundary: invertible Gram strata have a representation dichotomy in the scratch analysis, but singular Gram strata are the obstruction. No complete polynomial-time module-rank solver is claimed.
 - Still absent: key recovery, full encryption attack, and any claim about standardized deployed schemes.
+
+## Tail translation invariance and reused-secret aggregation boundary
+
+A new structural theorem is recorded in `notes/TAIL_TRANSLATION_INVARIANCE.md` and integrated into `paper/main.tex`. For power-of-two `n>=4`, every rank-one mod-2 consistency equation is invariant under translation of the candidate secret by the two-dimensional tail ideal `t^(n-2)A_n`. Therefore every nonempty witness set is a union of four-element cosets, every witness count is divisible by four, and affine extraction can never exceed `n-2` independent linear functionals, even across arbitrarily many reused-secret transcripts.
+
+The proof initially used an overbroad symmetric-valuation lemma. Independent module-rank review exposed the boundary counterexample `t^(n-1)`. The proof was corrected using the exact `q=t+sigma(t)` trace representation; the final theorem itself survived exhaustive/random brute-force validation.
+
+Validation updates:
+
+- `experiments/validate_witness_recovery.py` now checks exact counts, divisibility by four, and closure under all tail translations: 4,296 cases, zero failures.
+- `experiments/affine_reuse_probe.py` now checks that every extracted affine functional vanishes on the tail plane. Across eight parameter configurations: zero inconsistent constraints, zero wrong secrets, zero solve failures, zero tail violations.
+- Reused-secret aggregation never reached full rank. Example final mean ranks: 5.93/8 at `n=8,m=1,T=12`; 19.34/32 at `n=32,m=1,T=24`; 26.07/128 at `n=128,m=1,T=48`. Longer exploratory runs approach but cannot cross the proved cap `n-2`.
+
+Interpretation: reused-secret affine aggregation is a real partial-leakage primitive, but not full parity recovery. In the uniform-bit model the two tail directions are information-theoretically invisible. Narrow/nonuniform noise laws can reweight tail cosets, so posterior-aware recovery remains an open follow-up.
+
+Independent module-rank analysis also clarified the higher-rank boundary: completion/adjugate lifting generalizes algebraically, invertible Gram strata appear to collapse exactly to parity under a Hermitian representation dichotomy, and all measured nonlinear module-rank excess comes from singular Gram matrices. No efficient general module-rank solver or audited representation theorem is claimed.

@@ -57,7 +57,7 @@ Thus reduction modulo 2 is maximally ramified: over an algebraic closure of \(\F
   \item \textbf{Affine-linear exhaustion.} In the local ring \(\F_2[t]/(t^n)\), augmentation is the only nonzero affine-linear input coordinate obtainable by a linear functional of the coefficients of \(x\sigma(x)\) (Theorem~\ref{thm:affine}). This is a classification of linearly read affine leakage only; it does not rule out nonlinear postprocessing.
   \item \textbf{Order-three nonlinear leakage.} At ring rank one with one sample, we prove a real-complete nonlinear consistency test with exact distribution-dependent advantage. In the uniform-bit modulus-2 test model its advantage is exactly \(11/32\) (Theorem~\ref{thm:order3}).
   \item \textbf{Exact quadratic-consistency algorithm.} At ring rank one we prove that exact mod-2 quadratic consistency is decidable in deterministic polynomial time (Theorem~\ref{thm:exact-consistency}). The test is real-complete for every distribution. A machine-checked precision-four analysis proves exact finite worst-class bounds and an asymptotic random-branch upper bound \(19/32\), hence asymptotic advantage lower bound \(13/32\), for every covariance distribution satisfying the independence condition and every power-of-two dimension \(n\ge4\) (Theorem~\ref{thm:precision4-rw}). Higher-precision random walks improve the asymptotic upper bound to \(3979/8192\) at precision seven for \(n\ge8\) and \(61323/131072\) at precision nine for \(n\ge16\), hence advantage lower bounds \(4213/8192\) and \(69749/131072\), respectively (Theorem~\ref{thm:precision-ladder}). At exactly two samples the finite bounds are \(21/32\) for \(n\ge4\), \(2299/4096\) for \(n\ge8\), and \(36107/65536\) for \(n\ge16\). Measurements from the prototype implementation often give advantages near one-half for nondegenerate test distributions; those measurements are validation and distribution-dependent evidence, not proved asymptotic advantages.
-  \item \textbf{Affine-hull witness leakage (prototype).} We describe a candidate polynomial-time algorithm for the affine hull of the rank-one modulus-2 witness set. The subgroup-span mechanism is proved in Proposition~\ref{prop:affine-hull}; the remaining lattice-kernel assembly is validated exhaustively at small dimensions and against large compressed exact corpora, while its complete paper proof is deferred. Because the true secret is always a real-transcript witness, the resulting common functionals are exact linear functions of the secret parity vector. Measured leakage is typically only a few independent functionals and is not key recovery.
+  \item \textbf{Affine-hull witness leakage (prototype).} We describe a candidate polynomial-time algorithm for the affine hull of the rank-one modulus-2 witness set. The subgroup-span mechanism is proved in Proposition~\ref{prop:affine-hull}; the remaining lattice-kernel assembly is validated exhaustively at small dimensions and against large compressed exact corpora, while its complete paper proof is deferred. Because the true secret is always a real-transcript witness, the resulting common functionals are exact linear functions of the secret parity vector. Measured leakage is typically only a few independent functionals and is not key recovery. Theorem~\ref{thm:tail-invariance} proves a two-dimensional tail-translation obstruction: witness counts are divisible by four and affine extraction can never exceed rank \(n-2\), even across reused-secret transcripts.
   \item \textbf{Construction-level transfer.} When the padding descriptor in the Micciancio--Suhl ring-PKE sketch exposes the exact covariance, existing transfer logic applies to the distinguishers here. This is a decisional key-hybrid consequence, not an IND-CPA attack.
 \end{enumerate}
 
@@ -652,19 +652,23 @@ Explicitly, encode \(e_0+e_1v\in B\) as the two bits \(e_0+2e_1\), and place the
 They generate a subgroup \(H<G\) of order \(32\). The covariance-dependent initial states are \(100,49,206,155\), all in \(H\). Since the zero increment has positive probability, the walk is lazy and aperiodic; since the increments generate \(H\), it converges to uniform on \(H\), uniformly over the four possible initial states. Exactly \(19\) of the \(32\) elements of \(H\) have at least one zero candidate coordinate. Therefore the limiting precision-four random-pass rate is \(19/32\) for every covariance class. Exact convolution of the same finite increment law gives the displayed finite rows. Finally, precision-\(n\) consistency implies precision-four consistency, so the relaxation gives the stated high-precision upper bound. Real completeness is Corollary~\ref{cor:exact-real-complete}, yielding the advantage lower bound.
 \end{proof}
 
-\begin{theorem}[Higher-precision random-walk ladder]\label{thm:precision-ladder}
-Let \(n\) be a power of two. In the random branch, suppose that conditioned on the covariance the reduced public pairs are independent and uniform. Exact finite precision-\(r\) analysis gives the following uniform limiting random-pass rates and exact two-sample worst-class rates:
+\begin{theorem}[Higher-precision relaxation ladder]\label{thm:precision-ladder}
+Let \(q\) be even, let \(n\) be a fixed power of two, and consider the rank-one covariance game. For the rows below, write \(A_k=\F_2[t]/(t^k)\). For a reduced covariance class \(c\), let \(\rho_r(m,c)\) be the conditional random-branch probability that the precision-\(r\) relaxation of exact quadratic consistency accepts. Suppose that, conditioned on the covariance, the reduced public pairs
+\[
+  \bigl((a_i\bmod t^k,b_i\bmod t^k)\bigr)_{i=1}^m
+\]
+are mutually independent and uniform on \(A_k^2\). In the random branch of Definition~\ref{def:game} this condition is automatic. Then, uniformly over legitimate reduced covariance classes \(c\) in the norm closure \(C_r\), the limiting relaxation rates and exact two-sample worst-class rates are
 \[
 \begin{array}{c|c|c|c|c}
 r & \text{dimension range} & \text{subgroup size} &
-\displaystyle \lim_{m\to\infty}\rho_r(m) &
+\displaystyle \lim_{m\to\infty}\rho_r(m,c) &
 \text{two-sample maximum}\\ \hline
 4 & n\ge4 & 32 & \frac{19}{32} & \frac{21}{32}\\
 7 & n\ge8 & 8192 & \frac{3979}{8192} & \frac{2299}{4096}\\
 9 & n\ge16 & 131072 & \frac{61323}{131072} & \frac{36107}{65536}.
 \end{array}
 \]
-Consequently, for power-of-two \(n\ge8\),
+Reduced classes outside the relevant norm closure are impossible for the relaxation and have acceptance zero. Consequently, for fixed power-of-two \(n\ge8\),
 \[
   \limsup_{m\to\infty}\Pr_{\rand}[D_{\mathrm{exact}}\text{ accepts}]
    \le \frac{3979}{8192},
@@ -672,7 +676,7 @@ Consequently, for power-of-two \(n\ge8\),
   \liminf_{m\to\infty}\adv(D_{\mathrm{exact}})
    \ge \frac{4213}{8192},
 \]
-and for power-of-two \(n\ge16\),
+and for fixed power-of-two \(n\ge16\),
 \[
   \limsup_{m\to\infty}\Pr_{\rand}[D_{\mathrm{exact}}\text{ accepts}]
    \le \frac{61323}{131072},
@@ -680,7 +684,7 @@ and for power-of-two \(n\ge16\),
   \liminf_{m\to\infty}\adv(D_{\mathrm{exact}})
    \ge \frac{69749}{131072},
 \]
-for every sequence of covariance distributions satisfying the independence condition. At exactly \(m=2\), the corresponding exact-test advantage lower bounds are \(1797/4096\) for \(n\ge8\) and \(29429/65536\) for \(n\ge16\).
+for every sequence of covariance distributions satisfying the preceding conditional independence and uniformity condition. At exactly \(m=2\), the corresponding exact-test advantage lower bounds are \(1797/4096\) for \(n\ge8\) and \(29429/65536\) for \(n\ge16\). The displayed limits are fixed-precision relaxation limits, not asserted limits of exact precision-\(n\) acceptance.
 \end{theorem}
 
 \begin{proof}
@@ -692,10 +696,16 @@ r & k & 2^k & |C_r| & \text{increment samples} & \text{support} & \text{zero mul
 9 & 8 & 256 & 32 & 65536 & 2345 & 64.
 \end{array}
 \]
-Here \(N(x)\) modulo \(t^r\) depends only on \(x\bmod t^k\), and the low \(k\) coefficients of a product depend only on the low \(k\) coefficients of its factors. Hence the residual vector indexed by the \(2^k\) reduced witnesses is again a finite xor random walk. The finite computation enumerates every reduced sample increment exactly. At precision seven the increments generate a subgroup of order \(8192\); at precision nine they generate one of order \(131072\). In both cases the zero increment has positive multiplicity, all covariance-dependent initial states lie in the generated subgroup, and the number of subgroup states with at least one zero candidate coordinate is the numerator shown in the theorem. Therefore the lazy finite random walk converges uniformly to the displayed covariance-independent stationary acceptance rates. Exact two-fold convolution gives the displayed two-sample maxima. The paired computations at precisions \(8\) and \(10\) have the same logical increment dimensions and rates, providing an independent boundary check. As before, consistency at precision \(n\) implies consistency after reduction to every lower precision. Real completeness is Corollary~\ref{cor:exact-real-complete}.
+The computation verifies \(N_r(u)=N_r(u\bmod t^k)\). Since reduction modulo \(t^k\) is a ring homomorphism, the same reduction applies to every term \(N_r(b_i+a_i z)\). Hence a full precision-\(r\) witness exists exactly when its reduction modulo \(t^k\) is a reduced witness. Truncation modulo \(t^k\) has equal-size fibers, so enumeration of reduced transcripts gives exact probabilities with no weighting correction.
+
+After choosing linear coordinates on \(C_r\), the residual vector indexed by the \(2^k\) reduced witnesses is
+\[
+  S_m=S_0\oplus Y_1\oplus\cdots\oplus Y_m,
+\]
+where the \(Y_i\) are independent increments by the conditioning hypothesis. The finite computation enumerates every reduced sample increment exactly. At precision seven the increments generate a subgroup \(H\) of order \(8192\); at precision nine they generate one of order \(131072\). In both cases the zero increment has positive multiplicity, so the walk is lazy and aperiodic. Since the increment support generates \(H\), the walk is irreducible on its reachable coset and converges to the uniform distribution on that coset. The computed initial states lie in \(H\), so the common limiting accepting mass is the displayed count divided by \(|H|\). Finiteness of the covariance-class set makes convergence uniform over classes. Exact two-fold convolution gives the displayed two-sample maxima. As before, consistency at precision \(n\) implies consistency after reduction to every lower precision. Real completeness is Corollary~\ref{cor:exact-real-complete}.
 \end{proof}
 
-The finite computations at precisions seven and nine are larger than the precision-four enumeration but are exact integer tabulations, not Monte Carlo experiments. The implementation independently checks the one-sample rows by direct union enumeration for every covariance class. They remain relaxation bounds: exact precision-\(n\) acceptance may be smaller than the precision-\(r\) relaxation, in which case the true advantage is larger.
+The finite computations at precisions seven and nine are larger than the precision-four enumeration but are exact integer tabulations, not Monte Carlo experiments. The paired computations at precisions \(8\) and \(10\) provide a stability check within the same low-bit regimes. The one-sample rows are cross-checked by direct union enumeration; this checks the state representation and counting logic, though it uses the same underlying ring arithmetic. They remain relaxation bounds: exact precision-\(n\) acceptance may be smaller than the precision-\(r\) relaxation, in which case the true advantage is larger.
 
 \begin{theorem}[Two-sample precision-four bound]\label{thm:m2-bound}
 Let \(n\ge4\) be a power of two and let \(m=2\). In the random branch, suppose the public vectors \(a_i,b_i\) are uniform and independent of the covariance distribution. Then, for every covariance distribution, the exact quadratic-consistency test has random-branch acceptance probability at most
@@ -774,6 +784,40 @@ A related conservative norm-image hybrid used augmentation on \(a_0=1\) and norm
 \]
 A rigid valuation pattern fits the conjectural limiting value \(13/28\approx0.464286\), but that scaling law is unproved. Zero covariance is a clean obstruction to any worst-case improvement claim: at \(m=1\), the tested small-dimension zero-covariance rows remain near the parity floor. High-nilpotent nonzero covariances are also unfavorable.
 
+
+
+\subsection{Tail translation invariance}
+
+\begin{theorem}[Tail translation invariance]\label{thm:tail-invariance}
+Let \(n\ge4\) be a power of two and let
+\[
+  \mathcal T_n=t^{n-2}\mathcal A_n=\operatorname{span}_{\F_2}\{t^{n-2},t^{n-1}\}.
+\]
+For every rank-one modulus-2 consistency instance, the consistency residual is invariant under translation \(z\mapsto z+\delta\) for every \(\delta\in\mathcal T_n\). Hence every nonempty witness set is a union of four-element \(\mathcal T_n\)-cosets; in particular its size is divisible by four.
+\end{theorem}
+
+\begin{proof}
+Trace values have positive even valuation. Put \(q=t+\sigma(t)\). Since \(\sigma(t)=t/(1+t)\), one has \(q=t^2/(1+t)\), hence \(t^2=q+qt\). This relation lets every element be written as \(x=a(q)+tb(q)\). Because \(\sigma\) fixes \(q\),\[
+  x+\sigma(x)=(a(q)+tb(q))+(a(q)+\sigma(t)b(q))=q\,b(q).
+\]
+Since \(q\) has valuation two, every nonzero trace has positive even valuation.
+
+Next, \(\sigma\) fixes \(\mathcal T_n\) pointwise. For \(j\in\{n-2,n-1\}\),
+\[
+  \sigma(t^j)=t^j(1+t)^{-j}.
+\]
+If \(j=n-2\) is even, \((1+t)^j+1\) is divisible by \(t^2\); if \(j=n-1\) is odd, it is divisible by \(t\). Thus multiplication by \(t^j\) vanishes in \(\mathcal A_n\), so \(\sigma(t^j)=t^j\). These monomials span \(\mathcal T_n\).
+
+Now take \(\delta\in\mathcal T_n\). Since \(\sigma(\delta)=\delta\),
+\[
+  \Norm(z+\delta)
+   =(z+\delta)(\sigma(z)+\delta)
+   =\Norm(z)+\delta(z+\sigma(z))+\delta^2.
+\]
+The trace \(z+\sigma(z)\) is either zero or has positive even valuation at least two, so multiplication by \(\delta\), whose valuation is at least \(n-2\), vanishes. The final term has valuation at least \(2n-4\ge n\). Therefore \(\Norm(z+\delta)=\Norm(z)\). Multiplication by any ring element cannot decrease valuation, so \(a_i\delta\in\mathcal T_n\) as well; applying the same argument with \(b_i+a_i z\) in place of \(z\) shows that every term of the consistency residual is invariant.
+\end{proof}
+
+Theorem~\ref{thm:tail-invariance} sharpens the no-unique-witness obstruction. Every common linear functional of a witness set must vanish on \(\mathcal T_n\), so affine extraction can recover at most \(n-2\) independent linear functionals of the secret parity vector, no matter how many transcripts are concatenated. Under the invertible binomial change from \(t\) to \(X\) coordinates, the invisible tail plane is spanned by the two alternating coefficient vectors. In the uniform-bit secret/error toy model the obstruction is information-theoretic: translating the secret by \(\delta\) and each error by \(a_i\delta\) is a probability-preserving bijection, so tail translates are indistinguishable. Narrow or otherwise nonuniform noise laws break that exact indistinguishability.
 
 \subsection{Affine hull of the witness ambiguity set}
 

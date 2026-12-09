@@ -53,6 +53,11 @@ Uniform-bit measurements give mean common-linear dimension roughly stable around
 
 This is scalable partial linear leakage, not full secret recovery. Individual secret coordinate bits are not directly recovered. The exact meaning depends on the noise distribution; current leakage rates are for the uniform-bit toy model.
 
+
+## Hard rank cap
+
+`notes/TAIL_TRANSLATION_INVARIANCE.md` proves that every witness set is invariant under the two-dimensional tail ideal `t^(n-2)A_n`. Therefore common affine functionals can have rank at most `n-2`, even if constraints from arbitrarily many reused-secret transcripts are concatenated. In `X` coordinates the two invisible directions are the alternating coefficient vectors. Affine leakage is therefore inherently partial in the uniform-bit model.
+
 ## Paper-safe claim
 
 > Exact mod-2 consistency not only distinguishes real transcripts; its witness ambiguity set has a polynomial-time-computable affine hull that often determines several exact linear functionals of the secret parity vector.
