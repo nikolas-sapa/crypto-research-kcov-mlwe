@@ -1,0 +1,11 @@
+{
+  "precision7_stationary_random_acceptance": "3979/8192",
+  "precision7_stationary_advantage": "4213/8192",
+  "precision9_stationary_random_acceptance": "61323/131072",
+  "precision9_stationary_advantage": "69749/131072",
+  "precision7_m2_maximum": "2299/4096",
+  "precision9_m2_maximum": "36107/65536",
+  "paired_precision_stationary_matches": true,
+  "all_one_sample_crosschecks_pass": true,
+  "seconds": 19.517431020736694
+}

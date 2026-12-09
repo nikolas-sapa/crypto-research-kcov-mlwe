@@ -1,0 +1,145 @@
+# Higher-precision random-walk bounds for exact consistency
+
+Status: exact machine-checked finite-group analysis. Independent audit requested before integrating this as a paper theorem.
+
+Artifact:
+
+```text
+experiments/validate_residual_random_walk_ladder.py
+results/residual_random_walk_ladder.json
+results/residual_random_walk_ladder_log.txt
+```
+
+## Finite reduction
+
+Work in `A_r=F2[t]/(t^r)`, with `sigma(t)=t/(1+t)` and `N(x)=x sigma(x)`. For a fixed precision `r`, define the xor closure of the norm image by
+
+```text
+C_r = {xor-sums of elements N(x): x in A_r}.
+```
+
+Because characteristic two makes addition coefficientwise xor, `C_r` is an `F2`-vector space. The artifact computes the following finite data.
+
+| precision `r` | witness bits `k` | candidates | `\|C_r\|` | increments | support | rank | `\|H\|` | zero multiplicity |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 7 | 6 | 64 | 16 | 4096 | 297 | 13 | 8192 | 16 |
+| 8 | 6 | 64 | 16 | 4096 | 297 | 13 | 8192 | 16 |
+| 9 | 8 | 256 | 32 | 65536 | 2345 | 17 | 131072 | 64 |
+| 10 | 8 | 256 | 32 | 65536 | 2345 | 17 | 131072 | 64 |
+
+Here `k` is the least number of low `t`-adic coefficients determining `N(x)` at precision `r`. The artifact exhaustively verifies:
+
+1. `N(x)` depends only on `x mod t^k`;
+2. the low `k` coefficients of a product depend only on the low `k` coefficients of its factors;
+3. every norm lies in the coordinate subspace `C_r`.
+
+Consequently precision-`r` consistency depends only on `z,a_i,b_i mod t^k`. Each sample contributes one of `(2^k)^2` equally likely reduced increments. Lift multiplicities are equal, so reduced counting ratios are the exact precision-`r` probabilities.
+
+## Residual random walk
+
+For each reduced candidate `z`, define
+
+```text
+F_z=N(z)+sum_i N(b_i+a_i z)+E.
+```
+
+Every legitimate reduced covariance target is a sum of norms, hence lies in `C_r`. After fixing a linear coordinate isomorphism `C_r ≅ (F2)^d`, the vector of residuals is a finite xor random walk. Acceptance means that at least one coordinate `F_z` is zero.
+
+The artifact uses one byte per coordinate as an implementation representation. The unused high bits are fixed zero, so this byte packing is an injective linear embedding and does not alter xor addition, subgroup rank, or zero coordinates.
+
+At both precision seven and precision eight:
+
+- the increments generate a subgroup `H` of order `8192`;
+- the zero increment has multiplicity `16`, so the walk is lazy and aperiodic;
+- every covariance-dependent initial state lies in `H`;
+- exactly `3979` of the `8192` states have at least one zero coordinate.
+
+At both precision nine and precision ten:
+
+- the increments generate a subgroup `H` of order `131072`;
+- the zero increment has multiplicity `64`, so the walk is lazy and aperiodic;
+- every covariance-dependent initial state lies in `H`;
+- exactly `61323` of the `131072` states have at least one zero coordinate.
+
+Thus the limiting relaxation acceptance rates are uniform over all reduced covariance classes:
+
+```text
+precision 7/8:  3979/8192   ≈ 0.4857177734
+precision 9/10: 61323/131072 ≈ 0.4678573608.
+```
+
+The one-sample chain rows were independently cross-checked by direct union enumeration for every covariance class and every analyzed precision. The artifact reports all such crosschecks passing.
+
+## Resulting high-precision advantage bounds
+
+Consistency at precision `n` implies consistency after reduction modulo any lower precision. Therefore these relaxation rates upper-bound exact random-branch acceptance.
+
+For every power-of-two `n>=8`, under the same random-branch independence condition used in the precision-four theorem,
+
+```text
+limsup_m Pr_rand[D_exact accepts] <= 3979/8192,
+liminf_m Adv(D_exact) >= 1 - 3979/8192 = 4213/8192 ≈ 0.5142822266.
+```
+
+For every power-of-two `n>=16`,
+
+```text
+limsup_m Pr_rand[D_exact accepts] <= 61323/131072,
+liminf_m Adv(D_exact) >= 1 - 61323/131072 = 69749/131072 ≈ 0.5321426392.
+```
+
+The convergence is uniform over the finitely many reduced covariance classes. Hence the same bounds apply even if the covariance law varies with `m`, provided the reduced public vectors remain independent uniform conditioned on the covariance.
+
+These are upper bounds on random acceptance through finite-precision relaxations. They are not claims that exact high-precision random acceptance equals the relaxation limit.
+
+## Exact two-sample finite bounds
+
+The same artifact exactly convolves the increment law for two samples.
+
+At precision seven/eight, the maximum reduced-covariance-class random-pass rate is
+
+```text
+2299/4096 ≈ 0.5612792969.
+```
+
+Thus, for `m=2` and power-of-two `n>=8`, exact random acceptance is at most `2299/4096`, so
+
+```text
+Adv(D_exact) >= 1797/4096 ≈ 0.4387207031.
+```
+
+At precision nine/ten, the maximum is
+
+```text
+36107/65536 ≈ 0.5509490967.
+```
+
+Thus, for `m=2` and power-of-two `n>=16`, exact random acceptance is at most `36107/65536`, so
+
+```text
+Adv(D_exact) >= 29429/65536 ≈ 0.4490509033.
+```
+
+These improve the precision-four two-sample bound `21/32` for larger dimensions, but do not replace it at `n=4`, where reductions modulo `t^7` or `t^9` are unavailable.
+
+## Validation output
+
+The artifact reported:
+
+```text
+precision7_stationary_random_acceptance  = 3979/8192
+precision7_stationary_advantage          = 4213/8192
+precision9_stationary_random_acceptance  = 61323/131072
+precision9_stationary_advantage          = 69749/131072
+precision7_m2_maximum                    = 2299/4096
+precision9_m2_maximum                    = 36107/65536
+paired_precision_stationary_matches      = true
+all_one_sample_crosschecks_pass          = true
+```
+
+## Remaining audit points
+
+1. The finite increment enumerations are exact but large enough that independent replication is desirable.
+2. The proof writeup must distinguish relaxation acceptance from exact high-precision acceptance.
+3. The bounds are asymptotic in `m` at fixed precision, not a proof of the exact asymptotic random-pass rate of the full precision-`n` solver.
+4. No key-recovery or witness-recovery consequence follows directly.
