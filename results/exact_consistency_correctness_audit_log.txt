@@ -1,0 +1,6 @@
+basis conversion and affine microtests mismatches/failures 0 seconds 0.054212093353271484
+precision-one edge cases mismatches/failures 0 seconds 0.0006148815155029297
+exhaustive constrained norm r=5 mismatches/failures 0 seconds 0.6690640449523926
+exhaustive constrained norm r=6 mismatches/failures 0 seconds 5.494539976119995
+exhaustive integrated n=4,m=2 mismatches/failures 0 seconds 131.7657527923584
+negative control: nonunit H without precision lift mismatches/failures 2812 seconds 6.725064992904663

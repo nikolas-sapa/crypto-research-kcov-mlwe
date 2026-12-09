@@ -1,0 +1,912 @@
+{
+  "model": "uniform-bit rank-one m=1 mod-2 test distribution",
+  "seed_base": 20261209,
+  "exact_dimensions": [
+    1,
+    2,
+    4,
+    8,
+    16
+  ],
+  "notes": [
+    "t is X+1; coefficient 0 is augmentation at X=1.",
+    "On a0=0 the norm-support test accepts iff W is in the norm image.",
+    "The lowbit test uses the parity attack on a0=1 and an exact [t^2]W consistency equation on a0=0."
+  ],
+  "sympy_version": "1.14.0",
+  "residual_identity_checks": [
+    {
+      "n": 4,
+      "trials": 2000,
+      "failures": 0
+    },
+    {
+      "n": 8,
+      "trials": 2000,
+      "failures": 0
+    },
+    {
+      "n": 16,
+      "trials": 2000,
+      "failures": 0
+    },
+    {
+      "n": 32,
+      "trials": 2000,
+      "failures": 0
+    }
+  ],
+  "exact_uniform_rows": [
+    {
+      "n": 1,
+      "membership_implementation_mismatches": 0,
+      "norm_image_size": 2,
+      "covariance_support_size": 2,
+      "h_support_size": 1,
+      "random_c0_norm_membership_probability": 1.0,
+      "norm_support_real_accept": 1.0,
+      "norm_support_random_accept": 0.75,
+      "norm_support_advantage": 0.25,
+      "w_marginal_statistical_distance": 0.0,
+      "covariance_sensitivity": {
+        "zero_covariance_probability": 1.0,
+        "max_attainable_probability": 1.0,
+        "min_attainable_probability": 1.0,
+        "max_nonzero_attainable_probability": 1.0,
+        "top_accepting_covariances": [
+          {
+            "covariance": 0,
+            "covariance_probability": 0.5,
+            "random_c0_norm_membership_probability": 1.0
+          },
+          {
+            "covariance": 1,
+            "covariance_probability": 0.5,
+            "random_c0_norm_membership_probability": 1.0
+          }
+        ]
+      },
+      "coefficient_rows": [
+        {
+          "coefficient": 0,
+          "real_probability_one": 0.5,
+          "random_probability_one": 0.5,
+          "absolute_difference": 0.0
+        }
+      ],
+      "top_low_linear_masks": [
+        {
+          "mask": 1,
+          "real_probability_one": 0.5,
+          "random_probability_one": 0.5,
+          "absolute_difference": 0.0
+        }
+      ],
+      "valuation_rows": [
+        {
+          "valuation": 0,
+          "random_mass": 0.5,
+          "norm_membership_probability": 1.0
+        },
+        {
+          "valuation": 1,
+          "random_mass": 0.5,
+          "norm_membership_probability": 1.0
+        }
+      ],
+      "lowbit_branching_exact": null
+    },
+    {
+      "n": 2,
+      "membership_implementation_mismatches": 0,
+      "norm_image_size": 2,
+      "covariance_support_size": 2,
+      "h_support_size": 1,
+      "random_c0_norm_membership_probability": 1.0,
+      "norm_support_real_accept": 1.0,
+      "norm_support_random_accept": 0.75,
+      "norm_support_advantage": 0.25,
+      "w_marginal_statistical_distance": 0.0,
+      "covariance_sensitivity": {
+        "zero_covariance_probability": 1.0,
+        "max_attainable_probability": 1.0,
+        "min_attainable_probability": 1.0,
+        "max_nonzero_attainable_probability": 1.0,
+        "top_accepting_covariances": [
+          {
+            "covariance": 0,
+            "covariance_probability": 0.5,
+            "random_c0_norm_membership_probability": 1.0
+          },
+          {
+            "covariance": 1,
+            "covariance_probability": 0.5,
+            "random_c0_norm_membership_probability": 1.0
+          }
+        ]
+      },
+      "coefficient_rows": [
+        {
+          "coefficient": 0,
+          "real_probability_one": 0.5,
+          "random_probability_one": 0.5,
+          "absolute_difference": 0.0
+        },
+        {
+          "coefficient": 1,
+          "real_probability_one": 0.0,
+          "random_probability_one": 0.0,
+          "absolute_difference": 0.0
+        }
+      ],
+      "top_low_linear_masks": [
+        {
+          "mask": 1,
+          "real_probability_one": 0.5,
+          "random_probability_one": 0.5,
+          "absolute_difference": 0.0
+        },
+        {
+          "mask": 2,
+          "real_probability_one": 0.0,
+          "random_probability_one": 0.0,
+          "absolute_difference": 0.0
+        },
+        {
+          "mask": 3,
+          "real_probability_one": 0.5,
+          "random_probability_one": 0.5,
+          "absolute_difference": 0.0
+        }
+      ],
+      "valuation_rows": [
+        {
+          "valuation": 0,
+          "random_mass": 0.5,
+          "norm_membership_probability": 1.0
+        },
+        {
+          "valuation": 2,
+          "random_mass": 0.5,
+          "norm_membership_probability": 1.0
+        }
+      ],
+      "lowbit_branching_exact": null
+    },
+    {
+      "n": 4,
+      "membership_implementation_mismatches": 0,
+      "norm_image_size": 3,
+      "covariance_support_size": 4,
+      "h_support_size": 2,
+      "random_c0_norm_membership_probability": 0.8125,
+      "norm_support_real_accept": 1.0,
+      "norm_support_random_accept": 0.65625,
+      "norm_support_advantage": 0.34375,
+      "w_marginal_statistical_distance": 0.1875,
+      "covariance_sensitivity": {
+        "zero_covariance_probability": 1.0,
+        "max_attainable_probability": 1.0,
+        "min_attainable_probability": 0.5,
+        "max_nonzero_attainable_probability": 0.75,
+        "top_accepting_covariances": [
+          {
+            "covariance": 0,
+            "covariance_probability": 0.375,
+            "random_c0_norm_membership_probability": 1.0
+          },
+          {
+            "covariance": 1,
+            "covariance_probability": 0.25,
+            "random_c0_norm_membership_probability": 0.75
+          },
+          {
+            "covariance": 13,
+            "covariance_probability": 0.25,
+            "random_c0_norm_membership_probability": 0.75
+          },
+          {
+            "covariance": 12,
+            "covariance_probability": 0.125,
+            "random_c0_norm_membership_probability": 0.5
+          }
+        ]
+      },
+      "coefficient_rows": [
+        {
+          "coefficient": 0,
+          "real_probability_one": 0.5,
+          "random_probability_one": 0.5,
+          "absolute_difference": 0.0
+        },
+        {
+          "coefficient": 1,
+          "real_probability_one": 0.0,
+          "random_probability_one": 0.0,
+          "absolute_difference": 0.0
+        },
+        {
+          "coefficient": 2,
+          "real_probability_one": 0.25,
+          "random_probability_one": 0.4375,
+          "absolute_difference": 0.1875
+        },
+        {
+          "coefficient": 3,
+          "real_probability_one": 0.25,
+          "random_probability_one": 0.4375,
+          "absolute_difference": 0.1875
+        }
+      ],
+      "top_low_linear_masks": [
+        {
+          "mask": 4,
+          "real_probability_one": 0.25,
+          "random_probability_one": 0.4375,
+          "absolute_difference": 0.1875
+        },
+        {
+          "mask": 5,
+          "real_probability_one": 0.75,
+          "random_probability_one": 0.5625,
+          "absolute_difference": 0.1875
+        },
+        {
+          "mask": 6,
+          "real_probability_one": 0.25,
+          "random_probability_one": 0.4375,
+          "absolute_difference": 0.1875
+        },
+        {
+          "mask": 7,
+          "real_probability_one": 0.75,
+          "random_probability_one": 0.5625,
+          "absolute_difference": 0.1875
+        },
+        {
+          "mask": 8,
+          "real_probability_one": 0.25,
+          "random_probability_one": 0.4375,
+          "absolute_difference": 0.1875
+        },
+        {
+          "mask": 9,
+          "real_probability_one": 0.75,
+          "random_probability_one": 0.5625,
+          "absolute_difference": 0.1875
+        },
+        {
+          "mask": 10,
+          "real_probability_one": 0.25,
+          "random_probability_one": 0.4375,
+          "absolute_difference": 0.1875
+        },
+        {
+          "mask": 11,
+          "real_probability_one": 0.75,
+          "random_probability_one": 0.5625,
+          "absolute_difference": 0.1875
+        }
+      ],
+      "valuation_rows": [
+        {
+          "valuation": 0,
+          "random_mass": 0.5,
+          "norm_membership_probability": 0.625
+        },
+        {
+          "valuation": 2,
+          "random_mass": 0.25,
+          "norm_membership_probability": 1.0
+        },
+        {
+          "valuation": 4,
+          "random_mass": 0.25,
+          "norm_membership_probability": 1.0
+        }
+      ],
+      "lowbit_branching_exact": {
+        "real_accept": 1.0,
+        "random_accept": 0.65625,
+        "advantage": 0.34375,
+        "covariance_e0_one_probability": 0.5,
+        "covariance_e0_zero_e2_zero_probability": 0.375,
+        "covariance_e0_zero_e2_one_probability": 0.125,
+        "random_c0_consistency_probability": 0.8125,
+        "zero_coefficient_variant": {
+          "real_accept": 0.875,
+          "random_accept": 0.53125,
+          "advantage": 0.34375,
+          "observed_real_accept": 0.875,
+          "observed_random_accept": 0.53125,
+          "observed_advantage": 0.34375
+        }
+      }
+    },
+    {
+      "n": 8,
+      "membership_implementation_mismatches": 0,
+      "norm_image_size": 9,
+      "covariance_support_size": 16,
+      "h_support_size": 5,
+      "random_c0_norm_membership_probability": 0.6337890625,
+      "norm_support_real_accept": 1.0,
+      "norm_support_random_accept": 0.56689453125,
+      "norm_support_advantage": 0.43310546875,
+      "w_marginal_statistical_distance": 0.3662109375,
+      "covariance_sensitivity": {
+        "zero_covariance_probability": 1.0,
+        "max_attainable_probability": 1.0,
+        "min_attainable_probability": 0.3125,
+        "max_nonzero_attainable_probability": 0.875,
+        "top_accepting_covariances": [
+          {
+            "covariance": 0,
+            "covariance_probability": 0.1171875,
+            "random_c0_norm_membership_probability": 1.0
+          },
+          {
+            "covariance": 192,
+            "covariance_probability": 0.1015625,
+            "random_c0_norm_membership_probability": 0.875
+          },
+          {
+            "covariance": 80,
+            "covariance_probability": 0.078125,
+            "random_c0_norm_membership_probability": 0.6875
+          },
+          {
+            "covariance": 144,
+            "covariance_probability": 0.078125,
+            "random_c0_norm_membership_probability": 0.6875
+          },
+          {
+            "covariance": 1,
+            "covariance_probability": 0.0625,
+            "random_c0_norm_membership_probability": 0.5625
+          },
+          {
+            "covariance": 61,
+            "covariance_probability": 0.0625,
+            "random_c0_norm_membership_probability": 0.5625
+          },
+          {
+            "covariance": 81,
+            "covariance_probability": 0.0625,
+            "random_c0_norm_membership_probability": 0.5625
+          },
+          {
+            "covariance": 109,
+            "covariance_probability": 0.0625,
+            "random_c0_norm_membership_probability": 0.5625
+          }
+        ]
+      },
+      "coefficient_rows": [
+        {
+          "coefficient": 0,
+          "real_probability_one": 0.5,
+          "random_probability_one": 0.5,
+          "absolute_difference": 0.0
+        },
+        {
+          "coefficient": 1,
+          "real_probability_one": 0.0,
+          "random_probability_one": 0.0,
+          "absolute_difference": 0.0
+        },
+        {
+          "coefficient": 2,
+          "real_probability_one": 0.25,
+          "random_probability_one": 0.4375,
+          "absolute_difference": 0.1875
+        },
+        {
+          "coefficient": 3,
+          "real_probability_one": 0.25,
+          "random_probability_one": 0.4375,
+          "absolute_difference": 0.1875
+        },
+        {
+          "coefficient": 4,
+          "real_probability_one": 0.625,
+          "random_probability_one": 0.5078125,
+          "absolute_difference": 0.1171875
+        },
+        {
+          "coefficient": 5,
+          "real_probability_one": 0.25,
+          "random_probability_one": 0.4375,
+          "absolute_difference": 0.1875
+        },
+        {
+          "coefficient": 6,
+          "real_probability_one": 0.5625,
+          "random_probability_one": 0.5009765625,
+          "absolute_difference": 0.0615234375
+        },
+        {
+          "coefficient": 7,
+          "real_probability_one": 0.4375,
+          "random_probability_one": 0.4990234375,
+          "absolute_difference": 0.0615234375
+        }
+      ],
+      "top_low_linear_masks": [
+        {
+          "mask": 4,
+          "real_probability_one": 0.25,
+          "random_probability_one": 0.4375,
+          "absolute_difference": 0.1875
+        },
+        {
+          "mask": 5,
+          "real_probability_one": 0.75,
+          "random_probability_one": 0.5625,
+          "absolute_difference": 0.1875
+        },
+        {
+          "mask": 6,
+          "real_probability_one": 0.25,
+          "random_probability_one": 0.4375,
+          "absolute_difference": 0.1875
+        },
+        {
+          "mask": 7,
+          "real_probability_one": 0.75,
+          "random_probability_one": 0.5625,
+          "absolute_difference": 0.1875
+        },
+        {
+          "mask": 8,
+          "real_probability_one": 0.25,
+          "random_probability_one": 0.4375,
+          "absolute_difference": 0.1875
+        },
+        {
+          "mask": 9,
+          "real_probability_one": 0.75,
+          "random_probability_one": 0.5625,
+          "absolute_difference": 0.1875
+        },
+        {
+          "mask": 10,
+          "real_probability_one": 0.25,
+          "random_probability_one": 0.4375,
+          "absolute_difference": 0.1875
+        },
+        {
+          "mask": 11,
+          "real_probability_one": 0.75,
+          "random_probability_one": 0.5625,
+          "absolute_difference": 0.1875
+        }
+      ],
+      "valuation_rows": [
+        {
+          "valuation": 0,
+          "random_mass": 0.5,
+          "norm_membership_probability": 0.625
+        },
+        {
+          "valuation": 2,
+          "random_mass": 0.25,
+          "norm_membership_probability": 0.53125
+        },
+        {
+          "valuation": 4,
+          "random_mass": 0.125,
+          "norm_membership_probability": 0.5078125
+        },
+        {
+          "valuation": 6,
+          "random_mass": 0.0625,
+          "norm_membership_probability": 1.0
+        },
+        {
+          "valuation": 8,
+          "random_mass": 0.0625,
+          "norm_membership_probability": 1.0
+        }
+      ],
+      "lowbit_branching_exact": {
+        "real_accept": 1.0,
+        "random_accept": 0.65625,
+        "advantage": 0.34375,
+        "covariance_e0_one_probability": 0.5,
+        "covariance_e0_zero_e2_zero_probability": 0.375,
+        "covariance_e0_zero_e2_one_probability": 0.125,
+        "random_c0_consistency_probability": 0.8125,
+        "zero_coefficient_variant": {
+          "real_accept": 0.875,
+          "random_accept": 0.53125,
+          "advantage": 0.34375,
+          "observed_real_accept": 0.875,
+          "observed_random_accept": 0.53125,
+          "observed_advantage": 0.34375
+        }
+      }
+    },
+    {
+      "n": 16,
+      "membership_implementation_mismatches": 0,
+      "norm_image_size": 129,
+      "covariance_support_size": 256,
+      "h_support_size": 65,
+      "random_c0_norm_membership_probability": 0.5753347873687744,
+      "norm_support_real_accept": 1.0,
+      "norm_support_random_accept": 0.5376673936843872,
+      "norm_support_advantage": 0.4623326063156128,
+      "w_marginal_statistical_distance": 0.4246652126312256,
+      "covariance_sensitivity": {
+        "zero_covariance_probability": 1.0,
+        "max_attainable_probability": 1.0,
+        "min_attainable_probability": 0.25390625,
+        "max_nonzero_attainable_probability": 0.9921875,
+        "top_accepting_covariances": [
+          {
+            "covariance": 0,
+            "covariance_probability": 0.007781982421875,
+            "random_c0_norm_membership_probability": 1.0
+          },
+          {
+            "covariance": 49152,
+            "covariance_probability": 0.007720947265625,
+            "random_c0_norm_membership_probability": 0.9921875
+          },
+          {
+            "covariance": 20480,
+            "covariance_probability": 0.00762939453125,
+            "random_c0_norm_membership_probability": 0.98046875
+          },
+          {
+            "covariance": 36864,
+            "covariance_probability": 0.00762939453125,
+            "random_c0_norm_membership_probability": 0.98046875
+          },
+          {
+            "covariance": 15360,
+            "covariance_probability": 0.0074462890625,
+            "random_c0_norm_membership_probability": 0.95703125
+          },
+          {
+            "covariance": 27648,
+            "covariance_probability": 0.0074462890625,
+            "random_c0_norm_membership_probability": 0.95703125
+          },
+          {
+            "covariance": 44032,
+            "covariance_probability": 0.0074462890625,
+            "random_c0_norm_membership_probability": 0.95703125
+          },
+          {
+            "covariance": 64512,
+            "covariance_probability": 0.0074462890625,
+            "random_c0_norm_membership_probability": 0.95703125
+          }
+        ]
+      },
+      "coefficient_rows": [
+        {
+          "coefficient": 0,
+          "real_probability_one": 0.5,
+          "random_probability_one": 0.5,
+          "absolute_difference": 0.0
+        },
+        {
+          "coefficient": 1,
+          "real_probability_one": 0.0,
+          "random_probability_one": 0.0,
+          "absolute_difference": 0.0
+        },
+        {
+          "coefficient": 2,
+          "real_probability_one": 0.25,
+          "random_probability_one": 0.4375,
+          "absolute_difference": 0.1875
+        },
+        {
+          "coefficient": 3,
+          "real_probability_one": 0.25,
+          "random_probability_one": 0.4375,
+          "absolute_difference": 0.1875
+        },
+        {
+          "coefficient": 4,
+          "real_probability_one": 0.625,
+          "random_probability_one": 0.5078125,
+          "absolute_difference": 0.1171875
+        },
+        {
+          "coefficient": 5,
+          "real_probability_one": 0.25,
+          "random_probability_one": 0.4375,
+          "absolute_difference": 0.1875
+        },
+        {
+          "coefficient": 6,
+          "real_probability_one": 0.5625,
+          "random_probability_one": 0.5009765625,
+          "absolute_difference": 0.0615234375
+        },
+        {
+          "coefficient": 7,
+          "real_probability_one": 0.4375,
+          "random_probability_one": 0.4990234375,
+          "absolute_difference": 0.0615234375
+        },
+        {
+          "coefficient": 8,
+          "real_probability_one": 0.46875,
+          "random_probability_one": 0.4998779296875,
+          "absolute_difference": 0.0311279296875
+        },
+        {
+          "coefficient": 9,
+          "real_probability_one": 0.25,
+          "random_probability_one": 0.4375,
+          "absolute_difference": 0.1875
+        },
+        {
+          "coefficient": 10,
+          "real_probability_one": 0.484375,
+          "random_probability_one": 0.4999847412109375,
+          "absolute_difference": 0.0156097412109375
+        },
+        {
+          "coefficient": 11,
+          "real_probability_one": 0.484375,
+          "random_probability_one": 0.4999847412109375,
+          "absolute_difference": 0.0156097412109375
+        },
+        {
+          "coefficient": 12,
+          "real_probability_one": 0.5078125,
+          "random_probability_one": 0.5000019073486328,
+          "absolute_difference": 0.0078105926513671875
+        },
+        {
+          "coefficient": 13,
+          "real_probability_one": 0.484375,
+          "random_probability_one": 0.4999847412109375,
+          "absolute_difference": 0.0156097412109375
+        },
+        {
+          "coefficient": 14,
+          "real_probability_one": 0.50390625,
+          "random_probability_one": 0.5000002384185791,
+          "absolute_difference": 0.0039060115814208984
+        },
+        {
+          "coefficient": 15,
+          "real_probability_one": 0.49609375,
+          "random_probability_one": 0.4999997615814209,
+          "absolute_difference": 0.0039060115814208984
+        }
+      ],
+      "top_low_linear_masks": [
+        {
+          "mask": 4,
+          "real_probability_one": 0.25,
+          "random_probability_one": 0.4375,
+          "absolute_difference": 0.1875
+        },
+        {
+          "mask": 5,
+          "real_probability_one": 0.75,
+          "random_probability_one": 0.5625,
+          "absolute_difference": 0.1875
+        },
+        {
+          "mask": 6,
+          "real_probability_one": 0.25,
+          "random_probability_one": 0.4375,
+          "absolute_difference": 0.1875
+        },
+        {
+          "mask": 7,
+          "real_probability_one": 0.75,
+          "random_probability_one": 0.5625,
+          "absolute_difference": 0.1875
+        },
+        {
+          "mask": 8,
+          "real_probability_one": 0.25,
+          "random_probability_one": 0.4375,
+          "absolute_difference": 0.1875
+        },
+        {
+          "mask": 9,
+          "real_probability_one": 0.75,
+          "random_probability_one": 0.5625,
+          "absolute_difference": 0.1875
+        },
+        {
+          "mask": 10,
+          "real_probability_one": 0.25,
+          "random_probability_one": 0.4375,
+          "absolute_difference": 0.1875
+        },
+        {
+          "mask": 11,
+          "real_probability_one": 0.75,
+          "random_probability_one": 0.5625,
+          "absolute_difference": 0.1875
+        }
+      ],
+      "valuation_rows": [
+        {
+          "valuation": 0,
+          "random_mass": 0.5,
+          "norm_membership_probability": 0.625
+        },
+        {
+          "valuation": 2,
+          "random_mass": 0.25,
+          "norm_membership_probability": 0.53125
+        },
+        {
+          "valuation": 4,
+          "random_mass": 0.125,
+          "norm_membership_probability": 0.5078125
+        },
+        {
+          "valuation": 6,
+          "random_mass": 0.0625,
+          "norm_membership_probability": 0.501953125
+        },
+        {
+          "valuation": 8,
+          "random_mass": 0.03125,
+          "norm_membership_probability": 0.50048828125
+        },
+        {
+          "valuation": 10,
+          "random_mass": 0.015625,
+          "norm_membership_probability": 0.5001220703125
+        },
+        {
+          "valuation": 12,
+          "random_mass": 0.0078125,
+          "norm_membership_probability": 0.500030517578125
+        },
+        {
+          "valuation": 14,
+          "random_mass": 0.00390625,
+          "norm_membership_probability": 1.0
+        },
+        {
+          "valuation": 16,
+          "random_mass": 0.00390625,
+          "norm_membership_probability": 1.0
+        }
+      ],
+      "lowbit_branching_exact": {
+        "real_accept": 1.0,
+        "random_accept": 0.65625,
+        "advantage": 0.34375,
+        "covariance_e0_one_probability": 0.5,
+        "covariance_e0_zero_e2_zero_probability": 0.375,
+        "covariance_e0_zero_e2_one_probability": 0.125,
+        "random_c0_consistency_probability": 0.8125,
+        "zero_coefficient_variant": {
+          "real_accept": 0.875,
+          "random_accept": 0.53125,
+          "advantage": 0.34375,
+          "observed_real_accept": 0.875,
+          "observed_random_accept": 0.53125,
+          "observed_advantage": 0.34375
+        }
+      }
+    }
+  ],
+  "lowbit_branching_monte_carlo": [
+    {
+      "n": 4,
+      "trials_per_branch": 20000,
+      "real": 1.0,
+      "random": 0.655,
+      "advantage": 0.345
+    },
+    {
+      "n": 8,
+      "trials_per_branch": 20000,
+      "real": 1.0,
+      "random": 0.65245,
+      "advantage": 0.34755
+    },
+    {
+      "n": 16,
+      "trials_per_branch": 20000,
+      "real": 1.0,
+      "random": 0.66275,
+      "advantage": 0.33725000000000005
+    },
+    {
+      "n": 32,
+      "trials_per_branch": 20000,
+      "real": 1.0,
+      "random": 0.6584,
+      "advantage": 0.3416
+    },
+    {
+      "n": 64,
+      "trials_per_branch": 20000,
+      "real": 1.0,
+      "random": 0.6588,
+      "advantage": 0.34119999999999995
+    }
+  ],
+  "norm_membership_monte_carlo": [
+    {
+      "n": 32,
+      "conditional_c0_trials": 5000,
+      "raw_attempts": 10013,
+      "random_c0_norm_membership_probability": 0.5818,
+      "standard_error": 0.006975797588806602,
+      "norm_support_real_accept": 1.0,
+      "norm_support_random_accept": 0.5408999999999999,
+      "norm_support_advantage": 0.4591,
+      "seconds": 10.530949115753174
+    },
+    {
+      "n": 64,
+      "conditional_c0_trials": 3000,
+      "raw_attempts": 6090,
+      "random_c0_norm_membership_probability": 0.5776666666666667,
+      "standard_error": 0.009017906055711029,
+      "norm_support_real_accept": 1.0,
+      "norm_support_random_accept": 0.5388333333333333,
+      "norm_support_advantage": 0.46116666666666667,
+      "seconds": 31.310441970825195
+    },
+    {
+      "n": 128,
+      "conditional_c0_trials": 750,
+      "raw_attempts": 1530,
+      "random_c0_norm_membership_probability": 0.6093333333333333,
+      "standard_error": 0.017815582027061676,
+      "norm_support_real_accept": 1.0,
+      "norm_support_random_accept": 0.5546666666666666,
+      "norm_support_advantage": 0.44533333333333336,
+      "seconds": 72.17472791671753
+    }
+  ],
+  "distribution_sensitivity": {
+    "zero_covariance_norm_support": {
+      "random_c0_membership_probability": 1.0,
+      "random_accept": 0.75,
+      "real_accept": 1.0,
+      "advantage": 0.25,
+      "reason": "W=N(b) when the public covariance is zero."
+    },
+    "fixed_secret_t_zero_error_lowbit": {
+      "description": "s=t=X+1 and e=0; separates the exact consistency test from the naive zero-coefficient variant",
+      "predicted": {
+        "consistency_variant": {
+          "real_accept": 1.0,
+          "random_accept": 0.5,
+          "advantage": 0.5
+        },
+        "zero_coefficient_variant": {
+          "real_accept": 0.5,
+          "random_accept": 0.375,
+          "advantage": 0.125
+        }
+      },
+      "observed": {
+        "consistency_variant": {
+          "real": 1.0,
+          "random": 0.5009,
+          "advantage": 0.4991
+        },
+        "zero_coefficient_variant": {
+          "real": 0.4972,
+          "random": 0.3791,
+          "advantage": 0.11809999999999998
+        }
+      }
+    }
+  },
+  "runtime_seconds": 155.75560593605042
+}

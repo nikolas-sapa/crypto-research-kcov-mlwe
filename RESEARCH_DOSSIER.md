@@ -462,11 +462,75 @@ hence absolute advantage exactly `2^{-(d+1)}`. It runs in polynomial time, using
 
 **Corollary 3.** No factorization of `q` is needed. The result covers pure powers of two and even composite moduli alike.
 
-**Theorem 2 (affine-linear exhaustion).** In the local coordinate `t=X+1` on `R_2`, augmentation is the only nonzero affine-linear secret-coordinate leakage contained in the norm `x sigma(x)`. Formally, for every `F2`-linear functional `L`, if `L(x sigma(x))` is affine-linear in the coefficients of `x`, then it is a scalar multiple of the constant coefficient in the `t`-basis. The full proof is recorded in `notes/AFFINE_LINEAR_EXHAUSTION_PROOF.md`; it uses the identity `t+sigma(t)=t sigma(t)` and the triangular power-sum recurrence for `t^i+sigma(t)^i`. For a sum of covariance norms, the only exact affine-linear leakage is therefore the sum of the coordinate augmentations already used by Theorem 1.
+**Remark on the degree restriction.** Algebraically, Theorem 1 does not require `n` to be a power of two: evaluation at `X=1` modulo 2 exists for every positive `n` because `1^n+1=0` in `F2`, and `X` remains a unit modulo `X^n+1`. The power-of-two restriction is the motivating cyclotomic setting and is essential for the nilpotent local-ring coordinate used in Theorems 2 and 3.
 
-Theorem 2 does not rule out nonlinear leakage. Exact finite measurements below show that additional nonlinear information is present for a uniform-bit test distribution.
+**Theorem 2 (affine-linear exhaustion).** In the local coordinate `t=X+1` on `R_2`, augmentation is the only nonzero affine-linear secret-coordinate leakage obtainable by a linear functional of the coefficients of the norm `x sigma(x)`. Formally, for every `F2`-linear functional `L`, if `L(x sigma(x))` is affine-linear in the coefficients of `x`, then it is a scalar multiple of the constant coefficient in the `t`-basis. The full proof is recorded in `notes/AFFINE_LINEAR_EXHAUSTION_PROOF.md`; it uses the identity `t+sigma(t)=t sigma(t)` and a nilpotency-safe triangular power-sum argument. For a sum of covariance norms, the only exact affine-linear leakage of this linear-readout form is therefore the sum of the coordinate augmentations already used by Theorem 1.
 
-## IV.4 Linear-system interpretation
+Theorem 2 does not rule out nonlinear leakage. The next theorem shows that the additional nonlinear leakage is not merely information-theoretic.
+
+## IV.4 Nonlinear order-three refinement
+
+At rank one and `m=1`, work modulo 2 in the local coordinate `t=X+1`. Define the public Gram residual
+
+```
+W = (1+N(a))E + N(b),
+```
+
+where `N(x)=x sigma(x)`. In the real branch, direct expansion gives the exact completion
+
+```
+W = N(z),    z = s + sigma(a)e.                             (4)
+```
+
+To third local order,
+
+```
+N(z) = z0 + (1+z0)z1 t^2 + O(t^3).
+```
+
+Let `a0,a1,b0,b1,E0,E2,W2` denote the corresponding public local coefficients, and define the distinguisher
+
+```
+if a0=1:
+    accept iff b0 = E0
+if a0=0:
+    r = b0+E0
+    if r=1: accept iff W2 = 0
+    if r=0: accept iff W2 = E2 + b1(1+b0) + a1 b0.
+```
+
+The `a0=1` branch is the augmentation test. On `a0=0`, elimination of the first-order error bits makes the displayed condition exact in the real branch for **every** secret/error distribution.
+
+Let
+
+```
+p1  = Pr[E0=1],
+p00 = Pr[E0=0,E2=0],
+p01 = Pr[E0=0,E2=1]
+```
+
+under the induced distribution of the mod-2 reduction of the leaked covariance. In the random branch, independence of `b` gives
+
+```
+Pr_rand[accept] = 1/4 + (1/2)((3/4)p1 + p00 + (1/2)p01)
+           = 1/2 + (1/8)p1 + (1/4)p00.
+```
+
+**Theorem 3 (order-three distribution-dependent refinement).** For every even `q`, power-of-two `n>=4`, and rank-one one-sample covariance game, the distinguisher above has real acceptance exactly 1 and advantage
+
+```
+Adv = 1/2 - (1/8)p1 - (1/4)p00.                           (5)
+```
+
+Write `x` and `y` for the `t`-basis coefficient vectors of the secret and error. In the uniform-bit mod-2 model, `x0,x1,y0,y1` are independent uniform bits, `E0=x0+y0` and `E2=(1+x0)x1+(1+y0)y1`, so `(p1,p00,p01)=(1/2,3/8,1/8)` exactly. Hence
+
+```
+Pr_real[accept]=1,   Pr_rand[accept]=21/32,   Adv=11/32=0.34375.
+```
+
+This strictly exceeds the augmentation advantage `1/4` and is polynomial-time. However, the advantage is not distribution-independent: covariance distributions concentrated on `E0=0,E2=0` reduce it to the baseline. Thus Theorem 3 refines, but does not replace, Theorem 1.
+
+## IV.5 Linear-system interpretation
 
 The attack can be viewed as consistency testing for the augmented linear system
 
@@ -479,19 +543,19 @@ Because the error block is an identity matrix, the first `m` equations can alway
 
 The gate is intrinsic to parity-linear consistency, not an artifact of summing rows. Let `P=[C|I_m]` be the scalar parity matrix of `[A|I_m]`, where `C` has column sums `c_1,...,c_d`. The covariance row is the all-ones vector. A linear relation between the sample equations and covariance exists exactly when the all-ones vector lies in the row space of `P`. Because the identity block forces the row-combination coefficients to be all ones, this condition is exactly `c_1=...=c_d=1`. Invertible changes of hidden coordinates cannot remove the obstruction: when the linear system and covariance functional are transformed consistently, membership of the covariance functional in the row space is invariant. Nonlinear higher-order information could in principle do more, but no linear parity manipulation can remove this gate.
 
-## IV.5 Why this does not contradict plain Known-Norm LWE
+## IV.6 Why this does not contradict plain Known-Norm LWE
 
 The same parity algebra can be written down for unstructured Known-Norm LWE, but there the number of independent secret columns is the full secret dimension. The analogous all-ones gate has probability about `2^{-dim(s)}`, so the advantage is negligible in the usual high-dimensional parameterization. Ring/Module-LWE compresses many coefficient operations into multiplication by a small number of ring elements. At augmentation, each secret ring element contributes only one scalar column parity, so the gate probability is `2^{-d}` rather than exponentially small in the coefficient dimension `n`. This is precisely a structured-lattice leakage phenomenon.
 
 This comparison also explains why the result does not contradict the polynomial equivalence of plain LWE and plain Known-Norm LWE proved by Micciancio-Suhl: their proof does not carry over to the ring covariance setting, which is exactly the open problem they stated.
 
-## IV.6 Relation to the Gram-determinant attack
+## IV.7 Relation to the Gram-determinant attack
 
 Bkakria's attack computes a scalar public residual `W=det Γ`. That object is central modulo odd primes but unnecessary for the even-modulus augmentation attack. Indeed, direct vector bits `aug(b_i)` contain more information than the scalar compressed residual.
 
 The distinction was tested experimentally. For the Gram-residual augmentation and the all-ones event in the sample multipliers, odd `m` shows the expected separation, but even `m` algebraically degenerates in both branches. This is a compression artifact, not a security feature: the direct consistency test of Theorem 1 still has constant advantage for every `m` at `d=1`. This is a useful negative result against overinterpreting the scalar Gram statistic.
 
-## IV.7 Relation to the threshold-PKE construction
+## IV.8 Relation to the threshold-PKE construction
 
 Micciancio-Suhl's ring-PKE sketch exposes a padding descriptor `(F,λ)` derived from the covariance. Bkakria's Propositions 2-3 analyze when the covariance residue can be recovered from that descriptor and how a KCov distinguisher transfers to the real-versus-uniform public-key hybrid. The same transfer logic applies to Theorem 1 whenever exact recovery of `E mod q` is available. In particular, for an exactly represented descriptor `F=λI_n-σ_r^2 M_E` with public nonzero scale `σ_r^2`, the first column of `λI_n-F` is the scaled coefficient vector of the covariance. Exact division recovers the covariance, and the even-modulus distinguisher then applies with unchanged advantage to the covariance-coupled public-key hybrid.
 
@@ -504,7 +568,7 @@ even-modulus decisional KCov assumption invalid
     x not automatically a full encryption attack.
 ```
 
-## IV.8 What is not established
+## IV.9 What is not established
 
 - No secret-key or error recovery is claimed.
 - No statement is made about odd moduli outside Bkakria's attacked families.
@@ -512,7 +576,7 @@ even-modulus decisional KCov assumption invalid
 - No contradiction with BJTW search hardness is claimed; their reduction uses different parameter restrictions and addresses search rather than decision.
 - No claim is made that the advantage is optimal. Higher-order ramification data may yield stronger tests.
 
-## IV.9 Failed/negative mathematical exploration
+## IV.10 Failed/negative mathematical exploration
 
 Before the direct consistency proof was isolated, the project investigated Gram-determinant residuals and Cauchy-Binet sums. Small experiments suggested that zero-frequency signals for module-rank residuals decay rapidly as the number of minors increases. That direction was not selected.
 
@@ -607,7 +671,13 @@ This is exact computational corroboration of Theorem 2. It does not rule out non
 
 `experiments/exact_mod2_information.py` and `experiments/exact_mod2_information_n8.c` measure exact statistical distance between full mod-2 real and random transcripts for the uniform-bit test distribution at `m=1`. At `n=1,2` the full statistical distance equals the augmentation marginal value 0.25. At `n=4` the values are 0.390625 versus 0.25, and at `n=8` they are 0.463226318359375 versus 0.25. Thus nonlinear information beyond augmentation exists information-theoretically in these small uniform-bit models. This is not an efficient attack and is not distribution-independent.
 
-The nonlinear leakage now has a mechanism, not just a statistical measurement. Modulo 2, the rank-one Gram residual is a norm of a hidden linear combination in the real branch. This gives a public norm-image support condition. The condition is real-complete and efficient in prototype form, and at `n=8` in the uniform-bit model the congruence/affine prototype has advantage 0.4462432861328125, close to exact consistency at 0.455413818359375. Zero and high-nilpotent covariance cases still prevent a strict worst-case improvement claim. Details and caveats are recorded in `notes/NORM_IMAGE_SUPPORT.md`; the prototype is `experiments/support_distinguisher.py`.
+The nonlinear leakage now has a mechanism, not just a statistical measurement. Modulo 2, the rank-one Gram residual is a norm of a hidden linear combination in the real branch. This gives a public norm-image support condition. More concretely, Theorem 3 extracts an order-three local consistency equation. In the uniform-bit model it has exact advantage `11/32=0.34375`, strictly above the augmentation baseline `1/4`, and the test is polynomial-time. Exact derivation and validation are in `notes/NONLINEAR_INVESTIGATION.md` and `experiments/nonlinear_probe.py`.
+
+Distribution sensitivity was tested in `experiments/nonlinear_distribution_probe.py` at 10,000 trials per branch. At `n=16,32,64,128`, binary, ternary and rounded-Gaussian test distributions all gave measured advantages approximately `0.341` to `0.351`; real acceptance was exactly `1.0`. Zero noise stayed at approximately `0.249` to `0.256`, the augmentation baseline. This supports the exact distribution-dependent interpretation of Theorem 3 while confirming that it does not improve the worst-case guarantee.
+
+Norm-image support is stronger still in the uniform-bit model but less completely understood. Exact norm-membership aggregation gave conservative hybrid advantages `0.34375`, `0.43310546875` and `0.462332606315613` at `n=4,8,16`; Monte Carlo did not show collapse through `n=128`. A rigid valuation pattern suggests a conjectural limiting advantage `13/28≈0.464286`, but this scaling law is unproved. Zero covariance and high-nilpotent covariance cases prevent a strict worst-case improvement claim for the support statistic. Details and caveats are recorded in `notes/NORM_IMAGE_SUPPORT.md` and `notes/NONLINEAR_INVESTIGATION.md`; prototypes are `experiments/support_distinguisher.py` and `experiments/nonlinear_probe.py`.
+
+A further prototype now decides **exact mod-2 quadratic consistency**, not merely norm-image support. The completion identity `N(Hz+y)+W=H F(z)` separates into three cases: norm membership for unit `H`, congruence-restricted norm preimage for nonzero nonunit `H`, and affine linear algebra for `H=0`. The solver is implemented in `src/exact_consistency.py` and was independently audited against brute-force existence with zero mismatches in randomized checks at `n=4,8` for `m=1,2`. At `m=1`, real acceptance was exactly 1; nondegenerate binary, ternary and rounded-Gaussian test distributions gave random acceptance roughly `0.47-0.55`, hence advantages roughly `0.45-0.53` through `n=32`. Multi-sample Monte Carlo suggests amplification beyond the parity floor even for zero covariance, with advantages around `0.46-0.54` at `m=2,3` in small tests. These results are strong experimental evidence, but the lattice-based solver still requires a formal correctness and complexity proof before being presented as a full algorithmic theorem. Details: `notes/EXACT_QUADRATIC_CONSISTENCY.md`.
 
 ## V.8 Negative controls
 

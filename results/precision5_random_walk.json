@@ -1,0 +1,1567 @@
+{
+  "model": "precision-five and precision-six residual finite random walks",
+  "counting_convention": "reduced low-bit transcript counts; every reduced class has equal full-precision lift multiplicity",
+  "analyses": [
+    {
+      "precision": 5,
+      "norm_image": [
+        0,
+        1,
+        16,
+        17,
+        28
+      ],
+      "norm_closure": [
+        0,
+        1,
+        12,
+        13,
+        16,
+        17,
+        28,
+        29
+      ],
+      "closure_basis_rows": [
+        16,
+        12,
+        1
+      ],
+      "closure_dimension": 3,
+      "candidate_bits": 4,
+      "candidate_count": 16,
+      "invariance": {
+        "norm_low4": true,
+        "residual_low4": true,
+        "norm_image_in_closure": true
+      },
+      "increment_count_total": 256,
+      "increment_support_size": 41,
+      "increment_zero_multiplicity": 4,
+      "increment_multiplicities_sorted": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        16
+      ],
+      "generated_subgroup_rank": 9,
+      "generated_subgroup_size": 512,
+      "initial_states_in_subgroup": true,
+      "stationary_by_covariance": {
+        "0": {
+          "in_subgroup": true,
+          "accepting_states": 267,
+          "coset_size": 512,
+          "fraction": "267/512",
+          "rate": 0.521484375
+        },
+        "1": {
+          "in_subgroup": true,
+          "accepting_states": 267,
+          "coset_size": 512,
+          "fraction": "267/512",
+          "rate": 0.521484375
+        },
+        "12": {
+          "in_subgroup": true,
+          "accepting_states": 267,
+          "coset_size": 512,
+          "fraction": "267/512",
+          "rate": 0.521484375
+        },
+        "13": {
+          "in_subgroup": true,
+          "accepting_states": 267,
+          "coset_size": 512,
+          "fraction": "267/512",
+          "rate": 0.521484375
+        },
+        "16": {
+          "in_subgroup": true,
+          "accepting_states": 267,
+          "coset_size": 512,
+          "fraction": "267/512",
+          "rate": 0.521484375
+        },
+        "17": {
+          "in_subgroup": true,
+          "accepting_states": 267,
+          "coset_size": 512,
+          "fraction": "267/512",
+          "rate": 0.521484375
+        },
+        "28": {
+          "in_subgroup": true,
+          "accepting_states": 267,
+          "coset_size": 512,
+          "fraction": "267/512",
+          "rate": 0.521484375
+        },
+        "29": {
+          "in_subgroup": true,
+          "accepting_states": 267,
+          "coset_size": 512,
+          "fraction": "267/512",
+          "rate": 0.521484375
+        }
+      },
+      "stationary_random_acceptance": "267/512",
+      "stationary_advantage": "245/512",
+      "finite_rows": [
+        {
+          "m": 1,
+          "classes": [
+            {
+              "covariance": 0,
+              "accepted": 192,
+              "total": 256,
+              "fraction": "3/4",
+              "rate": 0.75
+            },
+            {
+              "covariance": 1,
+              "accepted": 144,
+              "total": 256,
+              "fraction": "9/16",
+              "rate": 0.5625
+            },
+            {
+              "covariance": 12,
+              "accepted": 80,
+              "total": 256,
+              "fraction": "5/16",
+              "rate": 0.3125
+            },
+            {
+              "covariance": 13,
+              "accepted": 144,
+              "total": 256,
+              "fraction": "9/16",
+              "rate": 0.5625
+            },
+            {
+              "covariance": 16,
+              "accepted": 152,
+              "total": 256,
+              "fraction": "19/32",
+              "rate": 0.59375
+            },
+            {
+              "covariance": 17,
+              "accepted": 144,
+              "total": 256,
+              "fraction": "9/16",
+              "rate": 0.5625
+            },
+            {
+              "covariance": 28,
+              "accepted": 80,
+              "total": 256,
+              "fraction": "5/16",
+              "rate": 0.3125
+            },
+            {
+              "covariance": 29,
+              "accepted": 144,
+              "total": 256,
+              "fraction": "9/16",
+              "rate": 0.5625
+            }
+          ],
+          "maximum_fraction": "3/4",
+          "maximum_rate": 0.75
+        },
+        {
+          "m": 2,
+          "classes": [
+            {
+              "covariance": 0,
+              "accepted": 37248,
+              "total": 65536,
+              "fraction": "291/512",
+              "rate": 0.568359375
+            },
+            {
+              "covariance": 1,
+              "accepted": 38144,
+              "total": 65536,
+              "fraction": "149/256",
+              "rate": 0.58203125
+            },
+            {
+              "covariance": 12,
+              "accepted": 33792,
+              "total": 65536,
+              "fraction": "33/64",
+              "rate": 0.515625
+            },
+            {
+              "covariance": 13,
+              "accepted": 26112,
+              "total": 65536,
+              "fraction": "51/128",
+              "rate": 0.3984375
+            },
+            {
+              "covariance": 16,
+              "accepted": 37248,
+              "total": 65536,
+              "fraction": "291/512",
+              "rate": 0.568359375
+            },
+            {
+              "covariance": 17,
+              "accepted": 38144,
+              "total": 65536,
+              "fraction": "149/256",
+              "rate": 0.58203125
+            },
+            {
+              "covariance": 28,
+              "accepted": 36608,
+              "total": 65536,
+              "fraction": "143/256",
+              "rate": 0.55859375
+            },
+            {
+              "covariance": 29,
+              "accepted": 26112,
+              "total": 65536,
+              "fraction": "51/128",
+              "rate": 0.3984375
+            }
+          ],
+          "maximum_fraction": "149/256",
+          "maximum_rate": 0.58203125
+        },
+        {
+          "m": 3,
+          "classes": [
+            {
+              "covariance": 0,
+              "accepted": 9480192,
+              "total": 16777216,
+              "fraction": "4629/8192",
+              "rate": 0.5650634765625
+            },
+            {
+              "covariance": 1,
+              "accepted": 8921088,
+              "total": 16777216,
+              "fraction": "1089/2048",
+              "rate": 0.53173828125
+            },
+            {
+              "covariance": 12,
+              "accepted": 7860224,
+              "total": 16777216,
+              "fraction": "1919/4096",
+              "rate": 0.468505859375
+            },
+            {
+              "covariance": 13,
+              "accepted": 8921088,
+              "total": 16777216,
+              "fraction": "1089/2048",
+              "rate": 0.53173828125
+            },
+            {
+              "covariance": 16,
+              "accepted": 9304064,
+              "total": 16777216,
+              "fraction": "4543/8192",
+              "rate": 0.5545654296875
+            },
+            {
+              "covariance": 17,
+              "accepted": 8921088,
+              "total": 16777216,
+              "fraction": "1089/2048",
+              "rate": 0.53173828125
+            },
+            {
+              "covariance": 28,
+              "accepted": 7860224,
+              "total": 16777216,
+              "fraction": "1919/4096",
+              "rate": 0.468505859375
+            },
+            {
+              "covariance": 29,
+              "accepted": 8921088,
+              "total": 16777216,
+              "fraction": "1089/2048",
+              "rate": 0.53173828125
+            }
+          ],
+          "maximum_fraction": "4629/8192",
+          "maximum_rate": 0.5650634765625
+        },
+        {
+          "m": 4,
+          "classes": [
+            {
+              "covariance": 0,
+              "accepted": 2277507072,
+              "total": 4294967296,
+              "fraction": "543/1024",
+              "rate": 0.5302734375
+            },
+            {
+              "covariance": 1,
+              "accepted": 2304770048,
+              "total": 4294967296,
+              "fraction": "1099/2048",
+              "rate": 0.53662109375
+            },
+            {
+              "covariance": 12,
+              "accepted": 2263351296,
+              "total": 4294967296,
+              "fraction": "4317/8192",
+              "rate": 0.5269775390625
+            },
+            {
+              "covariance": 13,
+              "accepted": 2107637760,
+              "total": 4294967296,
+              "fraction": "1005/2048",
+              "rate": 0.49072265625
+            },
+            {
+              "covariance": 16,
+              "accepted": 2277507072,
+              "total": 4294967296,
+              "fraction": "543/1024",
+              "rate": 0.5302734375
+            },
+            {
+              "covariance": 17,
+              "accepted": 2304770048,
+              "total": 4294967296,
+              "fraction": "1099/2048",
+              "rate": 0.53662109375
+            },
+            {
+              "covariance": 28,
+              "accepted": 2274885632,
+              "total": 4294967296,
+              "fraction": "4339/8192",
+              "rate": 0.5296630859375
+            },
+            {
+              "covariance": 29,
+              "accepted": 2107637760,
+              "total": 4294967296,
+              "fraction": "1005/2048",
+              "rate": 0.49072265625
+            }
+          ],
+          "maximum_fraction": "1099/2048",
+          "maximum_rate": 0.53662109375
+        },
+        {
+          "m": 5,
+          "classes": [
+            {
+              "covariance": 0,
+              "accepted": 584331558912,
+              "total": 1099511627776,
+              "fraction": "278631/524288",
+              "rate": 0.5314464569091797
+            },
+            {
+              "covariance": 1,
+              "accepted": 576196706304,
+              "total": 1099511627776,
+              "fraction": "4293/8192",
+              "rate": 0.5240478515625
+            },
+            {
+              "covariance": 12,
+              "accepted": 558765178880,
+              "total": 1099511627776,
+              "fraction": "33305/65536",
+              "rate": 0.5081939697265625
+            },
+            {
+              "covariance": 13,
+              "accepted": 576196706304,
+              "total": 1099511627776,
+              "fraction": "4293/8192",
+              "rate": 0.5240478515625
+            },
+            {
+              "covariance": 16,
+              "accepted": 583597555712,
+              "total": 1099511627776,
+              "fraction": "278281/524288",
+              "rate": 0.5307788848876953
+            },
+            {
+              "covariance": 17,
+              "accepted": 576196706304,
+              "total": 1099511627776,
+              "fraction": "4293/8192",
+              "rate": 0.5240478515625
+            },
+            {
+              "covariance": 28,
+              "accepted": 558765178880,
+              "total": 1099511627776,
+              "fraction": "33305/65536",
+              "rate": 0.5081939697265625
+            },
+            {
+              "covariance": 29,
+              "accepted": 576196706304,
+              "total": 1099511627776,
+              "fraction": "4293/8192",
+              "rate": 0.5240478515625
+            }
+          ],
+          "maximum_fraction": "278631/524288",
+          "maximum_rate": 0.5314464569091797
+        },
+        {
+          "m": 6,
+          "classes": [
+            {
+              "covariance": 0,
+              "accepted": 147351737991168,
+              "total": 281474976710656,
+              "fraction": "8577/16384",
+              "rate": 0.52349853515625
+            },
+            {
+              "covariance": 1,
+              "accepted": 147849954197504,
+              "total": 281474976710656,
+              "fraction": "4303/8192",
+              "rate": 0.5252685546875
+            },
+            {
+              "covariance": 12,
+              "accepted": 147293755932672,
+              "total": 281474976710656,
+              "fraction": "68589/131072",
+              "rate": 0.5232925415039062
+            },
+            {
+              "covariance": 13,
+              "accepted": 144620138790912,
+              "total": 281474976710656,
+              "fraction": "4209/8192",
+              "rate": 0.5137939453125
+            },
+            {
+              "covariance": 16,
+              "accepted": 147351737991168,
+              "total": 281474976710656,
+              "fraction": "8577/16384",
+              "rate": 0.52349853515625
+            },
+            {
+              "covariance": 17,
+              "accepted": 147849954197504,
+              "total": 281474976710656,
+              "fraction": "4303/8192",
+              "rate": 0.5252685546875
+            },
+            {
+              "covariance": 28,
+              "accepted": 147341000572928,
+              "total": 281474976710656,
+              "fraction": "68611/131072",
+              "rate": 0.5234603881835938
+            },
+            {
+              "covariance": 29,
+              "accepted": 144620138790912,
+              "total": 281474976710656,
+              "fraction": "4209/8192",
+              "rate": 0.5137939453125
+            }
+          ],
+          "maximum_fraction": "4303/8192",
+          "maximum_rate": 0.5252685546875
+        },
+        {
+          "m": 7,
+          "classes": [
+            {
+              "covariance": 0,
+              "accepted": 37752073189588992,
+              "total": 72057594037927936,
+              "fraction": "17579679/33554432",
+              "rate": 0.5239152610301971
+            },
+            {
+              "covariance": 1,
+              "accepted": 37623088879239168,
+              "total": 72057594037927936,
+              "fraction": "17109/32768",
+              "rate": 0.522125244140625
+            },
+            {
+              "covariance": 12,
+              "accepted": 37337284575494144,
+              "total": 72057594037927936,
+              "fraction": "543329/1048576",
+              "rate": 0.5181589126586914
+            },
+            {
+              "covariance": 13,
+              "accepted": 37623088879239168,
+              "total": 72057594037927936,
+              "fraction": "17109/32768",
+              "rate": 0.522125244140625
+            },
+            {
+              "covariance": 16,
+              "accepted": 37749053827579904,
+              "total": 72057594037927936,
+              "fraction": "17578273/33554432",
+              "rate": 0.52387335896492
+            },
+            {
+              "covariance": 17,
+              "accepted": 37623088879239168,
+              "total": 72057594037927936,
+              "fraction": "17109/32768",
+              "rate": 0.522125244140625
+            },
+            {
+              "covariance": 28,
+              "accepted": 37337284575494144,
+              "total": 72057594037927936,
+              "fraction": "543329/1048576",
+              "rate": 0.5181589126586914
+            },
+            {
+              "covariance": 29,
+              "accepted": 37623088879239168,
+              "total": 72057594037927936,
+              "fraction": "17109/32768",
+              "rate": 0.522125244140625
+            }
+          ],
+          "maximum_fraction": "17579679/33554432",
+          "maximum_rate": 0.5239152610301971
+        },
+        {
+          "m": 8,
+          "classes": [
+            {
+              "covariance": 0,
+              "accepted": 9628766372062298112,
+              "total": 18446744073709551616,
+              "fraction": "136833/262144",
+              "rate": 0.5219764709472656
+            },
+            {
+              "covariance": 1,
+              "accepted": 9637140252619440128,
+              "total": 18446744073709551616,
+              "fraction": "17119/32768",
+              "rate": 0.522430419921875
+            },
+            {
+              "covariance": 12,
+              "accepted": 9628528877550698496,
+              "total": 18446744073709551616,
+              "fraction": "1094637/2097152",
+              "rate": 0.5219635963439941
+            },
+            {
+              "covariance": 13,
+              "accepted": 9584222956997836800,
+              "total": 18446744073709551616,
+              "fraction": "17025/32768",
+              "rate": 0.519561767578125
+            },
+            {
+              "covariance": 16,
+              "accepted": 9628766372062298112,
+              "total": 18446744073709551616,
+              "fraction": "136833/262144",
+              "rate": 0.5219764709472656
+            },
+            {
+              "covariance": 17,
+              "accepted": 9637140252619440128,
+              "total": 18446744073709551616,
+              "fraction": "17119/32768",
+              "rate": 0.522430419921875
+            },
+            {
+              "covariance": 28,
+              "accepted": 9628722391597187072,
+              "total": 18446744073709551616,
+              "fraction": "1094659/2097152",
+              "rate": 0.5219740867614746
+            },
+            {
+              "covariance": 29,
+              "accepted": 9584222956997836800,
+              "total": 18446744073709551616,
+              "fraction": "17025/32768",
+              "rate": 0.519561767578125
+            }
+          ],
+          "maximum_fraction": "17119/32768",
+          "maximum_rate": 0.522430419921875
+        }
+      ],
+      "brute_force_crosschecks": [
+        {
+          "m": 1,
+          "covariance": 0,
+          "brute_accepted": 192,
+          "markov_accepted": 192,
+          "total": 256,
+          "matches": true
+        },
+        {
+          "m": 1,
+          "covariance": 1,
+          "brute_accepted": 144,
+          "markov_accepted": 144,
+          "total": 256,
+          "matches": true
+        },
+        {
+          "m": 1,
+          "covariance": 12,
+          "brute_accepted": 80,
+          "markov_accepted": 80,
+          "total": 256,
+          "matches": true
+        },
+        {
+          "m": 1,
+          "covariance": 13,
+          "brute_accepted": 144,
+          "markov_accepted": 144,
+          "total": 256,
+          "matches": true
+        },
+        {
+          "m": 1,
+          "covariance": 16,
+          "brute_accepted": 152,
+          "markov_accepted": 152,
+          "total": 256,
+          "matches": true
+        },
+        {
+          "m": 1,
+          "covariance": 17,
+          "brute_accepted": 144,
+          "markov_accepted": 144,
+          "total": 256,
+          "matches": true
+        },
+        {
+          "m": 1,
+          "covariance": 28,
+          "brute_accepted": 80,
+          "markov_accepted": 80,
+          "total": 256,
+          "matches": true
+        },
+        {
+          "m": 1,
+          "covariance": 29,
+          "brute_accepted": 144,
+          "markov_accepted": 144,
+          "total": 256,
+          "matches": true
+        },
+        {
+          "m": 2,
+          "covariance": 0,
+          "brute_accepted": 37248,
+          "markov_accepted": 37248,
+          "total": 65536,
+          "matches": true
+        },
+        {
+          "m": 2,
+          "covariance": 1,
+          "brute_accepted": 38144,
+          "markov_accepted": 38144,
+          "total": 65536,
+          "matches": true
+        },
+        {
+          "m": 2,
+          "covariance": 12,
+          "brute_accepted": 33792,
+          "markov_accepted": 33792,
+          "total": 65536,
+          "matches": true
+        },
+        {
+          "m": 2,
+          "covariance": 13,
+          "brute_accepted": 26112,
+          "markov_accepted": 26112,
+          "total": 65536,
+          "matches": true
+        },
+        {
+          "m": 2,
+          "covariance": 16,
+          "brute_accepted": 37248,
+          "markov_accepted": 37248,
+          "total": 65536,
+          "matches": true
+        },
+        {
+          "m": 2,
+          "covariance": 17,
+          "brute_accepted": 38144,
+          "markov_accepted": 38144,
+          "total": 65536,
+          "matches": true
+        },
+        {
+          "m": 2,
+          "covariance": 28,
+          "brute_accepted": 36608,
+          "markov_accepted": 36608,
+          "total": 65536,
+          "matches": true
+        },
+        {
+          "m": 2,
+          "covariance": 29,
+          "brute_accepted": 26112,
+          "markov_accepted": 26112,
+          "total": 65536,
+          "matches": true
+        }
+      ],
+      "brute_force_crosschecks_pass": true
+    },
+    {
+      "precision": 6,
+      "norm_image": [
+        0,
+        1,
+        16,
+        17,
+        60
+      ],
+      "norm_closure": [
+        0,
+        1,
+        16,
+        17,
+        44,
+        45,
+        60,
+        61
+      ],
+      "closure_basis_rows": [
+        44,
+        16,
+        1
+      ],
+      "closure_dimension": 3,
+      "candidate_bits": 4,
+      "candidate_count": 16,
+      "invariance": {
+        "norm_low4": true,
+        "residual_low4": true,
+        "norm_image_in_closure": true
+      },
+      "increment_count_total": 256,
+      "increment_support_size": 41,
+      "increment_zero_multiplicity": 4,
+      "increment_multiplicities_sorted": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        16
+      ],
+      "generated_subgroup_rank": 9,
+      "generated_subgroup_size": 512,
+      "initial_states_in_subgroup": true,
+      "stationary_by_covariance": {
+        "0": {
+          "in_subgroup": true,
+          "accepting_states": 267,
+          "coset_size": 512,
+          "fraction": "267/512",
+          "rate": 0.521484375
+        },
+        "1": {
+          "in_subgroup": true,
+          "accepting_states": 267,
+          "coset_size": 512,
+          "fraction": "267/512",
+          "rate": 0.521484375
+        },
+        "16": {
+          "in_subgroup": true,
+          "accepting_states": 267,
+          "coset_size": 512,
+          "fraction": "267/512",
+          "rate": 0.521484375
+        },
+        "17": {
+          "in_subgroup": true,
+          "accepting_states": 267,
+          "coset_size": 512,
+          "fraction": "267/512",
+          "rate": 0.521484375
+        },
+        "44": {
+          "in_subgroup": true,
+          "accepting_states": 267,
+          "coset_size": 512,
+          "fraction": "267/512",
+          "rate": 0.521484375
+        },
+        "45": {
+          "in_subgroup": true,
+          "accepting_states": 267,
+          "coset_size": 512,
+          "fraction": "267/512",
+          "rate": 0.521484375
+        },
+        "60": {
+          "in_subgroup": true,
+          "accepting_states": 267,
+          "coset_size": 512,
+          "fraction": "267/512",
+          "rate": 0.521484375
+        },
+        "61": {
+          "in_subgroup": true,
+          "accepting_states": 267,
+          "coset_size": 512,
+          "fraction": "267/512",
+          "rate": 0.521484375
+        }
+      },
+      "stationary_random_acceptance": "267/512",
+      "stationary_advantage": "245/512",
+      "finite_rows": [
+        {
+          "m": 1,
+          "classes": [
+            {
+              "covariance": 0,
+              "accepted": 192,
+              "total": 256,
+              "fraction": "3/4",
+              "rate": 0.75
+            },
+            {
+              "covariance": 1,
+              "accepted": 144,
+              "total": 256,
+              "fraction": "9/16",
+              "rate": 0.5625
+            },
+            {
+              "covariance": 16,
+              "accepted": 152,
+              "total": 256,
+              "fraction": "19/32",
+              "rate": 0.59375
+            },
+            {
+              "covariance": 17,
+              "accepted": 144,
+              "total": 256,
+              "fraction": "9/16",
+              "rate": 0.5625
+            },
+            {
+              "covariance": 44,
+              "accepted": 80,
+              "total": 256,
+              "fraction": "5/16",
+              "rate": 0.3125
+            },
+            {
+              "covariance": 45,
+              "accepted": 144,
+              "total": 256,
+              "fraction": "9/16",
+              "rate": 0.5625
+            },
+            {
+              "covariance": 60,
+              "accepted": 80,
+              "total": 256,
+              "fraction": "5/16",
+              "rate": 0.3125
+            },
+            {
+              "covariance": 61,
+              "accepted": 144,
+              "total": 256,
+              "fraction": "9/16",
+              "rate": 0.5625
+            }
+          ],
+          "maximum_fraction": "3/4",
+          "maximum_rate": 0.75
+        },
+        {
+          "m": 2,
+          "classes": [
+            {
+              "covariance": 0,
+              "accepted": 37248,
+              "total": 65536,
+              "fraction": "291/512",
+              "rate": 0.568359375
+            },
+            {
+              "covariance": 1,
+              "accepted": 38144,
+              "total": 65536,
+              "fraction": "149/256",
+              "rate": 0.58203125
+            },
+            {
+              "covariance": 16,
+              "accepted": 37248,
+              "total": 65536,
+              "fraction": "291/512",
+              "rate": 0.568359375
+            },
+            {
+              "covariance": 17,
+              "accepted": 38144,
+              "total": 65536,
+              "fraction": "149/256",
+              "rate": 0.58203125
+            },
+            {
+              "covariance": 44,
+              "accepted": 33792,
+              "total": 65536,
+              "fraction": "33/64",
+              "rate": 0.515625
+            },
+            {
+              "covariance": 45,
+              "accepted": 26112,
+              "total": 65536,
+              "fraction": "51/128",
+              "rate": 0.3984375
+            },
+            {
+              "covariance": 60,
+              "accepted": 36608,
+              "total": 65536,
+              "fraction": "143/256",
+              "rate": 0.55859375
+            },
+            {
+              "covariance": 61,
+              "accepted": 26112,
+              "total": 65536,
+              "fraction": "51/128",
+              "rate": 0.3984375
+            }
+          ],
+          "maximum_fraction": "149/256",
+          "maximum_rate": 0.58203125
+        },
+        {
+          "m": 3,
+          "classes": [
+            {
+              "covariance": 0,
+              "accepted": 9480192,
+              "total": 16777216,
+              "fraction": "4629/8192",
+              "rate": 0.5650634765625
+            },
+            {
+              "covariance": 1,
+              "accepted": 8921088,
+              "total": 16777216,
+              "fraction": "1089/2048",
+              "rate": 0.53173828125
+            },
+            {
+              "covariance": 16,
+              "accepted": 9304064,
+              "total": 16777216,
+              "fraction": "4543/8192",
+              "rate": 0.5545654296875
+            },
+            {
+              "covariance": 17,
+              "accepted": 8921088,
+              "total": 16777216,
+              "fraction": "1089/2048",
+              "rate": 0.53173828125
+            },
+            {
+              "covariance": 44,
+              "accepted": 7860224,
+              "total": 16777216,
+              "fraction": "1919/4096",
+              "rate": 0.468505859375
+            },
+            {
+              "covariance": 45,
+              "accepted": 8921088,
+              "total": 16777216,
+              "fraction": "1089/2048",
+              "rate": 0.53173828125
+            },
+            {
+              "covariance": 60,
+              "accepted": 7860224,
+              "total": 16777216,
+              "fraction": "1919/4096",
+              "rate": 0.468505859375
+            },
+            {
+              "covariance": 61,
+              "accepted": 8921088,
+              "total": 16777216,
+              "fraction": "1089/2048",
+              "rate": 0.53173828125
+            }
+          ],
+          "maximum_fraction": "4629/8192",
+          "maximum_rate": 0.5650634765625
+        },
+        {
+          "m": 4,
+          "classes": [
+            {
+              "covariance": 0,
+              "accepted": 2277507072,
+              "total": 4294967296,
+              "fraction": "543/1024",
+              "rate": 0.5302734375
+            },
+            {
+              "covariance": 1,
+              "accepted": 2304770048,
+              "total": 4294967296,
+              "fraction": "1099/2048",
+              "rate": 0.53662109375
+            },
+            {
+              "covariance": 16,
+              "accepted": 2277507072,
+              "total": 4294967296,
+              "fraction": "543/1024",
+              "rate": 0.5302734375
+            },
+            {
+              "covariance": 17,
+              "accepted": 2304770048,
+              "total": 4294967296,
+              "fraction": "1099/2048",
+              "rate": 0.53662109375
+            },
+            {
+              "covariance": 44,
+              "accepted": 2263351296,
+              "total": 4294967296,
+              "fraction": "4317/8192",
+              "rate": 0.5269775390625
+            },
+            {
+              "covariance": 45,
+              "accepted": 2107637760,
+              "total": 4294967296,
+              "fraction": "1005/2048",
+              "rate": 0.49072265625
+            },
+            {
+              "covariance": 60,
+              "accepted": 2274885632,
+              "total": 4294967296,
+              "fraction": "4339/8192",
+              "rate": 0.5296630859375
+            },
+            {
+              "covariance": 61,
+              "accepted": 2107637760,
+              "total": 4294967296,
+              "fraction": "1005/2048",
+              "rate": 0.49072265625
+            }
+          ],
+          "maximum_fraction": "1099/2048",
+          "maximum_rate": 0.53662109375
+        },
+        {
+          "m": 5,
+          "classes": [
+            {
+              "covariance": 0,
+              "accepted": 584331558912,
+              "total": 1099511627776,
+              "fraction": "278631/524288",
+              "rate": 0.5314464569091797
+            },
+            {
+              "covariance": 1,
+              "accepted": 576196706304,
+              "total": 1099511627776,
+              "fraction": "4293/8192",
+              "rate": 0.5240478515625
+            },
+            {
+              "covariance": 16,
+              "accepted": 583597555712,
+              "total": 1099511627776,
+              "fraction": "278281/524288",
+              "rate": 0.5307788848876953
+            },
+            {
+              "covariance": 17,
+              "accepted": 576196706304,
+              "total": 1099511627776,
+              "fraction": "4293/8192",
+              "rate": 0.5240478515625
+            },
+            {
+              "covariance": 44,
+              "accepted": 558765178880,
+              "total": 1099511627776,
+              "fraction": "33305/65536",
+              "rate": 0.5081939697265625
+            },
+            {
+              "covariance": 45,
+              "accepted": 576196706304,
+              "total": 1099511627776,
+              "fraction": "4293/8192",
+              "rate": 0.5240478515625
+            },
+            {
+              "covariance": 60,
+              "accepted": 558765178880,
+              "total": 1099511627776,
+              "fraction": "33305/65536",
+              "rate": 0.5081939697265625
+            },
+            {
+              "covariance": 61,
+              "accepted": 576196706304,
+              "total": 1099511627776,
+              "fraction": "4293/8192",
+              "rate": 0.5240478515625
+            }
+          ],
+          "maximum_fraction": "278631/524288",
+          "maximum_rate": 0.5314464569091797
+        },
+        {
+          "m": 6,
+          "classes": [
+            {
+              "covariance": 0,
+              "accepted": 147351737991168,
+              "total": 281474976710656,
+              "fraction": "8577/16384",
+              "rate": 0.52349853515625
+            },
+            {
+              "covariance": 1,
+              "accepted": 147849954197504,
+              "total": 281474976710656,
+              "fraction": "4303/8192",
+              "rate": 0.5252685546875
+            },
+            {
+              "covariance": 16,
+              "accepted": 147351737991168,
+              "total": 281474976710656,
+              "fraction": "8577/16384",
+              "rate": 0.52349853515625
+            },
+            {
+              "covariance": 17,
+              "accepted": 147849954197504,
+              "total": 281474976710656,
+              "fraction": "4303/8192",
+              "rate": 0.5252685546875
+            },
+            {
+              "covariance": 44,
+              "accepted": 147293755932672,
+              "total": 281474976710656,
+              "fraction": "68589/131072",
+              "rate": 0.5232925415039062
+            },
+            {
+              "covariance": 45,
+              "accepted": 144620138790912,
+              "total": 281474976710656,
+              "fraction": "4209/8192",
+              "rate": 0.5137939453125
+            },
+            {
+              "covariance": 60,
+              "accepted": 147341000572928,
+              "total": 281474976710656,
+              "fraction": "68611/131072",
+              "rate": 0.5234603881835938
+            },
+            {
+              "covariance": 61,
+              "accepted": 144620138790912,
+              "total": 281474976710656,
+              "fraction": "4209/8192",
+              "rate": 0.5137939453125
+            }
+          ],
+          "maximum_fraction": "4303/8192",
+          "maximum_rate": 0.5252685546875
+        },
+        {
+          "m": 7,
+          "classes": [
+            {
+              "covariance": 0,
+              "accepted": 37752073189588992,
+              "total": 72057594037927936,
+              "fraction": "17579679/33554432",
+              "rate": 0.5239152610301971
+            },
+            {
+              "covariance": 1,
+              "accepted": 37623088879239168,
+              "total": 72057594037927936,
+              "fraction": "17109/32768",
+              "rate": 0.522125244140625
+            },
+            {
+              "covariance": 16,
+              "accepted": 37749053827579904,
+              "total": 72057594037927936,
+              "fraction": "17578273/33554432",
+              "rate": 0.52387335896492
+            },
+            {
+              "covariance": 17,
+              "accepted": 37623088879239168,
+              "total": 72057594037927936,
+              "fraction": "17109/32768",
+              "rate": 0.522125244140625
+            },
+            {
+              "covariance": 44,
+              "accepted": 37337284575494144,
+              "total": 72057594037927936,
+              "fraction": "543329/1048576",
+              "rate": 0.5181589126586914
+            },
+            {
+              "covariance": 45,
+              "accepted": 37623088879239168,
+              "total": 72057594037927936,
+              "fraction": "17109/32768",
+              "rate": 0.522125244140625
+            },
+            {
+              "covariance": 60,
+              "accepted": 37337284575494144,
+              "total": 72057594037927936,
+              "fraction": "543329/1048576",
+              "rate": 0.5181589126586914
+            },
+            {
+              "covariance": 61,
+              "accepted": 37623088879239168,
+              "total": 72057594037927936,
+              "fraction": "17109/32768",
+              "rate": 0.522125244140625
+            }
+          ],
+          "maximum_fraction": "17579679/33554432",
+          "maximum_rate": 0.5239152610301971
+        },
+        {
+          "m": 8,
+          "classes": [
+            {
+              "covariance": 0,
+              "accepted": 9628766372062298112,
+              "total": 18446744073709551616,
+              "fraction": "136833/262144",
+              "rate": 0.5219764709472656
+            },
+            {
+              "covariance": 1,
+              "accepted": 9637140252619440128,
+              "total": 18446744073709551616,
+              "fraction": "17119/32768",
+              "rate": 0.522430419921875
+            },
+            {
+              "covariance": 16,
+              "accepted": 9628766372062298112,
+              "total": 18446744073709551616,
+              "fraction": "136833/262144",
+              "rate": 0.5219764709472656
+            },
+            {
+              "covariance": 17,
+              "accepted": 9637140252619440128,
+              "total": 18446744073709551616,
+              "fraction": "17119/32768",
+              "rate": 0.522430419921875
+            },
+            {
+              "covariance": 44,
+              "accepted": 9628528877550698496,
+              "total": 18446744073709551616,
+              "fraction": "1094637/2097152",
+              "rate": 0.5219635963439941
+            },
+            {
+              "covariance": 45,
+              "accepted": 9584222956997836800,
+              "total": 18446744073709551616,
+              "fraction": "17025/32768",
+              "rate": 0.519561767578125
+            },
+            {
+              "covariance": 60,
+              "accepted": 9628722391597187072,
+              "total": 18446744073709551616,
+              "fraction": "1094659/2097152",
+              "rate": 0.5219740867614746
+            },
+            {
+              "covariance": 61,
+              "accepted": 9584222956997836800,
+              "total": 18446744073709551616,
+              "fraction": "17025/32768",
+              "rate": 0.519561767578125
+            }
+          ],
+          "maximum_fraction": "17119/32768",
+          "maximum_rate": 0.522430419921875
+        }
+      ],
+      "brute_force_crosschecks": [
+        {
+          "m": 1,
+          "covariance": 0,
+          "brute_accepted": 192,
+          "markov_accepted": 192,
+          "total": 256,
+          "matches": true
+        },
+        {
+          "m": 1,
+          "covariance": 1,
+          "brute_accepted": 144,
+          "markov_accepted": 144,
+          "total": 256,
+          "matches": true
+        },
+        {
+          "m": 1,
+          "covariance": 16,
+          "brute_accepted": 152,
+          "markov_accepted": 152,
+          "total": 256,
+          "matches": true
+        },
+        {
+          "m": 1,
+          "covariance": 17,
+          "brute_accepted": 144,
+          "markov_accepted": 144,
+          "total": 256,
+          "matches": true
+        },
+        {
+          "m": 1,
+          "covariance": 44,
+          "brute_accepted": 80,
+          "markov_accepted": 80,
+          "total": 256,
+          "matches": true
+        },
+        {
+          "m": 1,
+          "covariance": 45,
+          "brute_accepted": 144,
+          "markov_accepted": 144,
+          "total": 256,
+          "matches": true
+        },
+        {
+          "m": 1,
+          "covariance": 60,
+          "brute_accepted": 80,
+          "markov_accepted": 80,
+          "total": 256,
+          "matches": true
+        },
+        {
+          "m": 1,
+          "covariance": 61,
+          "brute_accepted": 144,
+          "markov_accepted": 144,
+          "total": 256,
+          "matches": true
+        },
+        {
+          "m": 2,
+          "covariance": 0,
+          "brute_accepted": 37248,
+          "markov_accepted": 37248,
+          "total": 65536,
+          "matches": true
+        },
+        {
+          "m": 2,
+          "covariance": 1,
+          "brute_accepted": 38144,
+          "markov_accepted": 38144,
+          "total": 65536,
+          "matches": true
+        },
+        {
+          "m": 2,
+          "covariance": 16,
+          "brute_accepted": 37248,
+          "markov_accepted": 37248,
+          "total": 65536,
+          "matches": true
+        },
+        {
+          "m": 2,
+          "covariance": 17,
+          "brute_accepted": 38144,
+          "markov_accepted": 38144,
+          "total": 65536,
+          "matches": true
+        },
+        {
+          "m": 2,
+          "covariance": 44,
+          "brute_accepted": 33792,
+          "markov_accepted": 33792,
+          "total": 65536,
+          "matches": true
+        },
+        {
+          "m": 2,
+          "covariance": 45,
+          "brute_accepted": 26112,
+          "markov_accepted": 26112,
+          "total": 65536,
+          "matches": true
+        },
+        {
+          "m": 2,
+          "covariance": 60,
+          "brute_accepted": 36608,
+          "markov_accepted": 36608,
+          "total": 65536,
+          "matches": true
+        },
+        {
+          "m": 2,
+          "covariance": 61,
+          "brute_accepted": 26112,
+          "markov_accepted": 26112,
+          "total": 65536,
+          "matches": true
+        }
+      ],
+      "brute_force_crosschecks_pass": true
+    }
+  ],
+  "precision5_matches_precision6_stationary": true,
+  "all_crosschecks_pass": true,
+  "seconds": 6.41810417175293
+}

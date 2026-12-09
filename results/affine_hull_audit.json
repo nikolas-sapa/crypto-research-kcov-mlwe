@@ -1,0 +1,60 @@
+{
+  "rows": [
+    {
+      "suite": "targeted_constrained_norm_r6",
+      "checked": 200,
+      "feasible": 200,
+      "kinds": {
+        "norm_coset": 58,
+        "zero_norm": 14,
+        "norm": 116,
+        "exact_coset": 4,
+        "zero_norm_coset": 8
+      },
+      "failures": 0,
+      "first_failures": []
+    },
+    {
+      "suite": "targeted_constrained_norm_r8",
+      "checked": 200,
+      "feasible": 200,
+      "kinds": {
+        "norm_coset": 62,
+        "norm": 118,
+        "exact_coset": 4,
+        "zero_norm_coset": 9,
+        "zero_norm": 7
+      },
+      "failures": 0,
+      "first_failures": []
+    },
+    {
+      "suite": "targeted_constrained_norm_r10",
+      "checked": 100,
+      "feasible": 100,
+      "kinds": {
+        "norm_coset": 32,
+        "norm": 63,
+        "zero_norm_coset": 1,
+        "zero_norm": 4
+      },
+      "failures": 0,
+      "first_failures": []
+    },
+    {
+      "suite": "exhaustive_public_n4_m1",
+      "checked": 4096,
+      "consistent": 608,
+      "failures": 0,
+      "first_failures": []
+    },
+    {
+      "suite": "random_real_public_n16_bruteforce",
+      "checked": 30,
+      "failures": 0,
+      "first_failures": []
+    }
+  ],
+  "all_pass": true,
+  "seconds": 15.203027963638306
+}

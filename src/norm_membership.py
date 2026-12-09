@@ -62,6 +62,14 @@ def _congruence_hnf(columns, moduli):
     for modulus in moduli:
         lattice_index_bound *= int(modulus)
     H = hermite_normal_form(Matrix(rows), D=lattice_index_bound)
+    if H.rows != nout or H.cols != nout:
+        raise AssertionError("unexpected modular HNF shape")
+    for i in range(nout):
+        if int(H[i, i]) <= 0:
+            raise AssertionError("unexpected modular HNF diagonal")
+        for row in range(i + 1, nout):
+            if int(H[row, i]) != 0:
+                raise AssertionError("unexpected modular HNF orientation")
     _HNF_CACHE[key] = H
     return H
 
@@ -74,6 +82,8 @@ def congruence_image_decide(columns, moduli, target):
     intermediate coefficients by the supplied lattice-index multiple.
     """
     nout = len(target)
+    if nout == 0:
+        return True
     H = _congruence_hnf(columns, moduli)
 
     # For SymPy's upper-triangular column HNF, lattice membership is decided
@@ -124,7 +134,7 @@ def unit_norm_membership_unit(w, r, precomputed=None):
 
 
 def c_factor(r):
-    # sigma(t)/t = 1+t+...+t^(r-2), for r>=2.
+    # Truncated inverse-carry factor used in valuation stripping, for r>=2.
     out = 0
     for i in range(r - 1):
         out |= 1 << i

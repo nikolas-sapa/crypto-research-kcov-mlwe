@@ -4,12 +4,25 @@ This repository contains the reproducible artifacts for a cryptography research
 project studying Known-Covariance Ring-LWE and Module-LWE, especially the
 modulus families left open by the 2026 Gram-determinant attack of Bkakria.
 
-Main result: in the HNF-shaped decisional covariance game, reduction modulo 2
-and augmentation at `X=1` give an exact linear consistency test. For every even
-modulus, rank `d` and sample count `m`, the real branch satisfies the gated
-identity with probability one while the uniform branch satisfies it with
-probability 1/2. The resulting advantage is exactly `2^{-(d+1)}`. At ring rank
-one this is a constant 1/4 gap for every `m`, including the one-sample case.
+Main results: in the HNF-shaped decisional covariance game, reduction modulo 2
+and augmentation at `X=1` give an exact linear consistency test with advantage
+`2^{-(d+1)}`. At ring rank one this is a constant 1/4 gap for every `m`.
+The project now also contains a proof that rank-one mod-2 quadratic consistency
+is decidable in deterministic polynomial time. At exactly `m=2`, a machine-checked
+precision-four enumeration proves random acceptance at most `21/32` and hence a
+distribution-independent advantage of at least `11/32` for every power-of-two
+`n>=4`. A new exact finite-group random-walk analysis extends this to an
+asymptotic advantage lower bound of `13/32` as the sample count grows. Higher-precision
+exact finite walks improve the proved asymptotic lower bound to `4213/8192`
+for `n>=8` and `18305141/33554432` for `n>=16` (precision thirteen, validated
+against direct enumeration in every covariance class), subject to the stated
+random-branch independence condition. The exact two-sample worst-class bound
+for `n>=16` is `9113483/16777216`, hence advantage at least `7663733/16777216`. The repository also contains a validated affine-hull
+prototype that extracts a small number of exact linear functionals of the true
+secret-parity vector from real transcripts. This is partial parity leakage,
+not key recovery. Experiments for nondegenerate distributions often measure
+advantages near one-half, but those rates remain distribution-dependent evidence
+rather than asymptotic theorems.
 
 ## Layout
 
@@ -30,6 +43,31 @@ one this is a constant 1/4 gap for every `m`, including the one-sample case.
   higher-order mod-2 norm coefficients.
 - `experiments/support_distinguisher.py` — norm-image/support prototype for nonlinear
   mod-2 leakage at rank one.
+- `experiments/nonlinear_probe.py` — exact and Monte Carlo validation of the order-three
+  nonlinear consistency test.
+- `experiments/nonlinear_distribution_probe.py` — distribution sensitivity of that test
+  for binary, ternary, rounded-Gaussian and zero noise.
+- `experiments/validate_exact_consistency.py` — exact mod-2 quadratic-consistency
+  solver validation and distribution measurements.
+- `experiments/audit_exact_consistency.py` — decisive solver correctness audit:
+  exhaustive `n=4,m=2`, non-power precision constrained-norm tests, conversion
+  microtests and a precision-lift negative control.
+- `experiments/validate_m2_precision2.py` — machine-checked exact finite table
+  for the universal two-sample `21/32` random-pass bound.
+- `experiments/validate_precision2_random_walk.py` — exact precision-four
+  finite-group random-walk bounds through `m=6` and the stationary `19/32` rate.
+- `experiments/validate_precision5_random_walk.py` — precision-five/six
+  random-walk crosscheck.
+- `experiments/validate_residual_random_walk_ladder.py` — exact precision-seven
+  and precision-nine random-walk ladder artifact.
+- `experiments/validate_precision11_random_walk.py` — precision-eleven/twelve
+  random-walk replication artifact.
+- `experiments/validate_precision13_random_walk.py` — precision-thirteen/fourteen
+  random-walk replication artifact (long exact enumeration).
+- `experiments/audit_affine_hull.py` — brute-force correctness audit for
+  affine-hull extraction.
+- `experiments/affine_security_probe.py` — corrected distribution probe for
+  affine-hull secret-parity leakage.
 - `experiments/validate_even_modulus.py` and `experiments/multisample_parity.py` —
   retained scalar Gram-residual comparison experiments, not the main attack.
 - `experiments/discover_f2_invariants.py` — unsuccessful search for extra
@@ -42,11 +80,16 @@ one this is a constant 1/4 gap for every `m`, including the one-sample case.
 
 ## Reproduction
 
-The experiments were run with Python 3.12 and NumPy 2.4.3 on macOS. No other
-package is required for the original validation scripts. The norm-support prototype also uses SymPy for exact integer lattice routines.
+The experiments were run with Python 3.12, NumPy 2.4.3 and SymPy 1.14.0 on macOS.
+Install the pinned dependencies first; Python 3.15 is not currently a supported
+reproduction interpreter because the pinned NumPy build does not install cleanly
+there.
 
 ```sh
 cd crypto-research-kcov-mlwe
+python3.12 -m venv .venv
+. .venv/bin/activate
+pip install -r requirements.txt
 python3.12 experiments/validate_algebra.py
 python3.12 experiments/exhaustive_direct_f2.py
 python3.12 experiments/validate_direct_even_modulus.py --trials 5000
@@ -56,10 +99,21 @@ python3.12 experiments/independent_pure_python.py --trials 5000
 python3.12 experiments/validate_padding_transfer.py --trials 5000
 python3.12 experiments/higher_order_linear_probe.py
 python3.12 experiments/support_distinguisher.py --n 8 --m 1 --trials 1000
+python3.12 experiments/nonlinear_distribution_probe.py
+python3.12 experiments/validate_exact_consistency.py --trials 1000
+python3.12 experiments/validate_m2_precision2.py
+python3.12 experiments/validate_precision2_random_walk.py
+python3.12 experiments/validate_residual_random_walk_ladder.py
+python3.12 experiments/validate_precision11_random_walk.py
+python3.12 experiments/audit_affine_hull.py
+python3.12 experiments/audit_exact_consistency.py --mode micro
 ```
 
-If `python3.12` is unavailable, any Python interpreter with NumPy 2.x should be
-sufficient. The Monte Carlo scripts overwrite their JSON outputs in `results/`.
+The full `audit_exact_consistency.py --mode all` run is exact but takes several
+minutes because it enumerates all 1,048,576 two-sample public instances at `n=4`.
+
+If `python3.12` is unavailable, use another interpreter for which the pinned
+NumPy and SymPy versions install cleanly. The Monte Carlo scripts overwrite their JSON outputs in `results/`.
 Seeds are explicit in the scripts; the default validation seed is `20261208`.
 
 ## Scope warning
@@ -67,4 +121,6 @@ Seeds are explicit in the scripts; the default validation seed is `20261208`.
 The result is an assumption-level decisional distinguisher. It does not by
 itself recover keys, break IND-CPA security of the complete Micciancio-Suhl
 threshold-PKE construction, contradict BJTW search hardness or prove anything
-about odd-modulus families outside its scope.
+about odd-modulus families outside its scope. Constructive witness recovery and
+partial linear leakage are active research prototypes, not established key-recovery
+claims.

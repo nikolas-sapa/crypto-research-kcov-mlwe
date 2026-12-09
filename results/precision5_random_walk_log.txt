@@ -1,0 +1,8 @@
+{
+  "precision5_stationary_random_acceptance": "267/512",
+  "precision5_stationary_advantage": "245/512",
+  "precision6_stationary_random_acceptance": "267/512",
+  "precision5_m2_maximum": "149/256",
+  "all_crosschecks_pass": true,
+  "seconds": 6.41810417175293
+}

@@ -1,0 +1,567 @@
+{
+  "model": "order-three nonlinear test under several noise distributions",
+  "seed": 20261210,
+  "rows": [
+    {
+      "n": 16,
+      "distribution": "binary",
+      "trials_per_branch": 10000,
+      "real": 1.0,
+      "random": 0.6552,
+      "advantage": 0.3448,
+      "branch_stats": {
+        "real": {
+          "parity": {
+            "trials": 5052,
+            "acceptance_rate": 1.0
+          },
+          "high_order": {
+            "trials": 4948,
+            "acceptance_rate": 1.0
+          }
+        },
+        "random": {
+          "parity": {
+            "trials": 5023,
+            "acceptance_rate": 0.49830778419271354
+          },
+          "high_order": {
+            "trials": 4977,
+            "acceptance_rate": 0.8135422945549527
+          }
+        }
+      },
+      "covariance_lowbit_rates_random_branch_sample": {
+        "E0_one": 0.5013,
+        "E0_zero_E2_zero": 0.3731,
+        "E0_zero_E2_one": 0.1256
+      }
+    },
+    {
+      "n": 16,
+      "distribution": "ternary",
+      "trials_per_branch": 10000,
+      "real": 1.0,
+      "random": 0.6577,
+      "advantage": 0.34230000000000005,
+      "branch_stats": {
+        "real": {
+          "parity": {
+            "trials": 4984,
+            "acceptance_rate": 1.0
+          },
+          "high_order": {
+            "trials": 5016,
+            "acceptance_rate": 1.0
+          }
+        },
+        "random": {
+          "parity": {
+            "trials": 5009,
+            "acceptance_rate": 0.4979037732082252
+          },
+          "high_order": {
+            "trials": 4991,
+            "acceptance_rate": 0.818072530554999
+          }
+        }
+      },
+      "covariance_lowbit_rates_random_branch_sample": {
+        "E0_one": 0.4976,
+        "E0_zero_E2_zero": 0.3743,
+        "E0_zero_E2_one": 0.1281
+      }
+    },
+    {
+      "n": 16,
+      "distribution": "rounded_gaussian",
+      "trials_per_branch": 10000,
+      "real": 1.0,
+      "random": 0.6554,
+      "advantage": 0.3446,
+      "branch_stats": {
+        "real": {
+          "parity": {
+            "trials": 4963,
+            "acceptance_rate": 1.0
+          },
+          "high_order": {
+            "trials": 5037,
+            "acceptance_rate": 1.0
+          }
+        },
+        "random": {
+          "parity": {
+            "trials": 4988,
+            "acceptance_rate": 0.4945870088211708
+          },
+          "high_order": {
+            "trials": 5012,
+            "acceptance_rate": 0.8154429369513169
+          }
+        }
+      },
+      "covariance_lowbit_rates_random_branch_sample": {
+        "E0_one": 0.4961,
+        "E0_zero_E2_zero": 0.3808,
+        "E0_zero_E2_one": 0.1231
+      }
+    },
+    {
+      "n": 16,
+      "distribution": "zero",
+      "trials_per_branch": 10000,
+      "real": 1.0,
+      "random": 0.7461,
+      "advantage": 0.2539,
+      "branch_stats": {
+        "real": {
+          "parity": {
+            "trials": 5098,
+            "acceptance_rate": 1.0
+          },
+          "high_order": {
+            "trials": 4902,
+            "acceptance_rate": 1.0
+          }
+        },
+        "random": {
+          "parity": {
+            "trials": 5076,
+            "acceptance_rate": 0.4998029944838456
+          },
+          "high_order": {
+            "trials": 4924,
+            "acceptance_rate": 1.0
+          }
+        }
+      },
+      "covariance_lowbit_rates_random_branch_sample": {
+        "E0_one": 0.0,
+        "E0_zero_E2_zero": 1.0,
+        "E0_zero_E2_one": 0.0
+      }
+    },
+    {
+      "n": 32,
+      "distribution": "binary",
+      "trials_per_branch": 10000,
+      "real": 1.0,
+      "random": 0.6525,
+      "advantage": 0.34750000000000003,
+      "branch_stats": {
+        "real": {
+          "parity": {
+            "trials": 4987,
+            "acceptance_rate": 1.0
+          },
+          "high_order": {
+            "trials": 5013,
+            "acceptance_rate": 1.0
+          }
+        },
+        "random": {
+          "parity": {
+            "trials": 4988,
+            "acceptance_rate": 0.495990376904571
+          },
+          "high_order": {
+            "trials": 5012,
+            "acceptance_rate": 0.8082601755786113
+          }
+        }
+      },
+      "covariance_lowbit_rates_random_branch_sample": {
+        "E0_one": 0.501,
+        "E0_zero_E2_zero": 0.3741,
+        "E0_zero_E2_one": 0.1249
+      }
+    },
+    {
+      "n": 32,
+      "distribution": "ternary",
+      "trials_per_branch": 10000,
+      "real": 1.0,
+      "random": 0.6576,
+      "advantage": 0.34240000000000004,
+      "branch_stats": {
+        "real": {
+          "parity": {
+            "trials": 5009,
+            "acceptance_rate": 1.0
+          },
+          "high_order": {
+            "trials": 4991,
+            "acceptance_rate": 1.0
+          }
+        },
+        "random": {
+          "parity": {
+            "trials": 4999,
+            "acceptance_rate": 0.5019003800760152
+          },
+          "high_order": {
+            "trials": 5001,
+            "acceptance_rate": 0.8132373525294941
+          }
+        }
+      },
+      "covariance_lowbit_rates_random_branch_sample": {
+        "E0_one": 0.5046,
+        "E0_zero_E2_zero": 0.3694,
+        "E0_zero_E2_one": 0.126
+      }
+    },
+    {
+      "n": 32,
+      "distribution": "rounded_gaussian",
+      "trials_per_branch": 10000,
+      "real": 1.0,
+      "random": 0.6491,
+      "advantage": 0.3509,
+      "branch_stats": {
+        "real": {
+          "parity": {
+            "trials": 5032,
+            "acceptance_rate": 1.0
+          },
+          "high_order": {
+            "trials": 4968,
+            "acceptance_rate": 1.0
+          }
+        },
+        "random": {
+          "parity": {
+            "trials": 4951,
+            "acceptance_rate": 0.49444556655221167
+          },
+          "high_order": {
+            "trials": 5049,
+            "acceptance_rate": 0.8007526242820361
+          }
+        }
+      },
+      "covariance_lowbit_rates_random_branch_sample": {
+        "E0_one": 0.4909,
+        "E0_zero_E2_zero": 0.376,
+        "E0_zero_E2_one": 0.1331
+      }
+    },
+    {
+      "n": 32,
+      "distribution": "zero",
+      "trials_per_branch": 10000,
+      "real": 1.0,
+      "random": 0.7461,
+      "advantage": 0.2539,
+      "branch_stats": {
+        "real": {
+          "parity": {
+            "trials": 5018,
+            "acceptance_rate": 1.0
+          },
+          "high_order": {
+            "trials": 4982,
+            "acceptance_rate": 1.0
+          }
+        },
+        "random": {
+          "parity": {
+            "trials": 5026,
+            "acceptance_rate": 0.49482690011937924
+          },
+          "high_order": {
+            "trials": 4974,
+            "acceptance_rate": 1.0
+          }
+        }
+      },
+      "covariance_lowbit_rates_random_branch_sample": {
+        "E0_one": 0.0,
+        "E0_zero_E2_zero": 1.0,
+        "E0_zero_E2_one": 0.0
+      }
+    },
+    {
+      "n": 64,
+      "distribution": "binary",
+      "trials_per_branch": 10000,
+      "real": 1.0,
+      "random": 0.652,
+      "advantage": 0.348,
+      "branch_stats": {
+        "real": {
+          "parity": {
+            "trials": 4945,
+            "acceptance_rate": 1.0
+          },
+          "high_order": {
+            "trials": 5055,
+            "acceptance_rate": 1.0
+          }
+        },
+        "random": {
+          "parity": {
+            "trials": 4998,
+            "acceptance_rate": 0.4969987995198079
+          },
+          "high_order": {
+            "trials": 5002,
+            "acceptance_rate": 0.8068772491003599
+          }
+        }
+      },
+      "covariance_lowbit_rates_random_branch_sample": {
+        "E0_one": 0.5046,
+        "E0_zero_E2_zero": 0.3764,
+        "E0_zero_E2_one": 0.119
+      }
+    },
+    {
+      "n": 64,
+      "distribution": "ternary",
+      "trials_per_branch": 10000,
+      "real": 1.0,
+      "random": 0.6561,
+      "advantage": 0.3439,
+      "branch_stats": {
+        "real": {
+          "parity": {
+            "trials": 4999,
+            "acceptance_rate": 1.0
+          },
+          "high_order": {
+            "trials": 5001,
+            "acceptance_rate": 1.0
+          }
+        },
+        "random": {
+          "parity": {
+            "trials": 5110,
+            "acceptance_rate": 0.5050880626223092
+          },
+          "high_order": {
+            "trials": 4890,
+            "acceptance_rate": 0.8139059304703476
+          }
+        }
+      },
+      "covariance_lowbit_rates_random_branch_sample": {
+        "E0_one": 0.4962,
+        "E0_zero_E2_zero": 0.3753,
+        "E0_zero_E2_one": 0.1285
+      }
+    },
+    {
+      "n": 64,
+      "distribution": "rounded_gaussian",
+      "trials_per_branch": 10000,
+      "real": 1.0,
+      "random": 0.649,
+      "advantage": 0.351,
+      "branch_stats": {
+        "real": {
+          "parity": {
+            "trials": 5008,
+            "acceptance_rate": 1.0
+          },
+          "high_order": {
+            "trials": 4992,
+            "acceptance_rate": 1.0
+          }
+        },
+        "random": {
+          "parity": {
+            "trials": 4940,
+            "acceptance_rate": 0.48279352226720645
+          },
+          "high_order": {
+            "trials": 5060,
+            "acceptance_rate": 0.8112648221343873
+          }
+        }
+      },
+      "covariance_lowbit_rates_random_branch_sample": {
+        "E0_one": 0.4966,
+        "E0_zero_E2_zero": 0.3826,
+        "E0_zero_E2_one": 0.1208
+      }
+    },
+    {
+      "n": 64,
+      "distribution": "zero",
+      "trials_per_branch": 10000,
+      "real": 1.0,
+      "random": 0.7515,
+      "advantage": 0.24850000000000005,
+      "branch_stats": {
+        "real": {
+          "parity": {
+            "trials": 5022,
+            "acceptance_rate": 1.0
+          },
+          "high_order": {
+            "trials": 4978,
+            "acceptance_rate": 1.0
+          }
+        },
+        "random": {
+          "parity": {
+            "trials": 5030,
+            "acceptance_rate": 0.5059642147117296
+          },
+          "high_order": {
+            "trials": 4970,
+            "acceptance_rate": 1.0
+          }
+        }
+      },
+      "covariance_lowbit_rates_random_branch_sample": {
+        "E0_one": 0.0,
+        "E0_zero_E2_zero": 1.0,
+        "E0_zero_E2_one": 0.0
+      }
+    },
+    {
+      "n": 128,
+      "distribution": "binary",
+      "trials_per_branch": 10000,
+      "real": 1.0,
+      "random": 0.6583,
+      "advantage": 0.3417,
+      "branch_stats": {
+        "real": {
+          "parity": {
+            "trials": 5051,
+            "acceptance_rate": 1.0
+          },
+          "high_order": {
+            "trials": 4949,
+            "acceptance_rate": 1.0
+          }
+        },
+        "random": {
+          "parity": {
+            "trials": 5056,
+            "acceptance_rate": 0.5128560126582279
+          },
+          "high_order": {
+            "trials": 4944,
+            "acceptance_rate": 0.8070388349514563
+          }
+        }
+      },
+      "covariance_lowbit_rates_random_branch_sample": {
+        "E0_one": 0.5085,
+        "E0_zero_E2_zero": 0.3711,
+        "E0_zero_E2_one": 0.1204
+      }
+    },
+    {
+      "n": 128,
+      "distribution": "ternary",
+      "trials_per_branch": 10000,
+      "real": 1.0,
+      "random": 0.6588,
+      "advantage": 0.34119999999999995,
+      "branch_stats": {
+        "real": {
+          "parity": {
+            "trials": 5033,
+            "acceptance_rate": 1.0
+          },
+          "high_order": {
+            "trials": 4967,
+            "acceptance_rate": 1.0
+          }
+        },
+        "random": {
+          "parity": {
+            "trials": 5048,
+            "acceptance_rate": 0.5039619651347068
+          },
+          "high_order": {
+            "trials": 4952,
+            "acceptance_rate": 0.8166397415185783
+          }
+        }
+      },
+      "covariance_lowbit_rates_random_branch_sample": {
+        "E0_one": 0.5017,
+        "E0_zero_E2_zero": 0.3773,
+        "E0_zero_E2_one": 0.121
+      }
+    },
+    {
+      "n": 128,
+      "distribution": "rounded_gaussian",
+      "trials_per_branch": 10000,
+      "real": 1.0,
+      "random": 0.659,
+      "advantage": 0.34099999999999997,
+      "branch_stats": {
+        "real": {
+          "parity": {
+            "trials": 4984,
+            "acceptance_rate": 1.0
+          },
+          "high_order": {
+            "trials": 5016,
+            "acceptance_rate": 1.0
+          }
+        },
+        "random": {
+          "parity": {
+            "trials": 4963,
+            "acceptance_rate": 0.5047350392907516
+          },
+          "high_order": {
+            "trials": 5037,
+            "acceptance_rate": 0.8109986102838992
+          }
+        }
+      },
+      "covariance_lowbit_rates_random_branch_sample": {
+        "E0_one": 0.5075,
+        "E0_zero_E2_zero": 0.3716,
+        "E0_zero_E2_one": 0.1209
+      }
+    },
+    {
+      "n": 128,
+      "distribution": "zero",
+      "trials_per_branch": 10000,
+      "real": 1.0,
+      "random": 0.7435,
+      "advantage": 0.25649999999999995,
+      "branch_stats": {
+        "real": {
+          "parity": {
+            "trials": 4991,
+            "acceptance_rate": 1.0
+          },
+          "high_order": {
+            "trials": 5009,
+            "acceptance_rate": 1.0
+          }
+        },
+        "random": {
+          "parity": {
+            "trials": 5092,
+            "acceptance_rate": 0.4962686567164179
+          },
+          "high_order": {
+            "trials": 4908,
+            "acceptance_rate": 1.0
+          }
+        }
+      },
+      "covariance_lowbit_rates_random_branch_sample": {
+        "E0_one": 0.0,
+        "E0_zero_E2_zero": 1.0,
+        "E0_zero_E2_one": 0.0
+      }
+    }
+  ],
+  "runtime_seconds": 17.812392950057983
+}
