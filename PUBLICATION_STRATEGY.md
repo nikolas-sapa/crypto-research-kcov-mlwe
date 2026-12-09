@@ -16,7 +16,7 @@ The nonlinear result materially improves the paper:
 2. Affine-linear exhaustion now has a corrected general proof, with scope explicitly limited to linear readouts.
 3. The order-three nonlinear theorem gives exact uniform-bit advantage `11/32`, strictly above `1/4`, and is efficient.
 4. Distribution probes show the same approximate advantage for binary, ternary and rounded-Gaussian test distributions through `n=128`.
-5. Norm-image evidence suggests still larger uniform-bit leakage, but its scaling is conjectural.
+5. Exact quadratic-consistency experiments now show advantages around one-half for nondegenerate test distributions and possible multi-sample amplification, but the solver remains a prototype requiring formal correctness and complexity analysis.
 
 This raises the contribution within its niche, but the same impact cap remains: no key recovery and no complete construction attack.
 
@@ -40,7 +40,7 @@ A realistic length is 10-14 pages plus appendices. The nonlinear material should
 4. **Linear-system view.** Row-space explanation and boundary for parity-linear tests.
 5. **Affine exhaustion.** Corrected local-ring proof, explicitly framed as linear-readout exhaustion.
 6. **Nonlinear refinement.** Completed residual, order-three consistency theorem, exact distribution-dependent advantage, uniform-bit `11/32` corollary.
-7. **Norm-image evidence.** Prototype and scaling conjecture, clearly separated from proved results.
+7. **Exact quadratic consistency.** Completion cases, prototype validation, measured advantages, and explicit proof/complexity caveats.
 8. **Construction-level consequence.** Exact padding-descriptor recovery and hybrid transfer, carefully separated from IND-CPA.
 9. **Experimental validation.** Exhaustive tests, Monte Carlo summary, negative controls, independent implementation, distribution probes.
 10. **Countermeasure discussion.** Odd-modulus restrictions, covariance hiding/randomization, or avoiding exact covariance leakage, clearly labelled as unproven repair directions.
@@ -101,4 +101,4 @@ Not submission-ready yet. Before ePrint:
 4. Decide whether norm-support evidence is main-body or appendix material.
 5. Perform one final adversarial read of Theorem 3.
 
-The nonlinear investigation should not remain open-ended. The remaining high-value question is precise: prove or disprove the norm-support scaling law and determine whether any distribution-independent nonlinear improvement exists.
+The nonlinear investigation should now focus on one precise blocker: prove the correctness and polynomial-time complexity of the exact quadratic-consistency solver, then analyze its asymptotic random-pass probability. Multi-sample amplification and distribution-independent worst-case behavior are the next questions, but only after that proof audit.
