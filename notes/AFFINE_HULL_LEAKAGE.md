@@ -22,7 +22,13 @@ Scratch validation reports zero mismatches, including:
 - random real transcripts at `n=16` compared with brute force;
 - exact compressed `n=4,8` multiplicity/linear-dimension histograms.
 
-Repository smoke validation: 300 randomized `n=4,m=1` public cases, zero failures.
+Repository reproducibility audit (`experiments/audit_affine_hull.py`, `results/affine_hull_audit.json`):
+
+- 500 targeted feasible constrained-norm instances at `r=6,8,10`: zero failures;
+- exhaustive public consistency at `n=4,m=1`: 4,096 cases, 608 consistent, zero failures;
+- 30 random real transcripts at `n=16` checked against full brute force: zero failures.
+
+Earlier smoke validation: 300 randomized `n=4,m=1` public cases, zero failures.
 
 ## Scaling and security significance
 
