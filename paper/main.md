@@ -286,7 +286,7 @@ Potential countermeasures include avoiding even moduli, hiding or randomizing ex
 
 Principal open problems:
 
-1. Prove or disprove the norm-support scaling law.
+1. Finish the asymptotic exact-consistency rate proof. The unit-H stratum is now proved to have limiting rate `4/7`; the nonunit stratum is bracketed, with sharp conjecture `3/7`, which would give total random consistency `1/2`.
 2. Determine whether any efficient distribution-independent nonlinear improvement over `1/4` exists.
 3. Extend nonlinear consistency to multiple samples and module rank. Small-dimension module analysis indicates that the strong effect is primarily rank one: rank two retains only a small uniform-bit residue, while rank three and higher are close to parity saturation in the tested rectangular one-sample model.
 4. Analyze approximate or randomized padding descriptors.
