@@ -11,7 +11,8 @@ The project now also contains a proof that rank-one mod-2 quadratic consistency
 is decidable in deterministic polynomial time. At exactly `m=2`, a machine-checked
 precision-four enumeration proves random acceptance at most `21/32` and hence a
 distribution-independent advantage of at least `11/32` for every power-of-two
-`n>=4`. Experiments for nondegenerate distributions often measure advantages near
+`n>=4`. A new exact finite-group random-walk analysis extends this to an
+asymptotic advantage lower bound of `13/32` as the sample count grows. Experiments for nondegenerate distributions often measure advantages near
 one-half, but those rates remain distribution-dependent evidence rather than
 asymptotic theorems.
 

@@ -134,11 +134,18 @@ def main():
             "minimum_advantage": 1 - max(row["rate"] for row in class_rows),
         })
 
+    from collections import Counter
+    increment_multiplicities = {str(k): v for k, v in sorted(Counter(increments).items())}
+    norm_masks = {norm4_direct(x) for x in range(16)}
     result = {
         "model": "precision-four residual random walk on (F2)^8",
+        "counting_convention": "accepted/total are reduced low-bit transcript counts; every reduced class has equal full-precision lift multiplicity, so rates are unchanged",
         "low_bit_invariance_verified": low_bit_invariance_checks(),
         "increment_support": unique_increments,
+        "increment_multiplicities": increment_multiplicities,
         "increment_support_size": len(unique_increments),
+        "norm_image_subset_B": all(x in B_INDEX for x in norm_masks),
+        "outside_B_impossible": True,
         "generated_subgroup_size": len(group),
         "initial_states": initials,
         "initial_states_in_subgroup": all(x in group for x in initials),

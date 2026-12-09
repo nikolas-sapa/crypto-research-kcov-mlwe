@@ -34,7 +34,7 @@ Decision Attacks on Known-Covariance Ring/Module-LWE at Even Moduli}
 \maketitle
 
 \begin{abstract}
-Known-Covariance Ring-LWE strengthens ordinary Ring-LWE by revealing the exact covariance of the hidden secret and errors. Recent Gram-determinant attacks invalidate its decisional pseudorandomness for broad odd-prime modulus families, but pure power-of-two moduli remain outside that analysis. We study the complementary even-modulus regime. Reduction modulo 2 followed by augmentation at the maximally ramified point \(X=1\) gives an exact parity-consistency distinguisher. At module rank \(d\), its acceptance probabilities are exactly \(2^{-d}\) and \(2^{-(d+1)}\) in the real and uniform branches, hence advantage \(2^{-(d+1)}\). At ring rank one this is advantage \(1/4\) for every even modulus, every sample count, and every secret/error distribution. We prove that augmentation exhausts all affine-linear secret-coordinate information obtainable by a linear readout of the modulus-2 covariance norm. We also prove an order-three nonlinear consistency theorem: in the rank-one one-sample game the test is real-complete for every distribution, has exact distribution-dependent advantage, and has advantage \(11/32\) in the uniform-bit modulus-2 test model. We further prove that exact rank-one modulus-2 quadratic consistency is decidable in deterministic polynomial time. At exactly two samples, a precision-four finite analysis gives the distribution-independent random-branch bound \(21/32\), hence advantage at least \(11/32\) for every covariance distribution and every power-of-two dimension \(n\ge4\). Measurements with the prototype implementation indicate still larger leakage for nondegenerate test distributions; those measurements are not proofs of asymptotic random-pass rates. The results are decision-level: we do not claim key recovery, a complete encryption attack, or a contradiction of existing search-hardness evidence.
+Known-Covariance Ring-LWE strengthens ordinary Ring-LWE by revealing the exact covariance of the hidden secret and errors. Recent Gram-determinant attacks invalidate its decisional pseudorandomness for broad odd-prime modulus families, but pure power-of-two moduli remain outside that analysis. We study the complementary even-modulus regime. Reduction modulo 2 followed by augmentation at the maximally ramified point \(X=1\) gives an exact parity-consistency distinguisher. At module rank \(d\), its acceptance probabilities are exactly \(2^{-d}\) and \(2^{-(d+1)}\) in the real and uniform branches, hence advantage \(2^{-(d+1)}\). At ring rank one this is advantage \(1/4\) for every even modulus, every sample count, and every secret/error distribution. We prove that augmentation exhausts all affine-linear secret-coordinate information obtainable by a linear readout of the modulus-2 covariance norm. We also prove an order-three nonlinear consistency theorem: in the rank-one one-sample game the test is real-complete for every distribution, has exact distribution-dependent advantage, and has advantage \(11/32\) in the uniform-bit modulus-2 test model. We further prove that exact rank-one modulus-2 quadratic consistency is decidable in deterministic polynomial time. A precision-four finite analysis gives exact worst-class random-branch bounds for small sample counts, including \(21/32\) at two samples. Its finite-group random walk converges to random acceptance \(19/32\), hence the exact-consistency advantage has asymptotic lower bound \(13/32\) as the sample count grows, for every covariance distribution satisfying the random-branch independence condition and every power-of-two dimension \(n\ge4\). Measurements with the prototype implementation indicate still larger leakage for nondegenerate test distributions; those measurements are not proofs of asymptotic random-pass rates. The results are decision-level: we do not claim key recovery, a complete encryption attack, or a contradiction of existing search-hardness evidence.
 \end{abstract}
 
 \section{Introduction}
@@ -56,13 +56,13 @@ Thus reduction modulo 2 is maximally ramified: over an algebraic closure of \(\F
   \item \textbf{Row-space characterization.} We show that the all-ones parity gate is exactly the condition for the covariance functional to lie in the row space of the binary sample matrix.
   \item \textbf{Affine-linear exhaustion.} In the local ring \(\F_2[t]/(t^n)\), augmentation is the only nonzero affine-linear input coordinate obtainable by a linear functional of the coefficients of \(x\sigma(x)\) (Theorem~\ref{thm:affine}). This is a classification of linearly read affine leakage only; it does not rule out nonlinear postprocessing.
   \item \textbf{Order-three nonlinear leakage.} At ring rank one with one sample, we prove a real-complete nonlinear consistency test with exact distribution-dependent advantage. In the uniform-bit modulus-2 test model its advantage is exactly \(11/32\) (Theorem~\ref{thm:order3}).
-  \item \textbf{Exact quadratic-consistency algorithm.} At ring rank one we prove that exact mod-2 quadratic consistency is decidable in deterministic polynomial time (Theorem~\ref{thm:exact-consistency}). The test is real-complete for every distribution. At exactly two samples, a machine-checked precision-four enumeration proves the distribution-independent random-branch bound \(21/32\), hence advantage at least \(11/32\) for every covariance distribution and every power-of-two dimension \(n\ge4\) (Theorem~\ref{thm:m2-bound}). Measurements from the prototype implementation often give advantages near one-half for nondegenerate test distributions; those measurements are validation and distribution-dependent evidence, not proved asymptotic advantages.
+  \item \textbf{Exact quadratic-consistency algorithm.} At ring rank one we prove that exact mod-2 quadratic consistency is decidable in deterministic polynomial time (Theorem~\ref{thm:exact-consistency}). The test is real-complete for every distribution. A machine-checked precision-four analysis proves exact finite worst-class bounds and an asymptotic random-branch upper bound \(19/32\), hence asymptotic advantage lower bound \(13/32\), for every covariance distribution satisfying the independence condition and every power-of-two dimension \(n\ge4\) (Theorem~\ref{thm:precision4-rw}). At exactly two samples the finite bound is \(21/32\), independently proved by exhaustive enumeration (Theorem~\ref{thm:m2-bound}). Measurements from the prototype implementation often give advantages near one-half for nondegenerate test distributions; those measurements are validation and distribution-dependent evidence, not proved asymptotic advantages.
   \item \textbf{Construction-level transfer.} When the padding descriptor in the Micciancio--Suhl ring-PKE sketch exposes the exact covariance, existing transfer logic applies to the distinguishers here. This is a decisional key-hybrid consequence, not an IND-CPA attack.
 \end{enumerate}
 
 \subsection{Non-claims and scope}
 
-We do not claim key recovery, error recovery, a complete IND-CPA or simulation-security attack, or a break of any standardized lattice scheme. We do not contradict the search-hardness evidence of Boudgoust, Jeudy, Tairi and Wen~\cite{BJTW26}: that work addresses search hardness under different parameter restrictions, does not cover ring rank one, and explicitly leaves decision extensions open. Apart from the exactly-two-sample bound in Theorem~\ref{thm:m2-bound}, we do not claim a distribution-independent improvement over the rank-one advantage \(1/4\). The exact-consistency theorem is a decision procedure and real-completeness result; outside that finite two-sample bound its distinguishing advantage remains distribution-dependent, and the larger measured advantages are not proved asymptotics. Finally, we do not claim novelty for ramified evaluation maps, binary row-space algebra, or the classical involution/autocorrelation structure of binary cyclic group algebras; the contribution is their precise instantiation and quantification for exact-covariance leakage.
+We do not claim key recovery, error recovery, a complete IND-CPA or simulation-security attack, or a break of any standardized lattice scheme. We do not contradict the search-hardness evidence of Boudgoust, Jeudy, Tairi and Wen~\cite{BJTW26}: that work addresses search hardness under different parameter restrictions, does not cover ring rank one, and explicitly leaves decision extensions open. Apart from the finite and asymptotic precision-four bounds in Theorems~\ref{thm:precision4-rw} and~\ref{thm:m2-bound}, we do not claim a distribution-independent improvement over the rank-one advantage \(1/4\). The exact-consistency theorem is a decision procedure and real-completeness result; outside that finite two-sample bound its distinguishing advantage remains distribution-dependent, and the larger measured advantages are not proved asymptotics. Finally, we do not claim novelty for ramified evaluation maps, binary row-space algebra, or the classical involution/autocorrelation structure of binary cyclic group algebras; the contribution is their precise instantiation and quantification for exact-covariance leakage.
 
 \section{Preliminaries}
 
@@ -606,6 +606,51 @@ Let \(q\) be even and let \(n\) be a power of two. In the rank-one covariance ga
 In the real branch the hidden secret itself satisfies the public consistency equation after exact reduction modulo 2. Theorem~\ref{thm:exact-consistency} consequently accepts. No distribution-independent random-branch rejection probability is asserted.
 \end{proof}
 
+\begin{theorem}[Precision-four multi-sample relaxation]\label{thm:precision4-rw}
+Let \(n\ge4\) be a power of two. In the random branch, suppose that conditioned on the covariance the reduced pairs \((a_i,b_i)\) are independent and uniform. Then exact precision-four consistency has the finite worst-class random-pass rates
+\[
+\begin{array}{c|cccccc}
+m&1&2&3&4&5&6\\ \hline
+\rho_m&\frac34&\frac{21}{32}&\frac{81}{128}&\frac{39}{64}&\frac{309}{512}&\frac{153}{256}.
+\end{array}
+\]
+Moreover, uniformly over the four reduced covariance classes, the precision-four random-pass rate converges to \(19/32\) as \(m\to\infty\). Since consistency at precision \(n\) implies consistency after reduction to precision four,
+\[
+  \limsup_{m\to\infty}\Pr_{\rand}[D_{\mathrm{exact}}\text{ accepts}]\le \frac{19}{32},
+  \qquad
+  \liminf_{m\to\infty}\adv(D_{\mathrm{exact}})\ge \frac{13}{32},
+\]
+for every sequence of covariance distributions satisfying the independence condition.
+\end{theorem}
+
+\begin{proof}
+At precision four write
+\[
+  v=t\sigma(t)=t^2+t^3,\qquad B=\F_2[v]/(v^2).
+\]
+Direct finite algebra shows that a norm \(N(x)\) depends only on \(x\bmod t^2\), and the low two coefficients of a product depend only on the low two coefficients of its factors. Hence the norm terms in the consistency equation depend only on
+\[
+  z=x+wt,\qquad a_i=\alpha_i+\gamma_i t,\qquad b_i=p_i+q_i t.
+\]
+There are four candidate reduced witnesses. This invariance does not apply to the target covariance itself. Every norm summand lies in \(B\); therefore a target outside \(B\) is impossible, and legitimate covariance targets, being sums of norms, lie in \(B\).
+
+For \(z\in\{0,1,t,1+t\}\), define
+\[
+  F_z=\Norm(z)+\sum_{i=1}^m\Norm(b_i+a_i z)+E.
+\]
+Candidate \(z\) is a precision-four witness exactly when \(F_z=0\). Encode \(B\) as two bits and the vector \((F_0,F_1,F_2,F_3)\) as an element of \(G=(\F_2)^8\). One sample contributes the increment
+\[
+  Y(a,b)=(\Norm(b+a z))_{z=0,1,t,1+t}.
+\]
+Thus the residual vector is a finite xor random walk with exactly sixteen equally likely sample increments.
+
+Explicitly, encode \(e_0+e_1v\in B\) as the two bits \(e_0+2e_1\), and place the block for candidate \(z\) in bit positions \(2z,2z+1\), using bitmask order \(0,1,t,1+t\). In this encoding, the increment multiplicities are
+\[
+  0^{(1)},25^{(2)},34^{(1)},70^{(2)},85^{(4)},100^{(2)},136^{(1)},145^{(2)},170^{(1)}.
+\]
+They generate a subgroup \(H<G\) of order \(32\). The covariance-dependent initial states are \(100,49,206,155\), all in \(H\). Since the zero increment has positive probability, the walk is lazy and aperiodic; since the increments generate \(H\), it converges to uniform on \(H\), uniformly over the four possible initial states. Exactly \(19\) of the \(32\) elements of \(H\) have at least one zero candidate coordinate. Therefore the limiting precision-four random-pass rate is \(19/32\) for every covariance class. Exact convolution of the same finite increment law gives the displayed finite rows. Finally, precision-\(n\) consistency implies precision-four consistency, so the relaxation gives the stated high-precision upper bound. Real completeness is Corollary~\ref{cor:exact-real-complete}, yielding the advantage lower bound.
+\end{proof}
+
 \begin{theorem}[Two-sample precision-four bound]\label{thm:m2-bound}
 Let \(n\ge4\) be a power of two and let \(m=2\). In the random branch, suppose the public vectors \(a_i,b_i\) are uniform and independent of the covariance distribution. Then, for every covariance distribution, the exact quadratic-consistency test has random-branch acceptance probability at most
 \[
@@ -721,16 +766,16 @@ The main limitations are explicit:
   \item Theorem~\ref{thm:parity} proves the advantage of one exact parity distinguisher, not optimality among all distinguishers.
   \item Theorem~\ref{thm:affine} covers affine-linear input information obtained through linear functionals of covariance coefficients. It does not classify arbitrary nonlinear postprocessing.
   \item Theorem~\ref{thm:order3} is distribution-dependent. Degenerate and high-nilpotent covariance distributions can reduce it to the parity baseline.
-  \item The exact quadratic-consistency theorem is only a decision procedure. Its asymptotic random-pass probability, distribution-specific advantages outside Theorem~\ref{thm:m2-bound}, extension from exactly two samples to general multi-sample worst-case bounds, module-rank generalization, constructive/witness-leakage consequences, optimized implementation complexity, and full independent software audit remain open.
+  \item The exact quadratic-consistency theorem is only a decision procedure. Its exact high-precision asymptotic random-pass probability, distribution-specific advantages outside Theorems~\ref{thm:precision4-rw} and~\ref{thm:m2-bound}, uniform finite-`m` worst-case bounds beyond the displayed rows, module-rank generalization, constructive/witness-leakage consequences, optimized implementation complexity, and full independent software audit remain open.
   \item No key recovery, ciphertext-only attack, complete IND-CPA attack, or attack on standardized lattice schemes is established.
   \item Construction-level transfer assumes exact covariance recovery from the descriptor. Approximate or randomized descriptors are outside the present analysis.
 \end{enumerate}
 
-Natural countermeasure directions include avoiding even moduli, removing or randomizing exact covariance leakage, and redesigning the padding descriptor. None is proved secure here. Open problems include proving or disproving the norm-support scaling law, extending the exactly-two-sample worst-case bound to \(m>2\), determining the asymptotic random-pass probability for nondegenerate covariance laws, extending nonlinear consistency to module rank, lifting low-bit leakage to higher 2-adic precision, and determining whether any witness information can be converted into key recovery. Exact small-rank experiments indicate that rank one is structurally exceptional: rank two retains only a small uniform-bit nonlinear residue, while rank three and higher are close to the parity-only boundary in current tests.
+Natural countermeasure directions include avoiding even moduli, removing or randomizing exact covariance leakage, and redesigning the padding descriptor. None is proved secure here. Open problems include proving or disproving the norm-support scaling law, proving uniform finite-`m` worst-case bounds and a coordinate-level derivation of the precision-four subgroup structure, determining the exact high-precision asymptotic random-pass probability for nondegenerate covariance laws, extending nonlinear consistency to module rank, lifting low-bit leakage to higher 2-adic precision, and determining whether any witness information can be converted into key recovery. Exact small-rank experiments indicate that rank one is structurally exceptional: rank two retains only a small uniform-bit nonlinear residue, while rank three and higher are close to the parity-only boundary in current tests.
 
 \section{Conclusion}
 
-Exact covariance leakage is qualitatively different at ramified binary points. At \(X=1\), conjugation disappears after augmentation and the covariance hint becomes a deterministic parity consistency condition. This gives a simple proof of decisional failure for every even modulus, with constant advantage at ring rank one and exact fixed-rank module advantage. The affine exhaustion theorem shows that this parity coordinate is the end of linearly read affine leakage, while the order-three theorem shows that it is not the end of nonlinear leakage. Exact rank-one quadratic consistency is now a proved polynomial-time decision procedure and is real-complete for every distribution. At exactly two samples it already has a proved universal advantage of at least \(11/32\). Its measured near-one-half advantages for nondegenerate test distributions point to a still larger nonlinear effect, but those rates remain experimental rather than proved asymptotics, and independent software audit remains desirable.
+Exact covariance leakage is qualitatively different at ramified binary points. At \(X=1\), conjugation disappears after augmentation and the covariance hint becomes a deterministic parity consistency condition. This gives a simple proof of decisional failure for every even modulus, with constant advantage at ring rank one and exact fixed-rank module advantage. The affine exhaustion theorem shows that this parity coordinate is the end of linearly read affine leakage, while the order-three theorem shows that it is not the end of nonlinear leakage. Exact rank-one quadratic consistency is now a proved polynomial-time decision procedure and is real-complete for every distribution. At exactly two samples it has a proved universal advantage of at least \(11/32\), and the precision-four random walk gives an asymptotic universal lower bound of \(13/32\) as the sample count grows. Its measured near-one-half advantages for nondegenerate test distributions point to a still larger nonlinear effect, but those high-precision rates remain experimental rather than proved asymptotics, and independent software audit remains desirable.
 
 \bibliographystyle{plain}
 \bibliography{references}

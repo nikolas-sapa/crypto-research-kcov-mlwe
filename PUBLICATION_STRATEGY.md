@@ -17,7 +17,7 @@ The nonlinear result materially improves the paper:
 3. The order-three nonlinear theorem gives exact uniform-bit advantage `11/32`, strictly above `1/4`, and is efficient.
 4. Distribution probes show the same approximate advantage for binary, ternary and rounded-Gaussian test distributions through `n=128`.
 5. Exact quadratic consistency is now supported by a written deterministic polynomial-time correctness/complexity proof. Branch-aware validation covers all `1,048,576` two-sample instances at `n=4`, exhaustive non-power precisions `r=5,6`, conversion and affine microtests, and a negative control showing that the precision lift is necessary.
-6. A machine-checked precision-four enumeration proves a universal two-sample random-pass bound of `21/32`, hence advantage at least `11/32` for every covariance distribution and every power-of-two `n>=4`. This is now the strongest distribution-independent nonlinear theorem.
+6. A machine-checked precision-four enumeration proves a universal two-sample random-pass bound of `21/32`, hence advantage at least `11/32`. A finite-group random-walk analysis extends the result to finite multi-sample rows and an asymptotic universal advantage lower bound of `13/32`. This is now the strongest distribution-independent nonlinear theorem.
 7. Measurements still show advantages around one-half for nondegenerate test distributions and possible multi-sample amplification, but those rates remain distribution-dependent experiments.
 
 This materially raises the contribution within its niche. The same impact cap remains: no key recovery and no complete construction attack. Constructive witness recovery and partial linear leakage are promising but not yet paper-grade key-recovery results.
@@ -82,7 +82,7 @@ Use one simple progression:
 6. Beyond that boundary, the hidden residual is still a norm.
 7. Low-order nonlinear consistency raises the uniform-bit advantage to `11/32`.
 8. Exact quadratic consistency is polynomial-time decidable.
-9. At exactly two samples, precision-four analysis proves a universal `11/32` advantage lower bound.
+9. At exactly two samples, precision-four analysis proves a universal `11/32` advantage lower bound; the multi-sample random walk raises the asymptotic universal lower bound to `13/32`.
 10. Larger near-one-half rates are experimental and distribution-dependent; witness consequences remain open.
 
 The limitation slide remains essential: no key recovery, no full IND-CPA attack, no contradiction of BJTW search hardness.
@@ -105,4 +105,4 @@ Near submission-ready as a research note, subject to final review rather than ne
 4. Decide whether norm-support and witness-recovery evidence belongs in a short appendix or should be left to a follow-up.
 5. Obtain explicit human approval of authorship, affiliation, title and submission timing.
 
-The remaining scientific blocker is no longer solver correctness evidence but asymptotic interpretation: prove or disprove the conjectured random-pass rate near one-half for nondegenerate distributions, and determine whether the two-sample worst-case bound extends to `m>2`. Those questions should not delay a carefully scoped first note indefinitely.
+The remaining scientific blocker is no longer solver correctness evidence but asymptotic interpretation: prove or disprove the conjectured high-precision random-pass rate near one-half for nondegenerate distributions, prove uniform finite-`m` worst-case bounds, and give a coordinate-level derivation of the precision-four subgroup structure. Those questions should not delay a carefully scoped first note indefinitely.

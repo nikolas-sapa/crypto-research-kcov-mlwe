@@ -1,4 +1,4 @@
-# Precision-two random-walk analysis for multi-sample consistency
+# Precision-four random-walk analysis for multi-sample consistency
 
 Status: exact machine-checked finite-group theorem. This note supersedes the finite table in `M2_PRECISION2_BOUND.md` while preserving its `m=2` corollary.
 
@@ -15,7 +15,7 @@ Direct finite algebra gives two simplifications:
 1. `N(x)=x sigma(x)` depends only on `x mod t^2`;
 2. the low two coefficients of a product depend only on the low two coefficients of its factors.
 
-Consequently, for every `m`, precision-four consistency depends only on
+Consequently, for every `m`, the norm terms in precision-four consistency depend only on
 
 ```text
 z=x+wt,
@@ -23,7 +23,7 @@ a_i=alpha_i+gamma_i t,
 b_i=p_i+q_i t,
 ```
 
-not on the higher coefficients of the unreduced precision-four inputs. There are only four candidate reduced witnesses.
+for the witness and sample elements `z,a_i,b_i`. There are only four candidate reduced witnesses. This invariance does not apply to an arbitrary covariance target `E`; even inside `B`, the high coefficients distinguish `1` from `v`.
 
 The verification artifact checks these finite identities exhaustively. This does not mean high coefficients are irrelevant at precision greater than four. It means they are invisible in the precision-four relaxation.
 
@@ -35,7 +35,7 @@ For each candidate `z in {0,1,t,1+t}`, define the residual
 F_z=N(z)+sum_i N(b_i+a_i z)+E.
 ```
 
-A candidate is a precision-four witness exactly when `F_z=0`. Each `F_z` lies in `B`, so encode `B` as two bits and the vector `(F_0,F_1,F_2,F_3)` as an element of `G=(F2)^8`.
+A candidate is a precision-four witness exactly when `F_z=0`. Every norm summand lies in `B`. Hence, if the reduced target `E` is outside `B`, no witness exists. Legitimate covariance targets are sums of norms and therefore lie in `B`. For `E in B`, every residual `F_z` lies in `B`, so encode `B` as two bits and the vector `(F_0,F_1,F_2,F_3)` as an element of `G=(F2)^8`.
 
 For one sample `(a,b)`, define the increment vector
 
@@ -43,7 +43,7 @@ For one sample `(a,b)`, define the increment vector
 Y(a,b)=(N(b+a z))_{z=0,1,t,1+t}.
 ```
 
-After `m` independent uniform samples, the residual vector is the initial vector plus the sum of `m` independent increments. Thus its distribution is exact, with no Monte Carlo error.
+Assume the random-branch independence model: conditioned on the covariance, the reduced pairs `(a_i,b_i)` are independent and uniform over the 16 low-bit possibilities. After `m` such samples, the residual vector is the initial vector plus the sum of `m` independent increments. Thus its conditional distribution is exact, with no Monte Carlo error.
 
 In the byte encoding used by the artifact, the distinct increments and multiplicities are:
 
@@ -57,7 +57,7 @@ They generate a subgroup `H<G` of order `32`. Zero occurs with positive probabil
 100, 49, 206, 155,
 ```
 
-all of which lie in `H`. Therefore, for every reduced covariance class, the residual distribution converges to the uniform distribution on `H` as `m` tends to infinity.
+all of which lie in `H`. Therefore, for every reduced covariance class, the residual distribution converges to the uniform distribution on `H` as `m` tends to infinity. Convergence is uniform over the four classes because there are only finitely many initial states; equivalently the maximum class acceptance rate converges to the same value. This also covers covariance laws varying with `m`, provided the random-branch public transcripts remain independent of the covariance.
 
 Exactly `19` of the `32` elements of `H` have at least one zero candidate coordinate. Hence the limiting precision-four acceptance probability is
 
@@ -71,7 +71,7 @@ Because consistency at any higher precision `n>=4` implies consistency after red
 limsup_{m->infty} Pr_rand[exact consistency] <= 19/32
 ```
 
-for every covariance distribution and every power-of-two `n>=4`. Real completeness therefore gives
+for every covariance distribution independent of the public transcript and every power-of-two `n>=4`. Real completeness therefore gives
 
 ```text
 liminf_{m->infty} Adv_exact >= 1-19/32 = 13/32 = 0.40625.

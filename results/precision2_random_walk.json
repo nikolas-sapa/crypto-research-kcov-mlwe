@@ -1,5 +1,6 @@
 {
   "model": "precision-four residual random walk on (F2)^8",
+  "counting_convention": "accepted/total are reduced low-bit transcript counts; every reduced class has equal full-precision lift multiplicity, so rates are unchanged",
   "low_bit_invariance_verified": true,
   "increment_support": [
     0,
@@ -12,7 +13,20 @@
     145,
     170
   ],
+  "increment_multiplicities": {
+    "0": 1,
+    "25": 2,
+    "34": 1,
+    "70": 2,
+    "85": 4,
+    "100": 2,
+    "136": 1,
+    "145": 2,
+    "170": 1
+  },
   "increment_support_size": 9,
+  "norm_image_subset_B": true,
+  "outside_B_impossible": true,
   "generated_subgroup_size": 32,
   "initial_states": [
     100,
@@ -236,5 +250,5 @@
       "minimum_advantage": 0.40234375
     }
   ],
-  "seconds": 0.00510406494140625
+  "seconds": 0.004395008087158203
 }

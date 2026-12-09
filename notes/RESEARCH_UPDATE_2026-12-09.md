@@ -1,4 +1,4 @@
-# Research update: exact consistency and universal two-sample bound
+# Research update: exact consistency and universal multi-sample bounds
 
 Date: 2026-12-09  
 Branch: `research/nonlinear-mod2`
@@ -13,7 +13,7 @@ Branch: `research/nonlinear-mod2`
 
    in `F2[X]/(X^n+1)` is decidable in deterministic polynomial time for power-of-two `n`. The proof uses the local presentation `F2[t]/(t^r)`, Gram completion, unit/zero/nonunit `H` branches, valuation stripping, cyclic unit coordinates and exact integer lattice membership. Full proof: `notes/EXACT_CONSISTENCY_PROOF.md`.
 
-2. **Universal two-sample improvement.** At exactly `m=2`, precision-four reduction and exhaustive finite enumeration prove random acceptance at most `21/32` for every covariance distribution and every power-of-two `n>=4`. Real acceptance is one, so advantage is at least `11/32`. This is the first proved distribution-independent strict improvement over the parity floor at a fixed nontrivial sample count. Note and artifact: `notes/M2_PRECISION2_BOUND.md`, `experiments/validate_m2_precision2.py`, `results/m2_precision2_bound.json`.
+2. **Universal multi-sample improvement.** At exactly `m=2`, precision-four reduction and exhaustive finite enumeration prove random acceptance at most `21/32`, hence advantage at least `11/32`. A new exact finite-group random-walk analysis gives finite worst-class bounds through `m=6` and proves asymptotic advantage at least `13/32` as `m` grows, uniformly over all reduced covariance classes. Notes and artifacts: `notes/M2_PRECISION2_BOUND.md`, `notes/PRECISION2_RANDOM_WALK.md`, `experiments/validate_m2_precision2.py`, `experiments/validate_precision2_random_walk.py`.
 
 3. **Corrected finite table.** An earlier hand-derived precision-two case split had the correct maximum but incorrect intermediate rates. Independent direct enumeration gives:
 
@@ -33,7 +33,7 @@ Branch: `research/nonlinear-mod2`
 
 - key recovery or a complete encryption attack;
 - asymptotic random-pass probability for exact consistency;
-- extension of the universal two-sample bound to `m>2`;
+- exact high-precision random-pass rates and uniform finite-`m` worst-case bounds;
 - efficient general module-rank quadratic consistency;
 - paper-grade constructive witness/affine-hull leakage;
 - a second independent lattice-oracle implementation.
