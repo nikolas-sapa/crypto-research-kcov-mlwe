@@ -30,6 +30,13 @@ Repository reproducibility audit (`experiments/audit_affine_hull.py`, `results/a
 
 Earlier smoke validation: 300 randomized `n=4,m=1` public cases, zero failures.
 
+Distribution probe (`experiments/affine_security_probe.py`, `results/affine_security_probe_corrected.json`):
+
+- 3,060 real transcripts at `n=8,16,32`, `m=1,2,4`;
+- coefficient parity laws `p_odd=0.212901562805201,0.5,2/3`;
+- zero invalid witnesses, zero true-secret exclusions, zero wrong functional constants;
+- augmentation fixed in 45-80% of rows (weighted mean about 64.5%).
+
 ## Scaling and security significance
 
 Python prototype timings for consistent uniform-bit transcripts at `m=1`:
