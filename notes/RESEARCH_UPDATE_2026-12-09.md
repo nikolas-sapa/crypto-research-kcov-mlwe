@@ -44,7 +44,7 @@ Branch: `research/nonlinear-mod2`
 
 ## Post-submission research update
 
-No ePrint submission has been made: the manuscript is submission-ready pending explicit human approval of authorship, affiliation, title and timing. The changes below were made after the manuscript freeze at commit `56d686a` and would form the basis of the initial submission or a working revision.
+The manuscript was submitted to the IACR Cryptology ePrint Archive on 2026-12-09 with author approval and confirmed as `xxxx/114006`; it is under editorial review at the time of writing. The submitted PDF includes all results through the precision-13/14 random-walk row. The changes below were made after the manuscript freeze at commit `56d686a`.
 
 1. **Higher-precision random-walk ladder.** Exact finite-group computations now extend the relaxation analysis to precision seven and nine. The stationary random-pass upper bounds are `3979/8192` for power-of-two `n>=8` and `61323/131072` for `n>=16`, yielding asymptotic advantage lower bounds `4213/8192` and `69749/131072`. Exact two-sample maxima improve to `2299/4096` and `36107/65536`, respectively. Reproducibility artifact: `experiments/validate_residual_random_walk_ladder.py`, output `results/residual_random_walk_ladder.json`; all one-sample crosschecks pass.
 
