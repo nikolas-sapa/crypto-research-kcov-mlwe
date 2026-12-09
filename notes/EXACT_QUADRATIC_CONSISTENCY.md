@@ -116,6 +116,8 @@ The solver accepts every real transcript. At `m=1`, 1,000 trials per branch for 
 
 Thus exact quadratic consistency explains substantially more leakage than the order-three statistic for nondegenerate distributions. Advantages around `0.45-0.53` are far above the universal parity floor `0.25`.
 
+A parity-bias sweep in `experiments/exact_consistency_bias_probe.py` tested the exact solver at the parity laws induced by narrow and moderate discrete Gaussians. At `n=16,m=1`, even the highly biased `p_odd=0.2129015628` case gave random acceptance `0.511` and advantage `0.489` over 1,000 trials per branch. At `n=16,m=2,4`, measured advantages were approximately `0.53-0.58` across `p_odd=0.2129,0.4152,0.5,2/3`. Because the mod-2 observer sees only coefficient parity, these Bernoulli sweeps exactly represent the corresponding coefficientwise iid integer noise laws at this layer.
+
 ## Zero-covariance and multi-sample behavior
 
 Exact enumeration for zero covariance in the random branch gave:

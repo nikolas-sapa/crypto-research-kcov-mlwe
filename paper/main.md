@@ -235,7 +235,7 @@ N(Hz+y)+W=H F(z)
 
 reduces exact mod-2 consistency to norm membership when `H` is a unit, congruence-restricted norm preimage when `H` is nonzero and nonunit, and affine linear algebra when `H=0`. A prototype solver implements all three cases. Randomized parent-agent audits against brute-force existence found zero mismatches at `n=4,8` for `m=1,2`.
 
-At `m=1`, real acceptance was exactly 1. Nondegenerate binary, ternary and rounded-Gaussian test distributions gave random acceptance roughly `0.47-0.55`, hence advantages roughly `0.45-0.53` through `n=32`. Multi-sample tests suggest amplification even for zero covariance, with advantages around `0.46-0.54` at `m=2,3`. These are experimental results using a research prototype. They should not be presented as a proved asymptotic algorithmic theorem until the local-unit lattice solver receives a formal correctness and complexity proof.
+At `m=1`, real acceptance was exactly 1. Nondegenerate binary, ternary and rounded-Gaussian test distributions gave random acceptance roughly `0.47-0.55`, hence advantages roughly `0.45-0.53` through `n=32`. A parity-bias sweep also preserved advantage about `0.49` at `n=16,m=1` for the narrow-Gaussian parity law `p_odd=0.2129`; multi-sample `n=16` measurements were around `0.53-0.58`. Multi-sample tests suggest amplification even for zero covariance, with advantages around `0.46-0.54` at `m=2,3`. These are experimental results using a research prototype. They should not be presented as a proved asymptotic algorithmic theorem until the local-unit lattice solver receives a formal correctness and complexity proof.
 
 ## 8. Construction-level consequence
 
