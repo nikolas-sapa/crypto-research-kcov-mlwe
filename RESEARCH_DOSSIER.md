@@ -488,7 +488,7 @@ To third local order,
 N(z) = z0 + (1+z0)z1 t^2 + O(t^3).
 ```
 
-Let `a0,b0,b1,E0,E2,W2` denote the corresponding public local coefficients, and define the distinguisher
+Let `a0,a1,b0,b1,E0,E2,W2` denote the corresponding public local coefficients, and define the distinguisher
 
 ```
 if a0=1:
@@ -509,10 +509,10 @@ p00 = Pr[E0=0,E2=0],
 p01 = Pr[E0=0,E2=1]
 ```
 
-under the induced covariance distribution. In the random branch, independence of `b` gives
+under the induced distribution of the mod-2 reduction of the leaked covariance. In the random branch, independence of `b` gives
 
 ```
-Pr[accept] = 1/4 + (1/2)((3/4)p1 + p00 + (1/2)p01)
+Pr_rand[accept] = 1/4 + (1/2)((3/4)p1 + p00 + (1/2)p01)
            = 1/2 + (1/8)p1 + (1/4)p00.
 ```
 
@@ -522,7 +522,7 @@ Pr[accept] = 1/4 + (1/2)((3/4)p1 + p00 + (1/2)p01)
 Adv = 1/2 - (1/8)p1 - (1/4)p00.                           (5)
 ```
 
-In the uniform-bit mod-2 model, `E0=x0+y0` and `E2=(1+x0)x1+(1+y0)y1`, so `(p1,p00,p01)=(1/2,3/8,1/8)` exactly. Hence
+Write `x` and `y` for the `t`-basis coefficient vectors of the secret and error. In the uniform-bit mod-2 model, `x0,x1,y0,y1` are independent uniform bits, `E0=x0+y0` and `E2=(1+x0)x1+(1+y0)y1`, so `(p1,p00,p01)=(1/2,3/8,1/8)` exactly. Hence
 
 ```
 Pr_real[accept]=1,   Pr_rand[accept]=21/32,   Adv=11/32=0.34375.

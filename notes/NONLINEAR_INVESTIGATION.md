@@ -160,7 +160,7 @@ The support advantage is computed as
 1 - [1/4 + (1/2) Pr_rand[W in N(A) | a0=0]].
 ```
 
-The norm-membership implementation was checked exhaustively against the true brute-force norm image for every element through `n=16`; there were zero mismatches. These numbers intentionally exclude the constrained-congruence test on `a0=1`; consequently the `n=8` value is lower than the 0.4462432861328125 prototype figure recorded in `notes/NORM_IMAGE_SUPPORT.md`.
+The norm-membership implementation was checked exhaustively against the true brute-force norm image for every element at `n=1,2,4,8,16`; there were zero mismatches. These numbers intentionally exclude the constrained-congruence test on `a0=1`; consequently the `n=8` value is lower than the 0.4462432861328125 prototype figure recorded in `notes/NORM_IMAGE_SUPPORT.md`.
 
 Fixed-seed Monte Carlo rows were:
 

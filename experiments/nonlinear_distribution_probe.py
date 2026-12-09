@@ -96,7 +96,7 @@ def run_case(n, distribution, trials, seed):
         **rows,
         "advantage": rows["real"] - rows["random"],
         "branch_stats": branch_stats,
-        "covariance_lowbit_rates": {
+        "covariance_lowbit_rates_random_branch_sample": {
             "E0_one": e0 / covariance_trials,
             "E0_zero_E2_zero": e00 / covariance_trials,
             "E0_zero_E2_one": e01 / covariance_trials,
@@ -119,7 +119,7 @@ def main():
         "rows": rows,
         "runtime_seconds": time.time() - started,
     }
-    Path("results/nonlinear_distribution_probe.json").write_text(json.dumps(output, indent=2) + "\n")
+    (ROOT / "results" / "nonlinear_distribution_probe.json").write_text(json.dumps(output, indent=2) + "\n")
 
 
 if __name__ == "__main__":
