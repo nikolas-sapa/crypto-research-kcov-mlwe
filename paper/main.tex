@@ -883,7 +883,13 @@ The main limitations are explicit:
   \item Construction-level transfer assumes exact covariance recovery from the descriptor. Approximate or randomized descriptors are outside the present analysis.
 \end{enumerate}
 
-Natural countermeasure directions include avoiding even moduli, removing or randomizing exact covariance leakage, and redesigning the padding descriptor. None is proved secure here. Open problems include proving or disproving the norm-support scaling law, proving uniform finite-\(m\) worst-case bounds and a coordinate-level derivation of the precision-four subgroup structure, determining the exact high-precision asymptotic random-pass probability for nondegenerate covariance laws, extending nonlinear consistency to module rank, lifting low-bit leakage to higher 2-adic precision, and determining whether any witness information can be converted into key recovery. Exact small-rank experiments indicate that rank one is structurally exceptional: rank two retains only a small uniform-bit nonlinear residue, while rank three and higher are close to the parity-only boundary in current tests.
+A sharp empirical pattern emerged in the relaxation ladder. Indexing the rungs by \(j\), with \(j=0\) at precision four and precision \(2j+3\) (paired with \(2j+4\)) afterward, the six computed stationary acceptance rates fit
+\[
+  \rho_j=\frac{9}{20}+\frac{1}{7\cdot 2^j}+\frac{1}{1120\cdot 16^j}
+\]
+exactly as rational numbers at every computed rung through precision thirteen. If the formula persists, the relaxation rates converge to exactly \(9/20\) and the best asymptotic advantage lower bound provable through finite-precision relaxation alone is \(11/20\). We record this as a machine-checked finite observation and conjecture, not a theorem; no structural derivation of the constants is currently known.
+
+Natural countermeasure directions include avoiding even moduli, removing or randomizing exact covariance leakage, and redesigning the padding descriptor. None is proved secure here. Open problems include proving or disproving the relaxation-rate formula and the norm-support scaling law, proving uniform finite-\(m\) worst-case bounds and a coordinate-level derivation of the precision-four subgroup structure, determining the exact high-precision asymptotic random-pass probability for nondegenerate covariance laws, extending nonlinear consistency to module rank, lifting low-bit leakage to higher 2-adic precision, and determining whether any witness information can be converted into key recovery. Exact small-rank experiments indicate that rank one is structurally exceptional: rank two retains only a small uniform-bit nonlinear residue, while rank three and higher are close to the parity-only boundary in current tests.
 
 \section{Conclusion}
 
