@@ -1,0 +1,34 @@
+{
+  "13": {
+    "k": 12,
+    "closure_size": 128,
+    "dim": 7,
+    "group_rank": 25,
+    "group_size": 33554432,
+    "zero_increment_multiplicity": 1024,
+    "increment_support": 149801,
+    "accepting_count": 15249291,
+    "fraction": "15249291/33554432",
+    "rate": 0.45446428656578064,
+    "all_initials_in_group": true,
+    "inv_norm": true,
+    "inv_prod_strided": true
+  },
+  "14": {
+    "k": 12,
+    "closure_size": 128,
+    "dim": 7,
+    "group_rank": 25,
+    "group_size": 33554432,
+    "zero_increment_multiplicity": 1024,
+    "increment_support": 149801,
+    "accepting_count": 15249291,
+    "fraction": "15249291/33554432",
+    "rate": 0.45446428656578064,
+    "all_initials_in_group": true,
+    "inv_norm": true,
+    "inv_prod_strided": true
+  },
+  "paired_match": true,
+  "seconds": 624.1103060245514
+}

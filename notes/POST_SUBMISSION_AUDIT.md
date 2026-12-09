@@ -2,7 +2,7 @@
 
 Date: 2026-12-09  
 Branch: `research/nonlinear-mod2`  
-Scope: post-submission changes after commit `56d686a`.
+Scope: changes after the manuscript freeze at commit `56d686a`. (The audit predates any actual submission; despite the file name, no ePrint submission had been made when it was written.)
 
 ## Audit result
 

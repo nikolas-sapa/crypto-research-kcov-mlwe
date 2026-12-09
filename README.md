@@ -14,8 +14,10 @@ distribution-independent advantage of at least `11/32` for every power-of-two
 `n>=4`. A new exact finite-group random-walk analysis extends this to an
 asymptotic advantage lower bound of `13/32` as the sample count grows. Higher-precision
 exact finite walks improve the proved asymptotic lower bound to `4213/8192`
-for `n>=8` and `69749/131072` for `n>=16`, subject to the stated random-branch
-independence condition. The repository also contains a validated affine-hull
+for `n>=8` and `18305141/33554432` for `n>=16` (precision thirteen, validated
+against direct enumeration in every covariance class), subject to the stated
+random-branch independence condition. The exact two-sample worst-class bound
+for `n>=16` is `9113483/16777216`, hence advantage at least `7663733/16777216`. The repository also contains a validated affine-hull
 prototype that extracts a small number of exact linear functionals of the true
 secret-parity vector from real transcripts. This is partial parity leakage,
 not key recovery. Experiments for nondegenerate distributions often measure
@@ -58,6 +60,10 @@ rather than asymptotic theorems.
   random-walk crosscheck.
 - `experiments/validate_residual_random_walk_ladder.py` — exact precision-seven
   and precision-nine random-walk ladder artifact.
+- `experiments/validate_precision11_random_walk.py` — precision-eleven/twelve
+  random-walk replication artifact.
+- `experiments/validate_precision13_random_walk.py` — precision-thirteen/fourteen
+  random-walk replication artifact (long exact enumeration).
 - `experiments/audit_affine_hull.py` — brute-force correctness audit for
   affine-hull extraction.
 - `experiments/affine_security_probe.py` — corrected distribution probe for
@@ -98,6 +104,7 @@ python3.12 experiments/validate_exact_consistency.py --trials 1000
 python3.12 experiments/validate_m2_precision2.py
 python3.12 experiments/validate_precision2_random_walk.py
 python3.12 experiments/validate_residual_random_walk_ladder.py
+python3.12 experiments/validate_precision11_random_walk.py
 python3.12 experiments/audit_affine_hull.py
 python3.12 experiments/audit_exact_consistency.py --mode micro
 ```
