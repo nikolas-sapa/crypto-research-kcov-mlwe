@@ -10,6 +10,16 @@ from norm_membership import norm_membership
 from xcyclotomic import x_to_t, xmul, xnorm
 
 
+def _check_mask(value, n, name):
+    if not isinstance(value, int) or value < 0 or value >= (1 << n):
+        raise ValueError(f"{name} must be a canonical n-bit coefficient mask")
+
+
+def _check_masks(values, n, name):
+    for value in values:
+        _check_mask(value, n, name)
+
+
 def to_t_basis(values, n):
     return [x_to_t(x, n) for x in values]
 
@@ -59,10 +69,13 @@ def affine_H0_consistent_t(H, y, D, n):
 
 def exact_consistency_t(A, B, E, n):
     """Decide exact quadratic consistency for inputs already in t coordinates."""
-    if n & (n - 1):
-        raise ValueError("n must be a power of two")
+    if n <= 0 or n & (n - 1):
+        raise ValueError("n must be a positive power of two")
     if len(A) != len(B):
         raise ValueError("A and B must have equal lengths")
+    _check_masks(A, n, "A entries")
+    _check_masks(B, n, "B entries")
+    _check_mask(E, n, "E")
 
     H, y, D, W = t_gram_completion(A, B, E, n)
 
@@ -80,7 +93,13 @@ def exact_consistency_t(A, B, E, n):
 
 
 def exact_consistency(A, B, E, n):
-    """Decide consistency for X-basis inputs in F2[X]/(X^n+1)."""
+    """Decide consistency for canonical X-basis inputs in F2[X]/(X^n+1)."""
+    if n < 1 or n & (n - 1):
+        raise ValueError("n must be a positive power of two")
+    limit = 1 << n
+    values = list(A) + list(B) + [E]
+    if any(type(x) is not int or x < 0 or x >= limit for x in values):
+        raise ValueError("inputs must be canonical nonnegative n-bit coefficient vectors")
     return exact_consistency_t(to_t_basis(A, n), to_t_basis(B, n), x_to_t(E, n), n)
 
 

@@ -16,10 +16,6 @@ def _modular_system_decide(variable_columns, row_moduli, target):
     """Decide C*x = target mod row_moduli via the column congruence lattice."""
     nout = len(target)
     columns = [list(map(int, col)) for col in variable_columns]
-    for j, modulus in enumerate(row_moduli):
-        col = [0] * nout
-        col[j] = int(modulus)
-        columns.append(col)
     H = _congruence_hnf(columns, row_moduli)
     y = [0] * nout
     for i in range(nout - 1, -1, -1):

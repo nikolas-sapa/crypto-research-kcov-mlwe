@@ -235,7 +235,9 @@ N(Hz+y)+W=H F(z)
 
 reduces exact mod-2 consistency to norm membership when `H` is a unit, congruence-restricted norm preimage when `H` is nonzero and nonunit, and affine linear algebra when `H=0`. A prototype solver implements all three cases. Randomized parent-agent audits against brute-force existence found zero mismatches at `n=4,8` for `m=1,2`.
 
-At `m=1`, real acceptance was exactly 1. Nondegenerate binary, ternary and rounded-Gaussian test distributions gave random acceptance roughly `0.47-0.55`, hence advantages roughly `0.45-0.53` through `n=32`. A parity-bias sweep also preserved advantage about `0.49` at `n=16,m=1` for the narrow-Gaussian parity law `p_odd=0.2129`; multi-sample `n=16` measurements were around `0.53-0.58`. Multi-sample tests suggest amplification even for zero covariance, with advantages around `0.46-0.54` at `m=2,3`. These are experimental results using a research prototype. They should not be presented as a proved asymptotic algorithmic theorem until the local-unit lattice solver receives a formal correctness and complexity proof.
+At `m=1`, real acceptance was exactly 1. Nondegenerate binary, ternary and rounded-Gaussian test distributions gave random acceptance roughly `0.47-0.55`, hence advantages roughly `0.45-0.53` through `n=32`. A parity-bias sweep also preserved advantage about `0.49` at `n=16,m=1` for the narrow-Gaussian parity law `p_odd=0.2129`; multi-sample `n=16` measurements were around `0.53-0.58`. Multi-sample tests suggest amplification even for zero covariance, with advantages around `0.46-0.54` at `m=2,3`. These are experimental results using a research prototype. Independent proof audit found no in-domain mathematical counterexample and validated the precision-lifting argument, but the end-to-end algorithm is not yet publication-proved: the cyclic-unit basis, coordinate extraction, constrained-coset reduction, lattice correctness and bit complexity still require formal writeup.
+
+The decision solver can be made constructive: the same Smith/lattice systems yield a valid witness and exact witness count. This does not give secret recovery. Consistent instances never have unique witnesses for power-of-two `n>=2`, and the unit branch has exponential norm-kernel ambiguity. Small exact measurements do show shared affine leakage across the witness set, including secret augmentation fixed in roughly two thirds of transcripts and additional non-augmentation linear functionals in many cases. Computing that common-linear subspace at cryptographic dimensions without enumeration is open.
 
 ## 8. Construction-level consequence
 
@@ -286,7 +288,7 @@ Principal open problems:
 
 1. Prove or disprove the norm-support scaling law.
 2. Determine whether any efficient distribution-independent nonlinear improvement over `1/4` exists.
-3. Extend nonlinear consistency to multiple samples and module rank.
+3. Extend nonlinear consistency to multiple samples and module rank. Small-dimension module analysis indicates that the strong effect is primarily rank one: rank two retains only a small uniform-bit residue, while rank three and higher are close to parity saturation in the tested rectangular one-sample model.
 4. Analyze approximate or randomized padding descriptors.
 5. Determine whether low-bit mod-2 leakage can lift to higher 2-adic precision or key recovery.
 

@@ -1,6 +1,6 @@
 # Exact mod-2 quadratic consistency at ring rank one
 
-Status: research prototype with strong brute-force validation. The algebra is exact, but the local-unit lattice implementation still needs a formal paper proof and complexity analysis before being presented as a fully proved algorithmic theorem.
+Status: research prototype with very strong brute-force validation. The precision-lifting algebra has survived independent audit, including exhaustive noncanonical-lift checks. The end-to-end algorithm is still not publication-proved: the cyclic-unit basis, coordinate extraction, constrained-coset reduction, lattice correctness and bit complexity need formal writeup. Input encoding is strict: ring elements must be canonical `n`-bit coefficient masks.
 
 ## Derivation
 
