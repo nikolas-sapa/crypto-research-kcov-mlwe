@@ -1,0 +1,152 @@
+{
+  "seeded": true,
+  "notes": "exact rational arithmetic; enumeration exact over finite instance spaces",
+  "recursion_measures": {
+    "certified_solvable": "11/15",
+    "certified_dead": "2/15",
+    "hardcore_residual": "2/15",
+    "certified_solvable_float": 0.7333333333333333,
+    "certified_dead_float": 0.13333333333333333,
+    "hardcore_residual_float": 0.13333333333333333,
+    "matches_closed_form": true
+  },
+  "unconditional_refutation": {
+    "a_infty_lower_bound": "111/256",
+    "a_infty_lower_float": 0.43359375,
+    "three_sevenths": 0.42857142857142855,
+    "refutes_3_over_7": true,
+    "r_infty_lower": "1801/3584",
+    "r_infty_lower_float": 0.5025111607142857,
+    "exceeds_one_half": true
+  },
+  "decomposition": {
+    "a_infty_formula": "(71 + 2h)/160",
+    "a_min": "71/160",
+    "a_max": "73/160",
+    "a_if_h_half": "9/20",
+    "a_if_h_half_equals_9_over_20": true,
+    "r_if_h_half": "143/280",
+    "r_if_h_half_float": 0.5107142857142857
+  },
+  "hardcore_exact_enumeration_python": [
+    {
+      "K": 3,
+      "instances_b0b1g": 512,
+      "solvable": 320,
+      "measure": "5/8",
+      "measure_float": 0.625,
+      "g0_0_measure_float": 0.625,
+      "g0_1_measure_float": 0.625,
+      "excess_over_half": "1/8",
+      "two_pow_neg_K": "1/8",
+      "matches_identity": true,
+      "image_size_histogram": {
+        "5": 64
+      },
+      "image_size_constant": true,
+      "predicted_constant_size": 5
+    },
+    {
+      "K": 4,
+      "instances_b0b1g": 4096,
+      "solvable": 2304,
+      "measure": "9/16",
+      "measure_float": 0.5625,
+      "g0_0_measure_float": 0.5625,
+      "g0_1_measure_float": 0.5625,
+      "excess_over_half": "1/16",
+      "two_pow_neg_K": "1/16",
+      "matches_identity": true,
+      "image_size_histogram": {
+        "9": 256
+      },
+      "image_size_constant": true,
+      "predicted_constant_size": 9
+    },
+    {
+      "K": 5,
+      "instances_b0b1g": 32768,
+      "solvable": 17408,
+      "measure": "17/32",
+      "measure_float": 0.53125,
+      "g0_0_measure_float": 0.53125,
+      "g0_1_measure_float": 0.53125,
+      "excess_over_half": "1/32",
+      "two_pow_neg_K": "1/32",
+      "matches_identity": true,
+      "image_size_histogram": {
+        "17": 1024
+      },
+      "image_size_constant": true,
+      "predicted_constant_size": 17
+    },
+    {
+      "K": 6,
+      "instances_b0b1g": 262144,
+      "solvable": 135168,
+      "measure": "33/64",
+      "measure_float": 0.515625,
+      "g0_0_measure_float": 0.515625,
+      "g0_1_measure_float": 0.515625,
+      "excess_over_half": "1/64",
+      "two_pow_neg_K": "1/64",
+      "matches_identity": true,
+      "image_size_histogram": {
+        "33": 4096
+      },
+      "image_size_constant": true,
+      "predicted_constant_size": 33
+    }
+  ],
+  "hardcore_exact_enumeration_c_crosscheck": [
+    {
+      "K": 5,
+      "measure": "17/32",
+      "constant_size": 17,
+      "pairs": 1024
+    },
+    {
+      "K": 6,
+      "measure": "33/64",
+      "constant_size": 33,
+      "pairs": 4096
+    },
+    {
+      "K": 7,
+      "measure": "65/128",
+      "constant_size": 65,
+      "pairs": 16384
+    },
+    {
+      "K": 8,
+      "measure": "129/256",
+      "constant_size": 129,
+      "pairs": 65536
+    },
+    {
+      "K": 9,
+      "measure": "257/512",
+      "constant_size": 257,
+      "pairs": 262144
+    }
+  ],
+  "falsification_triangular_K5": {
+    "claimA_violations": 0,
+    "claimA_count": 145,
+    "claimB_noncrit_violations": 0,
+    "claimB_noncrit_count": 131,
+    "claimB_crit_violations": 0,
+    "claimB_crit_count": 24,
+    "K": 5,
+    "trials": 300
+  },
+  "falsification_stripping_K5": {
+    "K": 5,
+    "mismatches": 0,
+    "tested": 101,
+    "dead_violations": 0,
+    "dead_checked": 99
+  },
+  "all_pass": true,
+  "runtime_seconds": 1.0024590492248535
+}

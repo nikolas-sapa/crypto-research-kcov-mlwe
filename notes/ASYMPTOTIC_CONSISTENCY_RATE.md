@@ -1,5 +1,15 @@
 # Asymptotic random-consistency rate
 
+> **Status update (2026-12-15, kcov3): the conjectures below are refuted/reduced.**
+> The `a_infty = 3/7` conjecture is rigorously refuted (`a_infty >= 111/256 > 3/7`),
+> and the total `r_infty = 1/2` conjecture is likewise refuted (`>= 1801/3584 > 1/2`).
+> The nonunit problem is now reduced to a finite-algebra image-size constancy
+> statement verified exhaustively through precision 9; if proved, the exact values are
+> `a_infty = 9/20`, `r_infty = 143/280`. See `notes/kcov3/INVERSE_LIMIT_NONUNIT_STRATUM.md`.
+> The unit-stratum `4/7` theorem, valuation laws, and shallow-stratum analysis below
+> remain correct and are reused by the new proof. This file is retained as the
+> historical record of the prior state.
+
 Status: partial theorem, sharp conjecture. Full derivation and artifacts are in `scratch/kcov-next/asymptotic-rate/report.md`.
 
 ## Proved
