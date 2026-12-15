@@ -1,0 +1,58 @@
+% Follow-up paper skeleton: exact inverse-limit asymptotics (FINAL theorem statements).
+% Expansion marks [EXPAND:] indicate sections to be written from notes/kcov3/.
+% Compile target: same class/style as main.tex. Status: skeleton, not for submission.
+\documentclass{iacrcc}
+\title{Exact Inverse-Limit Asymptotics of Quadratic Consistency for Known-Covariance Ring/Module-LWE at Even Moduli}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+[EXPAND from notes/kcov3/INVERSE_LIMIT_NONUNIT_STRATUM.md headline results]
+We determine exactly the random-branch acceptance of the exact quadratic-consistency
+test at fixed sample count as precision grows, in the uniform-bit model:
+the total inverse limit is $143/280$, with unit-stratum value $4/7$ and nonunit-stratum
+value $9/20$, the latter coinciding with the relaxation stationary floor. All results are
+unconditional: the required digit-uniformity input is proved as a finite algebra theorem.
+A monotonicity argument caps the test distinguishing advantage at $11/20$ regardless of
+precision or sample budget. No key recovery or deployed-scheme impact is claimed.
+\end{abstract}
+
+\section{Introduction}
+[EXPAND: leakage-model recap, relation to prior paper ePrint 2026/3290, scope honesty]
+
+\section{The inverse-limit theorem}
+\begin{theorem}[exact inverse-limit acceptance, unconditional]
+In the uniform-bit rank-one model at sample count $m=1$,
+$\lim_{n\to\infty} r_n = 143/280$, with stratum values $u_\infty = 4/7$ and
+$a_\infty = 9/20$.
+\end{theorem}
+[EXPAND proof assembly: triangular solvability theorem, exact Newton-depth recursion
+with rational measures $11/15, 2/15, 2/15$, polarization collapse, Theorem U below.]
+
+\section{Exact uniformity of truncated norm digits}
+\begin{theorem}[Theorem U]
+For every precision $K$ and valuation $J < K-2$, conditional on $v_q(Q)=J$, the free
+digits of $Q(a) = a_0^2 + q a_0 a_1 + q a_1^2 \bmod q^K$ at positions $J+2..K-1$ are
+exactly jointly uniform over uniform input pairs $(a_0,a_1)$.
+\end{theorem}
+\begin{proof}[Proof skeleton — expand from CONJECTURE\_U\_PROOF.md]
+Ratio of stratum values is a $1+q^2$ unit, hence a norm $Q(w)$ by the finite norm-image
+lemma; multiplication by $w$ under the ring law $t^2 = qt+q$ bijects fibers; strata
+fibers therefore equipotent.
+\end{proof}
+
+\section{The polarization collapse}
+[EXPAND: $Q(u+b)+Q(u)+Q(b) = q(u_0 b_1 + b_0 u_1)$, hard-core reduction to norm image,
+$h = 1/2$ twice over.]
+
+\section{A resource-independent cap}
+\begin{theorem}[squeeze cap, unconditional]
+Along every joint path $(n,m)\to(\infty,\infty)$, $\liminf \mathrm{acc}(n,m) \ge 9/20$;
+the exact test distinguishing advantage never exceeds $11/20$.
+\end{theorem}
+[EXPAND from notes/kcov3/JOINT_SCALING.md; state Conjecture J honestly as open.]
+
+\section{Integrity boundaries}
+No key recovery, plaintext recovery, complete encryption attack, deployed or
+standardized scheme impact, or contradiction of prior work is claimed.
+\end{document}
