@@ -204,7 +204,8 @@ applied to the quotient bits of `g = (E + Q(B))/q^2` conditioned on `v_q(E) >= 2
 refutation bounds of Theorem T6 do not use it. Upgrading the exact values `9/20` and
 `143/280` to fully unconditional theorems is exactly the question of proving this lemma
 rigorously — the same gap already present in the unit-stratum `4/7` proof, no longer any
-additional gap.
+additional gap. Update: the lemma is now exact-verified through precision 12 and reduced
+to a finite algebra identity (Conjecture U); see `SCRAMBLING_UNIFORMITY.md`.
 
 ## 7. What is proved versus open
 

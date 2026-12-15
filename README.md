@@ -13,6 +13,28 @@ Known-Covariance Ring/Module-LWE at even moduli, the family left open by the
   <img src="docs/img/relaxation_convergence.svg" width="760" alt="Stationary relaxation acceptance converging to 9/20">
 </p>
 
+## 2026-12-15 update: inverse limit solved, extraction proved
+
+Three additions on top of the ePrint version (notes in `notes/kcov3/`):
+
+- **Fixed-sample inverse limit solved.** The random-branch acceptance of the exact
+  consistency test at fixed sample count `m=1`, precision `n -> infinity`: nonunit
+  stratum `a_infty = 9/20` exactly, total `r_infty = 143/280`. The prior `3/7` and `1/2`
+  conjectures are refuted unconditionally (`a_infty >= 111/256`, `r_infty >= 1801/3584`).
+  Proof: coefficientwise triangular algebra, exact Newton-depth recursion, and a
+  polarization collapse of the residual hard core to the proved norm-image count.
+  (`INVERSE_LIMIT_NONUNIT_STRATUM.md`)
+- **Scrambling is exact, not heuristic.** The digit-uniformity input of those proofs is
+  exact-verified finite mathematics: every norm-unit digit tuple exactly uniform at every
+  valuation through precision 12 (2^24 exhaustive inputs). The whole inverse-limit result
+  is reduced to one finite characteristic-two algebra identity, stated precisely in
+  `SCRAMBLING_UNIFORMITY.md`.
+- **Affine-hull extraction is theorem-grade** for canonical inputs at power-of-two
+  precision, with a corrected six-rung proof erratum and hostile-audit memos.
+
+An erratum package for the in-flight ePrint revision (finite norm-image proof line) is at
+`notes/kcov3/EPRINT_ERRATUM.md`.
+
 ## Headline result
 
 The stationary random-branch acceptance of the rank-one mod-2
