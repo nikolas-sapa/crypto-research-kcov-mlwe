@@ -4,8 +4,10 @@ Date: 2026-12-15. Decision owner: repository author. KCov ePrint revision 2026/3
 
 ## Status update 2026-12-15 (kcov-iii completion)
 
-The inverse-limit problem is now solved unconditionally (Theorem U proved; release
-`kcov-iii-inverse-limit-20261215` on main). This materially strengthens the venue case:
+Corrected 2026-12-16: Theorem U is proved and hostile-verified, but the inverse-limit
+exact constants are conditional candidates — the deep-quotient uniformity step was
+falsified in hostile review. Press and venue steps depending on the unconditional
+inverse-limit claim are paused until the joint-distribution reduction closes. This materially strengthens the venue case:
 the largest gap flagged below ("proof genuinely complete") is closed, and the work now has
 a crisp boundary theorem (advantage cap `11/20`) plus a self-contained algebraic ingredient
 (norm-fiber equiregularity) others can cite. The revision decision — fold inverse-limit

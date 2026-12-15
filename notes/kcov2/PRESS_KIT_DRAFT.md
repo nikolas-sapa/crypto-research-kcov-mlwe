@@ -22,7 +22,7 @@ Lattice-based cryptography protects data against future quantum computers. Resea
 - Exact artifacts are public and reproducible.
 - Tail-translation invariance caps affine extraction at rank `n-2`.
 - Narrow nonuniform noise can statistically reweight tail translates in a small exact Bayesian model.
-- (Follow-up, post-revision) The exact full-precision inverse-limit acceptance is solved unconditionally: `r_infty = 143/280`, strata `4/7` and `9/20`.
+- (Follow-up, post-revision) Exact norm-digit uniformity (Theorem U) is proved and hostile-verified. The inverse-limit acceptance constants `143/280`, `4/7`, `9/20` are sharp conditional candidates with exact supporting evidence — NOT certified theorems; never present them as unconditional (corrected 2026-12-16).
 - (Follow-up) Exact norm-digit uniformity proved as a finite algebra theorem.
 - (Follow-up) Exact-test distinguishing advantage is capped at `11/20` regardless of precision or sample count, an unconditional structural limitation.
 

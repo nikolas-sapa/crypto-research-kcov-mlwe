@@ -2,16 +2,20 @@
 
 Date: 2026-12-15. Owner actions required are marked **[YOU]**. Agent-completed items are marked done.
 
+> **Correction 2026-12-16:** inverse-limit exact values are conditional candidates,
+> not certified theorems. Theorem U, refutations, and the cap stand unconditional.
+> Pause dissemination steps resting on the unconditional inverse-limit claim.
+
 ## 1. Whole-project ratings (honest, not promotional)
 
 | Category | Rating /10 | Basis |
 |---|---:|---|
-| Mathematical rigor | 9.5 | All headline results now unconditional theorems with exact machine verification; one erratum found and fixed by self-audit before any referee did |
+| Mathematical rigor | 8.5 | Self-correction process works: hostile review caught the deep-quotient gap; Theorem U, refutations, cap unconditional with exact machine verification; one erratum found and fixed by self-audit before any referee did |
 | Reproducibility | 9.5 | Exact enumerations, integer-exact artifacts, negative controls, JSON outputs, pinned environment, consolidated verification scripts |
 | Novelty within niche | 8 | First exact asymptotic theory of this consistency test; polarization collapse and fiber transitivity are new techniques here |
 | Novelty in broader field | 3.5 | Sums of squares/norms over 2-adic rings are classical territory; the application context is what is new |
 | Cryptographic impact | 2.5 | No attack, no key recovery, no deployed-scheme consequence; calibration/boundary science |
-| Scientific completeness | 9 | The research line is closed at its natural questions; remaining opens are precisely stated with evidence |
+| Scientific completeness | 7 | The research line is closed at its natural questions; remaining opens are precisely stated with evidence |
 | Exposition/paper readiness | 6.5 | Paper drafts correct but the new results are not yet written into any paper manuscript — currently only in research notes |
 | Visibility/dissemination | 3 | Repo public and archived, but no community awareness yet; ePrint revision in flight |
 | Citation potential (long-run) | 5 | Cap theorem and Theorem U are the citable pieces; niche audience caps the ceiling |
