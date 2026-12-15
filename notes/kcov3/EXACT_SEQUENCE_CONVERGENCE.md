@@ -1,3 +1,12 @@
+> **2026-12-16 valuation-repair correction:** the inference in this note toward the exact
+> rational constants `9/20` and `143/280` is no longer the best current interpretation.
+> `INVERSE_LIMIT_VALUATION_REPAIR.md` derives an exact valuation/collision recursion and a normalized-lane
+> candidate series approximately `a=0.4519585253456221`, `r=0.5116935483870968` (still
+> conditional on the hard-core unit-scaling step). The aggregate nonunit K=8/K=9 residuals from that conditional series halve
+> almost exactly (`ratio 2.0027`), while the shallow `v_q H=4` row cited below is only one
+> gamma stratum, not the nonunit aggregate. The exact finite rows remain valid evidence;
+> the phrase “almost certainly correct” below is superseded and must not be cited.
+
 # Exact finite-precision acceptance sequence: convergence evidence toward 143/280
 
 Date: 2026-12-16. Branch: `research/kcov-iv-followup-20261216`.
@@ -34,15 +43,17 @@ enumeration control passed).
 4. **Unit-stratum convergence is exactly geometric toward `4/7`.** Exact rows
    (`v_q H = 0`): `0.8125, 0.6953, 0.6338, 0.6027` — residuals from `4/7`:
    `0.241, 0.124, 0.062, 0.031`, halving per pair-step with no detectable deviation.
-5. **Nonunit strata have essentially arrived at `9/20`.** At K=9: `v_q H = 4` stratum
-   acceptance `0.450470` — within `0.0005` of `9/20`; deeper strata `J6, J8` at
-   `0.4566, 0.4572` descending compatibly.
+5. **Nonunit rows must be aggregated, not cherry-picked.** At K=9 the `v_q H = 4` stratum
+   is `0.450470`, but that is only one valuation stratum. The finite nonunit aggregate is
+   `0.453668594`, and its residual from the repaired valuation series halves from K=8 to
+   K=9; this is stronger current evidence than proximity of the shallow row to `9/20`.
 
 ## What this establishes and what it does not
 
-- Establishes: the TRUE exact acceptance sequence is strongly consistent with convergence
-  to `143/280` at rate `~2^-m` per digit-pair. The constants are almost certainly correct
-  as constants — the hostile review invalidated the proof route, not the values.
+- Establishes: the TRUE exact acceptance sequence converges geometrically, but the finite rows do not
+  discriminate reliably between `143/280` and the repaired valuation series at
+  `0.511693548387...` from total acceptance alone. The aggregate nonunit residuals currently
+  favor the repaired series; see the correction banner.
 - Does NOT establish: the limit itself. Three-and-a-half effective data points cannot
   prove convergence; extrapolation is evidence, not proof. Precision K=9 computation is
   running at commit time (memory ~6.5 GB, exact integer arithmetic throughout).

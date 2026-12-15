@@ -28,10 +28,12 @@ Current status on top of the ePrint version (notes in `notes/kcov3/`):
   values. See `notes/kcov3/THEOREM_U_HOSTILE_VERIFICATION.md`.
   The weaker refutations `a_infty >= 111/256` and `r_infty >= 1801/3584` remain
   unconditional.
-  Exact finite-precision evidence now extends to K=9 (`EXACT_SEQUENCE_CONVERGENCE.md`):
-  the true acceptance sequence converges geometrically onto the candidate constants
-  (residuals halve per digit-pair; nonunit stratum within 0.0005 of `9/20` at K=9), and
-  the exact pairing law `v(2m+1)=v(2m+2)` is newly discovered.
+  Exact finite-precision evidence now extends to K=9 (`EXACT_SEQUENCE_CONVERGENCE.md`) and
+  shows geometric convergence, but it does not certify the old rational constants. The
+  exact valuation/collision repair (`INVERSE_LIMIT_VALUATION_REPAIR.md`) gives a normalized
+  conditional series `a≈0.4519585253456221`, `r≈0.5116935483870968` (unit scaling still
+  open); aggregate nonunit residuals from that conditional series halve from K=8 to K=9. The exact pairing law
+  `v(2m+1)=v(2m+2)` is newly discovered.
 - **High-digit scrambling closure is repaired precisely.** Sums and unit multiplication
   preserve uniformity at positions `2+`; degree-one bits are not uniformly distributed in
   general and must be handled separately (`SCRAMBLING_CLOSURE_PROOF.md`).

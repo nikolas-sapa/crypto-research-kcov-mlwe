@@ -1,0 +1,238 @@
+{
+  "experiment": "hardcore-polarization-repair",
+  "method": "exact weighted integer enumeration in F2[q]/q^K; no randomness",
+  "factor_checks": [
+    {
+      "s": 2,
+      "precision": 4,
+      "factor": 5,
+      "factor_mod4": 1,
+      "norm_preimage_count": 32,
+      "correct_scaled_distribution_equals_norm_distribution": true,
+      "wrong_1_plus_q_scaled_distribution_differs": true
+    },
+    {
+      "s": 2,
+      "precision": 5,
+      "factor": 5,
+      "factor_mod4": 1,
+      "norm_preimage_count": 64,
+      "correct_scaled_distribution_equals_norm_distribution": true,
+      "wrong_1_plus_q_scaled_distribution_differs": true
+    },
+    {
+      "s": 3,
+      "precision": 4,
+      "factor": 9,
+      "factor_mod4": 1,
+      "norm_preimage_count": 32,
+      "correct_scaled_distribution_equals_norm_distribution": true,
+      "wrong_1_plus_q_scaled_distribution_differs": true
+    },
+    {
+      "s": 3,
+      "precision": 5,
+      "factor": 9,
+      "factor_mod4": 1,
+      "norm_preimage_count": 64,
+      "correct_scaled_distribution_equals_norm_distribution": true,
+      "wrong_1_plus_q_scaled_distribution_differs": true
+    }
+  ],
+  "target_rows": [
+    {
+      "s": 2,
+      "quotient_precision": 3,
+      "source_precision": 5,
+      "hits": 9928704,
+      "total": 17661952,
+      "hit_ratio": [
+        303,
+        539
+      ],
+      "omitted_norm_term_hit_ratio": [
+        1,
+        98
+      ],
+      "hit_minus_half": [
+        67,
+        1078
+      ]
+    },
+    {
+      "s": 2,
+      "quotient_precision": 4,
+      "source_precision": 6,
+      "hits": 726401024,
+      "total": 1356595200,
+      "hit_ratio": [
+        2771,
+        5175
+      ],
+      "omitted_norm_term_hit_ratio": [
+        1,
+        450
+      ],
+      "hit_minus_half": [
+        367,
+        10350
+      ]
+    },
+    {
+      "s": 2,
+      "quotient_precision": 5,
+      "source_precision": 7,
+      "hits": 49582964736,
+      "total": 94722064384,
+      "hit_ratio": [
+        23643,
+        45167
+      ],
+      "omitted_norm_term_hit_ratio": [
+        1,
+        1922
+      ],
+      "hit_minus_half": [
+        2119,
+        90334
+      ]
+    },
+    {
+      "s": 2,
+      "quotient_precision": 6,
+      "source_precision": 8,
+      "hits": 3274560241664,
+      "total": 6325933178880,
+      "hit_ratio": [
+        195179,
+        377055
+      ],
+      "omitted_norm_term_hit_ratio": [
+        1,
+        7938
+      ],
+      "hit_minus_half": [
+        13303,
+        754110
+      ]
+    },
+    {
+      "s": 3,
+      "quotient_precision": 3,
+      "source_precision": 6,
+      "hits": 98435072,
+      "total": 173408256,
+      "hit_ratio": [
+        751,
+        1323
+      ],
+      "omitted_norm_term_hit_ratio": [
+        1,
+        98
+      ],
+      "hit_minus_half": [
+        179,
+        2646
+      ]
+    },
+    {
+      "s": 3,
+      "quotient_precision": 4,
+      "source_precision": 7,
+      "hits": 6932135936,
+      "total": 12976128000,
+      "hit_ratio": [
+        601,
+        1125
+      ],
+      "omitted_norm_term_hit_ratio": [
+        1,
+        450
+      ],
+      "hit_minus_half": [
+        77,
+        2250
+      ]
+    },
+    {
+      "s": 3,
+      "quotient_precision": 5,
+      "source_precision": 8,
+      "hits": 464619831296,
+      "total": 894821203968,
+      "hit_ratio": [
+        55387,
+        106671
+      ],
+      "omitted_norm_term_hit_ratio": [
+        1,
+        1922
+      ],
+      "hit_minus_half": [
+        4103,
+        213342
+      ]
+    },
+    {
+      "s": 3,
+      "quotient_precision": 6,
+      "source_precision": 9,
+      "hits": 30415549104128,
+      "total": 59397183111168,
+      "hit_ratio": [
+        453227,
+        885087
+      ],
+      "omitted_norm_term_hit_ratio": [
+        1,
+        7938
+      ],
+      "hit_minus_half": [
+        21367,
+        1770174
+      ]
+    }
+  ],
+  "omitted_norm_term_controls": [
+    {
+      "s": 2,
+      "quotient_precision": 4,
+      "source_precision": 6,
+      "hits": 3014656,
+      "total": 5652480,
+      "hit_ratio": [
+        8,
+        15
+      ],
+      "omitted_norm_term_hit_ratio": [
+        8,
+        15
+      ],
+      "hit_minus_half": [
+        1,
+        30
+      ]
+    },
+    {
+      "s": 2,
+      "quotient_precision": 5,
+      "source_precision": 7,
+      "hits": 49283072,
+      "total": 95485952,
+      "hit_ratio": [
+        16,
+        31
+      ],
+      "omitted_norm_term_hit_ratio": [
+        16,
+        31
+      ],
+      "hit_minus_half": [
+        1,
+        62
+      ]
+    }
+  ],
+  "interpretation": "finite boundary-affected exact evidence for the corrected target mechanism; inverse-limit critical-bit proof is in notes/kcov3/HARDCORE_POLARIZATION_REPAIR.md",
+  "all_pass": true
+}
