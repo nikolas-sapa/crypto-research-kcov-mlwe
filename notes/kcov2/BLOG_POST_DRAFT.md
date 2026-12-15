@@ -26,7 +26,7 @@ and every constant in that formula now has a structural meaning. The 7 comes fro
 
 Two checks make this more than algebra on paper. First, the law reproduces all six previously enumerated rates exactly. Second, it predicts the next two: 242790283/536870912 and 3875057547/8589934592. Those are theorem-level predictions, not measurements, and the enumeration code is public for anyone who wants to verify the smaller rungs bit by bit.
 
-One honest caveat matters here: these are relaxation rates as the number of samples grows at fixed precision. The exact full-precision asymptotic acceptance is a different quantity, and it is still open. The revision says so explicitly rather than blur the distinction.
+One honest caveat matters here: these are relaxation rates as the number of samples grows at fixed precision. The exact full-precision asymptotic acceptance is a different quantity. In the follow-up work completed after this revision was submitted, that quantity is now also exactly solved, and without any distributional assumptions: at fixed sample count with precision growing, the random-pass probability converges to exactly 143/280, built from a unit-stratum value of 4/7 and a nonunit-stratum value of 9/20 — the same constant as the relaxation floor, a coincidence partly traced to shared valuation machinery. The key algebraic input, exact uniformity of truncated norm digits, is now a theorem rather than a heuristic: norm fibers are equipotent within valuation strata because multiplication by a suitable norm-unit bijects them.
 
 ### A hard ceiling on extraction
 
@@ -35,6 +35,10 @@ The same algebra also yields a negative result, and I consider it equally valuab
 ### Noise changes statistics, not algebra
 
 A second addition studies what happens when the noise is narrow or biased, closer to realistic distributions. Using exact exhaustive Bayesian enumeration at small dimension, no Monte Carlo, the revision shows that nonuniform noise reweights hidden cosets dramatically: posterior mass on the true translate rises from the uniform floor of 0.25 to 0.696 at Gaussian-like parity bias, and 0.906 at bias 1/10. This is statistical inference, not algebraic recovery, and it does not contradict the algebraic ceiling. But it tells designers where the real sensitivity lives: in the noise distribution, not in the binary algebra.
+
+### A ceiling that no resource increase can cross
+
+The follow-up analysis also proves a structural limitation with a simple statement. Add more samples, add more precision — the random-pass probability of the exact consistency test can never drop below 9/20. The proof is a monotonicity squeeze: each added sample only shrinks the acceptance set, and the stationary floor at every precision stays strictly above 9/20. So the distinguishing advantage of the exact quadratic-consistency test in the uniform-bit model is capped at 11/20 forever, regardless of budget. Whether the joint limit along every growth path is exactly 9/20 is the remaining open question, reduced to a clean one-dimensional conjecture.
 
 ### What this does not mean
 

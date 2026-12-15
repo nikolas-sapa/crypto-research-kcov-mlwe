@@ -2,6 +2,17 @@
 
 Date: 2026-12-15. Decision owner: repository author. KCov ePrint revision 2026/3290 submitted 2026-12-15 and awaits public posting. KCov Zenodo archive published at https://doi.org/10.5281/zenodo.25239563. Press outreach has not been sent.
 
+## Status update 2026-12-15 (kcov-iii completion)
+
+The inverse-limit problem is now solved unconditionally (Theorem U proved; release
+`kcov-iii-inverse-limit-20261215` on main). This materially strengthens the venue case:
+the largest gap flagged below ("proof genuinely complete") is closed, and the work now has
+a crisp boundary theorem (advantage cap `11/20`) plus a self-contained algebraic ingredient
+(norm-fiber equiregularity) others can cite. The revision decision — fold inverse-limit
+results into 2026/3290 or split into a follow-up paper — is the main open strategic choice;
+splitting is recommended for timeline safety, since the revision is already in flight and
+the new material is large enough to stand alone.
+
 ## Recommended scientific sequence
 
 1. **Finish proof formalization first.** Expand the four referee-sensitive points in `SIX_RUNG_THEOREM.md` before any revision. The strongest selling point is the exact six-rung valuation theorem; it should not be submitted while labeled only a proof skeleton.
