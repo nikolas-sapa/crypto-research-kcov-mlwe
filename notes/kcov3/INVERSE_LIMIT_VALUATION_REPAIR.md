@@ -230,9 +230,9 @@ old rationals nor these conditional numbers are yet final inverse-limit theorems
 
 ## 7. Hostile caveats before promotion
 
-1. The q-adic recursion must be reconciled exactly with the t-adic precision-`K` state
-   convolution. The finite artifact computes t-adic bit truncations; valuation indexing and
-   boundary effects are not automatically identical.
+1. The q-adic and t-adic inverse-limit objects are reconciled in
+   `QT_PRECISION_RECONCILIATION.md`: `(q^K)=(t^(2K))` as ideals. Finite boundary indexing
+   still requires care, but this is no longer an inverse-limit model caveat.
 2. **Unit scaling by `rho` remains unproved, but now has exact positive evidence.** Finite
    enumeration shows exact rho-independence of the true hard-core hit measure at quotient
    precisions 3, 4, and 5 (section 8). This is not yet an inverse-limit invariance theorem;
