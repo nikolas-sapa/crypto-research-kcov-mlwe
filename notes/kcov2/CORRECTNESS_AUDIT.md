@@ -59,7 +59,7 @@ The relaxation direction is correct: high-precision consistency implies lower-pr
 
 The published numbers are therefore valid fixed-precision stationary relaxation rates. They are not exact precision-`n` acceptance rates. In particular, the asymptotic parameter is the number of samples `m` at fixed relaxation precision. This does not settle the separate inverse-limit/fixed-sample exact-consistency problem.
 
-### 6. Six-rung empirical formula: strengthened here to theorem candidate
+### 6. Six-rung empirical formula: manuscript proof integrated
 
 New artifact: `notes/kcov2/SIX_RUNG_THEOREM.md`.
 
@@ -74,7 +74,7 @@ is no longer merely a six-point fit. It follows from an exact valuation recurren
 - finite norm image density `H(L)=1/2+2^-L`;
 - one-dimensional top-precision kernel relation `q^sN(z)=T(t^(2s-1),z)`.
 
-Exact validation artifact: `results/six_rung_recurrence_validation.json`. All six published rows match, and exhaustive parameter censuses at `s=1,2,3,4` give exactly twice the subgroup accepting counts. The proof is labeled theorem candidate rather than fully proved only because Section 10 of the proof note lists referee-sensitive expansion points in the finite-precision intersection and lifting lemmas.
+Exact validation artifact: `results/six_rung_recurrence_validation.json`. All six published rows match, and exhaustive parameter censuses at `s=1,2,3,4` give exactly twice the subgroup accepting counts. The originally identified referee-sensitive expansion points have now been written out in `paper/main.tex`: finiteization, multiplication-by-valuation kernel handling, both lifting inductions, subgroup-rank classification, and the finite geometric sum. Label: `proved` as a fixed-precision relaxation theorem in the revised manuscript, subject to normal independent referee review. This label does not extend to exact full-precision acceptance.
 
 Predictions for the next feasible rungs:
 

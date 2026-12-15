@@ -41,8 +41,8 @@ python3 experiments/realistic_noise_posterior_exact.py
 
 The six-rung artifact is exact rational arithmetic plus exhaustive small-precision
 censuses. The posterior artifact is exhaustive at `n=4,m=1`; neither uses Monte Carlo.
-The six-rung proof is currently a theorem candidate with explicit referee-sensitive
-formalization points, and the affine-hull algorithm remains prototype-validated.
+The six-rung proof is now expanded in `paper/main.tex`; independent referee review
+remains necessary, and the affine-hull algorithm remains prototype-validated.
 
 ## Layout
 

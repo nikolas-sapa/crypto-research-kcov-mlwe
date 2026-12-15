@@ -78,7 +78,7 @@ Avoid:
 
 ## 4. Publication assessment
 
-Recommended route: **major ePrint revision or short follow-up paper**, not merely a workshop note, provided the six-rung proof is completed to referee standard.
+Recommended route: **major ePrint revision**, with an anonymous major-conference submission package as a separate high-risk option. The six-rung proof has now been expanded into the manuscript.
 
 Reasons:
 
@@ -89,14 +89,14 @@ Reasons:
 
 Minimum revision package:
 
-1. expand Section 10 of `SIX_RUNG_THEOREM.md` into full formal lemmas;
-2. add the exact recurrence validator and census artifact;
-3. compute at least precision `15/16` if feasible and test prediction `242790283/536870912`; agreement would be strong evidence, but the theorem should not depend on it;
-4. separate fixed-precision `m->infinity` relaxation asymptotics from exact precision-`n` fixed-sample acceptance throughout;
-5. retain affine hull as prototype-validated or remove it from theorem claims;
+1. use the expanded proof in `paper/main.tex` as canonical;
+2. ship the exact recurrence validator and census artifact;
+3. optionally compute precision `15/16` as a large exact cross-check of prediction `242790283/536870912`; agreement would be strong evidence, but the theorem does not depend on it;
+4. preserve the separation of fixed-precision `m->infinity` relaxation asymptotics from exact precision-`n` fixed-sample acceptance;
+5. retain affine hull as prototype-validated, not theorem-grade;
 6. include the posterior artifact as a clearly labeled toy parity-law analysis, not a realistic deployment evaluation.
 
-If the lifting/intersection lemmas cannot be fully formalized, the correct outcome is still publishable as a sharp conditional derivation plus exact six-rung evidence, but not as a proved theorem. In that degraded outcome, a workshop note or carefully labeled research update is more appropriate than a major revision.
+Independent referee review is still required. If a reviewer finds a substantive gap in the new local-ring proof, the fallback is a sharp conditional derivation plus exact six-rung evidence, suitable for a workshop note rather than a major revision.
 
 ## 5. Non-claims preserved
 

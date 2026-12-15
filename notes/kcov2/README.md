@@ -56,7 +56,7 @@ Expected key checks:
 
 ## Claim boundary
 
-The six-rung result is a theorem candidate with a complete structural proof skeleton. Section 10 of `SIX_RUNG_THEOREM.md` lists the expansion points still requiring referee-grade formalization. It is a fixed-precision relaxation theorem, not a solution of exact full-precision random acceptance.
+The six-rung result is now written as a manuscript proof in `paper/main.tex`. It is a fixed-precision relaxation theorem, not a solution of exact full-precision random acceptance. Independent referee review remains necessary.
 
 The affine-hull algorithm remains prototype-validated. Full-rank affine extraction is impossible in the uniform-bit model because of the proved two-dimensional tail cap.
 
