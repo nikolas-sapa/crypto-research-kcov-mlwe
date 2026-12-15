@@ -15,6 +15,10 @@ I_rho(b,K) = { rho Q(u) + q(b1 u0 + b0 u1) mod q^K : u }.
 
 The inverse-limit scaling step reduces to the following finite statement.
 
+**Conjecture MS (input-multiset valuation invariance, stronger).** For every `K`, every
+`b`, and every unit `rho`, the multiset of output valuations as `u` ranges over all inputs
+is independent of `rho`. This is false pointwise but passes exhaustively at `K=3,4`.
+
 **Conjecture VS (valuation-signature invariance).** For every `K`, every `b`, and every
 unit `rho`, the vector
 
@@ -65,7 +69,10 @@ completed recurrence proof.
    proof must use nonlinear/image-level lifting or representation counts.
 3. **Uniform target replacement is false.** Deep quotient fixed-prefix cylinders remain
    biased; cylinder uniformity is only conditional on valuation.
-4. **Small-precision implementation control.** The first C probe incorrectly used `ctz(0)`
+4. **Fiber equipotence is false.** Representation fibers inside a fixed output valuation
+   stratum can have different sizes for nonzero `b`; proof must use aggregate counts or a
+   permutation, not constant fibers.
+5. **Small-precision implementation control.** The first C probe incorrectly used `ctz(0)`
    and included the finite zero boundary incorrectly; corrected artifacts exclude zero before
    valuation. That inflated-hit artifact is invalidated and superseded.
 
@@ -74,6 +81,10 @@ completed recurrence proof.
 Promising:
 
 - coefficientwise triangular lifting/counting of representation trees;
+- induction on `r=v(rho+1)` and precision: modulo `q^r` the hard-core map agrees with the
+  `rho=1` polarization form, while deeper strata require a stripping recurrence;
+- constructing a measure-preserving triangular input permutation realizing the stronger
+  multiset invariant;
 - a finite automaton over the stripping digits of `b`;
 - quadratic Gauss-sum/representation-count orthogonality over `F2[q]/q^K`, adapted to the
   characteristic-two square/cross structure.

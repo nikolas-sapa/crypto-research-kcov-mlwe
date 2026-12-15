@@ -101,20 +101,44 @@ def image_valuation_signature_rows(k):
             "valuation_signature_rho_independent": not bad}
 
 
+def multiset_valuation_rows(k):
+    units = list(range(1, 1 << k, 2))
+    bad = []
+    tested = 0
+    for b0 in range(1 << k):
+        for b1 in range(1 << k):
+            signatures = []
+            for rho in units:
+                counts = defaultdict(int)
+                m = (1 << k) - 1
+                for u0 in range(1 << k):
+                    for u1 in range(1 << k):
+                        x = (qmul(rho, qform(u0, u1, k), k) ^ (((qmul(b1, u0, k) ^ qmul(b0, u1, k)) << 1) & m)) & m
+                        counts[val(x) if x else k] += 1
+                signatures.append(tuple(counts[v] for v in range(k + 1)))
+            tested += 1
+            if len(set(signatures)) != 1 and len(bad) < 5:
+                bad.append({"b0": b0, "b1": b1, "distinct_multiset_signatures": len(set(signatures))})
+    return {"precision": k, "b_instances_tested": tested, "bad_examples": bad,
+            "input_multiset_valuation_rho_independent": not bad}
+
+
 def main():
     cylinders = [cylinder_rows(ell) for ell in (3, 4, 5)]
     image_rows = [image_difference_rows(k) for k in (3, 4)]
     signature_rows = [image_valuation_signature_rows(k) for k in (3, 4)]
+    multiset_rows = [multiset_valuation_rows(k) for k in (3, 4)]
     result = {
         "experiment": "rho-invariance mechanism lemmas",
         "method": "integer-exact finite enumeration; no randomness",
         "deep_quotient_cylinder_uniformity": cylinders,
         "hardcore_image_difference_valuation_balance": image_rows,
         "hardcore_image_valuation_signature_invariance": signature_rows,
+        "hardcore_input_multiset_valuation_invariance": multiset_rows,
         "negative_control": "full prefix uniformity of the deep quotient is false; the positive claim is only uniformity inside fixed valuation cylinders",
         "theorem_status": "exact finite evidence for two mechanism lemmas; inverse-limit proof not yet complete",
     }
-    result["all_pass"] = all(x["cylinder_uniform"] for x in cylinders) and all(x["valuation_balanced"] for x in image_rows) and all(x["valuation_signature_rho_independent"] for x in signature_rows)
+    result["all_pass"] = all(x["cylinder_uniform"] for x in cylinders) and all(x["valuation_balanced"] for x in image_rows) and all(x["valuation_signature_rho_independent"] for x in signature_rows) and all(x["input_multiset_valuation_rho_independent"] for x in multiset_rows)
     out = ROOT / "results" / "rho_mechanism_verification.json"
     out.write_text(json.dumps(result, indent=2) + "\n")
     print(json.dumps({"all_pass": result["all_pass"]}))

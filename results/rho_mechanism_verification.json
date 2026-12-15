@@ -133,6 +133,20 @@
       "valuation_signature_rho_independent": true
     }
   ],
+  "hardcore_input_multiset_valuation_invariance": [
+    {
+      "precision": 3,
+      "b_instances_tested": 64,
+      "bad_examples": [],
+      "input_multiset_valuation_rho_independent": true
+    },
+    {
+      "precision": 4,
+      "b_instances_tested": 256,
+      "bad_examples": [],
+      "input_multiset_valuation_rho_independent": true
+    }
+  ],
   "negative_control": "full prefix uniformity of the deep quotient is false; the positive claim is only uniformity inside fixed valuation cylinders",
   "theorem_status": "exact finite evidence for two mechanism lemmas; inverse-limit proof not yet complete",
   "all_pass": true
