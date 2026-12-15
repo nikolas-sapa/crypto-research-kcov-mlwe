@@ -1156,6 +1156,11 @@ Natural countermeasure directions include avoiding even moduli, removing or rand
 
 Exact covariance leakage is qualitatively different at ramified binary points. At \(X=1\), conjugation disappears after augmentation and the covariance hint becomes a deterministic parity consistency condition. This gives a simple proof of decisional failure for every even modulus, with constant advantage at ring rank one and exact fixed-rank module advantage. The affine exhaustion theorem shows that this parity coordinate is the end of linearly read affine leakage, while the order-three theorem shows that it is not the end of nonlinear leakage. Exact rank-one quadratic consistency is now a proved polynomial-time decision procedure and is real-complete for every distribution. At exactly two samples it has a proved universal advantage of at least \(11/32\) for every power-of-two dimension \(n\ge4\), improved to \(1797/4096\) for \(n\ge8\) and \(7663733/16777216\) for \(n\ge16\). Finite-precision random walks give asymptotic universal advantage lower bounds up to \(18305141/33554432\) as the sample count grows. Their stationary rates now have the proved closed form of Theorem~\ref{thm:six-rung-law}, converging to \(9/20\) as relaxation precision grows. Its measured near-one-half advantages for nondegenerate test distributions point to a still larger nonlinear effect, but exact full-precision asymptotic rates and independent software audit remain open.
 
+
+\section*{Generative AI disclosure}
+
+Generative AI assistance (Devin CLI, SWE-2.1 Max, Cognition) was used during the research and writing process to derive and formalize portions of the exact stationary relaxation proof, implement and run exact validation artifacts, draft the posterior-noise exposition, edit the manuscript, and prepare submission-format conversions. The human author is responsible for the correctness and presentation of the final paper. No generative AI system is an author. A detailed disclosure, including the sections affected and a summary of the prompts and validation workflow, is included in the supplementary material.
+
 \bibliography{references}
 
 \end{document}
