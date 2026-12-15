@@ -4,6 +4,10 @@ Date: 2026-12-15. Branch: `research/kcov-iii-exact-affine-20261215` (merged to m
 Artifacts: `experiments/tuple_audit.c`, `experiments/digit_audit.c`, `experiments/sum_audit.c`,
 `experiments/matrix_test.c` (compile with `gcc -O3`; exact integer enumeration throughout).
 
+> **Update, same date: Conjecture U is now PROVED — see `CONJECTURE_U_PROOF.md`.
+> The inverse-limit values are fully unconditional theorems. This file is retained
+> as the record of the verification evidence and the reduction argument.**
+
 ## 1. The discovery: the scrambling is exact, not approximate
 
 The inverse-limit proofs (unit stratum `u_infty = 4/7`, nonunit stratum `a_infty = 9/20`,

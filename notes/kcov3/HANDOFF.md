@@ -15,7 +15,7 @@ Date: 2026-12-15. Everything below is live on `main` of
 | Scrambling ingredients exact-verified finite math (norms, sums, unit multiplication) | `notes/kcov3/SCRAMBLING_UNIFORMITY.md` |
 | ePrint erratum package (norm-image proof line, needs submitter access) | `notes/kcov3/EPRINT_ERRATUM.md` |
 
-## Mission 1 (highest value): prove Conjecture U
+## Mission 1: CLOSED — Conjecture U proved 2026-12-15 (`CONJECTURE_U_PROOF.md`)
 
 Spec: `notes/kcov3/SCRAMBLING_UNIFORMITY.md` sections 1-3. Statement:
 

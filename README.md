@@ -17,9 +17,11 @@ Known-Covariance Ring/Module-LWE at even moduli, the family left open by the
 
 Three additions on top of the ePrint version (notes in `notes/kcov3/`):
 
-- **Fixed-sample inverse limit solved.** The random-branch acceptance of the exact
-  consistency test at fixed sample count `m=1`, precision `n -> infinity`: nonunit
-  stratum `a_infty = 9/20` exactly, total `r_infty = 143/280`. The prior `3/7` and `1/2`
+- **Fixed-sample inverse limit solved unconditionally.** The random-branch acceptance
+  of the exact consistency test at fixed sample count `m=1`, precision `n -> infinity`:
+  nonunit stratum `a_infty = 9/20` exactly, total `r_infty = 143/280` — exact theorems,
+  no distributional assumptions, after the proof of exact norm-digit uniformity
+  (Theorem U, `CONJECTURE_U_PROOF.md`). The prior `3/7` and `1/2`
   conjectures are refuted unconditionally (`a_infty >= 111/256`, `r_infty >= 1801/3584`).
   Proof: coefficientwise triangular algebra, exact Newton-depth recursion, and a
   polarization collapse of the residual hard core to the proved norm-image count.

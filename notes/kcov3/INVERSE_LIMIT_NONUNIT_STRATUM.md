@@ -21,7 +21,8 @@ in the uniform-bit model, as precision `n -> infinity`.
    r_infty = (1/2)(4/7) + (1/2)(9/20) = 143/280 = 0.5107142857...,
    ```
 
-   modulo the same scrambled-uniformity lemma already used in the `4/7` unit-stratum proof.
+   now fully unconditional: the scrambling input is proved exact in
+   `CONJECTURE_U_PROOF.md` (Theorem U).
    The appearance of `9/20`, the relaxation stationary-floor constant, in the nonunit
    stratum is notable and currently unexplained.
 
@@ -195,7 +196,7 @@ substratum, solvable for every target by Theorem T1, times the independent proba
 substratum: failure requires the critical bit pattern of `b` (conditional probability exactly
 `1/3`, independent of `E`). QED
 
-## 6. The scrambled-uniformity lemma (standing assumption)
+## 6. The scrambled-uniformity lemma (now proved — see CONJECTURE_U_PROOF.md)
 
 The decomposition uses the same uniformity input as the `4/7` unit proof: after stripping the
 first nonzero digit of a sum of independent scrambled units, the residual high digits are

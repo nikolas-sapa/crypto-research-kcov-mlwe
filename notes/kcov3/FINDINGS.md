@@ -32,7 +32,7 @@
 
 ## Inverse-limit nonunit stratum (main result line, solved)
 
-- The fixed-sample inverse-limit problem at `m=1` is solved modulo the same scrambled-uniformity lemma already used in the `4/7` unit proof: nonunit stratum `a_infty = 9/20` exactly, total uniform-bit `r_infty = 143/280 = 0.5107`.
+- The fixed-sample inverse-limit problem at `m=1` is SOLVED UNCONDITIONALLY: nonunit stratum `a_infty = 9/20` exactly, total uniform-bit `r_infty = 143/280 = 0.5107`. Conjecture U (exact norm-digit uniformity) is proved in `CONJECTURE_U_PROOF.md` via multiplicative transitivity of norm fibers + the finite norm-image lemma.
 - The proof: exact triangular solvability theorem + exact Newton-depth recursion (measures `11/15, 2/15, 2/15`) + polarization collapse of the hard core to the proved norm-image count, giving hard-core constant `h = 1/2` as a theorem.
 - Unconditional byproduct: `a_infty >= 111/256 > 3/7` and `r_infty >= 1801/3584 > 1/2`, refuting both prior conjectures with no distributional assumptions.
 - `9/20` is the relaxation stationary-floor constant; its appearance in the nonunit inverse limit is unexplained and a named open question.
