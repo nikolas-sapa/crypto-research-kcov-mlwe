@@ -119,4 +119,4 @@ Seed: `0xA77E`. The theorem above does not depend on the random corpus; the corp
 
 ## Remaining obstruction boundary
 
-The Smith/kernel generation question is resolved for the implementation's actual exponent-kernel input class. This does **not** by itself finish the entire affine-hull extraction theorem. Remaining proof obligations are the geometric norm-fiber direction lemmas, the constrained cyclic-unit hull decomposition, and exactness of the completion-coordinate transformation. The exhaustive precision-1..5 audit found no counterexample, but those geometric lemmas still require a general proof.
+The Smith/kernel generation question is resolved for the implementation's actual exponent-kernel input class. This does **not** by itself finish the entire affine-hull extraction theorem. Remaining proof obligations are the geometric norm-fiber direction lemmas, the constrained cyclic-unit hull decomposition, and exactness of the completion-coordinate transformation. The exhaustive precision-1..5 audit found no counterexample. Those geometric lemmas are proved in the follow-on `AFFINE_HULL_THEOREM.md`.

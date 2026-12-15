@@ -18,3 +18,8 @@
 - Correct input class formalized: power-of-two row moduli, domain orders dividing the common modulus, and order-annihilated columns. Cyclic-unit extraction systems satisfy it.
 - Within that class, exponent-kernel generation is proved by finite-chain Smith diagonalization. Exact outside-class counterexample shows the divisibility condition is necessary.
 - Remaining affine proof work is geometric hull/completion assembly, not the Smith kernel step.
+
+## Affine-hull completion update
+
+- The remaining geometric hull/completion obstruction is now closed in `AFFINE_HULL_THEOREM.md`: norm-fiber directions, constrained unitary kernels, and all completion branches are proved.
+- `affine_hull_public_t` is therefore theorem-grade for canonical inputs at power-of-two public precision, subject only to input-scope and tail-rank boundaries.
