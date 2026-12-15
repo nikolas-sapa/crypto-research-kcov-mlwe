@@ -2,3 +2,5 @@
 
 - 2026-12-15: branch created; source reading started.
 - Workstream 0 audit executed. Exact finite checks pass; theorem statement not falsified. Mandatory proof erratum found in finite norm-image necessity line (`b0` condition); memo written.
+- Workstream 1 exact enumerator built and run. Theorem note drafted: exact full-precision stationary acceptance equals even-rung six-rung law; diagonal relaxation floor 9/20.
+- Workstream 2 kernel formalization drafted. Exact covered input class identified; raw integer-kernel interpretation falsified; quotient exponent-kernel theorem proved. Affine geometry still open beyond exhaustive small-precision checks.

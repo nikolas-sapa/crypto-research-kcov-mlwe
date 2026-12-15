@@ -1,0 +1,403 @@
+{
+  "experiment": "affine_kernel_formalization_audit",
+  "seed": "0xA77E",
+  "smith": {
+    "cases": 508,
+    "failures": [],
+    "rectangular_diagonal_identity_holds": true
+  },
+  "quotient_kernel": {
+    "cases": 1000,
+    "covered_input_cases": 302,
+    "failures_inside_covered_class": [],
+    "covered_class": "power-of-two row moduli with common maximum 2^E, every domain exponent order dividing 2^E, and order_j annihilating column j in every row modulus"
+  },
+  "counterexamples": {
+    "raw_integer_kernel": {
+      "columns": [
+        [
+          1
+        ]
+      ],
+      "row_moduli": [
+        2
+      ],
+      "returned_vectors": [
+        [
+          0
+        ]
+      ],
+      "ideal_integer_kernel": "2Z",
+      "returned_integer_span": "{0}",
+      "deviation": "raw integer lattice kernel is not generated unless modulus vectors are adjoined or exponents are interpreted modulo domain orders"
+    },
+    "outside_quotient_input_class": {
+      "columns": [
+        [
+          1
+        ]
+      ],
+      "row_moduli": [
+        2
+      ],
+      "domain_orders": [
+        4
+      ],
+      "returned_vectors": [
+        [
+          0
+        ]
+      ],
+      "exact_size": 2,
+      "generated_size": 1,
+      "generated_equals_exact": false,
+      "missing": [
+        [
+          2
+        ]
+      ],
+      "extra": []
+    }
+  },
+  "actual_coset_system_compatibility": {
+    "rows": [
+      {
+        "r": 2,
+        "p": 0,
+        "generator_count": 1,
+        "orders_divide_common_modulus": true,
+        "columns_annihilated_by_orders": true
+      },
+      {
+        "r": 2,
+        "p": 1,
+        "generator_count": 1,
+        "orders_divide_common_modulus": true,
+        "columns_annihilated_by_orders": true
+      },
+      {
+        "r": 2,
+        "p": 2,
+        "generator_count": 1,
+        "orders_divide_common_modulus": true,
+        "columns_annihilated_by_orders": true
+      },
+      {
+        "r": 3,
+        "p": 0,
+        "generator_count": 1,
+        "orders_divide_common_modulus": true,
+        "columns_annihilated_by_orders": true
+      },
+      {
+        "r": 3,
+        "p": 1,
+        "generator_count": 1,
+        "orders_divide_common_modulus": true,
+        "columns_annihilated_by_orders": true
+      },
+      {
+        "r": 3,
+        "p": 2,
+        "generator_count": 1,
+        "orders_divide_common_modulus": true,
+        "columns_annihilated_by_orders": true
+      },
+      {
+        "r": 3,
+        "p": 3,
+        "generator_count": 1,
+        "orders_divide_common_modulus": true,
+        "columns_annihilated_by_orders": true
+      },
+      {
+        "r": 4,
+        "p": 0,
+        "generator_count": 2,
+        "orders_divide_common_modulus": true,
+        "columns_annihilated_by_orders": true
+      },
+      {
+        "r": 4,
+        "p": 1,
+        "generator_count": 2,
+        "orders_divide_common_modulus": true,
+        "columns_annihilated_by_orders": true
+      },
+      {
+        "r": 4,
+        "p": 2,
+        "generator_count": 2,
+        "orders_divide_common_modulus": true,
+        "columns_annihilated_by_orders": true
+      },
+      {
+        "r": 4,
+        "p": 3,
+        "generator_count": 2,
+        "orders_divide_common_modulus": true,
+        "columns_annihilated_by_orders": true
+      },
+      {
+        "r": 4,
+        "p": 4,
+        "generator_count": 2,
+        "orders_divide_common_modulus": true,
+        "columns_annihilated_by_orders": true
+      },
+      {
+        "r": 5,
+        "p": 0,
+        "generator_count": 2,
+        "orders_divide_common_modulus": true,
+        "columns_annihilated_by_orders": true
+      },
+      {
+        "r": 5,
+        "p": 1,
+        "generator_count": 2,
+        "orders_divide_common_modulus": true,
+        "columns_annihilated_by_orders": true
+      },
+      {
+        "r": 5,
+        "p": 2,
+        "generator_count": 2,
+        "orders_divide_common_modulus": true,
+        "columns_annihilated_by_orders": true
+      },
+      {
+        "r": 5,
+        "p": 3,
+        "generator_count": 2,
+        "orders_divide_common_modulus": true,
+        "columns_annihilated_by_orders": true
+      },
+      {
+        "r": 5,
+        "p": 4,
+        "generator_count": 2,
+        "orders_divide_common_modulus": true,
+        "columns_annihilated_by_orders": true
+      },
+      {
+        "r": 5,
+        "p": 5,
+        "generator_count": 2,
+        "orders_divide_common_modulus": true,
+        "columns_annihilated_by_orders": true
+      },
+      {
+        "r": 6,
+        "p": 0,
+        "generator_count": 3,
+        "orders_divide_common_modulus": true,
+        "columns_annihilated_by_orders": true
+      },
+      {
+        "r": 6,
+        "p": 1,
+        "generator_count": 3,
+        "orders_divide_common_modulus": true,
+        "columns_annihilated_by_orders": true
+      },
+      {
+        "r": 6,
+        "p": 2,
+        "generator_count": 3,
+        "orders_divide_common_modulus": true,
+        "columns_annihilated_by_orders": true
+      },
+      {
+        "r": 6,
+        "p": 3,
+        "generator_count": 3,
+        "orders_divide_common_modulus": true,
+        "columns_annihilated_by_orders": true
+      },
+      {
+        "r": 6,
+        "p": 4,
+        "generator_count": 3,
+        "orders_divide_common_modulus": true,
+        "columns_annihilated_by_orders": true
+      },
+      {
+        "r": 6,
+        "p": 5,
+        "generator_count": 3,
+        "orders_divide_common_modulus": true,
+        "columns_annihilated_by_orders": true
+      },
+      {
+        "r": 6,
+        "p": 6,
+        "generator_count": 3,
+        "orders_divide_common_modulus": true,
+        "columns_annihilated_by_orders": true
+      },
+      {
+        "r": 7,
+        "p": 0,
+        "generator_count": 3,
+        "orders_divide_common_modulus": true,
+        "columns_annihilated_by_orders": true
+      },
+      {
+        "r": 7,
+        "p": 1,
+        "generator_count": 3,
+        "orders_divide_common_modulus": true,
+        "columns_annihilated_by_orders": true
+      },
+      {
+        "r": 7,
+        "p": 2,
+        "generator_count": 3,
+        "orders_divide_common_modulus": true,
+        "columns_annihilated_by_orders": true
+      },
+      {
+        "r": 7,
+        "p": 3,
+        "generator_count": 3,
+        "orders_divide_common_modulus": true,
+        "columns_annihilated_by_orders": true
+      },
+      {
+        "r": 7,
+        "p": 4,
+        "generator_count": 3,
+        "orders_divide_common_modulus": true,
+        "columns_annihilated_by_orders": true
+      },
+      {
+        "r": 7,
+        "p": 5,
+        "generator_count": 3,
+        "orders_divide_common_modulus": true,
+        "columns_annihilated_by_orders": true
+      },
+      {
+        "r": 7,
+        "p": 6,
+        "generator_count": 3,
+        "orders_divide_common_modulus": true,
+        "columns_annihilated_by_orders": true
+      },
+      {
+        "r": 7,
+        "p": 7,
+        "generator_count": 3,
+        "orders_divide_common_modulus": true,
+        "columns_annihilated_by_orders": true
+      },
+      {
+        "r": 8,
+        "p": 0,
+        "generator_count": 4,
+        "orders_divide_common_modulus": true,
+        "columns_annihilated_by_orders": true
+      },
+      {
+        "r": 8,
+        "p": 1,
+        "generator_count": 4,
+        "orders_divide_common_modulus": true,
+        "columns_annihilated_by_orders": true
+      },
+      {
+        "r": 8,
+        "p": 2,
+        "generator_count": 4,
+        "orders_divide_common_modulus": true,
+        "columns_annihilated_by_orders": true
+      },
+      {
+        "r": 8,
+        "p": 3,
+        "generator_count": 4,
+        "orders_divide_common_modulus": true,
+        "columns_annihilated_by_orders": true
+      },
+      {
+        "r": 8,
+        "p": 4,
+        "generator_count": 4,
+        "orders_divide_common_modulus": true,
+        "columns_annihilated_by_orders": true
+      },
+      {
+        "r": 8,
+        "p": 5,
+        "generator_count": 4,
+        "orders_divide_common_modulus": true,
+        "columns_annihilated_by_orders": true
+      },
+      {
+        "r": 8,
+        "p": 6,
+        "generator_count": 4,
+        "orders_divide_common_modulus": true,
+        "columns_annihilated_by_orders": true
+      },
+      {
+        "r": 8,
+        "p": 7,
+        "generator_count": 4,
+        "orders_divide_common_modulus": true,
+        "columns_annihilated_by_orders": true
+      },
+      {
+        "r": 8,
+        "p": 8,
+        "generator_count": 4,
+        "orders_divide_common_modulus": true,
+        "columns_annihilated_by_orders": true
+      }
+    ],
+    "all_compatible": true
+  },
+  "norm_preimage_geometry_exhaustive": {
+    "rows": [
+      {
+        "precision": 1,
+        "input_triples": 8,
+        "nonempty_fibers": 6,
+        "hulls_checked": 6,
+        "failure": null
+      },
+      {
+        "precision": 2,
+        "input_triples": 64,
+        "nonempty_fibers": 24,
+        "hulls_checked": 24,
+        "failure": null
+      },
+      {
+        "precision": 3,
+        "input_triples": 512,
+        "nonempty_fibers": 136,
+        "hulls_checked": 136,
+        "failure": null
+      },
+      {
+        "precision": 4,
+        "input_triples": 4096,
+        "nonempty_fibers": 544,
+        "hulls_checked": 544,
+        "failure": null
+      },
+      {
+        "precision": 5,
+        "input_triples": 32768,
+        "nonempty_fibers": 3584,
+        "hulls_checked": 3584,
+        "failure": null
+      }
+    ],
+    "all_checked_rows_pass": true,
+    "first_failure": null
+  },
+  "runtime_seconds": 0.913
+}
