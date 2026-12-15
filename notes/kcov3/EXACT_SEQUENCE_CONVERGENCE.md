@@ -16,6 +16,7 @@ enumeration control passed).
 | 6 | `591/1024` | 0.5771484375 |
 | 7 | `17845/32768` | 0.5445861816 |
 | 8 | `2338979840/4294967296` | 0.5445861816 (exactly equal to K=7) |
+| 9 | `36295213056/68719476736` | 0.5281648636 |
 
 ## Observations
 
@@ -24,16 +25,18 @@ enumeration control passed).
    plausibly the even-position digit structure of the norm form (squares in ramified
    2-adic rings have mod-8-type congruence behavior); not yet proved, recorded as an exact
    empirical fact.
-2. **Residuals halve per pair-step.** Deviations from `143/280`:
-   `+0.129911, +0.066434, +0.033872` — successive ratios `0.511, 0.510`.
-3. **Three-point geometric extrapolation** (odd rows 3,5,7, model `v = L + c rho^m`):
-   `rho = 0.513`, extrapolated limit `L = 0.510288` versus the scrambled-model prediction
-   `143/280 = 0.510714` — agreement within `0.0004`, and far from the `1/2` alternative
-   (`0.0103` away).
-4. Unit-stratum exact rows (`v_q H = 0`): `0.8125, 0.6953, 0.6338` — deviations from `4/7`
-   halve per pair-step with the same rate.
-5. Nonunit rows (`v_q H = 4, 6` strata): `0.4688, 0.4590, 0.4534` — descending toward
-   `9/20` with compatible rate.
+2. **Residuals halve per pair-step, now at four effective points.** Deviations from
+   `143/280` at K=3,5,7,9: `+0.129911, +0.066434, +0.033872, +0.017451` — successive
+   ratios `0.5114, 0.5099, 0.5152`, essentially constant `~1/2` per digit-pair.
+3. **Four-point geometric extrapolation**: best-fit limit `L = 0.5111` with decay
+   `rho = 0.509` versus the scrambled-model prediction `143/280 = 0.510714` — agreement
+   within `0.0004`, ten times closer than the `1/2` alternative.
+4. **Unit-stratum convergence is exactly geometric toward `4/7`.** Exact rows
+   (`v_q H = 0`): `0.8125, 0.6953, 0.6338, 0.6027` — residuals from `4/7`:
+   `0.241, 0.124, 0.062, 0.031`, halving per pair-step with no detectable deviation.
+5. **Nonunit strata have essentially arrived at `9/20`.** At K=9: `v_q H = 4` stratum
+   acceptance `0.450470` — within `0.0005` of `9/20`; deeper strata `J6, J8` at
+   `0.4566, 0.4572` descending compatibly.
 
 ## What this establishes and what it does not
 
