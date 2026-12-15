@@ -1,0 +1,41 @@
+{
+  "experiment": "invlim-state-distribution-controls",
+  "method": "exact direct enumeration versus independent exact FWHT convolution at K=3",
+  "rows": [
+    {
+      "m": 1,
+      "precision": 3,
+      "states_direct": 56,
+      "states_convolution": 56,
+      "total_weight": 4096,
+      "distribution_exact": true,
+      "accepts": 2624,
+      "acceptance": [
+        2624,
+        4096
+      ],
+      "omitted_polar_accepts": 64,
+      "omitted_polar_differs": true,
+      "missing_global_h_one_control_differs": true,
+      "covariance_low_coordinate_control_differs": true
+    },
+    {
+      "m": 2,
+      "precision": 3,
+      "states_direct": 112,
+      "states_convolution": 112,
+      "total_weight": 2097152,
+      "distribution_exact": true,
+      "accepts": 1269760,
+      "acceptance": [
+        1269760,
+        2097152
+      ],
+      "omitted_polar_accepts": 237568,
+      "omitted_polar_differs": true,
+      "missing_global_h_one_control_differs": true,
+      "covariance_low_coordinate_control_differs": true
+    }
+  ],
+  "all_pass": true
+}

@@ -1,4 +1,4 @@
-# KCov-IV exact invlim(1) finite evidence and invlim(2) artifact warning
+# KCov-IV exact invlim(1) finite evidence and state-distribution controls
 
 Date: 2026-12-16. Branch: `research/kcov-iv-followup-20261216`.
 
@@ -32,13 +32,20 @@ The first version of the convolution experiment was wrong in two independent way
 
 After correction, convolution matches direct brute force exactly at `K=3`.
 
-## Warning: current invlim(2) artifact is not valid evidence
+## Correction of an erroneous invlim(2) warning
 
-The parallel `experiments/invlim2_exact.c` has both analogous issues: covariance is packed
-into the low coordinate and the global xor `1` in `H` is not applied after convolution.
-Its K=3 agreement with the direct control is therefore not adequate validation. Treat
-`results/invlim2_exact.json` and any `invlim(2)` trend based on it as invalid until the
-artifact is corrected and rerun against an independent distribution-level control.
+An earlier version of this note warned that the committed `invlim2` artifact had the same
+packing defects. That warning was itself wrong: it was based on a transient mid-edit file.
+The committed `experiments/invlim2_exact.c` already places covariance in the high `D`
+coordinate and includes the global xor-`1` in the initial `H` coordinate.
+
+To remove any reliance on coincidental aggregate acceptance agreement,
+`experiments/verify_invlim_state_controls.py` now compares the complete `(H,y,D)` state
+distribution from the Walsh-Hadamard convolution against direct hidden-variable
+enumeration at `K=3` for both `m=1` and `m=2`. Artifact:
+`results/invlim_state_controls.json`, `all_pass: true`. Negative controls verify that
+omitting the global `H` xor-`1`, packing covariance into the low coordinate, or omitting
+the polar term all change the result as required.
 
 ## Non-claims
 
