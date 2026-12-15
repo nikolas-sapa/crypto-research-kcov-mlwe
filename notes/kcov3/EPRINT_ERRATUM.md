@@ -62,3 +62,12 @@ constraint; the correction text already present in the branch explains the recur
 The correction is already applied to `paper/main.tex`, `paper/cic2027.tex`, and
 `paper/crypto2027.tex` on the public branch (commit `e584577`), and all three compile
 cleanly with tectonic.
+
+## Note on subsequent results (added 2026-12-15, post-merge)
+
+Since this erratum was prepared, the follow-up line completed: the fixed-sample inverse
+limit is solved unconditionally (`a_infty = 9/20`, `r_infty = 143/280`; Theorem U exact
+norm-digit uniformity proved). These results go beyond the ePrint version and are
+published on the repository main branch with release tag `kcov-iii-inverse-limit-20261215`.
+They are follow-up-paper material, not part of this erratum, but the revision cover note
+may mention their availability if the editortimeline permits.

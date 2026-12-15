@@ -36,14 +36,14 @@ character-sum/orthogonality over F2; ramified-extension norm structure
 Reproduce evidence: `gcc -O3 -o t experiments/tuple_audit.c && ./t 12`,
 also `sum_audit.c`, `hmult_audit.c`, `matrix_test.c` in `experiments/`.
 
-## Mission 2: the `9/20` coincidence
+## Mission 2: PARTIAL — see NINE_TWENTY_COINCIDENCE.md (shared stripping machinery identified; exact equality still open)
 
 Nonunit inverse limit equals the relaxation stationary floor exactly. Coincidence or
 shared mechanism (both count norm-image objects)? Likely clarifies after Mission 1.
 
-## Mission 3: joint `(n,m)` scaling, `m >= 2`
+## Mission 3: PARTIAL — see JOINT_SCALING.md
 
-Cryptographically meaningful regime. Large; expect reduction-to-hard or long campaign.
+Squeeze theorem proved (liminf >= 9/20 every path; advantage capped at 11/20). Reduced to one-dimensional convergence invlim(m) -> 9/20 (Conjecture J). Gram-completion reduction discovered: m-dependence enters only through joint (H,y,D,W) distribution; xor-mixing exponential in m. Hardest concrete subproblem sharpened to invlim(2) joint digit analysis. Release cut: kcov-iii-inverse-limit-20261215.
 
 ## User-action items (agent cannot do)
 
