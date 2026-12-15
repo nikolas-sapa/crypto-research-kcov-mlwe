@@ -1,5 +1,10 @@
 # Handoff: state of the research line and next missions
 
+> **2026-12-16 hostile-review correction:** rows below that describe the inverse-limit
+> values as fully unconditional are superseded. Theorem U is proved; the inverse-limit
+> joint-distribution reduction is reopened. Read `THEOREM_U_HOSTILE_VERIFICATION.md`
+> first. The unconditional refutations and the monotone squeeze cap remain valid.
+
 Date: 2026-12-15. Everything below is live on `main` of
 `github.com/nikolas-sapa/crypto-research-kcov-mlwe`.
 

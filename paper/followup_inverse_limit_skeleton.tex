@@ -10,9 +10,11 @@
 [EXPAND from notes/kcov3/INVERSE_LIMIT_NONUNIT_STRATUM.md headline results]
 We determine exactly the random-branch acceptance of the exact quadratic-consistency
 test at fixed sample count as precision grows, in the uniform-bit model:
-the total inverse limit is $143/280$, with unit-stratum value $4/7$ and nonunit-stratum
-value $9/20$, the latter coinciding with the relaxation stationary floor. All results are
-unconditional: the required digit-uniformity input is proved as a finite algebra theorem.
+the total inverse limit is conjectured/conditionally assembled as $143/280$, with
+unit-stratum value $4/7$ and nonunit-stratum value $9/20$, the latter coinciding with the
+relaxation stationary floor. The digit-uniformity input is proved as a finite algebra
+theorem, but the full inverse-limit joint-distribution reduction is still under hostile
+review and must not be described as unconditional here.
 A monotonicity argument caps the test distinguishing advantage at $11/20$ regardless of
 precision or sample budget. No key recovery or deployed-scheme impact is claimed.
 \end{abstract}
@@ -21,10 +23,12 @@ precision or sample budget. No key recovery or deployed-scheme impact is claimed
 [EXPAND: leakage-model recap, relation to prior paper ePrint 2026/3290, scope honesty]
 
 \section{The inverse-limit theorem}
-\begin{theorem}[exact inverse-limit acceptance, unconditional]
-In the uniform-bit rank-one model at sample count $m=1$,
-$\lim_{n\to\infty} r_n = 143/280$, with stratum values $u_\infty = 4/7$ and
-$a_\infty = 9/20$.
+\begin{theorem}[exact inverse-limit acceptance, conditional pending reduction audit]
+In the uniform-bit rank-one model at sample count $m=1$, the assembled scrambled-model
+limit is $\lim_{n\to\infty} r_n = 143/280$, with stratum values $u_\infty = 4/7$ and
+$a_\infty = 9/20$. This statement is not yet certified as an unconditional theorem; the
+missing joint-distribution reduction is identified in
+\texttt{notes/kcov3/THEOREM\_U\_HOSTILE\_VERIFICATION.md}.
 \end{theorem}
 [EXPAND proof assembly: triangular solvability theorem, exact Newton-depth recursion
 with rational measures $11/15, 2/15, 2/15$, polarization collapse, Theorem U below.]

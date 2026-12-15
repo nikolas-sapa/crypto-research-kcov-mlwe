@@ -1,8 +1,10 @@
-# Proof of Conjecture U: exact digit uniformity of the truncated norm, and the unconditional inverse-limit theorem
+# Proof of Conjecture U: exact digit uniformity of the truncated norm
 
-Date: 2026-12-15. Branch: `research/kcov-iii-exact-affine-20261215`.
-Status: **Conjecture U is proved.** Consequently `u_infty = 4/7`, `a_infty = 9/20`, and
-`r_infty = 143/280` are now fully unconditional theorems in the uniform-bit model.
+Date: 2026-12-15; hostile-review correction 2026-12-16.
+Branch: `research/kcov-iii-exact-affine-20261215`.
+Status: **Conjecture U is proved.** The further jump to unconditional inverse-limit
+acceptance values is under hostile review and is not certified by this note alone; see
+`THEOREM_U_HOSTILE_VERIFICATION.md` and `SCRAMBLING_CLOSURE_PROOF.md`.
 
 ## 1. Statement
 
@@ -98,57 +100,53 @@ The kernel-of-the-norm orbits can be smaller than fibers (zero-divisor stabilize
 the truncated local ring), yet fibers are permuted transitively within strata, which is all
 equiregularity needs.
 
-## 4. Corollaries: the other scrambling ingredients are now theorems too
+## 4. Corrected scrambling corollaries
 
-**Corollary S (sums).** Let `X, Y` be independent norm draws. Post-normalization digits of
-`W = X + Y` are exactly uniform at finite precision, and collision depths are exactly
-geometric. Proof: by Theorem U each summand, conditional on its valuation, has independent
-uniform free digits; the summands are independent. In a valuation collision (`J_X = J_Y`),
-cancellation proceeds digit by digit through positions where the bits agree, each position
-independently halving the survival probability, giving exact geometric depth; digits after
-the first disagreement are XORs of independent uniform bits, hence uniform. Unequal
-valuations are handled by the already-proved valuation memorylessness lemma. QED
+The first version of this section was too compressed. Hostile review found two wording
+and scope errors: sum digits are uniform only at positions `2` and higher (the degree-one
+bit is exactly biased in general), and the multiplication fact needed later is scalar
+multiplication of a scrambled element by a unit, not merely input scaling inside the norm.
+The corrected statements and proofs are in `SCRAMBLING_CLOSURE_PROOF.md`.
 
-**Corollary M (unit multiplication).** For a fixed unit `h`, `Q(h a) = Q(h) Q(a)` scales
-norm values by the fixed unit `Q(h)`, a permutation of each valuation stratum; exact
-uniformity is preserved. Independence is untouched when `h` is drawn independently. QED
+Correct summary:
 
-## 5. The unconditional inverse-limit theorem
+1. norm draws are high-scrambled: conditional on valuation and low coefficients, all
+   normalized digits at positions `2` and higher are jointly uniform;
+2. sums of independent high-scrambled elements remain high-scrambled after normalization;
+3. multiplication by an independent unit preserves high-scrambling through a triangular
+   coefficientwise bijection;
+4. collision-depth geometric laws require the additional low-bit randomness conditions
+   used in the inverse-limit proof and are not consequences of Theorem U alone.
 
-**Theorem (main).** In the uniform-bit model at rank one and fixed sample count `m = 1`,
-the random-branch exact-consistency acceptance satisfies
+## 5. Status of the inverse-limit theorem
 
-```text
-lim_{n -> infinity} r_n  =  143/280  =  0.510714285714...,
-```
-
-with stratum values `u_infty = 4/7` (unit-`H`) and `a_infty = 9/20` (nonunit-`H`).
-
-Proof. By Theorem U and its corollaries, at every finite precision the true digit
-distributions coincide exactly with the scrambled model. Hence the true finite-precision
-acceptance sequence equals the scrambled-model sequence at every precision, so the inverse
-limits coincide. The scrambled-model inverse limit is exact probability theory: the unit
-stratum computation (`4/7`, valuation memorylessness and conditional norm-pass analysis),
-the nonunit deep-equation recursion (triangular solvability theorem, exact rational
-measures `11/15, 2/15, 2/15`), and the polarization collapse of the hard core
-(`h = 1/2`). Assembling: `a_infty = (71 + 2·(1/2))/160 = 72/160 = 9/20` and
-`r_infty = (4/7 + 9/20)/2 = 143/280`. QED
+The exact values `u_infty = 4/7`, `a_infty = 9/20`, and `r_infty = 143/280` are **not**
+certified as completed unconditional theorems by this note. Theorem U and the corrected
+closure lemmas establish finite high-digit uniformity mechanisms, but the previous
+inverse-limit proof route is invalid as written: exact finite enumeration falsifies the
+fresh-uniform distribution assumed for `g=(E+Q(B))/q^2`, independently of the additional
+correlation with `(b0,b1)`. Until a new exact joint-distribution reduction is proved,
+public text must describe the inverse-limit values as unproven candidates, not as
+unconditional theorems. The independent refutations `a_infty >= 111/256` and
+`r_infty >= 1801/3584` remain unconditional.
 
 ## 6. Verification record
 
 | check | result |
 |---|---|
-| multiplicativity of Q under `t^2 = qt + q` (3000 random exact, K=5) | 0 failures |
-| multiplicativity under wrong law `t^2 = q` | fails as expected (control) |
-| norm-image surjectivity onto `1 + q^2` units, exhaustive K=4,5,6 | 0 missed |
-| image values violating `q^J(1+q^2)` form, exhaustive K=4,5,6 | 0 violations |
-| exact tuple uniformity exhaustive through K=12 (`tuple_audit.c`) | 0 deviations |
-| sum uniformity (`sum_audit.c`) and unit multiplication (`hmult_audit.c`) | 0 deviations |
+| multiplicativity of Q under `t^2 = qt + q`, exhaustive `K=4` (`65,536` instances) | 0 failures |
+| multiplicativity under wrong law `t^2 = q`, same instances | 12,288 failures (negative control) |
+| norm-image form/cardinality/unit surjectivity and within-stratum fiber equality, exhaustive `K=4..8` | 0 failures |
+| every same-stratum fiber-pair bijection mechanism, exhaustive `K=5` | 35 pairs, 0 failures |
+| exact tuple uniformity through `K=12` (`tuple_audit.c`) | 0 deviations |
+| full high-tuple sum and unit-multiplication uniformity, exact weighted enumeration `K=5..8` | 0 deviations |
+| degree-one sum-bit uniformity | exact bias observed; rejected as a theorem statement (negative control) |
 
 ## 7. Boundaries
 
 - Rank-one, `m = 1`, uniform-bit model. Joint `(n, m)` scaling and `m >= 2` remain open.
 - No key recovery, plaintext recovery, complete encryption attack, deployed or
   standardized scheme impact, or contradiction of BJTW is implied.
-- The unconditional refutations of the old conjectures stand as before; the exact values
-  no longer carry any conditional caveat.
+- The unconditional refutations of the old conjectures stand as before. The exact values
+  `4/7`, `9/20`, and `143/280` remain conditional pending the separate inverse-limit
+  joint-distribution reduction audit.

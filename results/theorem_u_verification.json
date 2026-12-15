@@ -1,0 +1,1191 @@
+{
+  "experiment": "theorem-u-hostile-verification",
+  "method": "exact integer enumeration; no randomness; bitmasks are coefficients of F2[q]/q^K",
+  "seed": null,
+  "multiplicativity": {
+    "t^2=qt+q": {
+      "K": 4,
+      "trials": 65536,
+      "failures": 0
+    },
+    "t^2=q_control": {
+      "K": 4,
+      "trials": 65536,
+      "failures": 12288
+    }
+  },
+  "norm_image": [
+    {
+      "K": 4,
+      "image_size": 9,
+      "predicted_image_size": 9,
+      "form_violations": 0,
+      "form_violation_examples": [],
+      "units_total": 4,
+      "units_missed": 0,
+      "unit_miss_examples": [],
+      "strata": [
+        {
+          "J": 0,
+          "values": 4,
+          "fiber_size_min": 32,
+          "fiber_size_max": 32,
+          "within_stratum_equal": true,
+          "expected_values_when_free_digits": 4
+        },
+        {
+          "J": 1,
+          "values": 2,
+          "fiber_size_min": 32,
+          "fiber_size_max": 32,
+          "within_stratum_equal": true,
+          "expected_values_when_free_digits": 2
+        },
+        {
+          "J": 2,
+          "values": 1,
+          "fiber_size_min": 32,
+          "fiber_size_max": 32,
+          "within_stratum_equal": true,
+          "expected_values_when_free_digits": 1
+        },
+        {
+          "J": 3,
+          "values": 1,
+          "fiber_size_min": 16,
+          "fiber_size_max": 16,
+          "within_stratum_equal": true,
+          "expected_values_when_free_digits": 1
+        }
+      ],
+      "all_theorem_range_strata_equal": true
+    },
+    {
+      "K": 5,
+      "image_size": 17,
+      "predicted_image_size": 17,
+      "form_violations": 0,
+      "form_violation_examples": [],
+      "units_total": 8,
+      "units_missed": 0,
+      "unit_miss_examples": [],
+      "strata": [
+        {
+          "J": 0,
+          "values": 8,
+          "fiber_size_min": 64,
+          "fiber_size_max": 64,
+          "within_stratum_equal": true,
+          "expected_values_when_free_digits": 8
+        },
+        {
+          "J": 1,
+          "values": 4,
+          "fiber_size_min": 64,
+          "fiber_size_max": 64,
+          "within_stratum_equal": true,
+          "expected_values_when_free_digits": 4
+        },
+        {
+          "J": 2,
+          "values": 2,
+          "fiber_size_min": 64,
+          "fiber_size_max": 64,
+          "within_stratum_equal": true,
+          "expected_values_when_free_digits": 2
+        },
+        {
+          "J": 3,
+          "values": 1,
+          "fiber_size_min": 64,
+          "fiber_size_max": 64,
+          "within_stratum_equal": true,
+          "expected_values_when_free_digits": 1
+        },
+        {
+          "J": 4,
+          "values": 1,
+          "fiber_size_min": 32,
+          "fiber_size_max": 32,
+          "within_stratum_equal": true,
+          "expected_values_when_free_digits": 1
+        }
+      ],
+      "all_theorem_range_strata_equal": true
+    },
+    {
+      "K": 6,
+      "image_size": 33,
+      "predicted_image_size": 33,
+      "form_violations": 0,
+      "form_violation_examples": [],
+      "units_total": 16,
+      "units_missed": 0,
+      "unit_miss_examples": [],
+      "strata": [
+        {
+          "J": 0,
+          "values": 16,
+          "fiber_size_min": 128,
+          "fiber_size_max": 128,
+          "within_stratum_equal": true,
+          "expected_values_when_free_digits": 16
+        },
+        {
+          "J": 1,
+          "values": 8,
+          "fiber_size_min": 128,
+          "fiber_size_max": 128,
+          "within_stratum_equal": true,
+          "expected_values_when_free_digits": 8
+        },
+        {
+          "J": 2,
+          "values": 4,
+          "fiber_size_min": 128,
+          "fiber_size_max": 128,
+          "within_stratum_equal": true,
+          "expected_values_when_free_digits": 4
+        },
+        {
+          "J": 3,
+          "values": 2,
+          "fiber_size_min": 128,
+          "fiber_size_max": 128,
+          "within_stratum_equal": true,
+          "expected_values_when_free_digits": 2
+        },
+        {
+          "J": 4,
+          "values": 1,
+          "fiber_size_min": 128,
+          "fiber_size_max": 128,
+          "within_stratum_equal": true,
+          "expected_values_when_free_digits": 1
+        },
+        {
+          "J": 5,
+          "values": 1,
+          "fiber_size_min": 64,
+          "fiber_size_max": 64,
+          "within_stratum_equal": true,
+          "expected_values_when_free_digits": 1
+        }
+      ],
+      "all_theorem_range_strata_equal": true
+    },
+    {
+      "K": 7,
+      "image_size": 65,
+      "predicted_image_size": 65,
+      "form_violations": 0,
+      "form_violation_examples": [],
+      "units_total": 32,
+      "units_missed": 0,
+      "unit_miss_examples": [],
+      "strata": [
+        {
+          "J": 0,
+          "values": 32,
+          "fiber_size_min": 256,
+          "fiber_size_max": 256,
+          "within_stratum_equal": true,
+          "expected_values_when_free_digits": 32
+        },
+        {
+          "J": 1,
+          "values": 16,
+          "fiber_size_min": 256,
+          "fiber_size_max": 256,
+          "within_stratum_equal": true,
+          "expected_values_when_free_digits": 16
+        },
+        {
+          "J": 2,
+          "values": 8,
+          "fiber_size_min": 256,
+          "fiber_size_max": 256,
+          "within_stratum_equal": true,
+          "expected_values_when_free_digits": 8
+        },
+        {
+          "J": 3,
+          "values": 4,
+          "fiber_size_min": 256,
+          "fiber_size_max": 256,
+          "within_stratum_equal": true,
+          "expected_values_when_free_digits": 4
+        },
+        {
+          "J": 4,
+          "values": 2,
+          "fiber_size_min": 256,
+          "fiber_size_max": 256,
+          "within_stratum_equal": true,
+          "expected_values_when_free_digits": 2
+        },
+        {
+          "J": 5,
+          "values": 1,
+          "fiber_size_min": 256,
+          "fiber_size_max": 256,
+          "within_stratum_equal": true,
+          "expected_values_when_free_digits": 1
+        },
+        {
+          "J": 6,
+          "values": 1,
+          "fiber_size_min": 128,
+          "fiber_size_max": 128,
+          "within_stratum_equal": true,
+          "expected_values_when_free_digits": 1
+        }
+      ],
+      "all_theorem_range_strata_equal": true
+    },
+    {
+      "K": 8,
+      "image_size": 129,
+      "predicted_image_size": 129,
+      "form_violations": 0,
+      "form_violation_examples": [],
+      "units_total": 64,
+      "units_missed": 0,
+      "unit_miss_examples": [],
+      "strata": [
+        {
+          "J": 0,
+          "values": 64,
+          "fiber_size_min": 512,
+          "fiber_size_max": 512,
+          "within_stratum_equal": true,
+          "expected_values_when_free_digits": 64
+        },
+        {
+          "J": 1,
+          "values": 32,
+          "fiber_size_min": 512,
+          "fiber_size_max": 512,
+          "within_stratum_equal": true,
+          "expected_values_when_free_digits": 32
+        },
+        {
+          "J": 2,
+          "values": 16,
+          "fiber_size_min": 512,
+          "fiber_size_max": 512,
+          "within_stratum_equal": true,
+          "expected_values_when_free_digits": 16
+        },
+        {
+          "J": 3,
+          "values": 8,
+          "fiber_size_min": 512,
+          "fiber_size_max": 512,
+          "within_stratum_equal": true,
+          "expected_values_when_free_digits": 8
+        },
+        {
+          "J": 4,
+          "values": 4,
+          "fiber_size_min": 512,
+          "fiber_size_max": 512,
+          "within_stratum_equal": true,
+          "expected_values_when_free_digits": 4
+        },
+        {
+          "J": 5,
+          "values": 2,
+          "fiber_size_min": 512,
+          "fiber_size_max": 512,
+          "within_stratum_equal": true,
+          "expected_values_when_free_digits": 2
+        },
+        {
+          "J": 6,
+          "values": 1,
+          "fiber_size_min": 512,
+          "fiber_size_max": 512,
+          "within_stratum_equal": true,
+          "expected_values_when_free_digits": 1
+        },
+        {
+          "J": 7,
+          "values": 1,
+          "fiber_size_min": 256,
+          "fiber_size_max": 256,
+          "within_stratum_equal": true,
+          "expected_values_when_free_digits": 1
+        }
+      ],
+      "all_theorem_range_strata_equal": true
+    }
+  ],
+  "fiber_bijections": {
+    "K": 5,
+    "pairs_tested": 35,
+    "inputs_mapped": 2240,
+    "failures": [],
+    "failure_count": 0,
+    "cross_stratum_negative_control": {
+      "v": 2,
+      "vp": 8,
+      "mismatches_with_identity_map": 64,
+      "control_failed_as_expected": true
+    }
+  },
+  "sum_scrambling": [
+    {
+      "K": 5,
+      "rows": [
+        {
+          "V": 0,
+          "free_positions": 3,
+          "total_weight": 491520,
+          "pattern_count": 8,
+          "count_per_pattern_if_uniform": 61440,
+          "high_tuple_uniform": true,
+          "bit1_ones": 262144,
+          "bit1_total": 491520,
+          "bit1_exactly_half": false,
+          "bit1_independent_of_first_two_high_bits": true
+        },
+        {
+          "V": 1,
+          "free_positions": 2,
+          "total_weight": 114688,
+          "pattern_count": 4,
+          "count_per_pattern_if_uniform": 28672,
+          "high_tuple_uniform": true,
+          "bit1_ones": 65536,
+          "bit1_total": 114688,
+          "bit1_exactly_half": false,
+          "bit1_independent_of_first_two_high_bits": true
+        },
+        {
+          "V": 2,
+          "free_positions": 1,
+          "total_weight": 155648,
+          "pattern_count": 2,
+          "count_per_pattern_if_uniform": 77824,
+          "high_tuple_uniform": true,
+          "bit1_ones": 81920,
+          "bit1_total": 155648,
+          "bit1_exactly_half": false,
+          "bit1_independent_of_first_two_high_bits": null
+        }
+      ],
+      "all_high_tuples_uniform": true
+    },
+    {
+      "K": 6,
+      "rows": [
+        {
+          "V": 0,
+          "free_positions": 4,
+          "total_weight": 8126464,
+          "pattern_count": 16,
+          "count_per_pattern_if_uniform": 507904,
+          "high_tuple_uniform": true,
+          "bit1_ones": 4194304,
+          "bit1_total": 8126464,
+          "bit1_exactly_half": false,
+          "bit1_independent_of_first_two_high_bits": true
+        },
+        {
+          "V": 1,
+          "free_positions": 3,
+          "total_weight": 1966080,
+          "pattern_count": 8,
+          "count_per_pattern_if_uniform": 245760,
+          "high_tuple_uniform": true,
+          "bit1_ones": 1048576,
+          "bit1_total": 1966080,
+          "bit1_exactly_half": false,
+          "bit1_independent_of_first_two_high_bits": true
+        },
+        {
+          "V": 2,
+          "free_positions": 2,
+          "total_weight": 2555904,
+          "pattern_count": 4,
+          "count_per_pattern_if_uniform": 638976,
+          "high_tuple_uniform": true,
+          "bit1_ones": 1310720,
+          "bit1_total": 2555904,
+          "bit1_exactly_half": false,
+          "bit1_independent_of_first_two_high_bits": true
+        },
+        {
+          "V": 3,
+          "free_positions": 1,
+          "total_weight": 1671168,
+          "pattern_count": 2,
+          "count_per_pattern_if_uniform": 835584,
+          "high_tuple_uniform": true,
+          "bit1_ones": 851968,
+          "bit1_total": 1671168,
+          "bit1_exactly_half": false,
+          "bit1_independent_of_first_two_high_bits": null
+        }
+      ],
+      "all_high_tuples_uniform": true
+    },
+    {
+      "K": 7,
+      "rows": [
+        {
+          "V": 0,
+          "free_positions": 5,
+          "total_weight": 132120576,
+          "pattern_count": 32,
+          "count_per_pattern_if_uniform": 4128768,
+          "high_tuple_uniform": true,
+          "bit1_ones": 67108864,
+          "bit1_total": 132120576,
+          "bit1_exactly_half": false,
+          "bit1_independent_of_first_two_high_bits": true
+        },
+        {
+          "V": 1,
+          "free_positions": 4,
+          "total_weight": 32505856,
+          "pattern_count": 16,
+          "count_per_pattern_if_uniform": 2031616,
+          "high_tuple_uniform": true,
+          "bit1_ones": 16777216,
+          "bit1_total": 32505856,
+          "bit1_exactly_half": false,
+          "bit1_independent_of_first_two_high_bits": true
+        },
+        {
+          "V": 2,
+          "free_positions": 3,
+          "total_weight": 41418752,
+          "pattern_count": 8,
+          "count_per_pattern_if_uniform": 5177344,
+          "high_tuple_uniform": true,
+          "bit1_ones": 20971520,
+          "bit1_total": 41418752,
+          "bit1_exactly_half": false,
+          "bit1_independent_of_first_two_high_bits": true
+        },
+        {
+          "V": 3,
+          "free_positions": 2,
+          "total_weight": 27000832,
+          "pattern_count": 4,
+          "count_per_pattern_if_uniform": 6750208,
+          "high_tuple_uniform": true,
+          "bit1_ones": 13631488,
+          "bit1_total": 27000832,
+          "bit1_exactly_half": false,
+          "bit1_independent_of_first_two_high_bits": true
+        },
+        {
+          "V": 4,
+          "free_positions": 1,
+          "total_weight": 15073280,
+          "pattern_count": 2,
+          "count_per_pattern_if_uniform": 7536640,
+          "high_tuple_uniform": true,
+          "bit1_ones": 7602176,
+          "bit1_total": 15073280,
+          "bit1_exactly_half": false,
+          "bit1_independent_of_first_two_high_bits": null
+        }
+      ],
+      "all_high_tuples_uniform": true
+    },
+    {
+      "K": 8,
+      "rows": [
+        {
+          "V": 0,
+          "free_positions": 6,
+          "total_weight": 2130706432,
+          "pattern_count": 64,
+          "count_per_pattern_if_uniform": 33292288,
+          "high_tuple_uniform": true,
+          "bit1_ones": 1073741824,
+          "bit1_total": 2130706432,
+          "bit1_exactly_half": false,
+          "bit1_independent_of_first_two_high_bits": true
+        },
+        {
+          "V": 1,
+          "free_positions": 5,
+          "total_weight": 528482304,
+          "pattern_count": 32,
+          "count_per_pattern_if_uniform": 16515072,
+          "high_tuple_uniform": true,
+          "bit1_ones": 268435456,
+          "bit1_total": 528482304,
+          "bit1_exactly_half": false,
+          "bit1_independent_of_first_two_high_bits": true
+        },
+        {
+          "V": 2,
+          "free_positions": 4,
+          "total_weight": 666894336,
+          "pattern_count": 16,
+          "count_per_pattern_if_uniform": 41680896,
+          "high_tuple_uniform": true,
+          "bit1_ones": 335544320,
+          "bit1_total": 666894336,
+          "bit1_exactly_half": false,
+          "bit1_independent_of_first_two_high_bits": true
+        },
+        {
+          "V": 3,
+          "free_positions": 3,
+          "total_weight": 434110464,
+          "pattern_count": 8,
+          "count_per_pattern_if_uniform": 54263808,
+          "high_tuple_uniform": true,
+          "bit1_ones": 218103808,
+          "bit1_total": 434110464,
+          "bit1_exactly_half": false,
+          "bit1_independent_of_first_two_high_bits": true
+        },
+        {
+          "V": 4,
+          "free_positions": 2,
+          "total_weight": 242221056,
+          "pattern_count": 4,
+          "count_per_pattern_if_uniform": 60555264,
+          "high_tuple_uniform": true,
+          "bit1_ones": 121634816,
+          "bit1_total": 242221056,
+          "bit1_exactly_half": false,
+          "bit1_independent_of_first_two_high_bits": true
+        },
+        {
+          "V": 5,
+          "free_positions": 1,
+          "total_weight": 127401984,
+          "pattern_count": 2,
+          "count_per_pattern_if_uniform": 63700992,
+          "high_tuple_uniform": true,
+          "bit1_ones": 63963136,
+          "bit1_total": 127401984,
+          "bit1_exactly_half": false,
+          "bit1_independent_of_first_two_high_bits": null
+        }
+      ],
+      "all_high_tuples_uniform": true
+    }
+  ],
+  "unit_multiplication_scrambling": [
+    {
+      "K": 5,
+      "rows": [
+        {
+          "V": 0,
+          "free_positions": 3,
+          "total_weight": 8192,
+          "pattern_count": 8,
+          "count_per_pattern_if_uniform": 1024,
+          "high_tuple_uniform": true,
+          "bit1_ones": 4096,
+          "bit1_total": 8192,
+          "bit1_exactly_half": true,
+          "bit1_independent_of_first_two_high_bits": true
+        },
+        {
+          "V": 1,
+          "free_positions": 2,
+          "total_weight": 4096,
+          "pattern_count": 4,
+          "count_per_pattern_if_uniform": 1024,
+          "high_tuple_uniform": true,
+          "bit1_ones": 2048,
+          "bit1_total": 4096,
+          "bit1_exactly_half": true,
+          "bit1_independent_of_first_two_high_bits": true
+        },
+        {
+          "V": 2,
+          "free_positions": 1,
+          "total_weight": 2048,
+          "pattern_count": 2,
+          "count_per_pattern_if_uniform": 1024,
+          "high_tuple_uniform": true,
+          "bit1_ones": 1024,
+          "bit1_total": 2048,
+          "bit1_exactly_half": true,
+          "bit1_independent_of_first_two_high_bits": null
+        }
+      ],
+      "valuation_preservation_failures": 0,
+      "nonunit_multiplier_control_valuation_failures": 8,
+      "all_high_tuples_uniform": true
+    },
+    {
+      "K": 6,
+      "rows": [
+        {
+          "V": 0,
+          "free_positions": 4,
+          "total_weight": 65536,
+          "pattern_count": 16,
+          "count_per_pattern_if_uniform": 4096,
+          "high_tuple_uniform": true,
+          "bit1_ones": 32768,
+          "bit1_total": 65536,
+          "bit1_exactly_half": true,
+          "bit1_independent_of_first_two_high_bits": true
+        },
+        {
+          "V": 1,
+          "free_positions": 3,
+          "total_weight": 32768,
+          "pattern_count": 8,
+          "count_per_pattern_if_uniform": 4096,
+          "high_tuple_uniform": true,
+          "bit1_ones": 16384,
+          "bit1_total": 32768,
+          "bit1_exactly_half": true,
+          "bit1_independent_of_first_two_high_bits": true
+        },
+        {
+          "V": 2,
+          "free_positions": 2,
+          "total_weight": 16384,
+          "pattern_count": 4,
+          "count_per_pattern_if_uniform": 4096,
+          "high_tuple_uniform": true,
+          "bit1_ones": 8192,
+          "bit1_total": 16384,
+          "bit1_exactly_half": true,
+          "bit1_independent_of_first_two_high_bits": true
+        },
+        {
+          "V": 3,
+          "free_positions": 1,
+          "total_weight": 8192,
+          "pattern_count": 2,
+          "count_per_pattern_if_uniform": 4096,
+          "high_tuple_uniform": true,
+          "bit1_ones": 4096,
+          "bit1_total": 8192,
+          "bit1_exactly_half": true,
+          "bit1_independent_of_first_two_high_bits": null
+        }
+      ],
+      "valuation_preservation_failures": 0,
+      "nonunit_multiplier_control_valuation_failures": 16,
+      "all_high_tuples_uniform": true
+    },
+    {
+      "K": 7,
+      "rows": [
+        {
+          "V": 0,
+          "free_positions": 5,
+          "total_weight": 524288,
+          "pattern_count": 32,
+          "count_per_pattern_if_uniform": 16384,
+          "high_tuple_uniform": true,
+          "bit1_ones": 262144,
+          "bit1_total": 524288,
+          "bit1_exactly_half": true,
+          "bit1_independent_of_first_two_high_bits": true
+        },
+        {
+          "V": 1,
+          "free_positions": 4,
+          "total_weight": 262144,
+          "pattern_count": 16,
+          "count_per_pattern_if_uniform": 16384,
+          "high_tuple_uniform": true,
+          "bit1_ones": 131072,
+          "bit1_total": 262144,
+          "bit1_exactly_half": true,
+          "bit1_independent_of_first_two_high_bits": true
+        },
+        {
+          "V": 2,
+          "free_positions": 3,
+          "total_weight": 131072,
+          "pattern_count": 8,
+          "count_per_pattern_if_uniform": 16384,
+          "high_tuple_uniform": true,
+          "bit1_ones": 65536,
+          "bit1_total": 131072,
+          "bit1_exactly_half": true,
+          "bit1_independent_of_first_two_high_bits": true
+        },
+        {
+          "V": 3,
+          "free_positions": 2,
+          "total_weight": 65536,
+          "pattern_count": 4,
+          "count_per_pattern_if_uniform": 16384,
+          "high_tuple_uniform": true,
+          "bit1_ones": 32768,
+          "bit1_total": 65536,
+          "bit1_exactly_half": true,
+          "bit1_independent_of_first_two_high_bits": true
+        },
+        {
+          "V": 4,
+          "free_positions": 1,
+          "total_weight": 32768,
+          "pattern_count": 2,
+          "count_per_pattern_if_uniform": 16384,
+          "high_tuple_uniform": true,
+          "bit1_ones": 16384,
+          "bit1_total": 32768,
+          "bit1_exactly_half": true,
+          "bit1_independent_of_first_two_high_bits": null
+        }
+      ],
+      "valuation_preservation_failures": 0,
+      "nonunit_multiplier_control_valuation_failures": 32,
+      "all_high_tuples_uniform": true
+    },
+    {
+      "K": 8,
+      "rows": [
+        {
+          "V": 0,
+          "free_positions": 6,
+          "total_weight": 4194304,
+          "pattern_count": 64,
+          "count_per_pattern_if_uniform": 65536,
+          "high_tuple_uniform": true,
+          "bit1_ones": 2097152,
+          "bit1_total": 4194304,
+          "bit1_exactly_half": true,
+          "bit1_independent_of_first_two_high_bits": true
+        },
+        {
+          "V": 1,
+          "free_positions": 5,
+          "total_weight": 2097152,
+          "pattern_count": 32,
+          "count_per_pattern_if_uniform": 65536,
+          "high_tuple_uniform": true,
+          "bit1_ones": 1048576,
+          "bit1_total": 2097152,
+          "bit1_exactly_half": true,
+          "bit1_independent_of_first_two_high_bits": true
+        },
+        {
+          "V": 2,
+          "free_positions": 4,
+          "total_weight": 1048576,
+          "pattern_count": 16,
+          "count_per_pattern_if_uniform": 65536,
+          "high_tuple_uniform": true,
+          "bit1_ones": 524288,
+          "bit1_total": 1048576,
+          "bit1_exactly_half": true,
+          "bit1_independent_of_first_two_high_bits": true
+        },
+        {
+          "V": 3,
+          "free_positions": 3,
+          "total_weight": 524288,
+          "pattern_count": 8,
+          "count_per_pattern_if_uniform": 65536,
+          "high_tuple_uniform": true,
+          "bit1_ones": 262144,
+          "bit1_total": 524288,
+          "bit1_exactly_half": true,
+          "bit1_independent_of_first_two_high_bits": true
+        },
+        {
+          "V": 4,
+          "free_positions": 2,
+          "total_weight": 262144,
+          "pattern_count": 4,
+          "count_per_pattern_if_uniform": 65536,
+          "high_tuple_uniform": true,
+          "bit1_ones": 131072,
+          "bit1_total": 262144,
+          "bit1_exactly_half": true,
+          "bit1_independent_of_first_two_high_bits": true
+        },
+        {
+          "V": 5,
+          "free_positions": 1,
+          "total_weight": 131072,
+          "pattern_count": 2,
+          "count_per_pattern_if_uniform": 65536,
+          "high_tuple_uniform": true,
+          "bit1_ones": 65536,
+          "bit1_total": 131072,
+          "bit1_exactly_half": true,
+          "bit1_independent_of_first_two_high_bits": null
+        }
+      ],
+      "valuation_preservation_failures": 0,
+      "nonunit_multiplier_control_valuation_failures": 64,
+      "all_high_tuples_uniform": true
+    }
+  ],
+  "deep_quotient_distribution": [
+    {
+      "K": 5,
+      "interpretation": "distribution of g=(X+Y)/q^2 for independent norm draws X,Y conditioned on v_q(X+Y)>=2; zero residue included as a truncated-ring event",
+      "total_weight": 377856,
+      "zero_residue_weight": 62464,
+      "full_quotient_counts": [
+        62464,
+        36864,
+        49152,
+        40960,
+        57344,
+        36864,
+        53248,
+        40960
+      ],
+      "full_quotient_uniform": false,
+      "prefixes": [
+        {
+          "L": 2,
+          "counts": [
+            119808,
+            73728,
+            102400,
+            81920
+          ],
+          "uniform": false,
+          "min": 73728,
+          "max": 119808
+        },
+        {
+          "L": 3,
+          "counts": [
+            62464,
+            36864,
+            49152,
+            40960,
+            57344,
+            36864,
+            53248,
+            40960
+          ],
+          "uniform": false,
+          "min": 36864,
+          "max": 62464
+        }
+      ],
+      "fresh_uniform_g_assumption_falsified": true
+    },
+    {
+      "K": 6,
+      "interpretation": "distribution of g=(X+Y)/q^2 for independent norm draws X,Y conditioned on v_q(X+Y)>=2; zero residue included as a truncated-ring event",
+      "total_weight": 6164480,
+      "zero_residue_weight": 512000,
+      "full_quotient_counts": [
+        512000,
+        311296,
+        409600,
+        327680,
+        458752,
+        311296,
+        425984,
+        327680,
+        491520,
+        311296,
+        409600,
+        327680,
+        475136,
+        311296,
+        425984,
+        327680
+      ],
+      "full_quotient_uniform": false,
+      "prefixes": [
+        {
+          "L": 2,
+          "counts": [
+            1937408,
+            1245184,
+            1671168,
+            1310720
+          ],
+          "uniform": false,
+          "min": 1245184,
+          "max": 1937408
+        },
+        {
+          "L": 3,
+          "counts": [
+            1003520,
+            622592,
+            819200,
+            655360,
+            933888,
+            622592,
+            851968,
+            655360
+          ],
+          "uniform": false,
+          "min": 622592,
+          "max": 1003520
+        },
+        {
+          "L": 4,
+          "counts": [
+            512000,
+            311296,
+            409600,
+            327680,
+            458752,
+            311296,
+            425984,
+            327680,
+            491520,
+            311296,
+            409600,
+            327680,
+            475136,
+            311296,
+            425984,
+            327680
+          ],
+          "uniform": false,
+          "min": 311296,
+          "max": 512000
+        }
+      ],
+      "fresh_uniform_g_assumption_falsified": true
+    },
+    {
+      "K": 7,
+      "interpretation": "distribution of g=(X+Y)/q^2 for independent norm draws X,Y conditioned on v_q(X+Y)>=2; zero residue included as a truncated-ring event",
+      "total_weight": 99631104,
+      "zero_residue_weight": 4145152,
+      "full_quotient_counts": [
+        4145152,
+        2555904,
+        3342336,
+        2621440,
+        3735552,
+        2555904,
+        3407872,
+        2621440,
+        3932160,
+        2555904,
+        3342336,
+        2621440,
+        3801088,
+        2555904,
+        3407872,
+        2621440,
+        4063232,
+        2555904,
+        3342336,
+        2621440,
+        3735552,
+        2555904,
+        3407872,
+        2621440,
+        3997696,
+        2555904,
+        3342336,
+        2621440,
+        3801088,
+        2555904,
+        3407872,
+        2621440
+      ],
+      "full_quotient_uniform": false,
+      "prefixes": [
+        {
+          "L": 2,
+          "counts": [
+            31211520,
+            20447232,
+            27000832,
+            20971520
+          ],
+          "uniform": false,
+          "min": 20447232,
+          "max": 31211520
+        },
+        {
+          "L": 3,
+          "counts": [
+            16138240,
+            10223616,
+            13369344,
+            10485760,
+            15073280,
+            10223616,
+            13631488,
+            10485760
+          ],
+          "uniform": false,
+          "min": 10223616,
+          "max": 16138240
+        },
+        {
+          "L": 4,
+          "counts": [
+            8208384,
+            5111808,
+            6684672,
+            5242880,
+            7471104,
+            5111808,
+            6815744,
+            5242880,
+            7929856,
+            5111808,
+            6684672,
+            5242880,
+            7602176,
+            5111808,
+            6815744,
+            5242880
+          ],
+          "uniform": false,
+          "min": 5111808,
+          "max": 8208384
+        }
+      ],
+      "fresh_uniform_g_assumption_falsified": true
+    },
+    {
+      "K": 8,
+      "interpretation": "distribution of g=(X+Y)/q^2 for independent norm draws X,Y conditioned on v_q(X+Y)>=2; zero residue included as a truncated-ring event",
+      "total_weight": 1602289664,
+      "zero_residue_weight": 33357824,
+      "full_quotient_counts": [
+        33357824,
+        20709376,
+        27000832,
+        20971520,
+        30146560,
+        20709376,
+        27262976,
+        20971520,
+        31719424,
+        20709376,
+        27000832,
+        20971520,
+        30408704,
+        20709376,
+        27262976,
+        20971520,
+        32505856,
+        20709376,
+        27000832,
+        20971520,
+        30146560,
+        20709376,
+        27262976,
+        20971520,
+        31981568,
+        20709376,
+        27000832,
+        20971520,
+        30408704,
+        20709376,
+        27262976,
+        20971520,
+        33030144,
+        20709376,
+        27000832,
+        20971520,
+        30146560,
+        20709376,
+        27262976,
+        20971520,
+        31719424,
+        20709376,
+        27000832,
+        20971520,
+        30408704,
+        20709376,
+        27262976,
+        20971520,
+        32768000,
+        20709376,
+        27000832,
+        20971520,
+        30146560,
+        20709376,
+        27262976,
+        20971520,
+        31981568,
+        20709376,
+        27000832,
+        20971520,
+        30408704,
+        20709376,
+        27262976,
+        20971520
+      ],
+      "full_quotient_uniform": false,
+      "prefixes": [
+        {
+          "L": 2,
+          "counts": [
+            501284864,
+            331350016,
+            434110464,
+            335544320
+          ],
+          "uniform": false,
+          "min": 331350016,
+          "max": 501284864
+        },
+        {
+          "L": 3,
+          "counts": [
+            259063808,
+            165675008,
+            216006656,
+            167772160,
+            242221056,
+            165675008,
+            218103808,
+            167772160
+          ],
+          "uniform": false,
+          "min": 165675008,
+          "max": 259063808
+        },
+        {
+          "L": 4,
+          "counts": [
+            131661824,
+            82837504,
+            108003328,
+            83886080,
+            120586240,
+            82837504,
+            109051904,
+            83886080,
+            127401984,
+            82837504,
+            108003328,
+            83886080,
+            121634816,
+            82837504,
+            109051904,
+            83886080
+          ],
+          "uniform": false,
+          "min": 82837504,
+          "max": 131661824
+        }
+      ],
+      "fresh_uniform_g_assumption_falsified": true
+    }
+  ],
+  "negative_controls": {
+    "wrong_law_multiplication_failures_positive": true,
+    "sum_bit1_bias_observed": true,
+    "fiber_cross_stratum_control_failed_as_expected": true,
+    "nonunit_multiplier_control_failures_positive": true,
+    "fresh_uniform_deep_quotient_falsified": true
+  },
+  "all_pass": true
+}

@@ -13,24 +13,24 @@ Known-Covariance Ring/Module-LWE at even moduli, the family left open by the
   <img src="docs/img/relaxation_convergence.svg" width="760" alt="Stationary relaxation acceptance converging to 9/20">
 </p>
 
-## 2026-12-15 update: inverse limit solved, extraction proved
+## 2026-12-16 hostile-review correction: Theorem U proved; inverse-limit reduction reopened
 
-Three additions on top of the ePrint version (notes in `notes/kcov3/`):
+Current status on top of the ePrint version (notes in `notes/kcov3/`):
 
-- **Fixed-sample inverse limit solved unconditionally.** The random-branch acceptance
-  of the exact consistency test at fixed sample count `m=1`, precision `n -> infinity`:
-  nonunit stratum `a_infty = 9/20` exactly, total `r_infty = 143/280` — exact theorems,
-  no distributional assumptions, after the proof of exact norm-digit uniformity
-  (Theorem U, `CONJECTURE_U_PROOF.md`). The prior `3/7` and `1/2`
-  conjectures are refuted unconditionally (`a_infty >= 111/256`, `r_infty >= 1801/3584`).
-  Proof: coefficientwise triangular algebra, exact Newton-depth recursion, and a
-  polarization collapse of the residual hard core to the proved norm-image count.
-  (`INVERSE_LIMIT_NONUNIT_STRATUM.md`)
-- **Scrambling is exact, not heuristic.** The digit-uniformity input of those proofs is
-  exact-verified finite mathematics: every norm-unit digit tuple exactly uniform at every
-  valuation through precision 12 (2^24 exhaustive inputs). The whole inverse-limit result
-  is reduced to one finite characteristic-two algebra identity, stated precisely in
-  `SCRAMBLING_UNIFORMITY.md`.
+- **Theorem U is proved.** Exact norm-digit uniformity follows from multiplicative
+  transitivity of truncated norm fibers. A strengthened deterministic artifact exhaustively
+  checks norm fibers, fiber bijections, high-digit scrambling, independence, and negative
+  controls (`results/theorem_u_verification.json`, `all_pass: true`).
+- **The fixed-sample inverse-limit headline is not currently theorem-grade.** Hostile
+  review found that the prior proof route used a false fresh-uniform distribution for the
+  deep quotient `(E+Q(B))/q^2`; exact finite enumeration shows persistent prefix bias.
+  The exact values `4/7`, `9/20`, `143/280` are therefore unproven candidates, not refuted
+  values. See `notes/kcov3/THEOREM_U_HOSTILE_VERIFICATION.md`.
+  The weaker refutations `a_infty >= 111/256` and `r_infty >= 1801/3584` remain
+  unconditional.
+- **High-digit scrambling closure is repaired precisely.** Sums and unit multiplication
+  preserve uniformity at positions `2+`; degree-one bits are not uniformly distributed in
+  general and must be handled separately (`SCRAMBLING_CLOSURE_PROOF.md`).
 - **Affine-hull extraction is theorem-grade** for canonical inputs at power-of-two
   precision, with a corrected six-rung proof erratum and hostile-audit memos.
 
