@@ -225,6 +225,41 @@ def falsify_stripping(K, seed=99, trials=200):
             "dead_violations": dead_violations, "dead_checked": dead_checked}
 
 
+
+
+def verify_polarization(Ks=(3, 5, 8), seed=42, trials=3000):
+    """Fixed-seed exact verification of the polarization identity T3:
+    Q(u + b) + Q(u) + Q(b) = q(u0 b1 + b0 u1)  in F2[q]/q^K."""
+    import random
+
+    rng = random.Random(seed)
+    mismatches = 0
+    checks = 0
+    for K in Ks:
+        for _ in range(trials):
+            u0 = rng.getrandbits(K)
+            u1 = rng.getrandbits(K)
+            b0 = rng.getrandbits(K)
+            b1 = rng.getrandbits(K)
+            lin = ((qmul(b1, u0, K) ^ qmul(b0, u1, K)) << 1) & mask(K)
+            lhs = Qform(u0, u1, K) ^ lin
+            rhs = Qform(u0 ^ b0, u1 ^ b1, K) ^ Qform(b0, b1, K)
+            checks += 1
+            if lhs != rhs:
+                mismatches += 1
+    return {"Ks": list(Ks), "checks": checks, "mismatches": mismatches}
+
+
+def verify_norm_image_count(K):
+    """Exact norm-image count mod q^K equals 1 + 2^(K-1) (proved theorem)."""
+    img = set()
+    for u0 in range(1 << K):
+        for u1 in range(1 << K):
+            img.add(Qform(u0, u1, K))
+    return {"K": K, "norm_image_size": len(img), "predicted": (1 << (K - 1)) + 1,
+            "matches": len(img) == (1 << (K - 1)) + 1}
+
+
 def main():
     t0 = time.time()
     result = {"seeded": True, "notes": "exact rational arithmetic; enumeration exact over finite instance spaces"}
@@ -280,6 +315,18 @@ def main():
         {"K": 9, "measure": "257/512", "constant_size": 257, "pairs": 262144},
     ]
 
+    result["polarization_identity"] = verify_polarization()
+    result["norm_image_counts"] = [verify_norm_image_count(K) for K in (3, 4, 5)]
+    result["hardcore_constant"] = {
+        "h": "1/2",
+        "status": "theorem",
+        "proof": "polarization collapse to norm image; Haar measure sum_j 2^-j/4 = 1/2, or nested finite measures 1/2+2^-K",
+    }
+    result["final_values"] = {
+        "a_infty": "9/20",
+        "r_infty": "143/280",
+        "framework": "exact modulo the scrambled-uniformity lemma shared with the 4/7 unit proof",
+    }
     result["falsification_triangular_K5"] = falsify_triangular(5)
     result["falsification_stripping_K5"] = falsify_stripping(5)
 
@@ -293,6 +340,8 @@ def main():
         and ok_tri["claimB_crit_violations"] == 0
         and ok_strip["mismatches"] == 0
         and ok_strip["dead_violations"] == 0
+        and result["polarization_identity"]["mismatches"] == 0
+        and all(r["matches"] for r in result["norm_image_counts"])
     )
     result["runtime_seconds"] = time.time() - t0
     with open(OUT, "w") as fh:

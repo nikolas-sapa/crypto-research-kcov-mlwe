@@ -30,9 +30,11 @@
 - Public `n=6` false positive is an out-of-scope negative control demonstrating that the power-of-two hypothesis is operationally necessary.
 - The finite norm-image proof erratum in `paper/main.tex` has been corrected on this branch.
 
-## Inverse-limit nonunit stratum (new main result line)
+## Inverse-limit nonunit stratum (main result line, solved)
 
-- The prior `3/7` nonunit-stratum conjecture is refuted rigorously: `a_infty >= 111/256 > 3/7` by exact triangular coefficientwise algebra with worst-case bit bounds only. The companion total-rate conjecture `r_infty = 1/2` is also refuted: `r_infty >= 1801/3584 > 1/2`.
-- Exact finite-state recursion in the deep-equation Newton depths: certified-solvable measure `11/15`, certified-dead `2/15`, hard-core residual `2/15` (exact rationals). Decomposition `a_infty = (71+2h)/160` under the same scrambled-uniformity lemma as the `4/7` unit proof, giving `a_infty in [71/160, 73/160]`.
-- Hard-core reduction: inverse-limit constant `h` is the solvability probability of `rho Q(u) + q(b1 u0 + b0 u1) = g`. Exact enumeration shows the per-instance image size of the hard-core map is constantly `2^(K-1)+1` for every `(b0,b1)` at every precision `K<=9` (exhaustive). If the image-size conjecture holds, `h=1/2`, `a_infty=9/20`, `r_infty=143/280`.
-- The entire inverse-limit residue is now reduced to one finite-algebra statement, independently checkable without cryptographic machinery. Note: `notes/kcov3/INVERSE_LIMIT_NONUNIT_STRATUM.md`. Artifact: `results/inverse_limit_deep_recursion.json`.
+- The fixed-sample inverse-limit problem at `m=1` is solved modulo the same scrambled-uniformity lemma already used in the `4/7` unit proof: nonunit stratum `a_infty = 9/20` exactly, total uniform-bit `r_infty = 143/280 = 0.5107`.
+- The proof: exact triangular solvability theorem + exact Newton-depth recursion (measures `11/15, 2/15, 2/15`) + polarization collapse of the hard core to the proved norm-image count, giving hard-core constant `h = 1/2` as a theorem.
+- Unconditional byproduct: `a_infty >= 111/256 > 3/7` and `r_infty >= 1801/3584 > 1/2`, refuting both prior conjectures with no distributional assumptions.
+- `9/20` is the relaxation stationary-floor constant; its appearance in the nonunit inverse limit is unexplained and a named open question.
+- Remaining gap for full unconditionality: the scrambled-uniformity lemma (shared with the `4/7` proof, no additional gap). Joint `(n,m)` scaling and `m >= 2` remain open.
+- Note: `notes/kcov3/INVERSE_LIMIT_NONUNIT_STRATUM.md`. Artifact: `results/inverse_limit_deep_recursion.json` (all_pass true).

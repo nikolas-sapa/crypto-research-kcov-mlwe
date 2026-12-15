@@ -130,6 +130,45 @@
       "pairs": 262144
     }
   ],
+  "polarization_identity": {
+    "Ks": [
+      3,
+      5,
+      8
+    ],
+    "checks": 9000,
+    "mismatches": 0
+  },
+  "norm_image_counts": [
+    {
+      "K": 3,
+      "norm_image_size": 5,
+      "predicted": 5,
+      "matches": true
+    },
+    {
+      "K": 4,
+      "norm_image_size": 9,
+      "predicted": 9,
+      "matches": true
+    },
+    {
+      "K": 5,
+      "norm_image_size": 17,
+      "predicted": 17,
+      "matches": true
+    }
+  ],
+  "hardcore_constant": {
+    "h": "1/2",
+    "status": "theorem",
+    "proof": "polarization collapse to norm image; Haar measure sum_j 2^-j/4 = 1/2, or nested finite measures 1/2+2^-K"
+  },
+  "final_values": {
+    "a_infty": "9/20",
+    "r_infty": "143/280",
+    "framework": "exact modulo the scrambled-uniformity lemma shared with the 4/7 unit proof"
+  },
   "falsification_triangular_K5": {
     "claimA_violations": 0,
     "claimA_count": 145,
@@ -148,5 +187,5 @@
     "dead_checked": 99
   },
   "all_pass": true,
-  "runtime_seconds": 1.0024590492248535
+  "runtime_seconds": 1.036111831665039
 }

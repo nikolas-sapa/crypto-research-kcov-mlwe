@@ -7,3 +7,4 @@
 - Follow-up research: affine-hull correctness theorem drafted after closing the kernel input-class obstruction. Existing brute-force and exhaustive hull audits rerun with zero failures.
 - Hostile affine verification completed; paper erratum corrected; public branch publication prepared for update.
 - Inverse-limit attack executed: exact deep-equation recursion built and machine-validated; `3/7` and `r=1/2` conjectures rigorously refuted; hard-core image-size constancy discovered and verified exhaustively through precision 9; reduction packaged with exact artifacts.
+- Inverse-limit problem solved: polarization identity collapses hard core to norm-image count; h = 1/2 theorem; a_infty = 9/20, r_infty = 143/280 modulo the shared scrambling lemma. Artifact regenerated with polarization verification, all_pass true.
