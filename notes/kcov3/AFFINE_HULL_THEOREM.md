@@ -187,7 +187,8 @@ Proof. The completion identities reduce the witness set branchwise as in Section
 This proof is independent of Monte Carlo evidence. Existing exact artifacts remain useful falsification controls:
 
 - exhaustive constrained norm-fiber hull comparison at precisions 1 through 5 in `results/affine_kernel_formalization_audit.json`;
-- targeted constrained cases through precision 10, exhaustive public `n=4,m=1`, and brute-force public checks at `n=16` in `results/affine_hull_audit.json`, all passing.
+- targeted constrained cases through precision 10, exhaustive public `n=4,m=1`, and brute-force public checks at `n=16` in `results/affine_hull_audit.json`, all passing;
+- the hostile follow-up audit in `results/hostile_affine_theorem_audit.json`: exhaustive constrained geometry through precision 6, all unitary kernels through precision 7, exhaustive public `n=4,m=1`, and 20 targeted real transcripts in each completion branch at `n=8`, all passing.
 
 The remaining limitations are input-scope limitations, not proof gaps:
 

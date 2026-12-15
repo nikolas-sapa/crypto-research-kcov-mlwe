@@ -5,3 +5,4 @@
 - Workstream 1 exact enumerator built and run. Theorem note drafted: exact full-precision stationary acceptance equals even-rung six-rung law; diagonal relaxation floor 9/20.
 - Workstream 2 kernel formalization drafted. Exact covered input class identified; raw integer-kernel interpretation falsified; quotient exponent-kernel theorem proved. Affine geometry still open beyond exhaustive small-precision checks.
 - Follow-up research: affine-hull correctness theorem drafted after closing the kernel input-class obstruction. Existing brute-force and exhaustive hull audits rerun with zero failures.
+- Hostile affine verification completed; paper erratum corrected; public branch publication prepared for update.

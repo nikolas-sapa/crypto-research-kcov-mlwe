@@ -23,3 +23,9 @@
 
 - The remaining geometric hull/completion obstruction is now closed in `AFFINE_HULL_THEOREM.md`: norm-fiber directions, constrained unitary kernels, and all completion branches are proved.
 - `affine_hull_public_t` is therefore theorem-grade for canonical inputs at power-of-two public precision, subject only to input-scope and tail-rank boundaries.
+
+## Hostile affine verification
+
+- No in-scope counterexample found. Constrained geometry exhaustive through precision 6, all unitary kernels through precision 7, and branch-targeted public tests all pass.
+- Public `n=6` false positive is an out-of-scope negative control demonstrating that the power-of-two hypothesis is operationally necessary.
+- The finite norm-image proof erratum in `paper/main.tex` has been corrected on this branch.

@@ -11,7 +11,7 @@ Let `n=2^nu>=4` be a power of two and put
 s=n/2-1,   hence n=2s+2.
 ```
 
-In the rank-one random branch, suppose reduced public pairs are independent and uniform conditioned on the covariance, as in the precision-ladder theorem. For every legitimate reduced covariance class `c`, exact precision-`n` quadratic consistency satisfies
+In the rank-one random branch, suppose full-precision public pairs are independent and uniform conditioned on the covariance, equivalently that the covariance distribution is independent of the uniform public vectors in the sense of the precision-ladder theorem. For every legitimate reduced covariance class `c`, exact precision-`n` quadratic consistency satisfies
 
 ```text
 lim_{m->infinity} Pr_rand[ D_exact,n accepts | E=c ]
@@ -99,6 +99,13 @@ Negative/control checks in the artifact:
 - reduction fibers are uniform;
 - zero increment has positive multiplicity;
 - direct brute-force rows match the chain exactly.
+
+## Hostile boundary review
+
+1. The independence condition is essential. If covariance is instead generated from the same public transcript and one conditions on it without the independence model, the reduced public-pair law is not the uniform random-walk law used here.
+2. Only power-of-two even rungs are exact ring dimensions in this theorem. Odd relaxation rungs remain relaxations, not exact precision-`n` tests.
+3. The compression is exact because every reduction fiber has the same cardinality and high-bit perturbations leave every residual invariant. It is not a statistical approximation.
+4. The result is a stationary random-branch acceptance law. Finite-`m` worst-class bounds and joint `(n,m)` scaling are separate questions.
 
 ## Boundary of the result
 
