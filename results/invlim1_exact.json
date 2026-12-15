@@ -1,0 +1,225 @@
+{
+  "experiment": "invlim(1) exact finite evidence",
+  "method": "exact state convolution over (H,y,D) plus exhaustive witness enumeration; no Monte Carlo",
+  "model": "t-adic local precision K; covariance E=N(s)+N(e); one uniform sample; H=1+N(A)",
+  "negative_control_passed": true,
+  "negative_control": {
+    "precision": 3,
+    "total": "4096",
+    "direct_accepts": "2624",
+    "direct_acceptance": {
+      "numerator": 41,
+      "denominator": 64,
+      "decimal": 0.640625
+    },
+    "omitted_polar_accepts": "64",
+    "omitted_polar_acceptance": {
+      "numerator": 1,
+      "denominator": 64,
+      "decimal": 0.015625
+    }
+  },
+  "rows": [
+    {
+      "precision": 3,
+      "accepts": "2624",
+      "total": "4096",
+      "acceptance": {
+        "numerator": 41,
+        "denominator": 64,
+        "decimal": 0.640625
+      },
+      "by_H_valuation": [
+        {
+          "H_valuation": 0,
+          "accepts": "1664",
+          "total": "2048",
+          "acceptance": {
+            "numerator": 13,
+            "denominator": 16,
+            "decimal": 0.8125
+          }
+        },
+        {
+          "H_valuation": 3,
+          "accepts": "960",
+          "total": "2048",
+          "acceptance": {
+            "numerator": 15,
+            "denominator": 32,
+            "decimal": 0.46875
+          }
+        }
+      ]
+    },
+    {
+      "precision": 4,
+      "accepts": "41984",
+      "total": "65536",
+      "acceptance": {
+        "numerator": 41,
+        "denominator": 64,
+        "decimal": 0.640625
+      },
+      "by_H_valuation": [
+        {
+          "H_valuation": 0,
+          "accepts": "26624",
+          "total": "32768",
+          "acceptance": {
+            "numerator": 13,
+            "denominator": 16,
+            "decimal": 0.8125
+          }
+        },
+        {
+          "H_valuation": 4,
+          "accepts": "15360",
+          "total": "32768",
+          "acceptance": {
+            "numerator": 15,
+            "denominator": 32,
+            "decimal": 0.46875
+          }
+        }
+      ]
+    },
+    {
+      "precision": 5,
+      "accepts": "605184",
+      "total": "1048576",
+      "acceptance": {
+        "numerator": 591,
+        "denominator": 1024,
+        "decimal": 0.5771484375
+      },
+      "by_H_valuation": [
+        {
+          "H_valuation": 0,
+          "accepts": "364544",
+          "total": "524288",
+          "acceptance": {
+            "numerator": 89,
+            "denominator": 128,
+            "decimal": 0.6953125
+          }
+        },
+        {
+          "H_valuation": 4,
+          "accepts": "120320",
+          "total": "262144",
+          "acceptance": {
+            "numerator": 235,
+            "denominator": 512,
+            "decimal": 0.458984375
+          }
+        },
+        {
+          "H_valuation": 5,
+          "accepts": "120320",
+          "total": "262144",
+          "acceptance": {
+            "numerator": 235,
+            "denominator": 512,
+            "decimal": 0.458984375
+          }
+        }
+      ]
+    },
+    {
+      "precision": 6,
+      "accepts": "9682944",
+      "total": "16777216",
+      "acceptance": {
+        "numerator": 591,
+        "denominator": 1024,
+        "decimal": 0.5771484375
+      },
+      "by_H_valuation": [
+        {
+          "H_valuation": 0,
+          "accepts": "5832704",
+          "total": "8388608",
+          "acceptance": {
+            "numerator": 89,
+            "denominator": 128,
+            "decimal": 0.6953125
+          }
+        },
+        {
+          "H_valuation": 4,
+          "accepts": "1925120",
+          "total": "4194304",
+          "acceptance": {
+            "numerator": 235,
+            "denominator": 512,
+            "decimal": 0.458984375
+          }
+        },
+        {
+          "H_valuation": 6,
+          "accepts": "1925120",
+          "total": "4194304",
+          "acceptance": {
+            "numerator": 235,
+            "denominator": 512,
+            "decimal": 0.458984375
+          }
+        }
+      ]
+    },
+    {
+      "precision": 7,
+      "accepts": "146186240",
+      "total": "268435456",
+      "acceptance": {
+        "numerator": 17845,
+        "denominator": 32768,
+        "decimal": 0.544586181640625
+      },
+      "by_H_valuation": [
+        {
+          "H_valuation": 0,
+          "accepts": "85065728",
+          "total": "134217728",
+          "acceptance": {
+            "numerator": 649,
+            "denominator": 1024,
+            "decimal": 0.6337890625
+          }
+        },
+        {
+          "H_valuation": 4,
+          "accepts": "30425088",
+          "total": "67108864",
+          "acceptance": {
+            "numerator": 1857,
+            "denominator": 4096,
+            "decimal": 0.453369140625
+          }
+        },
+        {
+          "H_valuation": 6,
+          "accepts": "15347712",
+          "total": "33554432",
+          "acceptance": {
+            "numerator": 3747,
+            "denominator": 8192,
+            "decimal": 0.4573974609375
+          }
+        },
+        {
+          "H_valuation": 7,
+          "accepts": "15347712",
+          "total": "33554432",
+          "acceptance": {
+            "numerator": 3747,
+            "denominator": 8192,
+            "decimal": 0.4573974609375
+          }
+        }
+      ]
+    }
+  ],
+  "interpretation": "finite exact evidence only; not a proof of the inverse-limit constants"
+}
