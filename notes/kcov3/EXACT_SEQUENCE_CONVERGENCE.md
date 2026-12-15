@@ -61,6 +61,23 @@ deviations in `DEEP_QUOTIENT_MEASUREMENTS.md` (true hard-core rates differing fr
 scrambled at finite K but trending together) are consistent with this invariance picture:
 finite-K measures differ, limits coincide.
 
+## Pairing-law proof probes: two dead ends eliminated (2026-12-16)
+
+Exact probes at the `(K=3, K=4)` pair, exhaustive over uniform `(H,y,D)`:
+
+1. **Not instance-wise.** Acceptance under precision-4 -> precision-3 truncation agrees only
+   `2553/4096` (62%) instance-by-instance. Individual instances genuinely change acceptance.
+2. **Not a property of the test itself.** Under the UNIFORM distribution, net mismatch does
+   not cancel (per-stratum nets: H=0: -7, unit: -16, v1: +12, v2: -6, v3: +20 of
+   `256/2048/1024/512/256`). The exact pairing `v(2m+1)=v(2m+2)` is therefore a property
+   of the TRUE joint law's digit correlations — a delicate distributional cancellation,
+   not a lifting or digit-independence structure. Precision-4 acceptance depends on the
+   top digits in `441/512` low-bit classes, so no trivial invariance exists either.
+
+Consequence: a proof of the pairing law must go through the exact structure of the joint
+distribution itself (most plausibly the even-digit structure of char-2 squares interacting
+with the norm/stratification), not through any per-instance argument.
+
 ## Boundary
 
 No change to theorem status: Theorem U, refutations, squeeze cap stand unconditional.
