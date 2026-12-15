@@ -70,4 +70,4 @@ limit is solved unconditionally (`a_infty = 9/20`, `r_infty = 143/280`; Theorem 
 norm-digit uniformity proved). These results go beyond the ePrint version and are
 published on the repository main branch with release tag `kcov-iii-inverse-limit-20261215`.
 They are follow-up-paper material, not part of this erratum, but the revision cover note
-may mention their availability if the editortimeline permits.
+may mention their availability if the editor timeline permits.
