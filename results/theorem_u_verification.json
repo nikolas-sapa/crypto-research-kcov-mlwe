@@ -832,6 +832,12 @@
       "interpretation": "distribution of g=(X+Y)/q^2 for independent norm draws X,Y conditioned on v_q(X+Y)>=2; zero residue included as a truncated-ring event",
       "total_weight": 377856,
       "zero_residue_weight": 62464,
+      "nonzero_deep_weight": 315392,
+      "nonzero_quotient_norm_image_hits": 180224,
+      "nonzero_quotient_norm_image_ratio": [
+        4,
+        7
+      ],
       "full_quotient_counts": [
         62464,
         36864,
@@ -880,6 +886,12 @@
       "interpretation": "distribution of g=(X+Y)/q^2 for independent norm draws X,Y conditioned on v_q(X+Y)>=2; zero residue included as a truncated-ring event",
       "total_weight": 6164480,
       "zero_residue_weight": 512000,
+      "nonzero_deep_weight": 5652480,
+      "nonzero_quotient_norm_image_hits": 3014656,
+      "nonzero_quotient_norm_image_ratio": [
+        8,
+        15
+      ],
       "full_quotient_counts": [
         512000,
         311296,
@@ -960,6 +972,12 @@
       "interpretation": "distribution of g=(X+Y)/q^2 for independent norm draws X,Y conditioned on v_q(X+Y)>=2; zero residue included as a truncated-ring event",
       "total_weight": 99631104,
       "zero_residue_weight": 4145152,
+      "nonzero_deep_weight": 95485952,
+      "nonzero_quotient_norm_image_hits": 49283072,
+      "nonzero_quotient_norm_image_ratio": [
+        16,
+        31
+      ],
       "full_quotient_counts": [
         4145152,
         2555904,
@@ -1056,6 +1074,12 @@
       "interpretation": "distribution of g=(X+Y)/q^2 for independent norm draws X,Y conditioned on v_q(X+Y)>=2; zero residue included as a truncated-ring event",
       "total_weight": 1602289664,
       "zero_residue_weight": 33357824,
+      "nonzero_deep_weight": 1568931840,
+      "nonzero_quotient_norm_image_hits": 796917760,
+      "nonzero_quotient_norm_image_ratio": [
+        32,
+        63
+      ],
       "full_quotient_counts": [
         33357824,
         20709376,

@@ -16,6 +16,7 @@ Exact integer enumeration throughout; no randomness is used.  The artifact check
 Output: results/theorem_u_verification.json.
 """
 import json
+import math
 from collections import defaultdict
 from pathlib import Path
 
@@ -335,7 +336,14 @@ def check_deep_quotient_distribution(K, prefix_lengths=(2, 3, 4)):
                 total += weight
     full_length = K - 2
     full = defaultdict(int)
+    nonzero_total = 0
+    norm_image_hit_nonzero = 0
+    small_dist, _ = norm_data(full_length)
+    small_image = set(small_dist)
     for w, count in deep.items():
+        if w:
+            nonzero_total += count
+            norm_image_hit_nonzero += count * ((w >> 2) in small_image)
         full[w >> 2] += count
     full_counts = [full[g] for g in range(1 << full_length)]
     prefixes = []
@@ -359,6 +367,12 @@ def check_deep_quotient_distribution(K, prefix_lengths=(2, 3, 4)):
         "interpretation": "distribution of g=(X+Y)/q^2 for independent norm draws X,Y conditioned on v_q(X+Y)>=2; zero residue included as a truncated-ring event",
         "total_weight": total,
         "zero_residue_weight": deep.get(0, 0),
+        "nonzero_deep_weight": nonzero_total,
+        "nonzero_quotient_norm_image_hits": norm_image_hit_nonzero,
+        "nonzero_quotient_norm_image_ratio": [
+            norm_image_hit_nonzero // math.gcd(norm_image_hit_nonzero, nonzero_total),
+            nonzero_total // math.gcd(norm_image_hit_nonzero, nonzero_total),
+        ] if nonzero_total else None,
         "full_quotient_counts": full_counts,
         "full_quotient_uniform": len(set(full_counts)) == 1,
         "prefixes": prefixes,
