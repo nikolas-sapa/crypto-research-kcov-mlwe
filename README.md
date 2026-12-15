@@ -24,6 +24,26 @@ not key recovery. Experiments for nondegenerate distributions often measure
 advantages near one-half, but those rates remain distribution-dependent evidence
 rather than asymptotic theorems.
 
+
+## KCov-II independent audit branch artifacts
+
+The current branch adds a second-stage audit in `notes/kcov2/`: correctness labels
+for the published theorem chain, a structural valuation-recurrence derivation of the
+six-rung relaxation law, exact nonuniform-noise posterior controls, and a publication
+boundary assessment. Start with `notes/kcov2/README.md`.
+
+New exact reproduction commands:
+
+```sh
+python3 experiments/validate_six_rung_recurrence.py
+python3 experiments/realistic_noise_posterior_exact.py
+```
+
+The six-rung artifact is exact rational arithmetic plus exhaustive small-precision
+censuses. The posterior artifact is exhaustive at `n=4,m=1`; neither uses Monte Carlo.
+The six-rung proof is currently a theorem candidate with explicit referee-sensitive
+formalization points, and the affine-hull algorithm remains prototype-validated.
+
 ## Layout
 
 - `RESEARCH_DOSSIER.md` — frontier assessment, opportunity map, novelty audit,
