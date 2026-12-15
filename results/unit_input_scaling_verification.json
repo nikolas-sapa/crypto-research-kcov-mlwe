@@ -1,0 +1,24 @@
+{
+  "experiment": "hard-core unit input-scaling identity",
+  "method": "exhaustive integer-exact finite verification; no randomness",
+  "identity": "F_rho(u)=rho^-1 F_1(rho u); hence Im(F_rho)=rho^-1 Im(F_1) fiberwise",
+  "rows": [
+    {
+      "precision": 3,
+      "pointwise_identity_checks": 16384,
+      "identity_failures": 0,
+      "scaled_image_failures": 0,
+      "valuation_signature_failures": 0,
+      "even_nonunit_inverse_failures": 4
+    },
+    {
+      "precision": 4,
+      "pointwise_identity_checks": 524288,
+      "identity_failures": 0,
+      "scaled_image_failures": 0,
+      "valuation_signature_failures": 0,
+      "even_nonunit_inverse_failures": 8
+    }
+  ],
+  "all_pass": true
+}

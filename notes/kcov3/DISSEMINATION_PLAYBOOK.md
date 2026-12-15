@@ -2,9 +2,9 @@
 
 Date: 2026-12-15. Owner actions required are marked **[YOU]**. Agent-completed items are marked done.
 
-> **Correction 2026-12-16:** inverse-limit exact values are conditional candidates,
-> not certified theorems. Theorem U, refutations, and the cap stand unconditional.
-> Pause dissemination steps resting on the unconditional inverse-limit claim.
+> **Correction 2026-12-16:** the inverse-limit theorem is now proved with corrected
+> constants `4/7`, `3923/8680`, `1269/2480`. Older references below to `9/20` and
+> `143/280` as inverse-limit values are superseded; `9/20` remains the relaxation constant.
 
 ## 1. Whole-project ratings (honest, not promotional)
 
@@ -77,7 +77,7 @@ Subject: exact asymptotic laws for covariance-leakage consistency tests at even 
 A revision of ePrint 2026/3290 and its follow-up analysis are now public. The short
 version for specialists: the random-branch acceptance of the rank-one exact
 quadratic-consistency test is now a closed exact theory in the uniform-bit model.
-Fixed-sample inverse limit: 143/280 total, with strata 4/7 (unit) and 9/20 (nonunit),
+Fixed-sample inverse limit: 1269/2480 total, with strata 4/7 (unit) and 3923/8680 (nonunit),
 no distributional assumptions — the digit-uniformity input is proved via multiplicative
 transitivity of truncated norm fibers. A structural consequence that may be the most
 useful single statement: the exact test's distinguishing advantage is capped at 11/20

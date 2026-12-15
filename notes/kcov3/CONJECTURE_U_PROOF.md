@@ -1,5 +1,9 @@
 # Proof of Conjecture U: exact digit uniformity of the truncated norm
 
+> **2026-12-16 status note:** the inverse-limit caveat in section 5 is historical and is
+> superseded by the completed inverse-limit invariance proof in
+> `INVERSE_LIMIT_INVARIANCE_PROOF.md`.
+
 Date: 2026-12-15; hostile-review correction 2026-12-16.
 Branch: `research/kcov-iii-exact-affine-20261215`.
 Status: **Conjecture U is proved.** The further jump to unconditional inverse-limit

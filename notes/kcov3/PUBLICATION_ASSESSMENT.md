@@ -1,11 +1,38 @@
 # Publication assessment
 
-> **2026-12-16 hostile-review correction:** the paragraph below overstates the inverse-limit
-> result. Theorem U is proved, but `4/7`, `9/20`, and `143/280` are not yet accepted as
-> unconditional theorems because the full joint-distribution reduction remains open. See
-> `THEOREM_U_HOSTILE_VERIFICATION.md`. Any venue assessment based on a completed
-> unconditional inverse-limit theorem is therefore provisional.
+Date: 2026-12-16, updated after closure of the fixed-sample inverse limit.
 
-The KCov-III results now materially strengthen the follow-up research program and clearly warrant a substantial follow-up paper rather than closure of the line. Workstream 0 found no counterexample to the six-rung theorem statement, but did find a mandatory local correction in the finite norm-image proof; that correction should be carried into the revision record and does not invalidate the downstream law. Workstream 1 resolves the fixed-`n`, growing-`m` exact full-precision acceptance problem: exact precision is an exact quotient of the full-precision chain, not a relaxation, and its stationary rate is the corresponding even-rung six-rung value, with diagonal asymptote `9/20` and limiting real-versus-random gap `11/20` in that order of limits. Workstream 2 first formalized the finite-chain exponent-kernel input class and then closed the remaining geometric hull/completion obstruction: the affine-hull extraction algorithm is now backed by an end-to-end correctness theorem for canonical inputs, rather than prototype validation alone.
+The KCov follow-up line now has a complete theorem-grade inverse-limit result at rank
+one and sample count `m=1`: unit stratum `4/7`, nonunit stratum `3923/8680`, total
+`1269/2480`, proved in `INVERSE_LIMIT_INVARIANCE_PROOF.md` and hostile-audited in
+`INVERSE_LIMIT_INVARIANCE_HOSTILE_VERIFICATION.md`. The exact machine index reports
+`all_pass: true` in `results/invariance_proof_verification.json`.
 
-The follow-up inverse-limit attack then closed the fixed-sample problem at rank one completely — and unconditionally. The exact norm-digit uniformity statement (Conjecture U) is proved: truncated norm fibers are equipotent within valuation strata because the ratio of two stratum values is a `1+q^2` unit, hence itself a norm `Q(w)` by the finite norm-image lemma, and multiplication by `w` bijects the fibers. With that, the inverse-limit values are exact theorems with no distributional assumptions: nonunit stratum `a_infty = 9/20` (strikingly, the relaxation-floor constant), unit stratum `4/7`, total `r_infty = 143/280`. The proof chain — coefficientwise triangular solvability, exact Newton-depth recursion with rational measures `11/15, 2/15, 2/15`, polarization collapse of the hard core to the norm-image count, and multiplicative fiber transitivity — is entirely finite exact algebra plus exact probability, machine-verified at every step. This is a substantial strengthening: the follow-up paper now has a complete, assumption-free solution of the asymptotic acceptance question at fixed sample count, an elegant proof technique (the polarization/fiber-transitivity arguments are independently interesting 2-adic methods), plus the solved relaxation law and theorem-grade extraction correctness. Open threads for the follow-up or beyond: the `9/20` coincidence mechanism, joint `(n,m)` scaling, `m >= 2`. No key recovery, complete encryption attack, deployed or standardized scheme impact, or contradiction of BJTW is claimed.
+This supersedes the historical candidates `9/20` and `143/280` as inverse-limit values.
+`9/20` remains the relaxation stationary-floor constant; the equality guess is refuted,
+with `3923/8680 - 9/20 = 17/8680`. That distinction is scientifically interesting and
+should be explicit rather than hidden.
+
+## Venue assessment
+
+The strongest publishable package is a specialist finite-fields/computational-number-
+theory or cryptanalysis paper combining:
+
+1. Theorem U / equipotence of truncated norm fibers;
+2. exact scrambling closure in characteristic two;
+3. exact triangular stripping and the contracting `V`-valuation recursion;
+4. the corrected inverse-limit constants and exact finite convergence evidence;
+5. the relaxation law, extraction theorem, unconditional refutations, and squeeze cap as
+   complementary results.
+
+Realistic placement: strong specialist journal or focused cryptography venue (Finite
+Fields and Their Applications, Designs, Codes and Cryptography, or a cryptanalysis
+workshop/conference track). The work is rigorous and novel within its niche, but it is
+not a broad top-tier security break because it analyzes a rank-one uniform-bit consistency
+model and implies no deployed-scheme attack.
+
+## Non-claims
+
+No key recovery, plaintext recovery, complete encryption attack, deployed or standardized
+scheme impact, or contradiction of BJTW is claimed. `m>=2`, joint `(n,m)` scaling, and
+non-uniform noise models remain open.

@@ -1,5 +1,12 @@
 # Hard-core rho-invariance: reduced finite proof target and evidence
 
+> **2026-12-16 status: solved as a finite image invariant, superseded as the final proof route.**
+> `UNIT_INPUT_SCALING_IDENTITY.md` proves both Conjecture MS and Conjecture VS by the exact
+> identity `F_rho(u)=rho^-1F_1(rho u)`. This finite invariant alone does not prove the
+> inverse-limit acceptance theorem because the target measure is correlated; the completed
+> acceptance proof is `INVERSE_LIMIT_INVARIANCE_PROOF.md`. The text below is retained as the
+> research record of the pre-solution reduction and dead ends.
+
 Date: 2026-12-16. Branch: `research/kcov-iv-invariance-20261216`.
 Artifacts: `results/rho_invariance_verification.json`,
 `results/rho_mechanism_verification.json`.

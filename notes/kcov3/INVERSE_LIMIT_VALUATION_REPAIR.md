@@ -1,3 +1,12 @@
+> **2026-12-16 supersession notice.** The final inverse-limit theorem is now proved in
+> `INVERSE_LIMIT_INVARIANCE_PROOF.md`: unit `4/7`, nonunit `3923/8680`, total `1269/2480`.
+> The present note is retained as the research record of the exact valuation/collision
+> repair. Its numerical deep-pass series agrees with the final `P_0`, but its unrestricted
+> hard-core hit interpretation is not the terminal stripped law: the actual primitive
+> coefficient vector gives the restricted norm draw used in the final proof. Statements
+> below about conditional promotion, the open rho-scaling caveat, and the old candidate
+> constants are historical unless cross-referenced against the final proof.
+
 # Exact valuation repair of the inverse-limit recursion
 
 Date: 2026-12-16. Branch: `research/kcov-iv-followup-20261216`.

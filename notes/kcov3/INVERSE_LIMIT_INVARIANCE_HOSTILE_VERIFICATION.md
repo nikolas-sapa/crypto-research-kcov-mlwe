@@ -43,6 +43,17 @@ closed form (9) was checked against exact weighted enumeration at `L=2,3,4,5,6` 
 zero mismatches. The exact residual is `2^-L - 1/(7*2^(3L-2))`, so the unit rate is
 `O(2^-L)` and its limit is `4/7`.
 
+
+### 2a. Independent correction to the unit-stratum scrambling sentence
+
+The first version of the proof text attributed the fairness of the critical bit of `HX`
+to a fairness property of the degree-one coefficient of `H` itself. That justification is
+not needed and is not the correct mechanism. The load-bearing fact is instead that the
+sum `X=N(s)+N(e)` already has fair normalized degree-one bit; multiplication by any fixed
+unit `H` xor's only the deterministic degree-one bit of `H` into that fair input bit.
+Lemma M preserves the high digits. The proof text has been corrected accordingly. This
+does not change the finite formula or the verification artifact.
+
 ### 3. Nonunit reduction
 
 Equation (10) is obtained by `z=A^-1 u`, multiplying the residual by `C=N(A)`, and

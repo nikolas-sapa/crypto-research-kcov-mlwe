@@ -9,7 +9,7 @@
 ## Workstream 1
 
 - Exact fixed-n growing-m acceptance is the even-rung six-rung value with `s=n/2-1`; it is not a separate lower unknown.
-- Diagonal limit `lim_n lim_m` is `9/20`; fixed-sample/inverse-limit scaling remains a distinct open problem.
+- Diagonal limit `lim_n lim_m` is `9/20`; fixed-sample `m=1` inverse-limit scaling is now solved; joint scaling remains open.
 - Exact artifact validates full high-bit invariance and finite-m chain at `n=4,8`.
 
 ## Workstream 2
@@ -32,9 +32,9 @@
 
 ## Inverse-limit nonunit stratum (main result line, solved)
 
-- The fixed-sample inverse-limit problem at `m=1` is SOLVED UNCONDITIONALLY: nonunit stratum `a_infty = 9/20` exactly, total uniform-bit `r_infty = 143/280 = 0.5107`. Conjecture U (exact norm-digit uniformity) is proved in `CONJECTURE_U_PROOF.md` via multiplicative transitivity of norm fibers + the finite norm-image lemma.
+- The fixed-sample inverse-limit problem at `m=1` is SOLVED UNCONDITIONALLY with corrected constants: nonunit stratum `a_infty = 3923/8680`, total uniform-bit `r_infty = 1269/2480`, unit stratum `4/7`. Conjecture U (exact norm-digit uniformity) is proved in `CONJECTURE_U_PROOF.md`; the completed inverse-limit proof is `INVERSE_LIMIT_INVARIANCE_PROOF.md`.
 - The proof: exact triangular solvability theorem + exact Newton-depth recursion (measures `11/15, 2/15, 2/15`) + polarization collapse of the hard core to the proved norm-image count, giving hard-core constant `h = 1/2` as a theorem.
 - Unconditional byproduct: `a_infty >= 111/256 > 3/7` and `r_infty >= 1801/3584 > 1/2`, refuting both prior conjectures with no distributional assumptions.
-- `9/20` is the relaxation stationary-floor constant; its appearance in the nonunit inverse limit is unexplained and a named open question.
-- Remaining gap for full unconditionality: the scrambled-uniformity lemma (shared with the `4/7` proof, no additional gap). Joint `(n,m)` scaling and `m >= 2` remain open.
+- `9/20` is the relaxation stationary-floor constant only; the guessed equality with the nonunit inverse limit is refuted (`3923/8680 - 9/20 = 17/8680`).
+- Joint `(n,m)` scaling and `m >= 2` remain open.
 - Note: `notes/kcov3/INVERSE_LIMIT_NONUNIT_STRATUM.md`. Artifact: `results/inverse_limit_deep_recursion.json` (all_pass true).

@@ -142,9 +142,11 @@ accept  <=>  W := N(b) + H X  belongs to N(A_L).                    (7)
 ```
 
 Here `b,s,e,A` are independent uniform. Conditional on the fixed unit `H`, `HX` has
-valuation law equal to that of `X` and is high-scrambled with fair critical bit: the
-q-coefficient of `q` in `H=1+N(A)` is the constant bit of `N(A)` after factoring `q`,
-which is fair and independent of `X`; Lemma M then preserves high-digit uniformity.
+valuation law equal to that of `X` and is high-scrambled with fair critical bit. Indeed,
+the sum `X` already has fair normalized degree-one bit by the deep critical-bit balance
+argument; multiplication by the fixed unit `H` merely xor's the deterministic degree-one
+bit of `H` into that fair bit, while Lemma M preserves high-digit uniformity. No fairness
+or uniformity assumption about the low bits of `H` itself is used.
 Write `J = v_q(N(b))` and `I = v_q(HX)`, with zero encoded by valuation `L`.
 
 The exact finite laws are

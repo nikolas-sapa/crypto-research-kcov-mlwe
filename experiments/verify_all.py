@@ -17,6 +17,8 @@ ARTIFACTS = {
     "exact_valuation_recursion": ("experiments/verify_exact_valuation_recursion.py", "results/exact_valuation_recursion.json"),
     "rho_invariance": ("experiments/verify_rho_invariance.py", "results/rho_invariance_verification.json"),
     "rho_mechanism": ("experiments/verify_rho_mechanism.py", "results/rho_mechanism_verification.json"),
+    "unit_input_scaling": ("experiments/verify_unit_input_scaling.py", "results/unit_input_scaling_verification.json"),
+    "inverse_limit_invariance": ("experiments/verify_invariance_proof.py", "results/invariance_proof_verification.json"),
 }
 
 

@@ -25,6 +25,14 @@
     "rho_mechanism": {
       "artifact": "results/rho_mechanism_verification.json",
       "all_pass": true
+    },
+    "unit_input_scaling": {
+      "artifact": "results/unit_input_scaling_verification.json",
+      "all_pass": true
+    },
+    "inverse_limit_invariance": {
+      "artifact": "results/invariance_proof_verification.json",
+      "all_pass": true
     }
   },
   "all_pass": true

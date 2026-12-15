@@ -87,7 +87,7 @@ def main():
     }
     result = {
         "experiment": "exact q-adic valuation recursion repair",
-        "scope": "q-adic valuation recursion plus normalized rho=1 hard-core lane; unit-scaling and t-adic correspondence remain open",
+        "scope": "superseded model-internal valuation repair series; final theorem is inverse-limit invariance with restricted primitive norm draw",
         "valuation_tail_formula_examples": {str(s): str(valuation_tail(s)) for s in range(2, 9)},
         "hardcore_hit_formula_examples": {str(s): str(hardcore_hit(s)) for s in range(2, 9)},
         "conditional_rho1_scaling_invariant_series": {
