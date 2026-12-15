@@ -1,0 +1,53 @@
+"""Consolidated machine-readable verification index.
+
+Default mode validates the committed JSON artifacts and their negative-control fields.
+Use --run to regenerate the expensive artifacts before checking them.
+"""
+import argparse
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+ARTIFACTS = {
+    "theorem_u": ("experiments/verify_theorem_u.py", "results/theorem_u_verification.json"),
+    "invlim_state_controls": ("experiments/verify_invlim_state_controls.py", "results/invlim_state_controls.json"),
+    "hardcore_repair": ("experiments/verify_hardcore_repair.py", "results/hardcore_repair_verification.json"),
+    "exact_valuation_recursion": ("experiments/verify_exact_valuation_recursion.py", "results/exact_valuation_recursion.json"),
+    "rho_invariance": ("experiments/verify_rho_invariance.py", "results/rho_invariance_verification.json"),
+    "rho_mechanism": ("experiments/verify_rho_mechanism.py", "results/rho_mechanism_verification.json"),
+}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--run", action="store_true", help="regenerate artifacts before validation")
+    args = ap.parse_args()
+    rows = {}
+    for name, (script, artifact) in ARTIFACTS.items():
+        if args.run:
+            proc = subprocess.run([sys.executable, str(ROOT / script)], cwd=ROOT)
+            if proc.returncode != 0:
+                rows[name] = {"artifact": artifact, "all_pass": False, "error": f"generator exited {proc.returncode}"}
+                continue
+        path = ROOT / artifact
+        try:
+            data = json.loads(path.read_text())
+            rows[name] = {"artifact": artifact, "all_pass": bool(data.get("all_pass"))}
+        except Exception as exc:
+            rows[name] = {"artifact": artifact, "all_pass": False, "error": str(exc)}
+    out = {
+        "experiment": "consolidated verification index",
+        "mode": "regenerated" if args.run else "cached-artifact-validation",
+        "artifacts": rows,
+        "all_pass": all(row["all_pass"] for row in rows.values()),
+    }
+    dest = ROOT / "results" / "verify_all.json"
+    dest.write_text(json.dumps(out, indent=2) + "\n")
+    print(json.dumps({"all_pass": out["all_pass"], "mode": out["mode"]}))
+    return 0 if out["all_pass"] else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,31 @@
+{
+  "experiment": "consolidated verification index",
+  "mode": "cached-artifact-validation",
+  "artifacts": {
+    "theorem_u": {
+      "artifact": "results/theorem_u_verification.json",
+      "all_pass": true
+    },
+    "invlim_state_controls": {
+      "artifact": "results/invlim_state_controls.json",
+      "all_pass": true
+    },
+    "hardcore_repair": {
+      "artifact": "results/hardcore_repair_verification.json",
+      "all_pass": true
+    },
+    "exact_valuation_recursion": {
+      "artifact": "results/exact_valuation_recursion.json",
+      "all_pass": true
+    },
+    "rho_invariance": {
+      "artifact": "results/rho_invariance_verification.json",
+      "all_pass": true
+    },
+    "rho_mechanism": {
+      "artifact": "results/rho_mechanism_verification.json",
+      "all_pass": true
+    }
+  },
+  "all_pass": true
+}
