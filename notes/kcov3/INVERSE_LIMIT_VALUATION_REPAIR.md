@@ -262,10 +262,32 @@ with exact equality across all units at each precision (`all_pass: true`). The i
 for distinct rho are not identical at small precision, so this is a distribution-level
 invariance, not instance-wise image equality.
 
-**Status:** sharp exact finite evidence, not yet an inverse-limit theorem. The proof target
-is now precise: prove that the true `(b,g)` joint law orthogonalizes every hard-core image
-family in a rho-independent way, or equivalently establish the finite identity at every
-precision with compatible inverse-limit cylinders. If proved, the normalized-lane hit series
+**Mechanism isolated.** Artifact `results/rho_mechanism_verification.json` (`all_pass:
+true`) verifies two sharper finite lemmas at the tested precisions:
+
+1. **Deep-cylinder uniformity.** The deep quotient is uniform inside every fixed valuation
+   cylinder at quotient precision `L=3,4,5`: all nonzero residues of the same valuation
+   carry exactly the same weight. This does not contradict the previously falsified full
+   prefix uniformity; the valuation masses themselves are non-geometric.
+2. **Hard-core image valuation invariance.** For every fixed `(b0,b1)` at precision
+   `K=3,4`, the full valuation-stratum cardinality vector of the hard-core image is
+   independent of the unit rho. Consequently the image differences of any two units are
+   valuation-balanced.
+
+If these two finite lemmas are proved at every precision, rho-independence follows
+immediately: cylinder-uniform noise assigns equal weight inside each valuation stratum,
+while rho changes only the critical-bit occupants of strata whose total cardinalities are
+rho-independent. The remaining proof target is therefore a clean finite quadratic-form
+lifting theorem:
+
+```text
+For every b and every precision K, the valuation-stratum cardinality vector of
+  u -> rho Q(u) + q(b1 u0 + b0 u1) mod q^K
+is independent of the unit rho.
+```
+
+**Status:** sharp exact finite evidence and a reduced proof target, not yet an inverse-limit
+theorem. If proved with inverse-limit cylinder compatibility, the normalized-lane hit series
 becomes unconditional for the hard-core scaling step.
 
 ## Boundary

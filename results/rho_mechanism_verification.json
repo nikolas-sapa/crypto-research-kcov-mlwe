@@ -1,0 +1,139 @@
+{
+  "experiment": "rho-invariance mechanism lemmas",
+  "method": "integer-exact finite enumeration; no randomness",
+  "deep_quotient_cylinder_uniformity": [
+    {
+      "quotient_precision": 3,
+      "cylinder_uniform": true,
+      "rows": [
+        {
+          "valuation": 0,
+          "residues": 4,
+          "distinct_weights": [
+            40960
+          ]
+        },
+        {
+          "valuation": 1,
+          "residues": 2,
+          "distinct_weights": [
+            53248
+          ]
+        },
+        {
+          "valuation": 2,
+          "residues": 1,
+          "distinct_weights": [
+            59392
+          ]
+        }
+      ]
+    },
+    {
+      "quotient_precision": 4,
+      "cylinder_uniform": true,
+      "rows": [
+        {
+          "valuation": 0,
+          "residues": 8,
+          "distinct_weights": [
+            327680
+          ]
+        },
+        {
+          "valuation": 1,
+          "residues": 4,
+          "distinct_weights": [
+            425984
+          ]
+        },
+        {
+          "valuation": 2,
+          "residues": 2,
+          "distinct_weights": [
+            475136
+          ]
+        },
+        {
+          "valuation": 3,
+          "residues": 1,
+          "distinct_weights": [
+            499712
+          ]
+        }
+      ]
+    },
+    {
+      "quotient_precision": 5,
+      "cylinder_uniform": true,
+      "rows": [
+        {
+          "valuation": 0,
+          "residues": 16,
+          "distinct_weights": [
+            2621440
+          ]
+        },
+        {
+          "valuation": 1,
+          "residues": 8,
+          "distinct_weights": [
+            3407872
+          ]
+        },
+        {
+          "valuation": 2,
+          "residues": 4,
+          "distinct_weights": [
+            3801088
+          ]
+        },
+        {
+          "valuation": 3,
+          "residues": 2,
+          "distinct_weights": [
+            3997696
+          ]
+        },
+        {
+          "valuation": 4,
+          "residues": 1,
+          "distinct_weights": [
+            4096000
+          ]
+        }
+      ]
+    }
+  ],
+  "hardcore_image_difference_valuation_balance": [
+    {
+      "precision": 3,
+      "unit_pair_b_instances_tested": 384,
+      "bad_count_examples": [],
+      "valuation_balanced": true
+    },
+    {
+      "precision": 4,
+      "unit_pair_b_instances_tested": 7168,
+      "bad_count_examples": [],
+      "valuation_balanced": true
+    }
+  ],
+  "hardcore_image_valuation_signature_invariance": [
+    {
+      "precision": 3,
+      "b_instances_tested": 64,
+      "bad_examples": [],
+      "valuation_signature_rho_independent": true
+    },
+    {
+      "precision": 4,
+      "b_instances_tested": 256,
+      "bad_examples": [],
+      "valuation_signature_rho_independent": true
+    }
+  ],
+  "negative_control": "full prefix uniformity of the deep quotient is false; the positive claim is only uniformity inside fixed valuation cylinders",
+  "theorem_status": "exact finite evidence for two mechanism lemmas; inverse-limit proof not yet complete",
+  "all_pass": true
+}
