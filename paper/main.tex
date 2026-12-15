@@ -34,7 +34,7 @@ Decision Attacks on Known-Covariance Ring/Module-LWE at Even Moduli}
 \maketitle
 
 \begin{abstract}
-Known-Covariance Ring-LWE strengthens ordinary Ring-LWE by revealing the exact covariance of the hidden secret and errors. Recent Gram-determinant attacks invalidate its decisional pseudorandomness for broad odd-prime modulus families, but pure power-of-two moduli remain outside that analysis. We study the complementary even-modulus regime. Reduction modulo 2 followed by augmentation at the maximally ramified point \(X=1\) gives an exact parity-consistency distinguisher. At module rank \(d\), its acceptance probabilities are exactly \(2^{-d}\) and \(2^{-(d+1)}\) in the real and uniform branches, hence advantage \(2^{-(d+1)}\). At ring rank one this is advantage \(1/4\) for every even modulus, every sample count, and every secret/error distribution. We prove that augmentation exhausts all affine-linear secret-coordinate information obtainable by a linear readout of the modulus-2 covariance norm. We also prove an order-three nonlinear consistency theorem: in the rank-one one-sample game the test is real-complete for every distribution, has exact distribution-dependent advantage, and has advantage \(11/32\) in the uniform-bit modulus-2 test model. We further prove that exact rank-one modulus-2 quadratic consistency is decidable in deterministic polynomial time. A precision-four finite analysis gives exact worst-class random-branch bounds for small sample counts, including \(21/32\) at two samples, and an asymptotic advantage lower bound \(13/32\). Extending the same exact finite-group random-walk analysis to higher precision improves the asymptotic lower bound to \(4213/8192\) for power-of-two dimensions \(n\ge8\) and \(18305141/33554432\) for \(n\ge16\), for every covariance distribution satisfying the random-branch independence condition. Measurements with the prototype implementation indicate still larger leakage for nondegenerate test distributions; those measurements are not proofs of asymptotic random-pass rates. A validated constructive prototype also computes the affine hull of the rank-one modulus-2 witness ambiguity set and extracts a small number of exact linear functionals of the true secret-parity vector on validated real transcripts. This is partial parity leakage, not key recovery. We further prove a two-dimensional tail-translation invariance of the consistency equations: witness counts are divisible by four, and affine extraction can never exceed rank \(n-2\), even across reused-secret transcripts. The results are decision-level: we do not claim key recovery, a complete encryption attack, or a contradiction of existing search-hardness evidence.
+Known-Covariance Ring-LWE strengthens ordinary Ring-LWE by revealing the exact covariance of the hidden secret and errors. Recent Gram-determinant attacks invalidate its decisional pseudorandomness for broad odd-prime modulus families, but pure power-of-two moduli remain outside that analysis. We study the complementary even-modulus regime. Reduction modulo 2 followed by augmentation at the maximally ramified point \(X=1\) gives an exact parity-consistency distinguisher. At module rank \(d\), its acceptance probabilities are exactly \(2^{-d}\) and \(2^{-(d+1)}\) in the real and uniform branches, hence advantage \(2^{-(d+1)}\). At ring rank one this is advantage \(1/4\) for every even modulus, every sample count, and every secret/error distribution. We prove that augmentation exhausts all affine-linear secret-coordinate information obtainable by a linear readout of the modulus-2 covariance norm. We also prove an order-three nonlinear consistency theorem: in the rank-one one-sample game the test is real-complete for every distribution, has exact distribution-dependent advantage, and has advantage \(11/32\) in the uniform-bit modulus-2 test model. We further prove that exact rank-one modulus-2 quadratic consistency is decidable in deterministic polynomial time. Exact finite-precision random-walk relaxations have a closed stationary law: at rung \(s\), random acceptance is exactly \(9/20+1/(7\cdot2^{s-1})+1/(1120\cdot16^{s-1})\), converging to \(9/20\) as relaxation precision grows. The derivation is structural, through valuation strata in the maximal binary subring, not a numerical fit. These remain relaxation rates, not exact full-precision acceptance rates. The computed finite relaxations give exact-test asymptotic advantage lower bounds up to \(18305141/33554432\) for power-of-two dimensions \(n\ge16\), together with exact two-sample bounds. A validated constructive prototype computes the affine hull of the rank-one modulus-2 witness ambiguity set and extracts a small number of exact linear functionals of the true secret-parity vector on validated real transcripts. This is partial parity leakage, not key recovery. We further prove a two-dimensional tail-translation invariance of the consistency equations: witness counts are divisible by four, and affine extraction can never exceed rank \(n-2\), even across reused-secret transcripts. The results are decision-level: we do not claim key recovery, a complete encryption attack, or a contradiction of existing search-hardness evidence.
 \end{abstract}
 
 \section{Introduction}
@@ -56,14 +56,16 @@ Thus reduction modulo 2 is maximally ramified: over an algebraic closure of \(\F
   \item \textbf{Row-space characterization.} We show that the all-ones parity gate is exactly the condition for the covariance functional to lie in the row space of the binary sample matrix.
   \item \textbf{Affine-linear exhaustion.} In the local ring \(\F_2[t]/(t^n)\), augmentation is the only nonzero affine-linear input coordinate obtainable by a linear functional of the coefficients of \(x\sigma(x)\) (Theorem~\ref{thm:affine}). This is a classification of linearly read affine leakage only; it does not rule out nonlinear postprocessing.
   \item \textbf{Order-three nonlinear leakage.} At ring rank one with one sample, we prove a real-complete nonlinear consistency test with exact distribution-dependent advantage. In the uniform-bit modulus-2 test model its advantage is exactly \(11/32\) (Theorem~\ref{thm:order3}).
-  \item \textbf{Exact quadratic-consistency algorithm.} At ring rank one we prove that exact mod-2 quadratic consistency is decidable in deterministic polynomial time (Theorem~\ref{thm:exact-consistency}). The test is real-complete for every distribution. A machine-checked precision-four analysis proves exact finite worst-class bounds and an asymptotic random-branch upper bound \(19/32\), hence asymptotic advantage lower bound \(13/32\), for every covariance distribution satisfying the independence condition and every power-of-two dimension \(n\ge4\) (Theorem~\ref{thm:precision4-rw}). Higher-precision random walks improve the asymptotic upper bound to \(3979/8192\) at precision seven for \(n\ge8\) and \(15249291/33554432\) at precision thirteen for \(n\ge16\), hence advantage lower bounds \(4213/8192\) and \(18305141/33554432\approx 0.5455\), respectively (Theorem~\ref{thm:precision-ladder}). At exactly two samples the finite worst-class acceptance bounds are \(21/32\) for \(n\ge4\), \(2299/4096\) for \(n\ge8\), and \(9113483/16777216\) for \(n\ge16\), hence advantage lower bounds \(11/32\), \(1797/4096\), and \(7663733/16777216\approx 0.4568\). Measurements from the prototype implementation often give advantages near one-half for nondegenerate test distributions; those measurements are validation and distribution-dependent evidence, not proved asymptotic advantages.
+  \item \textbf{Exact quadratic-consistency algorithm.} At ring rank one we prove that exact mod-2 quadratic consistency is decidable in deterministic polynomial time (Theorem~\ref{thm:exact-consistency}). The test is real-complete for every distribution. A machine-checked precision-four analysis proves exact finite worst-class bounds and an asymptotic random-branch upper bound \(19/32\), hence asymptotic advantage lower bound \(13/32\), for every covariance distribution satisfying the independence condition and every power-of-two dimension \(n\ge4\) (Theorem~\ref{thm:precision4-rw}). Higher-precision random walks improve the asymptotic upper bound to \(3979/8192\) at precision seven for \(n\ge8\) and \(15249291/33554432\) at precision thirteen for \(n\ge16\), hence advantage lower bounds \(4213/8192\) and \(18305141/33554432\approx 0.5455\), respectively (Theorem~\ref{thm:precision-ladder}). The stationary relaxation rates are no longer merely machine-observed rows: Theorem~\ref{thm:six-rung-law} proves the exact general law \(\rho_s=9/20+1/(7\cdot2^{s-1})+1/(1120\cdot16^{s-1})\) through a valuation-stratified lifting recurrence. At exactly two samples the finite worst-class acceptance bounds are \(21/32\) for \(n\ge4\), \(2299/4096\) for \(n\ge8\), and \(9113483/16777216\) for \(n\ge16\), hence advantage lower bounds \(11/32\), \(1797/4096\), and \(7663733/16777216\approx 0.4568\). Measurements from the prototype implementation often give advantages near one-half for nondegenerate test distributions; those measurements are validation and distribution-dependent evidence, not proved asymptotic advantages.
   \item \textbf{Affine-hull witness leakage (prototype).} We describe a candidate polynomial-time algorithm for the affine hull of the rank-one modulus-2 witness set. The subgroup-span mechanism is proved in Proposition~\ref{prop:affine-hull}; the remaining lattice-kernel assembly is validated exhaustively at small dimensions and against large compressed exact corpora, while its complete paper proof is deferred. Because the true secret is always a real-transcript witness, the resulting common functionals are exact linear functions of the secret parity vector. Measured leakage is typically only a few independent functionals and is not key recovery. Theorem~\ref{thm:tail-invariance} proves a two-dimensional tail-translation obstruction: witness counts are divisible by four and affine extraction can never exceed rank \(n-2\), even across reused-secret transcripts.
   \item \textbf{Construction-level transfer.} When the padding descriptor in the Micciancio--Suhl ring-PKE sketch exposes the exact covariance, existing transfer logic applies to the distinguishers here. This is a decisional key-hybrid consequence, not an IND-CPA attack.
 \end{enumerate}
 
 \subsection{Non-claims and scope}
 
-We do not claim key recovery, error recovery, a complete IND-CPA or simulation-security attack, or a break of any standardized lattice scheme. We do not contradict the search-hardness evidence of Boudgoust, Jeudy, Tairi and Wen~\cite{BJTW26}: that work addresses search hardness under different parameter restrictions, does not cover ring rank one, and explicitly leaves decision extensions open. Apart from the finite and asymptotic finite-precision bounds in Theorems~\ref{thm:precision4-rw},~\ref{thm:precision-ladder}, and~\ref{thm:m2-bound}, we do not claim a distribution-independent improvement over the rank-one advantage \(1/4\). The exact-consistency theorem is a decision procedure and real-completeness result; outside that finite two-sample bound its distinguishing advantage remains distribution-dependent, and the larger measured advantages are not proved asymptotics. Finally, we do not claim novelty for ramified evaluation maps, binary row-space algebra, or the classical involution/autocorrelation structure of binary cyclic group algebras; the contribution is their precise instantiation and quantification for exact-covariance leakage.
+We do not claim key recovery, error recovery, a complete IND-CPA or simulation-security attack, or a break of any standardized lattice scheme. We do not contradict the search-hardness evidence of Boudgoust, Jeudy, Tairi and Wen~\cite{BJTW26}: that work addresses search hardness under different parameter restrictions, does not cover ring rank one, and explicitly leaves decision extensions open. Apart from the finite and asymptotic finite-precision bounds in Theorems~\ref{thm:precision4-rw},~\ref{thm:precision-ladder},~\ref{thm:six-rung-law}, and~\ref{thm:m2-bound}, we do not claim a distribution-independent improvement over the rank-one advantage \(1/4\). Theorem~\ref{thm:six-rung-law} determines fixed-precision relaxation asymptotics as the sample count grows; it does not determine exact full-precision asymptotic acceptance. The exact-consistency theorem is a decision procedure and real-completeness result; outside the displayed finite-sample bounds its distinguishing advantage remains distribution-dependent, and the larger measured advantages are not proved asymptotics. Finally, we do not claim novelty for ramified evaluation maps, binary row-space algebra, or the classical involution/autocorrelation structure of binary cyclic group algebras; the contribution is their precise instantiation and quantification for exact-covariance leakage.
+
+\paragraph{Reproducibility.} Exact scripts and machine-readable outputs are public at \url{https://github.com/nikolas-sapa/crypto-research-kcov-mlwe}. In particular, \texttt{experiments/validate\_six\_rung\_recurrence.py} reproduces the closed-form rate checks and exhaustive parameter censuses, and \texttt{experiments/realistic\_noise\_posterior\_exact.py} reproduces the exhaustive posterior table without Monte Carlo sampling.
 
 \section{Preliminaries}
 
@@ -711,6 +713,258 @@ where the \(Y_i\) are independent increments by the conditioning hypothesis. The
 
 The finite computations at precisions seven, nine, eleven, and thirteen are larger than the precision-four enumeration but are exact integer tabulations, not Monte Carlo experiments. The paired computations at precisions \(8\), \(10\), \(12\), and \(14\) provide a stability check within the same low-bit regimes; each odd-precision stationary count agrees exactly with its even-precision partner, including precisions thirteen and fourteen. The precision-thirteen chain construction is additionally cross-validated against direct one-sample union enumeration with exact agreement in every one of the \(128\) covariance classes. The precision-eleven and precision-thirteen two-sample maxima are computed by exact xor-convolution over the generated subgroup using integer Walsh--Hadamard transforms, cross-validated by exact agreement of the one-sample convolution rows with direct union enumeration in every covariance class. The one-sample rows are cross-checked by direct union enumeration; this checks the state representation and counting logic, though it uses the same underlying ring arithmetic. They remain relaxation bounds: exact precision-\(n\) acceptance may be smaller than the precision-\(r\) relaxation, in which case the true advantage is larger.
 
+\subsection{Exact stationary relaxation law}
+
+The finite rows above are instances of a general exact counting law. Write
+\[
+  \varpi=t\sigma(t)=t+\sigma(t)=\frac{t^2}{1+t}.
+\]
+Then \(\sigma(\varpi)=\varpi\), \(t^2+\varpi t+\varpi=0\), and every reduced element can be written in the form \(x+t y\) with coefficients in a finite chain ring in \(\varpi\). The use of \(\varpi\) rather than \(q\) avoids confusion with the integer modulus \(q\).
+
+\begin{lemma}[Exact increment parametrization]\label{lem:increment-param}
+Let \(s\ge1\), let \(r\in\{2s+1,2s+2\}\), and reduce witnesses and public elements modulo \(t^{2s}\). Write
+\[
+  B=\F_2[\varpi]/(\varpi^{s+1}),\qquad R=\F_2[\varpi]/(\varpi^s).
+\]
+In coordinates \(z=x+t y\), \(w=\alpha+t\beta\), with \(x,y,\alpha,\beta\in R\),
+\[
+  N(z)=x^2+\varpi xy+\varpi y^2,\qquad
+  T(w,z):=w\sigma(z)+\sigma(w)z=\varpi(\alpha y+\beta x).
+\]
+The xor closure of the norm image in output length \(s+1\) is all of \(B\). Every one-sample increment has the form
+\[
+  h(z)=c+uN(z)+T(w,z),\qquad c,u\in B,
+\]
+and the increments generate exactly the space of such functions. The parametrization by \((c,u,w)\) has a one-dimensional kernel generated by
+\[
+  \varpi^sN(z)=T(t\varpi^{s-1},z).
+\]
+Hence the generated subgroup has rank \(4s+1\).
+\end{lemma}
+
+\begin{proof}
+The reduction modulus \(t^{2s}\) is exact. To see this, put \(k=2s\). Since \(\sigma(t)=t+\varpi\) and \(\varpi\) has \(t\)-adic valuation two, \(\sigma(t^k)\) may be replaced by \(t^k\) in all terms of degree below \(k+2\). A perturbation by \(t^ke\) therefore changes a norm or trace through a polar term of the form
+\[
+  t^k\bigl(x\sigma(e)+e\sigma(x)\bigr).
+\]
+The constant coefficient of the parenthesized trace is \(x_0e_0+e_0x_0=0\). Its degree-one coefficient is also zero: the coefficient in each of the two products is \(x_0e_1+x_1e_0\), so the two copies cancel in characteristic two. Hence the trace has \(t\)-adic valuation at least two, and multiplication by \(t^k\) gives valuation at least \(k+2=2s+2\). It therefore vanishes at both precisions \(2s+1\) and \(2s+2\). The remaining squared correction has valuation at least \(2k=4s\). Thus no information is lost by reducing inputs modulo \(t^{2s}\).
+
+Since \(\sigma(t)=t+\varpi\), direct multiplication gives the displayed norm and polar formulas. Every norm is \(\sigma\)-fixed and therefore lies in \(B\). Conversely \(N(t^i)=\varpi^i\), and \(1,\varpi,\ldots,\varpi^s\) is an \(\F_2\)-basis of \(B\); hence the xor closure of the norm image is \(B\).
+
+Expansion of one sample gives
+\[
+  N(b+az)=N(b)+N(a)N(z)+T(\sigma(a)b,z).
+\]
+Thus every increment has the displayed form. Taking xor combinations of increments with \(a=0\) generates every constant term in the norm closure, hence every \(c\in B\). Similarly, xor combinations of the coefficients \(N(a)\) generate every \(u\in B\), since \(N(t^i)=\varpi^i\). For a fixed unit \(a\), multiplication by \(\sigma(a)\) is invertible, so every \(w\) occurs as \(\sigma(a)b\); consequently all trace terms occur, and xor combinations generate the full displayed affine space.
+
+For the kernel, first note that \(w\mapsto T(w,\cdot)\) is injective. Indeed, \(\varpi x=0\pmod{\varpi^{s+1}}\) implies \(x=0\pmod{\varpi^s}\). Hence if \(T(w,z)\) vanishes for every \(z\), then \(\alpha y+\beta x=0\) in \(R\) for all \(x,y\), and the specializations \((x,y)=(1,0),(0,1)\) give \(\beta=\alpha=0\). Now suppose
+\[
+  c+uN(z)+T(w,z)=0
+\]
+for every \(z\). Evaluation at \(z=0\) gives \(c=0\). The polar form of \(N\) is
+\[
+  B_N(z,z')=N(z+z')+N(z)+N(z')=\varpi(x y'+x'y).
+\]
+If \(v_\varpi(u)<s\), choose \(x=1,y=0\) and \(x'=0,y'=1\), so the alternating pairing is \(1\). Then \(uB_N(z,z')\ne0\) modulo \(\varpi^{s+1}\). But a linear function of \(z\) has zero mixed second difference. Therefore \(uN(z)\) cannot equal the linear term \(T(w,z)\), a contradiction. If \(u=0\), injectivity of the trace parametrization gives \(w=0\).
+
+The only remaining nonzero case is \(v_\varpi(u)=s\), hence \(u=\varpi^s\) in \(B\). Take \(w=t\varpi^{s-1}\), so that in pair coordinates \(\alpha=0\) and \(\beta=\varpi^{s-1}\). Then
+\[
+  T(w,z)=\varpi(\varpi^{s-1}x)=\varpi^s x=\varpi^s x_0
+   \pmod{\varpi^{s+1}}.
+\]
+Multiplication by \(\varpi^s\) also kills every nonconstant coefficient of \(N(z)\), so \(\varpi^sN(z)=\varpi^s x_0\). This is the displayed relation. Injectivity of the trace term shows there are no further relations. The rank is therefore \((s+1)+(s+1)+2s-1=4s+1\).
+\end{proof}
+
+Before the finite count, note why \(\widehat B\) is the fixed ring. The element \(\varpi\) is fixed by \(\sigma\), and \(t\) satisfies \(t^2+\varpi t+\varpi=0\) over \(\F_2((\varpi))\). Since \(t\) is not fixed by the nontrivial involution \(\sigma\), this is the quadratic extension \(\F_2((t))/\F_2((\varpi))\). Thus \(\varpi\) is a uniformizer of the fixed complete discretely valued field, whose integer ring is \(\F_2[[\varpi]]\).
+
+\begin{lemma}[Finite norm image]\label{lem:finite-norm-image}
+Let \(\widehat A=\F_2[[t]]\) with the continuous involution \(\sigma(t)=t/(1+t)\). Its fixed ring is \(\widehat B=\F_2[[\varpi]]\), and \(\widehat A=\widehat B+t\widehat B\). Then
+\[
+  N(\widehat A)=\{0\}\cup\{\varpi^j(1+\varpi^2\widehat B):j\ge0\}.
+\]
+Consequently, modulo \(\varpi^L\), the norm image has cardinality \(1+2^{L-1}\), and a uniform element of \(\F_2[\varpi]/(\varpi^L)\) is a norm with probability
+\[
+  H(L)=\frac12+2^{-L}.
+\]
+\end{lemma}
+
+\begin{proof}
+Write a preimage as \(a+bt\) with \(a,b\in\widehat B\). In
+\[
+  Q(a,b)=a^2+\varpi ab+\varpi b^2,
+\]
+the degree-zero coefficient is \(a_0^2=a_0\). Since squaring is Frobenius in characteristic two, \(a^2\) has no odd-degree coefficients. The degree-one coefficient of \(Q(a,b)\) receives \(a_0b_0\) from \(\varpi ab\) and \(b_0^2=b_0\) from \(\varpi b^2\), hence equals \((1+a_0)b_0\). A unit norm has \(a_0=1\), so this coefficient vanishes automatically; no condition on \(b_0\) follows. Thus every unit norm lies in \(1+\varpi^2\widehat B\). Conversely, let \(c=1+\varpi^2d\) and choose \(a=1\). Then
+\[
+  Q(1,b)=1+\varpi(b+b^2).
+\]
+For a target in \(\varpi\widehat B\), recursively solve \(b+b^2\): at degree \(m\), the coefficient is \(b_m\) when \(m\) is odd and \(b_m+b_{m/2}\) when \(m\) is even, so \(b_m\) is determined by lower-index coefficients. Thus every element of \(1+\varpi^2\widehat B\) is a unit norm.
+
+For valuation stripping, normalize the \(t\)-adic valuation by \(v_t(t)=1\). Since \(\varpi=t^2/(1+t)\), one has \(2v_t(z)=v_t(N(z))\). If \(N(z)\) has \(\varpi\)-adic valuation \(j\), equivalently \(t\)-adic valuation \(2j\), then \(z=t^jy\) for a \(t\)-adic unit \(y\), and \(N(z)=\varpi^jN(y)\). Applying the unit case to \(N(y)\) gives the displayed image.
+
+For the finite count, a nonzero value of valuation \(j\) is a norm exactly when its coefficient after the leading coefficient vanishes. For \(j=0,\ldots,L-2\) there are \(2^{L-j-2}\) such values, summing to \(2^{L-1}-1\). Valuation \(L-1\) contributes one further nonzero value, and zero contributes one. Hence the cardinality is \(1+2^{L-1}\). In the application \(L=s+1\), the same count applies to reduced finite witnesses: finite inputs zero-extend to the inverse limit, and the exact reduction modulo \(t^{2s}\) proved in Lemma~\ref{lem:increment-param} shows that truncating an inverse-limit input loses no output information.
+\end{proof}
+
+\begin{lemma}[Unit-linear lifting]\label{lem:unit-linear-lifting}
+Let \(R=\F_2[\varpi]/(\varpi^s)\), let \(U\) be a unit, and consider
+\[
+  F(x,y)=C+U(x^2+\varpi xy+\varpi y^2)+\beta x+\alpha y.
+\]
+If at least one of \(\alpha,\beta\) is a unit, then every solution of \(F=0\) modulo \(\varpi\) lifts to a solution modulo \(\varpi^s\).
+\end{lemma}
+
+\begin{proof}
+Assume first that \(\beta\) is a unit. Suppose \(z_r=(x_r,y_r)\) is a solution modulo \(\varpi^r\) for some \(1\le r<s\), and write the error as \(\varpi^rE\). Correct only \(x\), by an element \(\varpi^r\delta\). The linear change is
+\[
+  \beta\varpi^r\delta,
+\]
+which has exact valuation \(r\) and arbitrary coefficient at that degree because \(\beta\) is a unit. The nonlinear change has valuation strictly larger than \(r\): the polar part carries an explicit factor \(\varpi\), giving valuation at least \(r+1\), while the quadratic part of the correction has valuation \(2r\). Hence the coefficient of the error at degree \(r\) can be canceled exactly without disturbing lower coefficients. Induction on \(r\) gives a solution modulo \(\varpi^s\). If instead \(\alpha\) is the unit linear coefficient, correct \(y\) in the same way; the nonlinear correction is no worse, since the \(y\)-quadratic term itself carries an explicit factor \(\varpi\).
+\end{proof}
+
+\begin{lemma}[Dominant-linear lifting]\label{lem:dominant-linear-lifting}
+With the notation above, let
+\[
+  F(x,y)=C+\varpi^\lambda U N(x,y)+\beta x+\alpha y
+\]
+in \(\F_2[\varpi]/(\varpi^s)\), where \(U\) is a unit. Let \(g=\min(v_\varpi(\alpha),v_\varpi(\beta))\). If \(g<\lambda\), then \(F=0\) is solvable exactly when \(C\in\varpi^gR\).
+\end{lemma}
+
+\begin{proof}
+Both variable-dependent terms lie in \(\varpi^gR\), so necessity is immediate. In the finite chain ring, at least one of \(\alpha,\beta\) is \(\varpi^g\) times a unit; hence the image of the linear map \((x,y)\mapsto\beta x+\alpha y\) is exactly \(\varpi^gR\). If \(C\in\varpi^gR\), first choose \(z_0\) solving the linear part exactly. The remaining error is \(\varpi^\lambda UN(z_0)\), of valuation at least \(\lambda>g\).
+
+Suppose at some stage the error has valuation \(r\ge\lambda\). Since \(r>g\), one can choose a correction of valuation at least \(r-g\) whose linear image cancels the degree-\(r\) error coefficient. The nonlinear change caused by this correction is strictly deeper: its polar part has valuation at least
+\[
+  \lambda+(r-g)+1>r,
+\]
+and its quadratic correction part is deeper still. Thus successive finite correction yields a solution modulo \(\varpi^s\).
+\end{proof}
+
+\begin{theorem}[Exact six-rung relaxation law]\label{thm:six-rung-law}
+Let \(s\ge1\), let \(r\in\{2s+1,2s+2\}\), and let \(\rho_s\) be the stationary random-branch acceptance probability of the precision-\(r\) reduction of exact quadratic consistency as the sample count grows, under the same conditional independence and uniformity hypothesis as Theorem~\ref{thm:precision-ladder}. Then, for every legitimate reduced covariance class and every power-of-two dimension \(n\ge r\), the same limiting rate is
+\[
+  \rho_s=\frac{9}{20}+\frac{1}{7\cdot2^{s-1}}+\frac{1}{1120\cdot16^{s-1}}.
+\]
+Equivalently, indexing the rungs by \(j=s-1\),
+\[
+  \rho_j=\frac{9}{20}+\frac{1}{7\cdot2^j}+\frac{1}{1120\cdot16^j}.
+\]
+\end{theorem}
+
+\begin{proof}
+Regard each one-sample vector increment as the function \(z\mapsto N(b+az)\) on reduced witnesses. Lemma~\ref{lem:increment-param} identifies the set of xor combinations of these functions with the parametrized affine space \(\{c+uN+T(w,\cdot)\}\). The residual vector of the consistency test is coordinatewise the xor-accumulated sum of such sample functions, shifted by the covariance-dependent initial vector; hence the vector random walk of Theorem~\ref{thm:precision-ladder} is exactly a random walk on this parametrized function space. The initial vector is itself in the generated subgroup: its constant part is a xor sum of norms, hence a constant increment, and its \(z\)-dependent part \(N(z)\) is the pure member with \((c,u,w)=(0,1,0)\).
+
+The zero increment occurs for the zero reduced sample, so the finite xor random walk is lazy and aperiodic. By Lemma~\ref{lem:increment-param}, its increments generate the full parametrized subgroup; hence its stationary distribution is uniform on that subgroup. Initial covariance states lie in the subgroup because covariance is an xor sum of norms. The parametrization kernel has size two, so counting uniformly over subgroup states is equivalent to counting independent uniform \(c,u\in B\) and \(w\) in the reduced input module, then dividing every fiber by two. Acceptance means existence of \(z=x+t y\) satisfying
+\[
+  c+uN(z)+T(w,z)=0.
+\]
+
+For nonzero \(u\), let \(\ell=v_\varpi(u)\) in \(B=\F_2[\varpi]/(\varpi^{s+1})\); treat \(u=0\) as the terminal high-depth case below.
+
+\paragraph{Unit coefficient.} If \(\ell=0\), completion of the square gives
+\[
+  N(z+w/u)=c/u+N(w)/u^2.
+\]
+Since \(c\) is uniform and independent, the right side is uniform. Lemma~\ref{lem:finite-norm-image} with \(L=s+1\) gives
+\[
+  P_{\mathrm{unit}}(s)=H(s+1)=\frac12+2^{-(s+1)}.
+\]
+
+\paragraph{Nonunit coefficient.} If \(\ell\ge1\), neither variable-dependent term has a constant coefficient. The constant coefficient of \(c\) must therefore vanish, an event of probability \(1/2\). Write \(c=\varpi C\). Multiplication by \(\varpi\) is not injective, but after reduction of the modulus the quotient is well-defined: equality modulo \(\varpi^{s+1}\) is equivalent to equality of the quotients modulo \(\varpi^s\). The reduced equation is
+\[
+  C+\varpi^\lambda U N(z)+\beta x+\alpha y=0
+   \quad\text{in }R=\F_2[\varpi]/(\varpi^s),
+\]
+where \(U\) is a unit and \(\lambda=\ell-1\) for nonzero \(u\). The zero original coefficient is also represented by \(\lambda=s\), since \(\varpi^s=0\) in \(R\).
+
+Let \(P(\lambda,s)\) be the acceptance probability of this reduced equation, and put
+\[
+  g=\min(v_\varpi(\alpha),v_\varpi(\beta)),
+\]
+with \(g=s\) when both coefficients vanish. For \(0\le g<s\),
+\[
+  \Pr[g\text{ exact}]=4^{-g}-4^{-(g+1)}=\frac34\,4^{-g},
+  \qquad \Pr[g\ge\lambda]=4^{-\lambda}.
+\]
+
+First consider the critical case \(\lambda=0\). If \(g=0\), reduction modulo \(\varpi\) gives
+\[
+  C_0+(1+\beta_0)x_0+\alpha_0y_0=0.
+\]
+Conditioned on \(g=0\), the nonzero residue pair \((\alpha_0,\beta_0)\) is uniform among \((1,0),(1,1),(0,1)\). The first two cases are solvable for every \(C_0\); the third is solvable exactly when \(C_0=0\). Thus the residue success probability is
+\[
+  \frac{1+1+\frac12}{3}=\frac56.
+\]
+Lemma~\ref{lem:unit-linear-lifting} lifts every such residue solution, so the conditional acceptance in this stratum is exactly \(5/6\).
+
+If \(g\ge1\), write the linear coefficients as \(\beta=\varpi\beta'\) and \(\alpha=\varpi\alpha'\), with zero values allowed. The linear term
+\[
+  \varpi(\beta'x+\alpha'y)
+\]
+is exactly the polar form of a suitable shift: choosing \(v=(\alpha'/U)+t(\beta'/U)\) gives \(UB_N(z,v)=\varpi(\beta'x+\alpha'y)\), so completing the square absorbs it into \(UN\). Existence again reduces to norm membership of a uniform target. The output length is now \(s\), giving conditional acceptance \(H(s)=1/2+2^{-s}\). Since \(\Pr[g=0]=3/4\), the exact critical probability is
+\[
+  F_s:=P(0,s)=\frac34\cdot\frac56+\frac14\left(\frac12+2^{-s}\right)
+   =\frac34+2^{-(s+2)}.
+\]
+
+Now let \(1\le\lambda\le s\). If \(g<\lambda\), Lemma~\ref{lem:dominant-linear-lifting} gives acceptance probability \(\Pr[C\in\varpi^gR]=2^{-g}\). If \(g\ge\lambda\), all variable-dependent terms are divisible by \(\varpi^\lambda\), so \(C\) must be divisible by \(\varpi^\lambda\). After division, the modulus length is \(s-\lambda\), and the conditioned quotients of \(C,\alpha,\beta\) are uniform in the reduced chain ring. The reduced instance is exactly the critical problem of length \(s-\lambda\), with terminal convention \(F_0=1\). Therefore
+\[
+  P(\lambda,s)
+   =\sum_{g=0}^{\lambda-1}\frac34\,4^{-g}2^{-g}
+     +4^{-\lambda}2^{-\lambda}F_{s-\lambda}
+   =\frac67(1-8^{-\lambda})+8^{-\lambda}F_{s-\lambda}.
+\]
+
+The valuation weights of uniform \(u\in B\) are \(1/2\) for \(\ell=0\), \(2^{-(\ell+1)}\) for \(1\le\ell<s\), and \(2^{-(s+1)}\) for each of the exact valuation-\(s\) element and zero. Combining these weights with the factor \(1/2\) from the constant obstruction gives
+\[
+\begin{aligned}
+  \rho_s={}&\frac12\left(\frac12+2^{-(s+1)}\right)
+   +\sum_{\ell=1}^{s-1}2^{-(\ell+1)}\frac12P(\ell-1,s)\\
+   &\quad+2^{-(s+1)}\frac12P(s-1,s)
+     +2^{-(s+1)}\frac12P(s,s).
+\end{aligned}
+\]
+For the finite geometric simplification, reindex the nonunit contribution by \(\lambda\). Its weights are \(w_\lambda=2^{-(\lambda+3)}\) for \(0\le\lambda\le s-2\) and \(w_{s-1}=w_s=2^{-(s+2)}\). They satisfy \(\sum_\lambda w_\lambda=1/4\), and direct geometric summation gives
+\[
+  S:=\sum_\lambda w_\lambda8^{-\lambda}
+   =\frac{2}{15}\bigl(1-16^{-(s-1)}\bigr)+9\,2^{-(4s+2)}.
+\]
+Since \(F_m=3/4+2^{-(m+2)}\) for every \(m\ge0\), the nonunit contribution is
+\[
+  \frac{3}{14}-\frac{3}{28}S+E,
+\]
+where
+\[
+  E:=\sum_\lambda w_\lambda8^{-\lambda}2^{-(s-\lambda+2)}
+   =\frac{2^{-(s+2)}}7-\frac{2^{-(4s-1)}}7+5\,2^{-(4s+4)}.
+\]
+Adding the unit contribution \(1/4+2^{-(s+2)}\) gives
+\[
+\begin{aligned}
+  \rho_s
+  &=\frac14+2^{-(s+2)}+\frac{3}{14}-\frac{3}{28}S+E\\
+  &=\frac9{20}+\frac87\,2^{-(s+2)}
+   +\left(\frac8{35}-\frac27+\frac5{16}-\frac{27}{112}\right)2^{-4s}\\
+  &=\frac9{20}+\frac{1}{7\cdot2^{s-1}}+\frac{1}{1120\cdot16^{s-1}}.
+\end{aligned}
+\]
+The denominator \(7\) comes from the geometric series in \(8^{-g}\), while the numerator factor \(5\) comes from the critical residue probability \(5/6\). No Monte Carlo approximation enters any step.
+\end{proof}
+
+\begin{corollary}[Relaxation asymptote]\label{cor:relaxation-asymptote}
+As the relaxation precision grows, the stationary relaxation acceptance rates converge to
+\[
+  \lim_{s\to\infty}\rho_s=\frac9{20}.
+\]
+The formal limiting advantage curve associated with these relaxations is therefore \(1-9/20=11/20\). This is not itself an exact-test asymptotic advantage: for a fixed dimension only precisions not exceeding that dimension are available, and exact full-precision random acceptance may be lower than every relaxation value. The present theorem does not determine that separate quantity.
+\end{corollary}
+
+The six computed rows are exactly the cases \(s=1,\ldots,6\). Exact rational evaluation of the recurrence in the reproduction artifact agrees with all six rows, and exhaustive parameter censuses at \(s=1,2,3,4\) give accepted parameter-triple counts exactly twice the subgroup accepting counts \(19,267,3979,61323\). The theorem also predicts the next two rows:
+\[
+  s=7:\frac{242790283}{536870912},\qquad
+  s=8:\frac{3875057547}{8589934592}.
+\]
+These predictions are consequences of the theorem, not additional empirical evidence.
+
+
 \begin{theorem}[Two-sample precision-four bound]\label{thm:m2-bound}
 Let \(n\ge4\) be a power of two and let \(m=2\). In the random branch, suppose the public vectors \(a_i,b_i\) are uniform and independent of the covariance distribution. Then, for every covariance distribution, the exact quadratic-consistency test has random-branch acceptance probability at most
 \[
@@ -823,6 +1077,30 @@ The trace \(z+\sigma(z)\) is either zero or has positive even valuation at least
 
 Theorem~\ref{thm:tail-invariance} sharpens the no-unique-witness obstruction. Every common linear functional of a witness set must vanish on \(\mathcal T_n\), so affine extraction can recover at most \(n-2\) independent linear functionals of the secret parity vector, no matter how many transcripts are concatenated. Under the invertible binomial change from \(t\) to \(X\) coordinates, the invisible tail plane is spanned by the two alternating coefficient vectors. In the uniform-bit secret/error toy model the obstruction is information-theoretic: translating the secret by \(\delta\) and each error by \(a_i\delta\) is a probability-preserving bijection, so tail translates are indistinguishable. Narrow or otherwise nonuniform noise laws break that exact indistinguishability.
 
+
+\subsection{Posterior reweighting under nonuniform noise}
+
+The tail-translation obstruction is exact algebraic structure, and in the uniform-bit model it is also information-theoretic indistinguishability. It is not a Bayesian hiding guarantee for nonuniform noise. To isolate this distinction exactly, we enumerated the smallest rank-one mod-2 game, \(n=4,m=1\), over all \(4096\) triples \((a,s,e)\). The public vector \(a\) was uniform, secret and error coefficients were iid Bernoulli with odd-coefficient probability \(p\), and the posterior over secrets was computed exactly both with covariance and with covariance erased. Posterior support was checked against brute-force algebraic consistency in every instance; both failure counters were zero.
+
+\begin{table}[h]
+\centering
+\caption{Exact exhaustive posterior reweighting at \(n=4,m=1\). Tail mass is normalized inside the true four-element tail coset; \(1/4\) is the uniform-indistinguishability baseline. Entropies are posterior means in bits. The covariance-erased columns use only \((a,b)\).}
+\label{tab:posterior-reweighting}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+\(p_{\mathrm{odd}}\) & tail mass & entropy & erased entropy & MAP & erased MAP\\
+\midrule
+\(1/2\) & \(0.2500\) & \(2.8750\) & \(4.0000\) & \(0.1484\) & \(0.0625\)\\
+\(0.2129\) & \(0.6961\) & \(1.4314\) & \(2.2257\) & \(0.5786\) & \(0.4795\)\\
+\(1/4\) & \(0.6127\) & \(1.7300\) & \(2.6342\) & \(0.5065\) & \(0.3950\)\\
+\(1/10\) & \(0.9058\) & \(0.5486\) & \(0.8796\) & \(0.8108\) & \(0.7710\)\\
+\(2/3\) & \(0.4309\) & \(2.3264\) & \(3.3828\) & \(0.3600\) & \(0.2385\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The uniform-bit row is an exact negative control: every tail translate carries mass \(1/4\). Nonuniform priors reweight the same algebraic tail cosets strongly. At the narrow-Gaussian parity bias \(p_{\mathrm{odd}}\approx0.2129\), the true tail translate has mean normalized posterior mass about \(0.696\), while covariance reduces mean posterior entropy from \(2.2257\) to \(1.4314\) bits beyond the information already present in \((a,b)\). This is distribution-dependent posterior inference in a dimension-four toy model, not algebraic key recovery and not an asymptotic scaling theorem. It does not contradict the rank cap: exact common affine functionals remain capped, even when a nonuniform prior can rank tail translates.
+
 \subsection{Affine hull of the witness ambiguity set}
 
 The constructive version of the solver does not recover a unique secret: at power-of-two \(n\ge4\), consistent instances never have unique witnesses, and the unit branch has exponential norm-kernel ambiguity. Nevertheless, the ambiguity set has additional algebraic structure, and a prototype computes its affine hull in polynomial time.
@@ -880,22 +1158,18 @@ The main limitations are explicit:
   \item Theorem~\ref{thm:parity} proves the advantage of one exact parity distinguisher, not optimality among all distinguishers.
   \item Theorem~\ref{thm:affine} covers affine-linear input information obtained through linear functionals of covariance coefficients. It does not classify arbitrary nonlinear postprocessing.
   \item Theorem~\ref{thm:order3} is distribution-dependent. Degenerate and high-nilpotent covariance distributions can reduce it to the parity baseline.
-  \item The exact quadratic-consistency theorem is only a decision procedure. Its exact high-precision asymptotic random-pass probability, distribution-specific advantages outside Theorems~\ref{thm:precision4-rw},~\ref{thm:precision-ladder}, and~\ref{thm:m2-bound}, uniform finite-\(m\) worst-case bounds beyond the displayed rows, module-rank generalization, the complete affine-hull lattice-kernel proof, constructive/witness-leakage consequences beyond the validated prototype, optimized implementation complexity, and full independent software audit remain open.
+  \item The exact quadratic-consistency theorem is only a decision procedure. Its exact full-precision asymptotic random-pass probability, distribution-specific advantages outside Theorems~\ref{thm:precision4-rw},~\ref{thm:precision-ladder},~\ref{thm:six-rung-law}, and~\ref{thm:m2-bound}, uniform finite-\(m\) worst-case bounds beyond the displayed rows, module-rank generalization, the complete affine-hull lattice-kernel proof, constructive/witness-leakage consequences beyond the validated prototype, optimized implementation complexity, and full independent software audit remain open.
   \item No key recovery, ciphertext-only attack, complete IND-CPA attack, or attack on standardized lattice schemes is established.
   \item Construction-level transfer assumes exact covariance recovery from the descriptor. Approximate or randomized descriptors are outside the present analysis.
 \end{enumerate}
 
-A sharp empirical pattern emerged in the relaxation ladder. Indexing the rungs by \(j\), with \(j=0\) at precision four and precision \(2j+3\) (paired with \(2j+4\)) afterward, the six computed stationary acceptance rates fit
-\[
-  \rho_j=\frac{9}{20}+\frac{1}{7\cdot 2^j}+\frac{1}{1120\cdot 16^j}
-\]
-exactly as rational numbers at every computed rung through precision thirteen. If the formula persists, the relaxation rates converge to exactly \(9/20\) and the best asymptotic advantage lower bound provable through finite-precision relaxation alone is \(11/20\). We record this as a machine-checked finite observation and conjecture, not a theorem; no structural derivation of the constants is currently known.
+Theorem~\ref{thm:six-rung-law} resolves the empirical six-rung pattern that motivated this work. The constants now have structural meanings: the denominator \(7\) comes from the geometric series in \(8^{-g}\) over linear-term valuation depth, \(5/6\) is the critical residue success probability, \(9/20\) is the limiting unit/nonunit valuation mixture, and the \(16^{-j}\) term is the finite-length boundary correction. The remaining asymptotic question is exact precision-\(n\) acceptance as the sample count grows, not the fixed-precision relaxation law.
 
-Natural countermeasure directions include avoiding even moduli, removing or randomizing exact covariance leakage, and redesigning the padding descriptor. None is proved secure here. Open problems include proving or disproving the relaxation-rate formula and the norm-support scaling law, proving uniform finite-\(m\) worst-case bounds and a coordinate-level derivation of the precision-four subgroup structure, determining the exact high-precision asymptotic random-pass probability for nondegenerate covariance laws, extending nonlinear consistency to module rank, lifting low-bit leakage to higher 2-adic precision, and determining whether any witness information can be converted into key recovery. Exact small-rank experiments indicate that rank one is structurally exceptional: rank two retains only a small uniform-bit nonlinear residue, while rank three and higher are close to the parity-only boundary in current tests.
+Natural countermeasure directions include avoiding even moduli, removing or randomizing exact covariance leakage, and redesigning the padding descriptor. None is proved secure here. Open problems include determining the exact precision-\(n\) asymptotic random-pass probability as the sample count grows, proving the norm-support scaling law, proving uniform finite-\(m\) worst-case bounds and a coordinate-level derivation of the precision-four subgroup structure, extending nonlinear consistency to module rank, lifting low-bit leakage to higher 2-adic precision, and determining whether any witness information can be converted into key recovery. Exact small-rank experiments indicate that rank one is structurally exceptional: rank two retains only a small uniform-bit nonlinear residue, while rank three and higher are close to the parity-only boundary in current tests.
 
 \section{Conclusion}
 
-Exact covariance leakage is qualitatively different at ramified binary points. At \(X=1\), conjugation disappears after augmentation and the covariance hint becomes a deterministic parity consistency condition. This gives a simple proof of decisional failure for every even modulus, with constant advantage at ring rank one and exact fixed-rank module advantage. The affine exhaustion theorem shows that this parity coordinate is the end of linearly read affine leakage, while the order-three theorem shows that it is not the end of nonlinear leakage. Exact rank-one quadratic consistency is now a proved polynomial-time decision procedure and is real-complete for every distribution. At exactly two samples it has a proved universal advantage of at least \(11/32\) for every power-of-two dimension \(n\ge4\), improved to \(1797/4096\) for \(n\ge8\) and \(7663733/16777216\) for \(n\ge16\). Finite-precision random walks give asymptotic universal advantage lower bounds up to \(18305141/33554432\) as the sample count grows. Its measured near-one-half advantages for nondegenerate test distributions point to a still larger nonlinear effect, but exact high-precision asymptotic rates and independent software audit remain open.
+Exact covariance leakage is qualitatively different at ramified binary points. At \(X=1\), conjugation disappears after augmentation and the covariance hint becomes a deterministic parity consistency condition. This gives a simple proof of decisional failure for every even modulus, with constant advantage at ring rank one and exact fixed-rank module advantage. The affine exhaustion theorem shows that this parity coordinate is the end of linearly read affine leakage, while the order-three theorem shows that it is not the end of nonlinear leakage. Exact rank-one quadratic consistency is now a proved polynomial-time decision procedure and is real-complete for every distribution. At exactly two samples it has a proved universal advantage of at least \(11/32\) for every power-of-two dimension \(n\ge4\), improved to \(1797/4096\) for \(n\ge8\) and \(7663733/16777216\) for \(n\ge16\). Finite-precision random walks give asymptotic universal advantage lower bounds up to \(18305141/33554432\) as the sample count grows. Their stationary rates now have the proved closed form of Theorem~\ref{thm:six-rung-law}, converging to \(9/20\) as relaxation precision grows. Its measured near-one-half advantages for nondegenerate test distributions point to a still larger nonlinear effect, but exact full-precision asymptotic rates and independent software audit remain open.
 
 \bibliographystyle{plain}
 \bibliography{references}

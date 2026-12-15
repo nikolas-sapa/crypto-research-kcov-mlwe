@@ -1,5 +1,16 @@
 # Asymptotic random-consistency rate
 
+> **Status update (2026-12-15, kcov3): this problem is now solved.**
+> The inverse-limit nonunit stratum is exactly `a_infty = 9/20` and the total uniform-bit
+> rate is `r_infty = 143/280`, modulo the same scrambled-uniformity lemma used in the
+> `4/7` unit proof below. Both conjectures here (`a_infty = 3/7`, `r_infty = 1/2`) are
+> false; the refutations are unconditional theorems. The proof uses exact triangular
+> coefficientwise algebra, a Newton-depth recursion, and the polarization collapse of
+> the hard core to the norm-image count. See `notes/kcov3/INVERSE_LIMIT_NONUNIT_STRATUM.md`.
+> The unit-stratum `4/7` theorem, valuation laws, and shallow-stratum analysis below
+> remain correct and are reused by the new proof. This file is retained as the
+> historical record of the prior state.
+
 Status: partial theorem, sharp conjecture. Full derivation and artifacts are in `scratch/kcov-next/asymptotic-rate/report.md`.
 
 ## Proved

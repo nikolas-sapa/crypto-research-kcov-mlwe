@@ -1,0 +1,18 @@
+{
+  "all_recurrence_matches": true,
+  "next_predictions": [
+    {
+      "j": 6,
+      "s": 7,
+      "predicted_rate": "242790283/536870912",
+      "decimal": 0.4522321429103613
+    },
+    {
+      "j": 7,
+      "s": 8,
+      "predicted_rate": "3875057547/8589934592",
+      "decimal": 0.4511160714318976
+    }
+  ],
+  "census_kernel2_matches_published_counts": true
+}

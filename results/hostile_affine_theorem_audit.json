@@ -1,0 +1,832 @@
+{
+  "experiment": "hostile_affine_theorem_audit",
+  "method": "independent exhaustive/bruteforce affine-hull comparison; deterministic seed where sampling is used",
+  "constrained_geometry_exhaustive": {
+    "rows": [
+      {
+        "r": 1,
+        "checked_triples": 8,
+        "nonempty": 6,
+        "kinds": {
+          "exact_coset": 2,
+          "zero_norm": 2,
+          "norm": 2
+        },
+        "cap_counts": {
+          "need_lt_q": 0,
+          "need_eq_q": 0,
+          "need_gt_q": 0
+        }
+      },
+      {
+        "r": 2,
+        "checked_triples": 64,
+        "nonempty": 24,
+        "kinds": {
+          "exact_coset": 4,
+          "zero_norm": 8,
+          "zero_norm_coset": 2,
+          "norm": 8,
+          "norm_coset": 2
+        },
+        "cap_counts": {
+          "need_lt_q": 2,
+          "need_eq_q": 0,
+          "need_gt_q": 0
+        }
+      },
+      {
+        "r": 3,
+        "checked_triples": 512,
+        "nonempty": 136,
+        "kinds": {
+          "exact_coset": 8,
+          "zero_norm": 32,
+          "zero_norm_coset": 10,
+          "norm": 72,
+          "norm_coset": 14
+        },
+        "cap_counts": {
+          "need_lt_q": 12,
+          "need_eq_q": 2,
+          "need_gt_q": 0
+        }
+      },
+      {
+        "r": 4,
+        "checked_triples": 4096,
+        "nonempty": 544,
+        "kinds": {
+          "exact_coset": 16,
+          "zero_norm": 128,
+          "zero_norm_coset": 44,
+          "norm": 288,
+          "norm_coset": 68
+        },
+        "cap_counts": {
+          "need_lt_q": 64,
+          "need_eq_q": 4,
+          "need_gt_q": 0
+        }
+      },
+      {
+        "r": 5,
+        "checked_triples": 32768,
+        "nonempty": 3584,
+        "kinds": {
+          "exact_coset": 32,
+          "zero_norm": 512,
+          "zero_norm_coset": 172,
+          "norm": 2336,
+          "norm_coset": 532
+        },
+        "cap_counts": {
+          "need_lt_q": 512,
+          "need_eq_q": 16,
+          "need_gt_q": 4
+        }
+      },
+      {
+        "r": 6,
+        "checked_triples": 262144,
+        "nonempty": 14336,
+        "kinds": {
+          "exact_coset": 64,
+          "zero_norm": 2048,
+          "zero_norm_coset": 696,
+          "norm": 9344,
+          "norm_coset": 2184
+        },
+        "cap_counts": {
+          "need_lt_q": 2144,
+          "need_eq_q": 32,
+          "need_gt_q": 8
+        }
+      }
+    ],
+    "first_failure": null,
+    "all_pass": true
+  },
+  "unitary_kernel_bruteforce": {
+    "rows": [
+      {
+        "q": 1,
+        "p": 0,
+        "kernel_size": 1,
+        "direction_rank": 0,
+        "match": true
+      },
+      {
+        "q": 1,
+        "p": 1,
+        "kernel_size": 1,
+        "direction_rank": 0,
+        "match": true
+      },
+      {
+        "q": 2,
+        "p": 0,
+        "kernel_size": 2,
+        "direction_rank": 1,
+        "match": true
+      },
+      {
+        "q": 2,
+        "p": 1,
+        "kernel_size": 2,
+        "direction_rank": 1,
+        "match": true
+      },
+      {
+        "q": 2,
+        "p": 2,
+        "kernel_size": 1,
+        "direction_rank": 0,
+        "match": true
+      },
+      {
+        "q": 3,
+        "p": 0,
+        "kernel_size": 4,
+        "direction_rank": 2,
+        "match": true
+      },
+      {
+        "q": 3,
+        "p": 1,
+        "kernel_size": 4,
+        "direction_rank": 2,
+        "match": true
+      },
+      {
+        "q": 3,
+        "p": 2,
+        "kernel_size": 2,
+        "direction_rank": 1,
+        "match": true
+      },
+      {
+        "q": 3,
+        "p": 3,
+        "kernel_size": 1,
+        "direction_rank": 0,
+        "match": true
+      },
+      {
+        "q": 4,
+        "p": 0,
+        "kernel_size": 8,
+        "direction_rank": 3,
+        "match": true
+      },
+      {
+        "q": 4,
+        "p": 1,
+        "kernel_size": 8,
+        "direction_rank": 3,
+        "match": true
+      },
+      {
+        "q": 4,
+        "p": 2,
+        "kernel_size": 4,
+        "direction_rank": 2,
+        "match": true
+      },
+      {
+        "q": 4,
+        "p": 3,
+        "kernel_size": 2,
+        "direction_rank": 1,
+        "match": true
+      },
+      {
+        "q": 4,
+        "p": 4,
+        "kernel_size": 1,
+        "direction_rank": 0,
+        "match": true
+      },
+      {
+        "q": 5,
+        "p": 0,
+        "kernel_size": 8,
+        "direction_rank": 4,
+        "match": true
+      },
+      {
+        "q": 5,
+        "p": 1,
+        "kernel_size": 8,
+        "direction_rank": 4,
+        "match": true
+      },
+      {
+        "q": 5,
+        "p": 2,
+        "kernel_size": 4,
+        "direction_rank": 2,
+        "match": true
+      },
+      {
+        "q": 5,
+        "p": 3,
+        "kernel_size": 2,
+        "direction_rank": 1,
+        "match": true
+      },
+      {
+        "q": 5,
+        "p": 4,
+        "kernel_size": 2,
+        "direction_rank": 1,
+        "match": true
+      },
+      {
+        "q": 5,
+        "p": 5,
+        "kernel_size": 1,
+        "direction_rank": 0,
+        "match": true
+      },
+      {
+        "q": 6,
+        "p": 0,
+        "kernel_size": 16,
+        "direction_rank": 5,
+        "match": true
+      },
+      {
+        "q": 6,
+        "p": 1,
+        "kernel_size": 16,
+        "direction_rank": 5,
+        "match": true
+      },
+      {
+        "q": 6,
+        "p": 2,
+        "kernel_size": 8,
+        "direction_rank": 3,
+        "match": true
+      },
+      {
+        "q": 6,
+        "p": 3,
+        "kernel_size": 4,
+        "direction_rank": 2,
+        "match": true
+      },
+      {
+        "q": 6,
+        "p": 4,
+        "kernel_size": 4,
+        "direction_rank": 2,
+        "match": true
+      },
+      {
+        "q": 6,
+        "p": 5,
+        "kernel_size": 2,
+        "direction_rank": 1,
+        "match": true
+      },
+      {
+        "q": 6,
+        "p": 6,
+        "kernel_size": 1,
+        "direction_rank": 0,
+        "match": true
+      },
+      {
+        "q": 7,
+        "p": 0,
+        "kernel_size": 16,
+        "direction_rank": 6,
+        "match": true
+      },
+      {
+        "q": 7,
+        "p": 1,
+        "kernel_size": 16,
+        "direction_rank": 6,
+        "match": true
+      },
+      {
+        "q": 7,
+        "p": 2,
+        "kernel_size": 8,
+        "direction_rank": 3,
+        "match": true
+      },
+      {
+        "q": 7,
+        "p": 3,
+        "kernel_size": 4,
+        "direction_rank": 2,
+        "match": true
+      },
+      {
+        "q": 7,
+        "p": 4,
+        "kernel_size": 4,
+        "direction_rank": 2,
+        "match": true
+      },
+      {
+        "q": 7,
+        "p": 5,
+        "kernel_size": 2,
+        "direction_rank": 1,
+        "match": true
+      },
+      {
+        "q": 7,
+        "p": 6,
+        "kernel_size": 2,
+        "direction_rank": 1,
+        "match": true
+      },
+      {
+        "q": 7,
+        "p": 7,
+        "kernel_size": 1,
+        "direction_rank": 0,
+        "match": true
+      }
+    ],
+    "first_failure": null,
+    "all_pass": true
+  },
+  "public_n4_m1_exhaustive": {
+    "checked": 4096,
+    "consistent": 608,
+    "branch_counts": {
+      "unit": 384,
+      "zero": 224,
+      "nonunit": 0,
+      "inconsistent": 3488
+    },
+    "first_failure": null,
+    "all_pass": true
+  },
+  "public_n8_fixed_seed": {
+    "n": 8,
+    "seed": 10903934,
+    "trials_attempted": 300,
+    "trials_completed": 300,
+    "branch_counts": {
+      "unit": 4,
+      "zero": 1,
+      "nonunit": 1,
+      "inconsistent": 294
+    },
+    "first_failure": null,
+    "all_pass": true
+  },
+  "public_real_n8_branch_targeted": {
+    "n": 8,
+    "seed": 36513,
+    "per_branch": 20,
+    "branch_counts": {
+      "unit": 20,
+      "zero": 20,
+      "nonunit": 20
+    },
+    "rows": [
+      {
+        "target": "unit",
+        "m": 3,
+        "witnesses": 32,
+        "attempts": 2
+      },
+      {
+        "target": "unit",
+        "m": 1,
+        "witnesses": 32,
+        "attempts": 3
+      },
+      {
+        "target": "unit",
+        "m": 2,
+        "witnesses": 32,
+        "attempts": 8
+      },
+      {
+        "target": "unit",
+        "m": 2,
+        "witnesses": 32,
+        "attempts": 11
+      },
+      {
+        "target": "unit",
+        "m": 1,
+        "witnesses": 32,
+        "attempts": 14
+      },
+      {
+        "target": "unit",
+        "m": 3,
+        "witnesses": 32,
+        "attempts": 18
+      },
+      {
+        "target": "unit",
+        "m": 3,
+        "witnesses": 32,
+        "attempts": 19
+      },
+      {
+        "target": "unit",
+        "m": 3,
+        "witnesses": 32,
+        "attempts": 20
+      },
+      {
+        "target": "unit",
+        "m": 3,
+        "witnesses": 16,
+        "attempts": 22
+      },
+      {
+        "target": "unit",
+        "m": 1,
+        "witnesses": 32,
+        "attempts": 24
+      },
+      {
+        "target": "unit",
+        "m": 2,
+        "witnesses": 32,
+        "attempts": 25
+      },
+      {
+        "target": "unit",
+        "m": 3,
+        "witnesses": 32,
+        "attempts": 26
+      },
+      {
+        "target": "unit",
+        "m": 3,
+        "witnesses": 32,
+        "attempts": 27
+      },
+      {
+        "target": "unit",
+        "m": 2,
+        "witnesses": 16,
+        "attempts": 29
+      },
+      {
+        "target": "unit",
+        "m": 1,
+        "witnesses": 32,
+        "attempts": 30
+      },
+      {
+        "target": "unit",
+        "m": 2,
+        "witnesses": 32,
+        "attempts": 32
+      },
+      {
+        "target": "unit",
+        "m": 2,
+        "witnesses": 32,
+        "attempts": 33
+      },
+      {
+        "target": "unit",
+        "m": 1,
+        "witnesses": 32,
+        "attempts": 35
+      },
+      {
+        "target": "unit",
+        "m": 3,
+        "witnesses": 32,
+        "attempts": 36
+      },
+      {
+        "target": "unit",
+        "m": 3,
+        "witnesses": 32,
+        "attempts": 37
+      },
+      {
+        "target": "zero",
+        "m": 2,
+        "witnesses": 32,
+        "attempts": 10
+      },
+      {
+        "target": "zero",
+        "m": 1,
+        "witnesses": 256,
+        "attempts": 16
+      },
+      {
+        "target": "zero",
+        "m": 1,
+        "witnesses": 32,
+        "attempts": 20
+      },
+      {
+        "target": "zero",
+        "m": 2,
+        "witnesses": 32,
+        "attempts": 23
+      },
+      {
+        "target": "zero",
+        "m": 2,
+        "witnesses": 32,
+        "attempts": 30
+      },
+      {
+        "target": "zero",
+        "m": 1,
+        "witnesses": 64,
+        "attempts": 33
+      },
+      {
+        "target": "zero",
+        "m": 1,
+        "witnesses": 32,
+        "attempts": 43
+      },
+      {
+        "target": "zero",
+        "m": 2,
+        "witnesses": 32,
+        "attempts": 58
+      },
+      {
+        "target": "zero",
+        "m": 2,
+        "witnesses": 32,
+        "attempts": 62
+      },
+      {
+        "target": "zero",
+        "m": 3,
+        "witnesses": 32,
+        "attempts": 73
+      },
+      {
+        "target": "zero",
+        "m": 1,
+        "witnesses": 32,
+        "attempts": 88
+      },
+      {
+        "target": "zero",
+        "m": 3,
+        "witnesses": 64,
+        "attempts": 115
+      },
+      {
+        "target": "zero",
+        "m": 2,
+        "witnesses": 128,
+        "attempts": 131
+      },
+      {
+        "target": "zero",
+        "m": 1,
+        "witnesses": 64,
+        "attempts": 140
+      },
+      {
+        "target": "zero",
+        "m": 2,
+        "witnesses": 32,
+        "attempts": 154
+      },
+      {
+        "target": "zero",
+        "m": 2,
+        "witnesses": 32,
+        "attempts": 169
+      },
+      {
+        "target": "zero",
+        "m": 2,
+        "witnesses": 32,
+        "attempts": 185
+      },
+      {
+        "target": "zero",
+        "m": 1,
+        "witnesses": 32,
+        "attempts": 188
+      },
+      {
+        "target": "zero",
+        "m": 1,
+        "witnesses": 32,
+        "attempts": 191
+      },
+      {
+        "target": "zero",
+        "m": 2,
+        "witnesses": 32,
+        "attempts": 198
+      },
+      {
+        "target": "nonunit",
+        "m": 2,
+        "witnesses": 128,
+        "attempts": 1
+      },
+      {
+        "target": "nonunit",
+        "m": 2,
+        "witnesses": 64,
+        "attempts": 2
+      },
+      {
+        "target": "nonunit",
+        "m": 2,
+        "witnesses": 128,
+        "attempts": 4
+      },
+      {
+        "target": "nonunit",
+        "m": 2,
+        "witnesses": 32,
+        "attempts": 9
+      },
+      {
+        "target": "nonunit",
+        "m": 2,
+        "witnesses": 32,
+        "attempts": 10
+      },
+      {
+        "target": "nonunit",
+        "m": 3,
+        "witnesses": 32,
+        "attempts": 16
+      },
+      {
+        "target": "nonunit",
+        "m": 2,
+        "witnesses": 32,
+        "attempts": 17
+      },
+      {
+        "target": "nonunit",
+        "m": 2,
+        "witnesses": 32,
+        "attempts": 19
+      },
+      {
+        "target": "nonunit",
+        "m": 1,
+        "witnesses": 128,
+        "attempts": 25
+      },
+      {
+        "target": "nonunit",
+        "m": 2,
+        "witnesses": 64,
+        "attempts": 26
+      },
+      {
+        "target": "nonunit",
+        "m": 1,
+        "witnesses": 32,
+        "attempts": 27
+      },
+      {
+        "target": "nonunit",
+        "m": 2,
+        "witnesses": 64,
+        "attempts": 29
+      },
+      {
+        "target": "nonunit",
+        "m": 2,
+        "witnesses": 32,
+        "attempts": 32
+      },
+      {
+        "target": "nonunit",
+        "m": 1,
+        "witnesses": 32,
+        "attempts": 33
+      },
+      {
+        "target": "nonunit",
+        "m": 2,
+        "witnesses": 32,
+        "attempts": 38
+      },
+      {
+        "target": "nonunit",
+        "m": 1,
+        "witnesses": 64,
+        "attempts": 42
+      },
+      {
+        "target": "nonunit",
+        "m": 2,
+        "witnesses": 32,
+        "attempts": 51
+      },
+      {
+        "target": "nonunit",
+        "m": 1,
+        "witnesses": 32,
+        "attempts": 52
+      },
+      {
+        "target": "nonunit",
+        "m": 3,
+        "witnesses": 32,
+        "attempts": 54
+      },
+      {
+        "target": "nonunit",
+        "m": 3,
+        "witnesses": 32,
+        "attempts": 59
+      }
+    ],
+    "first_failure": null,
+    "all_pass": true
+  },
+  "negative_controls": {
+    "public_n6_out_of_scope": {
+      "n": 6,
+      "seed": 10903918,
+      "trials_attempted": 20,
+      "trials_completed": 3,
+      "branch_counts": {
+        "unit": 0,
+        "zero": 0,
+        "nonunit": 0,
+        "inconsistent": 3
+      },
+      "first_failure": {
+        "error": "false_positive",
+        "got": [
+          8,
+          [
+            15,
+            17,
+            51
+          ]
+        ],
+        "suite": "public_random",
+        "n": 6,
+        "trial": 3,
+        "A": [
+          47,
+          26
+        ],
+        "B": [
+          53,
+          38
+        ],
+        "E": 40,
+        "meta": {
+          "H": 1,
+          "y": 11,
+          "D": 1,
+          "W": 16,
+          "branch": "unit",
+          "v": 4,
+          "preimage_hull": {
+            "kind": "norm",
+            "ell": 2,
+            "q": 2,
+            "u0": 1
+          }
+        }
+      },
+      "all_pass": false
+    },
+    "interpretation": "n=6 is outside the power-of-two public-ring theorem scope; deviation there is a scope control, not a theorem counterexample"
+  },
+  "summary": {
+    "all_pass": true,
+    "geometry_max_precision": 6,
+    "unitary_max_precision": 7,
+    "public_n8_branch_counts": {
+      "unit": 4,
+      "zero": 1,
+      "nonunit": 1,
+      "inconsistent": 294
+    },
+    "real_n8_targeted_branch_counts": {
+      "unit": 20,
+      "zero": 20,
+      "nonunit": 20
+    },
+    "out_of_scope_n6_deviation_observed": true
+  },
+  "runtime_seconds": 14.086
+}

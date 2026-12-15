@@ -1,0 +1,217 @@
+{
+  "method": "exact Fraction recurrence plus exhaustive finite parameter census; no Monte Carlo",
+  "published_rung_rows": [
+    {
+      "j": 0,
+      "s": 1,
+      "published_subgroup_rate": "19/32",
+      "valuation_recurrence": "19/32",
+      "closed_form": "19/32",
+      "all_equal": true
+    },
+    {
+      "j": 1,
+      "s": 2,
+      "published_subgroup_rate": "267/512",
+      "valuation_recurrence": "267/512",
+      "closed_form": "267/512",
+      "all_equal": true
+    },
+    {
+      "j": 2,
+      "s": 3,
+      "published_subgroup_rate": "3979/8192",
+      "valuation_recurrence": "3979/8192",
+      "closed_form": "3979/8192",
+      "all_equal": true
+    },
+    {
+      "j": 3,
+      "s": 4,
+      "published_subgroup_rate": "61323/131072",
+      "valuation_recurrence": "61323/131072",
+      "closed_form": "61323/131072",
+      "all_equal": true
+    },
+    {
+      "j": 4,
+      "s": 5,
+      "published_subgroup_rate": "962443/2097152",
+      "valuation_recurrence": "962443/2097152",
+      "closed_form": "962443/2097152",
+      "all_equal": true
+    },
+    {
+      "j": 5,
+      "s": 6,
+      "published_subgroup_rate": "15249291/33554432",
+      "valuation_recurrence": "15249291/33554432",
+      "closed_form": "15249291/33554432",
+      "all_equal": true
+    }
+  ],
+  "all_recurrence_matches": true,
+  "next_predictions": [
+    {
+      "j": 6,
+      "s": 7,
+      "predicted_rate": "242790283/536870912",
+      "decimal": 0.4522321429103613
+    },
+    {
+      "j": 7,
+      "s": 8,
+      "predicted_rate": "3875057547/8589934592",
+      "decimal": 0.4511160714318976
+    }
+  ],
+  "parameter_census_s1_to_s4": [
+    {
+      "s": 1,
+      "precision_pair": [
+        3,
+        4
+      ],
+      "accepted_param_triples": 38,
+      "total_param_triples": 64,
+      "subgroup_accepting_count_if_kernel2": 19,
+      "kernel2_divisible": true,
+      "by_u_q_valuation": {
+        "2": {
+          "accepted_triples": 7,
+          "total_triples": 16,
+          "acceptance_ratio": "7/16"
+        },
+        "0": {
+          "accepted_triples": 12,
+          "total_triples": 16,
+          "acceptance_ratio": "3/4"
+        },
+        "1": {
+          "accepted_triples": 7,
+          "total_triples": 16,
+          "acceptance_ratio": "7/16"
+        }
+      }
+    },
+    {
+      "s": 2,
+      "precision_pair": [
+        5,
+        6
+      ],
+      "accepted_param_triples": 534,
+      "total_param_triples": 1024,
+      "subgroup_accepting_count_if_kernel2": 267,
+      "kernel2_divisible": true,
+      "by_u_q_valuation": {
+        "3": {
+          "accepted_triples": 55,
+          "total_triples": 128,
+          "acceptance_ratio": "55/128"
+        },
+        "0": {
+          "accepted_triples": 80,
+          "total_triples": 128,
+          "acceptance_ratio": "5/8"
+        },
+        "1": {
+          "accepted_triples": 52,
+          "total_triples": 128,
+          "acceptance_ratio": "13/32"
+        },
+        "2": {
+          "accepted_triples": 55,
+          "total_triples": 128,
+          "acceptance_ratio": "55/128"
+        }
+      }
+    },
+    {
+      "s": 3,
+      "precision_pair": [
+        7,
+        8
+      ],
+      "accepted_param_triples": 7958,
+      "total_param_triples": 16384,
+      "subgroup_accepting_count_if_kernel2": 3979,
+      "kernel2_divisible": true,
+      "by_u_q_valuation": {
+        "4": {
+          "accepted_triples": 439,
+          "total_triples": 1024,
+          "acceptance_ratio": "439/1024"
+        },
+        "0": {
+          "accepted_triples": 576,
+          "total_triples": 1024,
+          "acceptance_ratio": "9/16"
+        },
+        "1": {
+          "accepted_triples": 400,
+          "total_triples": 1024,
+          "acceptance_ratio": "25/64"
+        },
+        "2": {
+          "accepted_triples": 436,
+          "total_triples": 1024,
+          "acceptance_ratio": "109/256"
+        },
+        "3": {
+          "accepted_triples": 439,
+          "total_triples": 1024,
+          "acceptance_ratio": "439/1024"
+        }
+      }
+    },
+    {
+      "s": 4,
+      "precision_pair": [
+        9,
+        10
+      ],
+      "accepted_param_triples": 122646,
+      "total_param_triples": 262144,
+      "subgroup_accepting_count_if_kernel2": 61323,
+      "kernel2_divisible": true,
+      "by_u_q_valuation": {
+        "5": {
+          "accepted_triples": 3511,
+          "total_triples": 8192,
+          "acceptance_ratio": "3511/8192"
+        },
+        "0": {
+          "accepted_triples": 4352,
+          "total_triples": 8192,
+          "acceptance_ratio": "17/32"
+        },
+        "1": {
+          "accepted_triples": 3136,
+          "total_triples": 8192,
+          "acceptance_ratio": "49/128"
+        },
+        "2": {
+          "accepted_triples": 3472,
+          "total_triples": 8192,
+          "acceptance_ratio": "217/512"
+        },
+        "3": {
+          "accepted_triples": 3508,
+          "total_triples": 8192,
+          "acceptance_ratio": "877/2048"
+        },
+        "4": {
+          "accepted_triples": 3511,
+          "total_triples": 8192,
+          "acceptance_ratio": "3511/8192"
+        }
+      }
+    }
+  ],
+  "census_kernel2_matches_published_counts": true,
+  "negative_control": {
+    "wrong_critical_residue_probability_2/3_changes_s1": true,
+    "indexing_note": "s=j+1; precision pair is (2s+1,2s+2); paper labels rung zero by precision four"
+  }
+}
