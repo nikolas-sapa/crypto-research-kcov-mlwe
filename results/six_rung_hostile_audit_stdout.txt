@@ -1,0 +1,14 @@
+{
+  "exact_checks_ok": true,
+  "proof_line_counterexample_found": true,
+  "theorem_statement_falsified": false,
+  "assessment": "one false intermediate justification in finite norm image proof; explicit repair verified; no counterexample to the theorem statement found in these exact audits"
+}
+{
+  "exact_checks_ok": true,
+  "negative_controls": {
+    "shift_one_below_finiteization_boundary_changes_some_norms": true,
+    "nonunit_linear_coefficients_can_fail_unit_lifting": true,
+    "wrong_b0_forced_claim_counterexample_is_z_equals_1_plus_t": true
+  }
+}
