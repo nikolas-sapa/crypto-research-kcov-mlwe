@@ -33,6 +33,10 @@
     "inverse_limit_invariance": {
       "artifact": "results/invariance_proof_verification.json",
       "all_pass": true
+    },
+    "norm_fourier_spectrum": {
+      "artifact": "results/norm_fourier_spectrum.json",
+      "all_pass": true
     }
   },
   "all_pass": true

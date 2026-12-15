@@ -19,6 +19,7 @@ ARTIFACTS = {
     "rho_mechanism": ("experiments/verify_rho_mechanism.py", "results/rho_mechanism_verification.json"),
     "unit_input_scaling": ("experiments/verify_unit_input_scaling.py", "results/unit_input_scaling_verification.json"),
     "inverse_limit_invariance": ("experiments/verify_invariance_proof.py", "results/invariance_proof_verification.json"),
+    "norm_fourier_spectrum": ("experiments/verify_norm_fourier_spectrum.py", "results/norm_fourier_spectrum.json"),
 }
 
 

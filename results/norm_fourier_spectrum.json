@@ -1,0 +1,56 @@
+{
+  "experiment": "additive Fourier spectrum of truncated norm distribution",
+  "method": "exhaustive integer-exact enumeration; no randomness",
+  "conjectured_law": "for nonzero character c with highest bit h>=1, normalized Fourier magnitude is exactly 2^-h; the unique h=0 nonzero character has coefficient zero",
+  "rows": [
+    {
+      "precision": 2,
+      "characters_checked": 3,
+      "spectrum_failures": 0,
+      "failure_examples": [],
+      "wrong_law_negative_control_deviations": 2,
+      "max_nontrivial_ratio": "1/2"
+    },
+    {
+      "precision": 3,
+      "characters_checked": 7,
+      "spectrum_failures": 0,
+      "failure_examples": [],
+      "wrong_law_negative_control_deviations": 6,
+      "max_nontrivial_ratio": "1/2"
+    },
+    {
+      "precision": 4,
+      "characters_checked": 15,
+      "spectrum_failures": 0,
+      "failure_examples": [],
+      "wrong_law_negative_control_deviations": 14,
+      "max_nontrivial_ratio": "1/2"
+    },
+    {
+      "precision": 5,
+      "characters_checked": 31,
+      "spectrum_failures": 0,
+      "failure_examples": [],
+      "wrong_law_negative_control_deviations": 30,
+      "max_nontrivial_ratio": "1/2"
+    },
+    {
+      "precision": 6,
+      "characters_checked": 63,
+      "spectrum_failures": 0,
+      "failure_examples": [],
+      "wrong_law_negative_control_deviations": 62,
+      "max_nontrivial_ratio": "1/2"
+    },
+    {
+      "precision": 7,
+      "characters_checked": 127,
+      "spectrum_failures": 0,
+      "failure_examples": [],
+      "wrong_law_negative_control_deviations": 126,
+      "max_nontrivial_ratio": "1/2"
+    }
+  ],
+  "all_pass": true
+}
