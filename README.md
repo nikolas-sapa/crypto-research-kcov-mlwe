@@ -2,6 +2,7 @@
 
 [![IACR ePrint 2026/3290](https://img.shields.io/badge/IACR%20ePrint-2026%2F3290-006bff)](https://eprint.iacr.org/2026/3290)
 [![audit release](https://img.shields.io/github/v/release/nikolas-sapa/crypto-research-kcov-mlwe)](https://github.com/nikolas-sapa/crypto-research-kcov-mlwe/releases)
+[![Zenodo DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25239563.svg)](https://doi.org/10.5281/zenodo.25239563)
 [![Python 3.12](https://img.shields.io/badge/python-3.12-006bff)](https://www.python.org/)
 
 Reproducible artifacts for exact mod-2 covariance-leakage analysis of

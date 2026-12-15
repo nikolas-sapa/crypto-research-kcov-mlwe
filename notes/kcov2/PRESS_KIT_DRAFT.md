@@ -62,5 +62,6 @@ Yes. The repository contains exact rational scripts, exhaustive finite censuses,
 ## Evidence links
 
 - ePrint: https://eprint.iacr.org/2026/3290
+- Zenodo archive: https://doi.org/10.5281/zenodo.25239563
 - Repository: https://github.com/nikolas-sapa/crypto-research-kcov-mlwe
 - Audit release: https://github.com/nikolas-sapa/crypto-research-kcov-mlwe/releases/tag/kcov-ii-audit-20261215
