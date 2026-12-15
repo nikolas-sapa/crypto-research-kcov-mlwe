@@ -1,0 +1,532 @@
+{
+  "experiment": "KCov inverse-limit invariance proof verification",
+  "method": "exact integer enumeration and exact rational identities; no Monte Carlo",
+  "constants": {
+    "unit": {
+      "numerator": 4,
+      "denominator": 7,
+      "decimal": 0.5714285714285714
+    },
+    "nonunit": {
+      "numerator": 3923,
+      "denominator": 8680,
+      "decimal": 0.45195852534562214
+    },
+    "total": {
+      "numerator": 1269,
+      "denominator": 2480,
+      "decimal": 0.5116935483870968
+    },
+    "P_0": {
+      "numerator": 2672,
+      "denominator": 3255,
+      "decimal": 0.8208909370199693
+    }
+  },
+  "old_constants": {
+    "unit": {
+      "numerator": 4,
+      "denominator": 7,
+      "decimal": 0.5714285714285714
+    },
+    "nonunit": {
+      "numerator": 9,
+      "denominator": 20,
+      "decimal": 0.45
+    },
+    "total": {
+      "numerator": 143,
+      "denominator": 280,
+      "decimal": 0.5107142857142857
+    }
+  },
+  "differences_new_minus_old": {
+    "unit": {
+      "numerator": 0,
+      "denominator": 1,
+      "decimal": 0.0
+    },
+    "nonunit": {
+      "numerator": 17,
+      "denominator": 8680,
+      "decimal": 0.00195852534562212
+    },
+    "total": {
+      "numerator": 17,
+      "denominator": 17360,
+      "decimal": 0.00097926267281106
+    }
+  },
+  "unit_rows": [
+    {
+      "L": 2,
+      "exact_enumeration": {
+        "numerator": 13,
+        "denominator": 16,
+        "decimal": 0.8125
+      },
+      "closed_formula": {
+        "numerator": 13,
+        "denominator": 16,
+        "decimal": 0.8125
+      },
+      "match": true,
+      "residual_to_4_7": {
+        "numerator": 27,
+        "denominator": 112,
+        "decimal": 0.24107142857142858
+      }
+    },
+    {
+      "L": 3,
+      "exact_enumeration": {
+        "numerator": 89,
+        "denominator": 128,
+        "decimal": 0.6953125
+      },
+      "closed_formula": {
+        "numerator": 89,
+        "denominator": 128,
+        "decimal": 0.6953125
+      },
+      "match": true,
+      "residual_to_4_7": {
+        "numerator": 111,
+        "denominator": 896,
+        "decimal": 0.12388392857142858
+      }
+    },
+    {
+      "L": 4,
+      "exact_enumeration": {
+        "numerator": 649,
+        "denominator": 1024,
+        "decimal": 0.6337890625
+      },
+      "closed_formula": {
+        "numerator": 649,
+        "denominator": 1024,
+        "decimal": 0.6337890625
+      },
+      "match": true,
+      "residual_to_4_7": {
+        "numerator": 447,
+        "denominator": 7168,
+        "decimal": 0.06236049107142857
+      }
+    },
+    {
+      "L": 5,
+      "exact_enumeration": {
+        "numerator": 4937,
+        "denominator": 8192,
+        "decimal": 0.6026611328125
+      },
+      "closed_formula": {
+        "numerator": 4937,
+        "denominator": 8192,
+        "decimal": 0.6026611328125
+      },
+      "match": true,
+      "residual_to_4_7": {
+        "numerator": 1791,
+        "denominator": 57344,
+        "decimal": 0.031232561383928572
+      }
+    },
+    {
+      "L": 6,
+      "exact_enumeration": {
+        "numerator": 38473,
+        "denominator": 65536,
+        "decimal": 0.5870513916015625
+      },
+      "closed_formula": {
+        "numerator": 38473,
+        "denominator": 65536,
+        "decimal": 0.5870513916015625
+      },
+      "match": true,
+      "residual_to_4_7": {
+        "numerator": 7167,
+        "denominator": 458752,
+        "decimal": 0.015622820172991072
+      }
+    }
+  ],
+  "unit_formula": "4/7 + 2^-L - 1/(7*2^(3L-2))",
+  "unit_limit": "4/7",
+  "nonunit_recursion": {
+    "P_s_closed_form": "4/5 + 68/(1085*(2^(s+2)-1))",
+    "P_0": {
+      "numerator": 2672,
+      "denominator": 3255,
+      "decimal": 0.8208909370199693
+    },
+    "K_d_closed_form": "1/2 + 3/(4^(2d+3)*(2^(s+2)-1))",
+    "recursion_identity_checks_s_0_to_19": true,
+    "K_d_checks": [
+      {
+        "s": 0,
+        "d": 0,
+        "closed": {
+          "numerator": 33,
+          "denominator": 64,
+          "decimal": 0.515625
+        },
+        "direct_partial": {
+          "numerator": 753586781748746817198773379968240612504523942571,
+          "denominator": 1461501637330902918203684832716283019655932542976,
+          "decimal": 0.515625
+        },
+        "abs_difference_lt_2pow_minus_60": true
+      },
+      {
+        "s": 0,
+        "d": 1,
+        "closed": {
+          "numerator": 513,
+          "denominator": 1024,
+          "decimal": 0.5009765625
+        },
+        "direct_partial": {
+          "numerator": 732178066358157418982899090426498185458782743211,
+          "denominator": 1461501637330902918203684832716283019655932542976,
+          "decimal": 0.5009765625
+        },
+        "abs_difference_lt_2pow_minus_60": true
+      },
+      {
+        "s": 0,
+        "d": 2,
+        "closed": {
+          "numerator": 8193,
+          "denominator": 16384,
+          "decimal": 0.50006103515625
+        },
+        "direct_partial": {
+          "numerator": 730840021646245581594406947330139283768423918251,
+          "denominator": 1461501637330902918203684832716283019655932542976,
+          "decimal": 0.50006103515625
+        },
+        "abs_difference_lt_2pow_minus_60": true
+      },
+      {
+        "s": 0,
+        "d": 3,
+        "closed": {
+          "numerator": 131073,
+          "denominator": 262144,
+          "decimal": 0.5000038146972656
+        },
+        "direct_partial": {
+          "numerator": 730756393851751091757626188386616852412776491691,
+          "denominator": 1461501637330902918203684832716283019655932542976,
+          "decimal": 0.5000038146972656
+        },
+        "abs_difference_lt_2pow_minus_60": true
+      },
+      {
+        "s": 1,
+        "d": 0,
+        "closed": {
+          "numerator": 227,
+          "denominator": 448,
+          "decimal": 0.5066964285714286
+        },
+        "direct_partial": {
+          "numerator": 5183763619908046288003684969634009418308738088961,
+          "denominator": 10230511461316320427425793829013981137591527800832,
+          "decimal": 0.5066964285714286
+        },
+        "abs_difference_lt_2pow_minus_60": true
+      },
+      {
+        "s": 1,
+        "d": 1,
+        "closed": {
+          "numerator": 3587,
+          "denominator": 7168,
+          "decimal": 0.5004185267857143
+        },
+        "direct_partial": {
+          "numerator": 731362496248039727622294585858397448167359212983,
+          "denominator": 1461501637330902918203684832716283019655932542976,
+          "decimal": 0.5004185267857143
+        },
+        "abs_difference_lt_2pow_minus_60": true
+      },
+      {
+        "s": 1,
+        "d": 2,
+        "closed": {
+          "numerator": 57347,
+          "denominator": 114688,
+          "decimal": 0.5000261579241071
+        },
+        "direct_partial": {
+          "numerator": 5115523339600542581190585671719705432100438016001,
+          "denominator": 10230511461316320427425793829013981137591527800832,
+          "decimal": 0.5000261579241071
+        },
+        "abs_difference_lt_2pow_minus_60": true
+      },
+      {
+        "s": 1,
+        "d": 3,
+        "closed": {
+          "numerator": 917507,
+          "denominator": 1835008,
+          "decimal": 0.5000016348702567
+        },
+        "direct_partial": {
+          "numerator": 5115272456217059111680243394889138138033495736321,
+          "denominator": 10230511461316320427425793829013981137591527800832,
+          "decimal": 0.5000016348702567
+        },
+        "abs_difference_lt_2pow_minus_60": true
+      },
+      {
+        "s": 2,
+        "d": 0,
+        "closed": {
+          "numerator": 161,
+          "denominator": 320,
+          "decimal": 0.503125
+        },
+        "direct_partial": {
+          "numerator": 3676590056410552653606138209697528193299690203819,
+          "denominator": 7307508186654514591018424163581415098279662714880,
+          "decimal": 0.503125
+        },
+        "abs_difference_lt_2pow_minus_60": true
+      },
+      {
+        "s": 2,
+        "d": 1,
+        "closed": {
+          "numerator": 2561,
+          "denominator": 5120,
+          "decimal": 0.5001953125
+        },
+        "direct_partial": {
+          "numerator": 3655181341019963255390263920155785766253949004459,
+          "denominator": 7307508186654514591018424163581415098279662714880,
+          "decimal": 0.5001953125
+        },
+        "abs_difference_lt_2pow_minus_60": true
+      },
+      {
+        "s": 2,
+        "d": 2,
+        "closed": {
+          "numerator": 40961,
+          "denominator": 81920,
+          "decimal": 0.50001220703125
+        },
+        "direct_partial": {
+          "numerator": 3653843296308051418001771777059426864563590179499,
+          "denominator": 7307508186654514591018424163581415098279662714880,
+          "decimal": 0.50001220703125
+        },
+        "abs_difference_lt_2pow_minus_60": true
+      },
+      {
+        "s": 2,
+        "d": 3,
+        "closed": {
+          "numerator": 655361,
+          "denominator": 1310720,
+          "decimal": 0.5000007629394532
+        },
+        "direct_partial": {
+          "numerator": 3653759668513556928164991018115904433207942752939,
+          "denominator": 7307508186654514591018424163581415098279662714880,
+          "decimal": 0.5000007629394532
+        },
+        "abs_difference_lt_2pow_minus_60": true
+      },
+      {
+        "s": 3,
+        "d": 0,
+        "closed": {
+          "numerator": 995,
+          "denominator": 1984,
+          "decimal": 0.5015120967741935
+        },
+        "direct_partial": {
+          "numerator": 22721783267878881306447873948009734903079735656449,
+          "denominator": 45306550757257990464314229814204773609333908832256,
+          "decimal": 0.5015120967741935
+        },
+        "abs_difference_lt_2pow_minus_60": true
+      },
+      {
+        "s": 3,
+        "d": 1,
+        "closed": {
+          "numerator": 15875,
+          "denominator": 31744,
+          "decimal": 0.5000945060483871
+        },
+        "direct_partial": {
+          "numerator": 22657557121707113111800251079384507621942512058369,
+          "denominator": 45306550757257990464314229814204773609333908832256,
+          "decimal": 0.5000945060483871
+        },
+        "abs_difference_lt_2pow_minus_60": true
+      },
+      {
+        "s": 3,
+        "d": 2,
+        "closed": {
+          "numerator": 253955,
+          "denominator": 507904,
+          "decimal": 0.5000059066280242
+        },
+        "direct_partial": {
+          "numerator": 22653542987571377599634774650095430916871435583489,
+          "denominator": 45306550757257990464314229814204773609333908832256,
+          "decimal": 0.5000059066280242
+        },
+        "abs_difference_lt_2pow_minus_60": true
+      },
+      {
+        "s": 3,
+        "d": 3,
+        "closed": {
+          "numerator": 4063235,
+          "denominator": 8126464,
+          "decimal": 0.5000003691642515
+        },
+        "direct_partial": {
+          "numerator": 22653292104187894130124432373264863622804493303809,
+          "denominator": 45306550757257990464314229814204773609333908832256,
+          "decimal": 0.5000003691642515
+        },
+        "abs_difference_lt_2pow_minus_60": true
+      }
+    ],
+    "nonunit_limit": {
+      "numerator": 3923,
+      "denominator": 8680,
+      "decimal": 0.45195852534562214
+    },
+    "total_limit": {
+      "numerator": 1269,
+      "denominator": 2480,
+      "decimal": 0.5116935483870968
+    }
+  },
+  "finite_exact_nonunit_rows": [
+    {
+      "L": 4,
+      "K_t": 8,
+      "accepts": "977928192",
+      "total": "2147483648",
+      "rate": {
+        "numerator": 7461,
+        "denominator": 16384,
+        "decimal": 0.45538330078125
+      },
+      "residual_to_new_a": {
+        "numerator": 60881,
+        "denominator": 17776640,
+        "decimal": 0.0034247754356278803
+      },
+      "residual_to_old_9_20": {
+        "numerator": 441,
+        "denominator": 81920,
+        "decimal": 0.00538330078125
+      }
+    },
+    {
+      "L": 5,
+      "K_t": 10,
+      "accepts": "249406947328",
+      "total": "549755813888",
+      "rate": {
+        "numerator": 237853,
+        "denominator": 524288,
+        "decimal": 0.45366859436035156
+      },
+      "residual_to_new_a": {
+        "numerator": 972777,
+        "denominator": 568852480,
+        "decimal": 0.0017100690147294428
+      },
+      "residual_to_old_9_20": {
+        "numerator": 9617,
+        "denominator": 2621440,
+        "decimal": 0.0036685943603515627
+      }
+    },
+    {
+      "L": 6,
+      "K_t": 12,
+      "accepts": "63727894265856",
+      "total": "140737488355328",
+      "rate": {
+        "numerator": 7596957,
+        "denominator": 16777216,
+        "decimal": 0.45281392335891724
+      },
+      "residual_to_new_a": {
+        "numerator": 15571049,
+        "denominator": 18203279360,
+        "decimal": 0.0008553980132951165
+      },
+      "residual_to_old_9_20": {
+        "numerator": 236049,
+        "denominator": 83886080,
+        "decimal": 0.0028139233589172365
+      }
+    }
+  ],
+  "finite_residual_ratio_last_pair_to_new_a": 1.9991500893742227,
+  "restricted_norm_digit_uniformity": {
+    "L": 6,
+    "rows": [
+      {
+        "valuation": 0,
+        "next_two_high_bits_counts": [
+          512,
+          512,
+          512,
+          512
+        ],
+        "total": 2048,
+        "uniform": true
+      },
+      {
+        "valuation": 1,
+        "next_two_high_bits_counts": [
+          256,
+          256,
+          256,
+          256
+        ],
+        "total": 1024,
+        "uniform": true
+      }
+    ],
+    "all_uniform": true
+  },
+  "negative_controls": {
+    "old_nonunit_9_20_differs": true,
+    "old_total_143_280_differs": true,
+    "restricted_norm_K_0_s_0": {
+      "numerator": 33,
+      "denominator": 64,
+      "decimal": 0.515625
+    },
+    "full_norm_h2_wrong_control": {
+      "numerator": 43,
+      "denominator": 84,
+      "decimal": 0.5119047619047619
+    },
+    "restricted_vs_full_norm_control_differs": true,
+    "unit_formula_fails_if_boundary_term_omitted": true
+  },
+  "all_pass": true
+}
