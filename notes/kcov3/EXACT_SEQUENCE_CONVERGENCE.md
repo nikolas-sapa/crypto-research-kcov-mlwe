@@ -1,3 +1,9 @@
+> **2026-12-16 theorem update:** the `m=1` inverse-limit constants are now proved in
+> `INVERSE_LIMIT_INVARIANCE_PROOF.md`: unit `4/7`, nonunit `3923/8680`, total `1269/2480`.
+> The earlier extrapolations toward `9/20` and `143/280` were boundary-biased. The exact
+> nonunit residuals from `3923/8680` at `L=4,5,6` halve with ratio `1.99915`. The finite
+> rows below remain valid evidence; the old candidate interpretation is superseded.
+
 # Exact finite-precision acceptance sequence: convergence evidence toward 143/280
 
 Date: 2026-12-16. Branch: `research/kcov-iv-followup-20261216`.

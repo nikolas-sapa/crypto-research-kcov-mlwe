@@ -21,17 +21,14 @@ Current status on top of the ePrint version (notes in `notes/kcov3/`):
   transitivity of truncated norm fibers. A strengthened deterministic artifact exhaustively
   checks norm fibers, fiber bijections, high-digit scrambling, independence, and negative
   controls (`results/theorem_u_verification.json`, `all_pass: true`).
-- **The fixed-sample inverse-limit headline is not currently theorem-grade.** Hostile
-  review found that the prior proof route used a false fresh-uniform distribution for the
-  deep quotient `(E+Q(B))/q^2`; exact finite enumeration shows persistent prefix bias.
-  The exact values `4/7`, `9/20`, `143/280` are therefore unproven candidates, not refuted
-  values. See `notes/kcov3/THEOREM_U_HOSTILE_VERIFICATION.md`.
-  The weaker refutations `a_infty >= 111/256` and `r_infty >= 1801/3584` remain
-  unconditional.
-  Exact finite-precision evidence now extends to K=9 (`EXACT_SEQUENCE_CONVERGENCE.md`):
-  the true acceptance sequence converges geometrically onto the candidate constants
-  (residuals halve per digit-pair; nonunit stratum within 0.0005 of `9/20` at K=9), and
-  the exact pairing law `v(2m+1)=v(2m+2)` is newly discovered.
+- **Fixed-sample inverse limit is proved with corrected constants.** Exact unit scaling
+  closes the nonunit hard core in `notes/kcov3/INVERSE_LIMIT_INVARIANCE_PROOF.md` and the
+  hostile memo `INVERSE_LIMIT_INVARIANCE_HOSTILE_VERIFICATION.md`: unit `4/7`, nonunit
+  `3923/8680`, total `1269/2480`, with `O(2^-L)` error per q-adic digit-pair. The old
+  candidates `9/20` and `143/280` are refuted as inverse-limit values (differences
+  `17/8680` and `17/17360`), while `9/20` remains the relaxation constant. Artifact:
+  `results/invariance_proof_verification.json` (`all_pass: true`). The unconditional
+  refutations `a_infty >= 111/256` and `r_infty >= 1801/3584` remain valid.
 - **High-digit scrambling closure is repaired precisely.** Sums and unit multiplication
   preserve uniformity at positions `2+`; degree-one bits are not uniformly distributed in
   general and must be handled separately (`SCRAMBLING_CLOSURE_PROOF.md`).

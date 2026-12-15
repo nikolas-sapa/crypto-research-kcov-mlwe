@@ -1,9 +1,14 @@
 # Handoff: state of the research line and next missions
 
-> **2026-12-16 hostile-review correction:** rows below that describe the inverse-limit
-> values as fully unconditional are superseded. Theorem U is proved; the inverse-limit
-> joint-distribution reduction is reopened. Read `THEOREM_U_HOSTILE_VERIFICATION.md`
-> first. The unconditional refutations and the monotone squeeze cap remain valid.
+> **2026-12-16 theorem update:** the `m=1` inverse-limit reduction is now closed in
+> `INVERSE_LIMIT_INVARIANCE_PROOF.md` with constants `4/7`, `3923/8680`, and `1269/2480`.
+> The older hostile note `THEOREM_U_HOSTILE_VERIFICATION.md` remains the historical record
+> of why the earlier fresh-uniform proof failed. The unconditional refutations and squeeze
+> cap remain valid.
+
+## 2026-12-16 inverse-limit invariance status
+
+The fixed-sample `m=1` inverse-limit problem in the rank-one uniform-bit model is now closed by exact algebra and hostile-verified in `INVERSE_LIMIT_INVARIANCE_PROOF.md` and `INVERSE_LIMIT_INVARIANCE_HOSTILE_VERIFICATION.md`: unit stratum `4/7`, nonunit stratum `3923/8680`, total `1269/2480`, with `O(2^-L)` error per q-adic digit-pair. This supersedes the prior candidates `9/20` and `143/280`, which are refuted as inverse-limit values (exact differences `17/8680` and `17/17360`) while remaining valid relaxation constants. Theorem U, the unconditional bounds, and the squeeze cap are unchanged; `m>=2`, joint `(n,m)` scaling, and non-uniform noise models remain open. Artifact: `results/invariance_proof_verification.json` (`all_pass: true`).
 
 Date: 2026-12-15. Everything below is live on `main` of
 `github.com/nikolas-sapa/crypto-research-kcov-mlwe`.
@@ -15,7 +20,7 @@ Date: 2026-12-15. Everything below is live on `main` of
 | Six-rung relaxation law `rho_s = 9/20 + 1/(7·2^(s-1)) + 1/(1120·16^(s-1))` | `paper/main.tex`, hostile audit `notes/kcov3/SIX_RUNG_HOSTILE_VERIFICATION.md` |
 | Fixed-n growing-m exact acceptance = even-rung law; diagonal `9/20` | `notes/kcov3/EXACT_FULL_PRECISION_ASYMPTOTICS.md` |
 | Affine-hull extraction theorem (canonical inputs, power-of-two precision) | `notes/kcov3/AFFINE_HULL_THEOREM.md` + hostile audit |
-| Inverse limit: `a_infty = 9/20`, `r_infty = 143/280` (modulo Conjecture U) | `notes/kcov3/INVERSE_LIMIT_NONUNIT_STRATUM.md` |
+| Inverse limit `m=1`: `a_infty = 3923/8680`, `r_infty = 1269/2480` | `notes/kcov3/INVERSE_LIMIT_INVARIANCE_PROOF.md` |
 | Unconditional refutations `a_infty >= 111/256 > 3/7`, `r_infty >= 1801/3584 > 1/2` | same |
 | Scrambling ingredients exact-verified finite math (norms, sums, unit multiplication) | `notes/kcov3/SCRAMBLING_UNIFORMITY.md` |
 | ePrint erratum package (norm-image proof line, needs submitter access) | `notes/kcov3/EPRINT_ERRATUM.md` |
@@ -28,8 +33,8 @@ Spec: `notes/kcov3/SCRAMBLING_UNIFORMITY.md` sections 1-3. Statement:
 > `v_q(Q) = J` (Q = a0^2 + q a0 a1 + q a1^2) to the free digit tuple at positions
 > J+2..K-1 of Q is exactly uniform.
 
-Exact-verified through K=12 (2^24 exhaustive inputs, zero deviations). If proved,
-`4/7, 9/20, 143/280` become fully unconditional theorems immediately — no other gap.
+Exact-verified through K=12 (2^24 exhaustive inputs, zero deviations). Conjecture U is
+proved; the corrected `m=1` inverse-limit constants are `4/7`, `3923/8680`, and `1269/2480`.
 
 Known dead ends: fiberwise linear invertibility (`matrix_test.c`, rank ~K/2 always);
 naive triangularity (quadratic coupling reaches index m-1, degenerate coefficients).
@@ -41,10 +46,11 @@ character-sum/orthogonality over F2; ramified-extension norm structure
 Reproduce evidence: `gcc -O3 -o t experiments/tuple_audit.c && ./t 12`,
 also `sum_audit.c`, `hmult_audit.c`, `matrix_test.c` in `experiments/`.
 
-## Mission 2: PARTIAL — see NINE_TWENTY_COINCIDENCE.md (shared stripping machinery identified; exact equality still open)
+## Mission 2: REVISED — old `9/20` equality refuted for inverse limit
 
-Nonunit inverse limit equals the relaxation stationary floor exactly. Coincidence or
-shared mechanism (both count norm-image objects)? Likely clarifies after Mission 1.
+The relaxation stationary floor remains `9/20`, but the nonunit inverse limit is now
+`3923/8680`. The earlier equality claim is therefore false; shared stripping machinery
+still explains the common denominator structure. See `INVERSE_LIMIT_INVARIANCE_PROOF.md`.
 
 ## Mission 3: PARTIAL — see JOINT_SCALING.md
 
@@ -59,5 +65,5 @@ Squeeze theorem proved (liminf >= 9/20 every path; advantage capped at 11/20). R
 ## Integrity boundaries (never cross in writeups)
 
 No key recovery, no plaintext recovery, no complete encryption attack, no deployed or
-standardized scheme impact, no contradiction of BJTW. Inverse-limit exact values must be
-stated as modulo Conjecture U until Mission 1 closes.
+standardized scheme impact, no contradiction of BJTW. Conjecture U is proved; the `m=1`
+inverse-limit constants are `4/7`, `3923/8680`, and `1269/2480`.

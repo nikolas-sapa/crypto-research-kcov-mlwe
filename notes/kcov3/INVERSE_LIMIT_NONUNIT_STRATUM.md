@@ -1,3 +1,10 @@
+> **2026-12-16 superseding theorem:** the values `a_infty = 9/20` and
+> `r_infty = 143/280` below are refuted as inverse-limit values. The corrected theorem in
+> `INVERSE_LIMIT_INVARIANCE_PROOF.md` gives `a_infty = 3923/8680` and
+> `r_infty = 1269/2480` by retaining the unit scaling in the hard core. The algebraic
+> recursion and unconditional bounds below remain valid; the final numerical constants
+> and the normalized-lane polarization step are superseded.
+
 # Inverse-limit nonunit stratum: exact recursion, hard-core collapse, and the solution of the fixed-sample inverse limit
 
 > **2026-12-16 hostile-review correction:** this note overstates the final status.
