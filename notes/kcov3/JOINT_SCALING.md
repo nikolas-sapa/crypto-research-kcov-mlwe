@@ -94,7 +94,41 @@ set is no longer a single norm fiber. This is a genuinely harder algebraic objec
 correct next target is `invlim(2)` exactly, where the two-equation system is the simplest
 coupled case.
 
-## 6. Boundaries
+## 6. The Gram-completion reduction and exact H-spectrum analysis (new)
+
+Structural discovery simplifying the `m`-sample problem: exact consistency does not solve
+`m` independent equations. The Gram completion combines samples into one master object
+(`src/exact_consistency.py`):
+
+```text
+H = 1 ^ N(a_1) ^ ... ^ N(a_m),   y = xor of sigma(a_i) b_i,   D = E ^ xor N(b_i),
+W = H D + N(y),
+```
+
+and consistency is the same unit/nonunit/affine trichotomy as at `m = 1`. Consequently the
+entire `m`-dependence of the random-branch acceptance enters only through the joint
+distribution of `(H, y, D, W)` — no new algebraic machinery is needed conceptually.
+
+Exact convolution analysis of the `H` distribution at precision K (xor-convolution of the
+exact norm distribution by integer FWHT, `experiments`-side artifact) shows:
+
+- `P(H unit) = 1/2` exactly for every `m` — a trivial but exact invariant (bit-0 of each
+  norm is a uniform independent bit).
+- the full distribution of `H - 1` is not uniform at finite `m` but converges to Haar
+  uniform exponentially fast in `m` (xor-mixing; Fourier coefficients of the exact norm
+  distribution have magnitudes `<` the zero mode, so their `m`-th powers decay
+  geometrically). This is the exact mechanism behind the stationary floor being a limit in
+  `m`, and it structurally supports rapid convergence of `invlim(m)` toward the floor.
+- valuation spectra evolve with `m`; an earlier readout suggesting exact spectral
+  invariance for `m >= 2` was a rounding artifact and is retracted.
+
+What remains for a full solution: the joint distribution of `(H, y, D, W)` — especially
+the covariance of `H` with `y` induced by shared `a_i` — and the inversion of the
+scrambled-model recursion for general `m`. The single hardest concrete subproblem remains
+`invlim(2)` exactly, now reduced to a two-sample joint digit-distribution analysis rather
+than a coupled-equation solver.
+
+## 7. Boundaries
 
 - Uniform-bit model, rank one. No key recovery or deployed-scheme implications.
 - Monte Carlo rows are hypothesis generation only; the squeeze lower bound and the
