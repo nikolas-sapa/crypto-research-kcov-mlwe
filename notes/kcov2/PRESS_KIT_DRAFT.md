@@ -1,6 +1,6 @@
 # Conservative press kit draft, not for release yet
 
-Status: internal draft. Do not send before the ePrint revision and independent expert check.
+Status: internal draft. The ePrint revision was submitted on 2026-12-15 and is awaiting public posting. Do not send before it posts and an independent expert checks the work.
 
 ## One-sentence pitch
 
@@ -63,5 +63,6 @@ Yes. The repository contains exact rational scripts, exhaustive finite censuses,
 
 - ePrint: https://eprint.iacr.org/2026/3290
 - Zenodo archive: https://doi.org/10.5281/zenodo.25239563
+- GitHub release: https://github.com/nikolas-sapa/crypto-research-kcov-mlwe/releases/tag/kcov-ii-revision-20261215-r1
 - Repository: https://github.com/nikolas-sapa/crypto-research-kcov-mlwe
 - Audit release: https://github.com/nikolas-sapa/crypto-research-kcov-mlwe/releases/tag/kcov-ii-audit-20261215

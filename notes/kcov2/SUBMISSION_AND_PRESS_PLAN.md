@@ -1,6 +1,6 @@
 # Submission and press plan for the KCov-II boundary work
 
-Date: 2026-12-15. Decision owner: repository author. This is a plan only; no paper submission or press outreach has been performed.
+Date: 2026-12-15. Decision owner: repository author. KCov ePrint revision 2026/3290 submitted 2026-12-15 and awaits public posting. KCov Zenodo archive published at https://doi.org/10.5281/zenodo.25239563. Press outreach has not been sent.
 
 ## Recommended scientific sequence
 
