@@ -75,7 +75,7 @@ def main():
     out = {
         "experiment": "additive Fourier spectrum of truncated norm distribution",
         "method": "exhaustive integer-exact enumeration; no randomness",
-        "conjectured_law": "for nonzero character c with highest bit h>=1, normalized Fourier magnitude is exactly 2^-h; the unique h=0 nonzero character has coefficient zero",
+        "theorem_law": "for nonzero character c with highest bit h>=1, normalized Fourier coefficient is (-1)^{c_{h-1}}2^-h; the unique h=0 nonzero character has coefficient zero",
         "rows": rows,
         "all_pass": ok,
     }
