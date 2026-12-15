@@ -997,42 +997,7 @@ Direct exhaustive enumeration over all \(2^{16}\) public tuples \((a_1,b_1,a_2,b
 
 The finite enumeration is small and independent of the lattice-based implementation: it uses only multiplication and norm tables in \(\F_2[t]/(t^4)\). It is a machine-checked finite lemma rather than an asymptotic statistical measurement. An earlier hand-derived case split with the same maximum but different intermediate rates was corrected by this independent enumeration; the table above is the authoritative version.
 
-\paragraph{Implementation-audit caveat.}
-The mathematical theorem does not depend on experimental measurements. The measurements below, however, were produced by the prototype Python implementation. That implementation relies on exact integer lattice routines and, in particular, on the current SymPy column-Hermite-normal-form convention and modular determinant-bound behavior. Those implementation-specific assumptions are explicitly outside the proof. Correctness validation is now substantially stronger than the first prototype tests: the implementation agrees with brute force on all \(1{,}048{,}576\) rank-one two-sample instances at \(n=4\), including all three \(H\) branches and \(262{,}144\) nonzero-nonunit cases; the constrained norm oracle agrees exhaustively with brute force at non-power precisions \(r=5,6\); basis-conversion and affine microtests report zero failures; and omitting the precision lift in a negative control produces thousands of errors. A full independent line-by-line audit of third-party normal-form behavior remains prudent, but these tests cover the principal branch, lattice-orientation, and precision-lift failure modes. The measurements should still be read as validation of the prototype and as evidence about random-pass rates, not as part of the proof.
-
-\paragraph{Validation measurements.}
-The implementation was compared with brute-force existence in small dimensions. Exhaustive small tests at \(n=2,4\) and randomized brute-force comparisons at \(n=4,8\) for \(m=1,2\) reported zero mismatches. These are finite correctness checks of the software, not the source of the theorem.
-
-At \(m=1\), the implementation accepted every real transcript, as required by Corollary~\ref{cor:exact-real-complete}. Table~\ref{tab:exact-consistency} reproduces the random-branch measurements used in the research notes. The empirical advantage is one minus random acceptance because measured real acceptance was one.
-
-\begin{table}[t]
-\centering
-\caption{Monte Carlo random acceptance of the exact-consistency prototype implementation at \(m=1\). Each cell used 1{,}000 trials per branch at \(n=8,16\) and 333 trials per branch at \(n=32\). These rows validate the implementation and measure test distributions; they are not proved asymptotic acceptance rates.}
-\label{tab:exact-consistency}
-\begin{tabular}{crrrr}
-\toprule
-\(n\) & binary & ternary & rounded Gaussian & zero covariance\\
-\midrule
-8  & 0.543 & 0.551 & 0.553 & 0.735\\
-16 & 0.521 & 0.505 & 0.546 & 0.756\\
-32 & 0.541 & 0.505 & 0.465 & 0.775\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-For the nondegenerate rows, measured advantages are roughly \(0.45\) to \(0.53\), far above the universal parity floor \(1/4\). A coefficientwise parity-bias sweep used \(1{,}000\) trials per branch for \(p_{\mathrm{odd}}\in\{0.2129,0.4152,0.5,2/3\}\). Real acceptance was again one. At \(n=16\), measured advantages ranged from \(0.482\) to \(0.490\) at \(m=1\), from \(0.531\) to \(0.563\) at \(m=2\), and from \(0.529\) to \(0.581\) at \(m=4\). In particular, even the highly biased narrow-Gaussian parity law \(p_{\mathrm{odd}}=0.2129\) gave advantage \(0.489\) at \(n=16,m=1\). Because the mod-2 observer sees only coefficient parity, these Bernoulli sweeps exactly represent the corresponding coefficientwise iid integer noise laws at this layer. They remain Monte Carlo measurements, not distribution-specific theorems.
-
-Multi-sample measurements at small \(n\) suggest amplification even for zero covariance, with advantages around \(0.46\) to \(0.54\) at \(m=2,3\) in the reported runs. Those multi-sample observations are not proved.
-
-A related conservative norm-image hybrid used augmentation on \(a_0=1\) and norm membership on \(a_0=0\). Exact small-dimension aggregation in the uniform-bit model gave advantages
-\[
-  0.34375\ (n=4),\qquad
-  0.43310546875\ (n=8),\qquad
-  0.462332606315613\ (n=16).
-\]
-A rigid valuation pattern fits the conjectural limiting value \(13/28\approx0.464286\), but that scaling law is unproved. Zero covariance is a clean obstruction to any worst-case improvement claim: at \(m=1\), the tested small-dimension zero-covariance rows remain near the parity floor. High-nilpotent nonzero covariances are also unfavorable.
-
-
+The prototype validation measurements, implementation-audit caveats, and Monte Carlo distribution tables are deferred to Appendix~\ref{app:validation}; no theorem in the body depends on them.
 
 \subsection{Tail translation invariance}
 
@@ -1160,6 +1125,46 @@ Natural countermeasure directions include avoiding even moduli, removing or rand
 \section{Conclusion}
 
 Exact covariance leakage is qualitatively different at ramified binary points. At \(X=1\), conjugation disappears after augmentation and the covariance hint becomes a deterministic parity consistency condition. This gives a simple proof of decisional failure for every even modulus, with constant advantage at ring rank one and exact fixed-rank module advantage. The affine exhaustion theorem shows that this parity coordinate is the end of linearly read affine leakage, while the order-three theorem shows that it is not the end of nonlinear leakage. Exact rank-one quadratic consistency is now a proved polynomial-time decision procedure and is real-complete for every distribution. At exactly two samples it has a proved universal advantage of at least \(11/32\) for every power-of-two dimension \(n\ge4\), improved to \(1797/4096\) for \(n\ge8\) and \(7663733/16777216\) for \(n\ge16\). Finite-precision random walks give asymptotic universal advantage lower bounds up to \(18305141/33554432\) as the sample count grows. Their stationary rates now have the proved closed form of Theorem~\ref{thm:six-rung-law}, converging to \(9/20\) as relaxation precision grows. Its measured near-one-half advantages for nondegenerate test distributions point to a still larger nonlinear effect, but exact full-precision asymptotic rates and independent software audit remain open.
+
+\appendix\section{Prototype validation measurements}\label{app:validation}
+
+\paragraph{Implementation-audit caveat.}
+The mathematical theorem does not depend on experimental measurements. The measurements below, however, were produced by the prototype Python implementation. That implementation relies on exact integer lattice routines and, in particular, on the current SymPy column-Hermite-normal-form convention and modular determinant-bound behavior. Those implementation-specific assumptions are explicitly outside the proof. Correctness validation is now substantially stronger than the first prototype tests: the implementation agrees with brute force on all \(1{,}048{,}576\) rank-one two-sample instances at \(n=4\), including all three \(H\) branches and \(262{,}144\) nonzero-nonunit cases; the constrained norm oracle agrees exhaustively with brute force at non-power precisions \(r=5,6\); basis-conversion and affine microtests report zero failures; and omitting the precision lift in a negative control produces thousands of errors. A full independent line-by-line audit of third-party normal-form behavior remains prudent, but these tests cover the principal branch, lattice-orientation, and precision-lift failure modes. The measurements should still be read as validation of the prototype and as evidence about random-pass rates, not as part of the proof.
+
+\paragraph{Validation measurements.}
+The implementation was compared with brute-force existence in small dimensions. Exhaustive small tests at \(n=2,4\) and randomized brute-force comparisons at \(n=4,8\) for \(m=1,2\) reported zero mismatches. These are finite correctness checks of the software, not the source of the theorem.
+
+At \(m=1\), the implementation accepted every real transcript, as required by Corollary~\ref{cor:exact-real-complete}. Table~\ref{tab:exact-consistency} reproduces the random-branch measurements used in the research notes. The empirical advantage is one minus random acceptance because measured real acceptance was one.
+
+\begin{table}[t]
+\centering
+\caption{Monte Carlo random acceptance of the exact-consistency prototype implementation at \(m=1\). Each cell used 1{,}000 trials per branch at \(n=8,16\) and 333 trials per branch at \(n=32\). These rows validate the implementation and measure test distributions; they are not proved asymptotic acceptance rates.}
+\label{tab:exact-consistency}
+\begin{tabular}{crrrr}
+\toprule
+\(n\) & binary & ternary & rounded Gaussian & zero covariance\\
+\midrule
+8  & 0.543 & 0.551 & 0.553 & 0.735\\
+16 & 0.521 & 0.505 & 0.546 & 0.756\\
+32 & 0.541 & 0.505 & 0.465 & 0.775\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For the nondegenerate rows, measured advantages are roughly \(0.45\) to \(0.53\), far above the universal parity floor \(1/4\). A coefficientwise parity-bias sweep used \(1{,}000\) trials per branch for \(p_{\mathrm{odd}}\in\{0.2129,0.4152,0.5,2/3\}\). Real acceptance was again one. At \(n=16\), measured advantages ranged from \(0.482\) to \(0.490\) at \(m=1\), from \(0.531\) to \(0.563\) at \(m=2\), and from \(0.529\) to \(0.581\) at \(m=4\). In particular, even the highly biased narrow-Gaussian parity law \(p_{\mathrm{odd}}=0.2129\) gave advantage \(0.489\) at \(n=16,m=1\). Because the mod-2 observer sees only coefficient parity, these Bernoulli sweeps exactly represent the corresponding coefficientwise iid integer noise laws at this layer. They remain Monte Carlo measurements, not distribution-specific theorems.
+
+Multi-sample measurements at small \(n\) suggest amplification even for zero covariance, with advantages around \(0.46\) to \(0.54\) at \(m=2,3\) in the reported runs. Those multi-sample observations are not proved.
+
+A related conservative norm-image hybrid used augmentation on \(a_0=1\) and norm membership on \(a_0=0\). Exact small-dimension aggregation in the uniform-bit model gave advantages
+\[
+  0.34375\ (n=4),\qquad
+  0.43310546875\ (n=8),\qquad
+  0.462332606315613\ (n=16).
+\]
+A rigid valuation pattern fits the conjectural limiting value \(13/28\approx0.464286\), but that scaling law is unproved. Zero covariance is a clean obstruction to any worst-case improvement claim: at \(m=1\), the tested small-dimension zero-covariance rows remain near the parity floor. High-nilpotent nonzero covariances are also unfavorable.
+
+
+
 
 \bibliographystyle{splncs04}
 \bibliography{references}
