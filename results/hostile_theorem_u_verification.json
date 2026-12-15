@@ -1,0 +1,197 @@
+{
+  "theorem": "Theorem U hostile verification (independent exact checks)",
+  "ring_law": [
+    {
+      "law": "correct",
+      "K": 2,
+      "mode": "exhaustive",
+      "checks": 256,
+      "failures": 0
+    },
+    {
+      "law": "correct",
+      "K": 3,
+      "mode": "exhaustive",
+      "checks": 4096,
+      "failures": 0
+    },
+    {
+      "law": "correct",
+      "K": 7,
+      "mode": "random",
+      "checks": 10000,
+      "failures": 0
+    },
+    {
+      "law": "wrong",
+      "K": 2,
+      "mode": "exhaustive",
+      "checks": 256,
+      "failures": 0
+    },
+    {
+      "law": "wrong",
+      "K": 3,
+      "mode": "exhaustive",
+      "checks": 4096,
+      "failures": 256
+    },
+    {
+      "law": "wrong",
+      "K": 7,
+      "mode": "random",
+      "checks": 10000,
+      "failures": 6421
+    }
+  ],
+  "finite_norm_image": [
+    {
+      "K": 2,
+      "image_size": 3,
+      "expected_size": 3,
+      "form_violations": 0,
+      "constructive_preimage_failures": 0
+    },
+    {
+      "K": 3,
+      "image_size": 5,
+      "expected_size": 5,
+      "form_violations": 0,
+      "constructive_preimage_failures": 0
+    },
+    {
+      "K": 4,
+      "image_size": 9,
+      "expected_size": 9,
+      "form_violations": 0,
+      "constructive_preimage_failures": 0
+    },
+    {
+      "K": 5,
+      "image_size": 17,
+      "expected_size": 17,
+      "form_violations": 0,
+      "constructive_preimage_failures": 0
+    },
+    {
+      "K": 6,
+      "image_size": 33,
+      "expected_size": 33,
+      "form_violations": 0,
+      "constructive_preimage_failures": 0
+    },
+    {
+      "K": 7,
+      "image_size": 65,
+      "expected_size": 65,
+      "form_violations": 0,
+      "constructive_preimage_failures": 0
+    },
+    {
+      "K": 8,
+      "image_size": 129,
+      "expected_size": 129,
+      "form_violations": 0,
+      "constructive_preimage_failures": 0
+    },
+    {
+      "K": 9,
+      "image_size": 257,
+      "expected_size": 257,
+      "form_violations": 0,
+      "constructive_preimage_failures": 0
+    }
+  ],
+  "theorem_u_exhaustive": {
+    "K": 9,
+    "strata_violations": 0,
+    "strata": [
+      {
+        "J": 0,
+        "free_digits": 7,
+        "inputs": 131072,
+        "pattern_count": 128,
+        "per_pattern": 1024
+      },
+      {
+        "J": 1,
+        "free_digits": 6,
+        "inputs": 65536,
+        "pattern_count": 64,
+        "per_pattern": 1024
+      },
+      {
+        "J": 2,
+        "free_digits": 5,
+        "inputs": 32768,
+        "pattern_count": 32,
+        "per_pattern": 1024
+      },
+      {
+        "J": 3,
+        "free_digits": 4,
+        "inputs": 16384,
+        "pattern_count": 16,
+        "per_pattern": 1024
+      },
+      {
+        "J": 4,
+        "free_digits": 3,
+        "inputs": 8192,
+        "pattern_count": 8,
+        "per_pattern": 1024
+      },
+      {
+        "J": 5,
+        "free_digits": 2,
+        "inputs": 4096,
+        "pattern_count": 4,
+        "per_pattern": 1024
+      },
+      {
+        "J": 6,
+        "free_digits": 1,
+        "inputs": 2048,
+        "pattern_count": 2,
+        "per_pattern": 1024
+      }
+    ]
+  },
+  "fiber_transitivity": {
+    "K": 7,
+    "ordered_value_pairs_checked": 1364,
+    "failures": 0,
+    "underspecified_controls": 1364,
+    "underspecified_controls_that_failed": 1364,
+    "lift_dependence_failures": 0
+  },
+  "corollary_s": {
+    "K": 8,
+    "single_input_pairs": 65536,
+    "sum_input_pairs": 4294967296,
+    "all_equal_valuation_conditional_checks_pass": true,
+    "collision_depth_ratios": [
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5
+    ],
+    "all_depth_ratios_half": true
+  },
+  "negative_controls": {
+    "bad_unit_class_1_plus_q_missed": 32,
+    "wrong_law_nonuniform_strata_J0_K4": 0
+  },
+  "all_pass": true
+}
