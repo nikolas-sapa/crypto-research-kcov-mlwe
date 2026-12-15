@@ -813,11 +813,11 @@ If at least one of \(\alpha,\beta\) is a unit, then every solution of \(F=0\) mo
 \end{lemma}
 
 \begin{proof}
-Assume \(\beta\) is a unit; the other case is symmetric, with the roles of \(x\) and \(y\) reversed. Suppose \(z_r=(x_r,y_r)\) is a solution modulo \(\varpi^r\) for some \(1\le r<s\), and write the error as \(\varpi^rE\). Correct only \(x\), by an element \(\varpi^r\delta\). The linear change is
+Assume first that \(\beta\) is a unit. Suppose \(z_r=(x_r,y_r)\) is a solution modulo \(\varpi^r\) for some \(1\le r<s\), and write the error as \(\varpi^rE\). Correct only \(x\), by an element \(\varpi^r\delta\). The linear change is
 \[
   \beta\varpi^r\delta,
 \]
-which has exact valuation \(r\) and arbitrary coefficient at that degree because \(\beta\) is a unit. The nonlinear change has valuation strictly larger than \(r\): the polar part carries an explicit factor \(\varpi\), giving valuation at least \(r+1\), while the quadratic part of the correction has valuation \(2r\). Hence the coefficient of the error at degree \(r\) can be canceled exactly without disturbing lower coefficients. Induction on \(r\) gives a solution modulo \(\varpi^s\).
+which has exact valuation \(r\) and arbitrary coefficient at that degree because \(\beta\) is a unit. The nonlinear change has valuation strictly larger than \(r\): the polar part carries an explicit factor \(\varpi\), giving valuation at least \(r+1\), while the quadratic part of the correction has valuation \(2r\). Hence the coefficient of the error at degree \(r\) can be canceled exactly without disturbing lower coefficients. Induction on \(r\) gives a solution modulo \(\varpi^s\). If instead \(\alpha\) is the unit linear coefficient, correct \(y\) in the same way; the nonlinear correction is no worse, since the \(y\)-quadratic term itself carries an explicit factor \(\varpi\).
 \end{proof}
 
 \begin{lemma}[Dominant-linear lifting]\label{lem:dominant-linear-lifting}
