@@ -80,5 +80,9 @@ on algebraic subsets (e.g., coefficient of `x_1` in `c_2` is `1 + y_0`).
   Conjecture U, with Conjecture U exact-verified through precision 12.
 - Nothing here affects the unconditional refutations (`a_infty >= 111/256`,
   `r_infty >= 1801/3584`), which never used scrambling.
+- **H-multiplication ingredient also exact-verified** (`hmult_audit.c`): for norm-drawn `X`
+  and independent unit `H`, post-normalization digits of `H*X` exactly uniform, exhaustive
+  K = 5, 6, zero deviations. All three scrambling ingredients of the inverse-limit proofs —
+  single norms, sums, unit multiplication — are now exact-verified finite mathematics.
 - Open: proof of Conjecture U; extension of sum-uniformity verification to full tuples;
   the `9/20` coincidence question; joint `(n,m)` scaling.
