@@ -1,11 +1,9 @@
-> **2026-12-16 valuation-repair correction:** the inference in this note toward the exact
-> rational constants `9/20` and `143/280` is no longer the best current interpretation.
-> `INVERSE_LIMIT_VALUATION_REPAIR.md` derives an exact valuation/collision recursion and a normalized-lane
-> candidate series approximately `a=0.4519585253456221`, `r=0.5116935483870968` (still
-> conditional on the hard-core unit-scaling step). The aggregate nonunit K=8/K=9 residuals from that conditional series halve
-> almost exactly (`ratio 2.0027`), while the shallow `v_q H=4` row cited below is only one
-> gamma stratum, not the nonunit aggregate. The exact finite rows remain valid evidence;
-> the phrase “almost certainly correct” below is superseded and must not be cited.
+> **2026-12-16 theorem update:** the `m=1` inverse-limit constants are now proved in
+> `INVERSE_LIMIT_INVARIANCE_PROOF.md`: unit `4/7`, nonunit `3923/8680`, total `1269/2480`.
+> The earlier extrapolations toward `9/20` and `143/280` were boundary-biased. The exact
+> nonunit residuals from `3923/8680` at `L=4,5,6` halve with ratio `1.99915`. The finite
+> rows below remain valid evidence; the old candidate interpretation and all conditional
+> language below are superseded.
 
 # Exact finite-precision acceptance sequence: convergence evidence toward 143/280
 
@@ -92,6 +90,6 @@ with the norm/stratification), not through any per-instance argument.
 ## Boundary
 
 No change to theorem status: Theorem U, refutations, squeeze cap stand unconditional.
-Inverse-limit constants remain conditional candidates — now with substantially stronger
-exact evidence. No key recovery, plaintext recovery, deployed/standardized scheme impact,
+Inverse-limit constants are now proved; this note is retained as finite-sequence evidence
+and as the historical record of the superseded extrapolation. No key recovery, plaintext recovery, deployed/standardized scheme impact,
 or contradiction of BJTW is implied by anything in this note.

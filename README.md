@@ -13,7 +13,7 @@ Known-Covariance Ring/Module-LWE at even moduli, the family left open by the
   <img src="docs/img/relaxation_convergence.svg" width="760" alt="Stationary relaxation acceptance converging to 9/20">
 </p>
 
-## 2026-12-16 hostile-review correction: Theorem U proved; inverse-limit reduction reopened
+## 2026-12-16 theorem update: fixed-sample inverse limit closed
 
 Current status on top of the ePrint version (notes in `notes/kcov3/`):
 
@@ -21,19 +21,14 @@ Current status on top of the ePrint version (notes in `notes/kcov3/`):
   transitivity of truncated norm fibers. A strengthened deterministic artifact exhaustively
   checks norm fibers, fiber bijections, high-digit scrambling, independence, and negative
   controls (`results/theorem_u_verification.json`, `all_pass: true`).
-- **The fixed-sample inverse-limit headline is not currently theorem-grade.** Hostile
-  review found that the prior proof route used a false fresh-uniform distribution for the
-  deep quotient `(E+Q(B))/q^2`; exact finite enumeration shows persistent prefix bias.
-  The exact values `4/7`, `9/20`, `143/280` are therefore unproven candidates, not refuted
-  values. See `notes/kcov3/THEOREM_U_HOSTILE_VERIFICATION.md`.
-  The weaker refutations `a_infty >= 111/256` and `r_infty >= 1801/3584` remain
-  unconditional.
-  Exact finite-precision evidence now extends to K=9 (`EXACT_SEQUENCE_CONVERGENCE.md`) and
-  shows geometric convergence, but it does not certify the old rational constants. The
-  exact valuation/collision repair (`INVERSE_LIMIT_VALUATION_REPAIR.md`) gives a normalized
-  conditional series `a≈0.4519585253456221`, `r≈0.5116935483870968` (unit scaling still
-  open); aggregate nonunit residuals from that conditional series halve from K=8 to K=9. The exact pairing law
-  `v(2m+1)=v(2m+2)` is newly discovered.
+- **Fixed-sample inverse limit is proved with corrected constants.** Exact unit scaling
+  closes the nonunit hard core in `notes/kcov3/INVERSE_LIMIT_INVARIANCE_PROOF.md` and the
+  hostile memo `INVERSE_LIMIT_INVARIANCE_HOSTILE_VERIFICATION.md`: unit `4/7`, nonunit
+  `3923/8680`, total `1269/2480`, with `O(2^-L)` error per q-adic digit-pair. The old
+  candidates `9/20` and `143/280` are refuted as inverse-limit values (differences
+  `17/8680` and `17/17360`), while `9/20` remains the relaxation constant. Artifact:
+  `results/invariance_proof_verification.json` (`all_pass: true`). The unconditional
+  refutations `a_infty >= 111/256` and `r_infty >= 1801/3584` remain valid.
 - **High-digit scrambling closure is repaired precisely.** Sums and unit multiplication
   preserve uniformity at positions `2+`; degree-one bits are not uniformly distributed in
   general and must be handled separately (`SCRAMBLING_CLOSURE_PROOF.md`).
@@ -85,7 +80,7 @@ predicts the next two (`s=7: 242790283/536870912`,
 | asymptotic relaxation advantage `≥ 4213/8192` (`n≥8`), `≥ 18305141/33554432` (`n≥16`) | proved relaxation bounds | exact finite-group random walks |
 | six-rung stationary law `rho_s` | theorem in manuscript | exact rational derivation, zero Monte Carlo |
 | affine-hull witness extraction | prototype-validated | partial parity functionals only, rank cap `n-2` is a proved ceiling |
-| exact full-precision asymptotic acceptance | open | the relaxation limit `9/20` does not determine it |
+| exact full-precision asymptotic acceptance, `m=1` | proved | unit `4/7`, nonunit `3923/8680`, total `1269/2480`; relaxation limit remains `9/20` |
 
 ## Theorem dependency map
 
