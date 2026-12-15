@@ -1,0 +1,204 @@
+{
+  "experiment": "hardcore rho invariance exact finite evidence",
+  "method": "exact weighted enumeration of the true finite hard-core (b,g) joint law at stripping depth s=2; no randomness",
+  "rows": [
+    {
+      "quotient_precision": 3,
+      "units_tested": 4,
+      "all_hit_counts_identical": true,
+      "all_ratios_identical": true,
+      "ratio": 0.523890784983,
+      "rows": [
+        {
+          "rho": 1,
+          "hits": "10059776",
+          "total": "19202048",
+          "ratio": 0.523890784983
+        },
+        {
+          "rho": 3,
+          "hits": "10059776",
+          "total": "19202048",
+          "ratio": 0.523890784983
+        },
+        {
+          "rho": 5,
+          "hits": "10059776",
+          "total": "19202048",
+          "ratio": 0.523890784983
+        },
+        {
+          "rho": 7,
+          "hits": "10059776",
+          "total": "19202048",
+          "ratio": 0.523890784983
+        }
+      ]
+    },
+    {
+      "quotient_precision": 4,
+      "units_tested": 8,
+      "all_hit_counts_identical": true,
+      "all_ratios_identical": true,
+      "ratio": 0.505297010972,
+      "rows": [
+        {
+          "rho": 1,
+          "hits": "700186624",
+          "total": "1385693184",
+          "ratio": 0.505297010972
+        },
+        {
+          "rho": 3,
+          "hits": "700186624",
+          "total": "1385693184",
+          "ratio": 0.505297010972
+        },
+        {
+          "rho": 5,
+          "hits": "700186624",
+          "total": "1385693184",
+          "ratio": 0.505297010972
+        },
+        {
+          "rho": 7,
+          "hits": "700186624",
+          "total": "1385693184",
+          "ratio": 0.505297010972
+        },
+        {
+          "rho": 9,
+          "hits": "700186624",
+          "total": "1385693184",
+          "ratio": 0.505297010972
+        },
+        {
+          "rho": 11,
+          "hits": "700186624",
+          "total": "1385693184",
+          "ratio": 0.505297010972
+        },
+        {
+          "rho": 13,
+          "hits": "700186624",
+          "total": "1385693184",
+          "ratio": 0.505297010972
+        },
+        {
+          "rho": 15,
+          "hits": "700186624",
+          "total": "1385693184",
+          "ratio": 0.505297010972
+        }
+      ]
+    },
+    {
+      "quotient_precision": 5,
+      "units_tested": 16,
+      "all_hit_counts_identical": true,
+      "all_ratios_identical": true,
+      "ratio": 0.505984071809,
+      "rows": [
+        {
+          "rho": 1,
+          "hits": "48232398848",
+          "total": "95323947008",
+          "ratio": 0.505984071809
+        },
+        {
+          "rho": 3,
+          "hits": "48232398848",
+          "total": "95323947008",
+          "ratio": 0.505984071809
+        },
+        {
+          "rho": 5,
+          "hits": "48232398848",
+          "total": "95323947008",
+          "ratio": 0.505984071809
+        },
+        {
+          "rho": 7,
+          "hits": "48232398848",
+          "total": "95323947008",
+          "ratio": 0.505984071809
+        },
+        {
+          "rho": 9,
+          "hits": "48232398848",
+          "total": "95323947008",
+          "ratio": 0.505984071809
+        },
+        {
+          "rho": 11,
+          "hits": "48232398848",
+          "total": "95323947008",
+          "ratio": 0.505984071809
+        },
+        {
+          "rho": 13,
+          "hits": "48232398848",
+          "total": "95323947008",
+          "ratio": 0.505984071809
+        },
+        {
+          "rho": 15,
+          "hits": "48232398848",
+          "total": "95323947008",
+          "ratio": 0.505984071809
+        },
+        {
+          "rho": 17,
+          "hits": "48232398848",
+          "total": "95323947008",
+          "ratio": 0.505984071809
+        },
+        {
+          "rho": 19,
+          "hits": "48232398848",
+          "total": "95323947008",
+          "ratio": 0.505984071809
+        },
+        {
+          "rho": 21,
+          "hits": "48232398848",
+          "total": "95323947008",
+          "ratio": 0.505984071809
+        },
+        {
+          "rho": 23,
+          "hits": "48232398848",
+          "total": "95323947008",
+          "ratio": 0.505984071809
+        },
+        {
+          "rho": 25,
+          "hits": "48232398848",
+          "total": "95323947008",
+          "ratio": 0.505984071809
+        },
+        {
+          "rho": 27,
+          "hits": "48232398848",
+          "total": "95323947008",
+          "ratio": 0.505984071809
+        },
+        {
+          "rho": 29,
+          "hits": "48232398848",
+          "total": "95323947008",
+          "ratio": 0.505984071809
+        },
+        {
+          "rho": 31,
+          "hits": "48232398848",
+          "total": "95323947008",
+          "ratio": 0.505984071809
+        }
+      ]
+    }
+  ],
+  "negative_control": "image sets for distinct rho are not identical at small K, so the equality is distribution-level rather than instance-wise image equality",
+  "theorem_status": "sharp exact finite evidence; inverse-limit invariance not yet proved",
+  "all_pass": true
+}
