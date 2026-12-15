@@ -850,6 +850,8 @@ Equivalently, indexing the rungs by \(j=s-1\),
 \end{theorem}
 
 \begin{proof}
+Regard each one-sample vector increment as the function \(z\mapsto N(b+az)\) on reduced witnesses. Lemma~\ref{lem:increment-param} identifies the set of xor combinations of these functions with the parametrized affine space \(\{c+uN+T(w,\cdot)\}\). The residual vector of the consistency test is coordinatewise the xor-accumulated sum of such sample functions, shifted by the covariance-dependent initial vector; hence the vector random walk of Theorem~\ref{thm:precision-ladder} is exactly a random walk on this parametrized function space. The initial vector is itself in the generated subgroup: its constant part is a xor sum of norms, hence a constant increment, and its \(z\)-dependent part \(N(z)\) is the pure member with \((c,u,w)=(0,1,0)\).
+
 The zero increment occurs for the zero reduced sample, so the finite xor random walk is lazy and aperiodic. By Lemma~\ref{lem:increment-param}, its increments generate the full parametrized subgroup; hence its stationary distribution is uniform on that subgroup. Initial covariance states lie in the subgroup because covariance is an xor sum of norms. The parametrization kernel has size two, so counting uniformly over subgroup states is equivalent to counting independent uniform \(c,u\in B\) and \(w\) in the reduced input module, then dividing every fiber by two. Acceptance means existence of \(z=x+t y\) satisfying
 \[
   c+uN(z)+T(w,z)=0.
