@@ -239,3 +239,20 @@ death: witness extensions rescue 4 of 8 test-dead patterns in the worst case.
 The original chain census (2 states at v2/L3 etc.) is correct as stated; an
 out-of-scope enumeration appearing to show 26 death-positive states at v2/L3 was
 a fiber-test artifact and is recorded here as negative knowledge.
+
+## Exact v2 accounting detail (artifacted in death_measure_exact.json)
+
+```text
+(4,0,0,0): cyl 73/65536  death prob 583/2336 (=1/4-1/2336)   dead 583/2097152
+(4,0,0,4): cyl 71/65536  death prob exactly 1/4              dead 568/2097152
+other 5 even states: zero death; all 48 odd states: zero death exactly
+total dead 1151/2097152 = compressed enumerator exact — independent Python match
+uniform prediction: chain mass (73+71)/65536 x 1/4 = 1152/2097152
+deviation -1/2097152 absolute, x2^(v+1)=x8 conditional = -2^-18 = atom EXACT
+chain mass enhancement at birth: 144/65536 vs uniform-count 128/65536 = 9/8 = c2/8
+mass asymmetry 73 vs 71 within the birth pair — the enhancement carrier
+```
+
+L2/L3 are therefore both reduced to the same finite algebraic target: the
+digit-marginal Walsh coefficients of the conditional input measure in closed
+form, which factor through the quantized piece spectra.
