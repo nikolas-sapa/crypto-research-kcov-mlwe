@@ -1,0 +1,74 @@
+# invlim(2): consolidated proof architecture
+
+Status: architecture document assembling all machine-validated finite components
+into the proof plan for the nonunit ladder and total invlim(2). This is a plan
+with exact finite evidence per component, NOT a completed proof.
+
+## Proved components (theorem-grade)
+
+1. **Unit stratum**: unitlim(2) = 16/31. Full proof chain in
+   INVLIM2_UNIT_STRATUM_THEOREM.md, hostile-verified.
+2. **Nonunit scaled magnitude spectrum** (2ec839f) and **signed spectrum** (e5901eb).
+3. **Lemmas S/E**: stripping exactness for all even states; evenness of nonunit
+   critical states. Machine-validated through precision 5; proof-grade text in
+   INVLIM2_CRITICAL_STRIPPING.md. Needs independent line review.
+4. **Six-bit affine refinement law**: refinement digits (e0,e1,h,a,b,d), top-bit
+   affine obstruction equation, lower digits inherited. Artifact sixbit_refinement.json.
+5. **Death-rank classification**: death probability = 2^(dim-4) when obstruction
+   system consistent else 0. Artifact death_rank.json, zero mismatches, effective
+   negative control.
+
+## Machine-validated finite mechanism (evidence, not yet theorem)
+
+6. **Birth class**: death-positive states at boundary v=L-1 are exactly
+   H=q^(L-1), A=B=0, D in {0,q^(L-1)}, death probability 1/4. Exact at L2..L5.
+7. **Chain masses**: death-positive chain total masses are exact dyadics carrying
+   c_v=(8^v-1)/7 coefficients; chain mass x death prob reproduces ladder main
+   terms exactly at transitions 3->4 and 4->5. Cancellation mechanism unproved.
+8. **Regeneration law**: death-positivity regenerates on ONE affine linear
+   constraint in lift digits (h,a,b,d); direction w=(A[v],1^B[v],A[v],1) exact
+   at v1/L3 and v2/L4. Regenerating states are strip-preimages: exactly one REGEN
+   D-value in eligible strip fibers; at v2 only 8/32 fibers eligible — eligibility
+   itself recursively striped (negative knowledge: naive one-per-fiber law fails).
+9. **Input-measure Walsh spectrum**: all coefficients signed exact powers of two;
+   single-block laws validated; digit marginals 1/2 minus geometric deficits.
+10. **Correction atom**: exact ladder loss = main term - 2^-(5L+v+1) conditional.
+    Evidence through precision 7; mechanism unproved.
+
+## Proof assembly plan
+
+### Theorem T1 (strip-tree counting).
+Define classes of states by iterated strip images in the unit stratum. Prove:
+(a) death-positive states at (v,L) are exactly the v-fold strip preimages of the
+    unit birth-critical class, with explicit digit constraints at each level;
+(b) the count recursion N(v,L) = 8 N(v-1,L-1) + birth(v,L) matching c_v growth;
+(c) regeneration direction law from the six-bit affine algebra (not just observation).
+Evidence base: items 4-8. Gap: the eligibility recursion at depth >=2 observed
+but not yet classified; the affine constant bookkeeping open.
+
+### Theorem T2 (chain-mass cancellation).
+Sum of input-measure masses over complete death-positive chains is exactly dyadic:
+low-height Walsh contributions cancel in chain sums. Proof route: the chain digit
+constraints form cosets whose character sums kill all nonuniform quantized Walsh
+coefficients (input_spectrum.json laws). This is the weighting core.
+
+### Theorem T3 (correction atom).
+The conditional within-stratum correction is exactly 2^-(5L+v+1): single surviving
+low-height character contribution per stratum-transition. Depends on T2 machinery.
+
+### Theorem T4 (summation).
+T1+T2+T3 give d(v,L) exactly; geometric summation over L reproduces the ladder
+law; collapsed births plus the unit base give total invlim(2) = 9088/19685.
+Mechanical once T1-T3 stand.
+
+## Boundary bookkeeping still open
+- H=0 deep boundary excluded throughout; must be bounded separately (measure zero
+  or absorbed into v>=L strata).
+- Width-1 degenerate strip base case.
+- Independent line review of Lemmas S/E and the six-bit law general-L proofs.
+
+## Integrity statement
+No component of the nonunit ladder is yet a theorem. Total invlim(2) is open.
+Candidate 9088/19685 is sharp finite evidence only. Unit stratum 16/31 proved.
+No deployed-scheme implications in any case: the model is rank-one uniform-bit
+consistency in a research cryptanalysis framework.

@@ -451,6 +451,16 @@ and the c_v = (8^v-1)/7 ladder coefficients count iterated strip fiber branches
 from the boundary birth class down to the unit base. This is the mechanism the
 counting theorem must formalize; all finite pieces are machine-validated.
 
+## Negative knowledge: one-REGEN-per-fiber fails at v2
+
+At v1/L3 every strip fiber of accepted states contained exactly one REGEN D-value.
+At v2/L4 only 8 of 32 strip fibers contain any REGEN state (one each); 24 fibers
+have none. Eligibility is therefore not local to one strip — it is recursively
+determined deeper down the strip tree toward the unit base. Total REGEN count 8
+still matches the census exactly. The correct counting recursion must be
+formulated on the strip TREE (v,L) -> (v-1,L-1) -> ... -> (0,L-v), not fiberwise
+at one level. See INVLIM2_PROOF_ARCHITECTURE.md for the assembled plan.
+
 ## What remains
 
 1. Write the digit-position induction: the same affine law at general precision
