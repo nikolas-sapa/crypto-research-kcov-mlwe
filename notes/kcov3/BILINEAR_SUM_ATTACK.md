@@ -256,3 +256,12 @@ interference structure IS the composition structure, machine-confirmed. The piec
 spectrum is therefore reduced completely to: inner-sum classification (done,
 artifacted) + outer character sum over a with digit-linear constraints. The outer
 sum is the only remaining object in the piece-spectrum classification.
+
+## H/D factorization exact: additivity mechanized
+
+For chiA=chiB=0 (pure H/D characters): W(chi) = S(chiD,0).Nsum(chiH) EXACTLY,
+zero mismatches on all 64 characters at L3. The H+D additivity observed in the
+piece spectrum is exact factorization through the composition. The scalar norm
+character sum itself obeys the same universal law: top-position magnitudes
+2^6/2^5/2^4, pos0 forbidden (exactly zero), signs varying. One law governs
+every level: inner sum, outer scalar sum, piece spectrum.
