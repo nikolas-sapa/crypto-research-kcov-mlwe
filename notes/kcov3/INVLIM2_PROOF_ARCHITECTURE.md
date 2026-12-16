@@ -97,6 +97,23 @@ for the completed scalar. T2 therefore reduces to: (1) classify the piece spectr
 which products survive on chain digit-cylinder cosets, (3) sum the surviving
 contributions into the enhancement c_v/8^(v-1) and the correction atom.
 
+
+## Piece-spectrum quantization confirmed exactly
+
+Exact Walsh spectrum of the `inc` piece (joint distribution of N(a),y0,y1,N(b))
+at precision 3, dimension 10:
+
+```text
+nonzero coefficients: 913 of 1024; non-power-of-two coefficients: 0
+magnitude histogram: 2^8 x512, 2^9 x256, 2^10 x128, 2^11 x16, 2^12 x1 (zero char)
+total mass 2^12; consistency: input total 2^42 = 2^12 x 2^12 x 2^18 (norm-triple)
+```
+
+The piece spectrum inherits the exact quantization, with even the multiplicity
+histogram rigidly dyadic. The remaining classification: magnitude as a function
+of character block/height structure within pieces — same program as the proved
+scalar spectrum, now in the joint witness variables.
+
 ## Boundary bookkeeping still open
 - H=0 deep boundary excluded throughout; must be bounded separately (measure zero
   or absorbed into v>=L strata).
