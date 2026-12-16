@@ -35,6 +35,7 @@ ARTIFACTS = {
     "nonunit_scaled_spectrum": ("experiments/verify_nonunit_scaled_spectrum.py", "results/nonunit_scaled_spectrum.json"),
     "nonunit_completion_classification": ("experiments/verify_nonunit_completion_classification.py", "results/nonunit_completion_classification.json"),
     "nonunit_signed_spectrum": ("experiments/verify_nonunit_signed_spectrum.py", "results/nonunit_signed_spectrum.json"),
+    "critical_witness_fibers": ("experiments/verify_critical_witness_fibers.py", "results/critical_witness_fibers.json"),
 }
 
 

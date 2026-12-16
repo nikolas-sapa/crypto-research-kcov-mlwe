@@ -1,0 +1,142 @@
+{
+  "experiment": "stateless critical witness-fiber geometry",
+  "method": "exhaustive exact enumeration of all truncated state residues and witness fibers",
+  "law": "critical fibers are affine rectangular tail spaces; dimension L+v-2 split floor/ceil between algebra components",
+  "rows": [
+    {
+      "precision": 3,
+      "critical_states": 21,
+      "count_by_valuation_and_size": {
+        "(0, 2)": 20,
+        "(1, 4)": 1
+      },
+      "failures": [],
+      "pass": true
+    },
+    {
+      "precision": 4,
+      "critical_states": 229,
+      "count_by_valuation_and_size": {
+        "(0, 4)": 208,
+        "(1, 8)": 20,
+        "(2, 16)": 1
+      },
+      "failures": [],
+      "pass": true
+    }
+  ],
+  "mutated_cross_negative_control": {
+    "precision": 4,
+    "critical_states": 82,
+    "count_by_valuation_and_size": {
+      "(0, 8)": 8,
+      "(0, 4)": 48,
+      "(1, 8)": 24,
+      "(2, 16)": 2
+    },
+    "failures": [
+      {
+        "state": [
+          1,
+          0,
+          1,
+          4,
+          11
+        ],
+        "got": [
+          true,
+          false,
+          2,
+          2,
+          true,
+          true
+        ],
+        "expected": [
+          true,
+          true,
+          1,
+          1,
+          true,
+          true
+        ]
+      },
+      {
+        "state": [
+          3,
+          0,
+          5,
+          0,
+          1
+        ],
+        "got": [
+          true,
+          false,
+          2,
+          2,
+          true,
+          true
+        ],
+        "expected": [
+          true,
+          true,
+          1,
+          1,
+          true,
+          true
+        ]
+      },
+      {
+        "state": [
+          5,
+          0,
+          5,
+          4,
+          7
+        ],
+        "got": [
+          true,
+          false,
+          2,
+          2,
+          true,
+          true
+        ],
+        "expected": [
+          true,
+          true,
+          1,
+          1,
+          true,
+          true
+        ]
+      },
+      {
+        "state": [
+          7,
+          0,
+          1,
+          0,
+          13
+        ],
+        "got": [
+          true,
+          false,
+          2,
+          2,
+          true,
+          true
+        ],
+        "expected": [
+          true,
+          true,
+          1,
+          1,
+          true,
+          true
+        ]
+      }
+    ],
+    "pass": true
+  },
+  "all_pass": true
+}

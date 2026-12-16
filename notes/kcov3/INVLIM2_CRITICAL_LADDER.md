@@ -184,6 +184,22 @@ A further structural explanation of the witness-count law is valuation stripping
 
 This exactly matches the observed critical witness count `2^(L+v-2)`. Making this dimension argument rigorous requires proving triangular/full-rank solvability of the stripped finite system and handling the extra high witness digits that appear after division by `q`. It is now part of the finite-automaton proof target.
 
+## 9. Stateless critical-fiber geometry evidence
+
+`results/critical_witness_fibers.json` strengthens the finite mechanism. Enumerating all
+truncated state residues at q-lengths 3 and 4 (not merely weighted states) shows that
+every critical witness fiber is an affine rectangular tail space. Its dimension is
+`L+v-2`, split as evenly as possible between the two algebra components:
+
+```text
+dim x-directions = floor((L+v-2)/2),
+dim y-directions = ceil((L+v-2)/2).
+```
+
+A wrong norm law missing the q-cross term fails this structure, so the negative control
+is effective. This is exact finite evidence for the triangular finite-automaton proof,
+but not yet a universal theorem.
+
 ## 8. Hostile boundary
 
 - This is exact finite computation, not Monte Carlo.
