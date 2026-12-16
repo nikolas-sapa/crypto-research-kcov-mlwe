@@ -230,6 +230,26 @@ H,A,B,D and two for the widened witness digits), while numerator growth `2^4` pe
 step accounts for the four state-coefficient digits. This arithmetic is the finite
 refinement skeleton a proof must reproduce.
 
+## Uniform-residue enhancement ratios
+
+Comparing exact weighted losses `d(v,L)` with the uniform-proportion prediction
+`count(v,L)/2^(4L-2)` (stateless critical counts 20/1, 208/20/1, 1856/208/20/1):
+
+```text
+ratio(v,L) = actual/uniform:
+v0: 3.199 (L3), 2.462 (L4), 2.207 (L5)   -> consistent with limit 2
+v1: 15.99 (L3), 6.400 (L4), 4.923 (L5)   -> consistent with limit 4
+v2:         36.00 (L4), 14.40 (L5)       -> consistent with limit 8
+v3:                  73.00 (L5)          -> first term only
+```
+
+The ratios plausibly converge to `2^(v+1)`. If exactly true, the weighted critical
+mass is asymptotically `2^(v+1) · count(v,L)/2^(4L-2)` and the entire weighting
+problem collapses to one conditional-uniformity theorem for high digits inside
+critical cylinders plus the low-digit mass of the input distribution. Proving or
+refuting that uniformity theorem — with the proved signed Fourier spectrum as the
+tool — is now the single sharp remaining question for the nonunit ladder.
+
 ## What remains for the critical-ladder proof
 
 1. Prove the stripping bijection for all `L,v` (the algebra above is the core; the
