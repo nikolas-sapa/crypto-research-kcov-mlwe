@@ -562,6 +562,25 @@ Everything else in the regeneration law validates exactly and is now artifacted
 in results/regeneration_law.json: no vertical inheritance (R1), exactly 8 lifts
 (R2), affine cosets (R3), count recursion 64/512/64 (R5), probability 1/2 (R6).
 
+## Direction structure refined: (A,B)-only and linear in low digits
+
+Extraction over all 64 regenerating parents at v1/L4:
+
+```text
+direction w unique for every parent; stable across ALL (H,D) within each
+(A,B) group (16/16 groups); depends only on (A,B):
+  w = (wh,wa,wb,wd) = (A[1], B[1], A[1], 1)   exact at v1/L4
+compare v1/L3:                        (A[1], 1^B[1], A[1], 1)
+```
+
+The wd=1 coefficient is exact (H[1]=1 constant at v1 acts as the affine constant
+in the linear fit). The ONLY discrepancy across precisions is the wa complement
+at L3 vs L4 — open bookkeeping item, presumably a width-parity effect. Core
+structure: direction is a linear function of the LOW digit pair (A[1],B[1])
+with no dependence on higher digits, H, or D. Since stripping shifts positions,
+this is consistent with the constraint being a finite-width shadow of the
+unit-scale obstruction equation.
+
 ## What remains
 
 1. Write the digit-position induction: the same affine law at general precision
