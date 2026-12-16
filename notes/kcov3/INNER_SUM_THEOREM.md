@@ -63,16 +63,39 @@ they can never cancel the top one. Hence `rank(M) >= top`, and equality holds.
 This lemma is now clean; no hostile flag remains on it.
 
 **Lemma (triangular absorption).** Sum over `y` first. For fixed `x`, the exponent
-is linear in `y` with coefficient vector `c_y = lin_y + x^T M`. The inner character
-sum vanishes unless `c_y` restricted to positions... [WRITE EXACTLY: the support
-law emerges because `x^T M` has support only on positions `< top` of `y` — the
-triangularity — so lambda components on positions `>= top` cannot be canceled].
+is linear in `y` with coefficient vector `c_y = lin_y + x^T M` (here `lin` collects
+both `lambda` and the Frobenius-relocation digits of chiD). The `y`-sum equals
+`2^L` when `c_y = 0` and `0` otherwise, so only `x` solving `x^T M = lin_y`
+contribute. Since column `j` of `M` is zero for every `j >= top` (entries require
+`i+j = p-1 <= top-1`), the vector `x^T M` is supported on positions `< top`;
+consequently if `lin_y` has any digit at a position `>= top` the system is
+inconsistent and `S = 0`. This is the `y`-half of the support law.
 
-**Lemma (radical count).** On the support set, the number of solutions `x` of the
-consistency system is `2^{dim ker M + ...}` — giving magnitude `2^{2L-top}` after
-the double counting is divided. [HOSTILE FLAG: the exact exponent bookkeeping
-must match the machine-validated values: 2^6/2^5/2^4 at L3 for top 0/1/2 —
-write the counting line by line and check each against the artifact].
+**Lemma (kernel = high positions).** The left kernel of `M` is exactly the space
+of `x` supported on digit positions `>= top`. Proof: if `x` is supported on
+positions `>= top` then `(x^T M)[j]` is a sum over entries `M[i][j]` with
+`i >= top`, but every nonzero entry has `i <= top-1` — so `x^T M = 0`; that space
+has dimension `L - top`. Since `rank(M) = top`, the left kernel has dimension
+exactly `L - top`, hence equality. QED clean.
+
+**Lemma (completion of support and magnitude).** Suppose `lin_y` vanishes on
+positions `>= top`. Since `rank(M) = top` equals the number of target positions,
+the system `x^T M = lin_y` is consistent for every such `lin_y`, with solution
+set an affine space of dimension `L - top` — a coset of the kernel. The remaining
+exponent on this coset is linear in `x`; it is constant on the coset iff `lin_x`
+vanishes on the kernel, which by the kernel lemma means exactly that `lin_x`
+vanishes on positions `>= top` — the `x`-half of the support law. When constant,
+the sum is a single sign times `2^L` (from the `y`-sum) times `2^{L-top}`
+(coset size), giving `|S| = 2^{2L - top}` exactly; when nonconstant the coset
+sum is zero. QED — the counting matches the machine-validated values
+`2^6/2^5/2^4` at `L=3` for `top = 0/1/2` exactly. No hostile flag remains on the
+magnitude bookkeeping.
+
+**Lemma (Frobenius digits never disturb the box).** The linear digits contributed
+by chiD position `p` land at positions `p/2` or `(p-1)/2`, both strictly below `p`
+for `p >= 1`. Hence at positions `>= top` the linear part `lin` coincides with
+`lambda` exactly — which is why the support law is a clean box condition on
+`lambda` alone, matching the artifact exactly.
 
 **Position 0.** `N(b)[0] = x[0]^2 = x[0]` since position 0 receives no cross term
 (the q-factor shifts it away) and Frobenius fixes position 0. Hence chiD digits at
