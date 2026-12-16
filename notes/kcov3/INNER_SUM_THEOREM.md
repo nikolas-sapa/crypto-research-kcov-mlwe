@@ -143,3 +143,23 @@ one dimension down. [OPEN but finite.]
   uses full-width lambda; the truncation enters at the outer level, verified
   numerically but to be incorporated in proof);
 - hostile line review.
+
+## SIGN TABLES (exact, L3) — partial decoding status
+
+chiD=4 (top2): known law sign = (-1)^((lx.ly)[1]+ly0) — zero mismatches, all 16.
+chiD=2 (top1) sign table over its position-0 box (rows lx, cols ly):
+
+```text
+       ly=0 1 2 3
+lx=0:  +  + . .
+lx=1:  -  + . .
+lx>=2: .  . . .   (outside support)
+```
+
+f(lx0,ly0) = lx0 + lx0.ly0 over F2 — again linear-plus-product, same algebra.
+chiD=6 (top2 with position-1 digit) differs from chiD=4 by the absorbed linear
+shift, confirming signs transform under position-1 chiD digits as the triangular
+elimination predicts, but the fully general closed form is not yet written.
+The sign law is NOT load-bearing for magnitude/support applications downstream;
+it matters only for exact interference-character values. Status: open finite
+problem, partially decoded, evidence exact.
