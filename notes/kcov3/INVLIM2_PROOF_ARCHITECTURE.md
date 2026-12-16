@@ -292,3 +292,20 @@ The v2 pattern is plausibly the strip-pullback of a unit-scale bias rule through
 the canonical-witness constraint D=H.N(A,B) modulo low-bit corrections — consistent
 with the v2 nonzero positions sitting exactly on the corrected-norm-graph base
 class. Decoding the unit-scale rule is the remaining finite classification for L3.
+
+## Measure-level Walsh coefficients at the digit characters (exact, precision 4)
+
+Full-measure FWHT coefficients at characters involving the D top digit (bit 3 of D):
+
+```text
+chi(D-top) alone: exactly +2^41 — exact power of two
+chi(D-top + D-pos0/1): +2^41, chi(D-top + D-pos2): -2^41
+chi(D-top + H-pos j): +2^(41-2j) — arithmetic progression, H-pos0 vanishes
+   (consistent with the forbidden-height law)
+cylinder-restricted chi_d coefficient in deviating states: 2^37 = 2^41/16
+```
+
+All coefficients exact powers of two with arithmetic-progression scaling — the
+digit-bias factorization through the piece spectra is a finite exact computation,
+not an asymptotic one. The cylinder-restriction orbit sum (which characters agree
+on cylinder digits) is the remaining bookkeeping linking 2^41 to the observed 2^37.
