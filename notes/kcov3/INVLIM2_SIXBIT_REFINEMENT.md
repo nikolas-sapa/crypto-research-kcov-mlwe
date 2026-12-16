@@ -247,6 +247,36 @@ This reduces the main-term ladder coefficient to a counting problem over
 consistency classes of witness-fiber vector systems — finite linear algebra
 on affine rectangular tail spaces.
 
+## Death-positive chains: birth at the boundary, geometric propagation
+
+Exact counts of death-positive states (rank-law consistent) by stratum:
+
+```text
+L2: (v1, 1/4): 2
+L3: (v1, 1/2): 8    (v2, 1/4): 2
+L4: (v1, 1/2): 64   (v2, 1/2): 8    (v3, 1/4): 2
+```
+
+Rigid structure:
+- the boundary stratum `v = L-1` always has exactly 2 death-positive states at
+  probability 1/4 — the birth class;
+- one precision later the chain has probability 1/2 and count multiplied by 4
+  (2 -> 8), thereafter count multiplies by exactly 8 per precision step
+  (8 -> 64) at fixed probability 1/2;
+- every death-positive state at L4 strips to a death-positive state at L3 with
+  THE SAME probability (zero exceptions, 74/74), one-to-one per chain —
+  including stripping of v1 states onto death-positive UNIT states, unifying
+  the unit and nonunit chains;
+- raw death-probability sums per stratum (v1..v4 at L4: 32, 4, 1/2, 1/8) are
+  exactly count x probability of these chains.
+
+Interpretation: death-positive states are never created in the interior; they are
+born at the width boundary and propagated by the lift automaton. The measure-
+weighted loss is the input-measure mass of these explicit chains, and the
+`c_v = 8c_(v-1)+1` ladder recursion is the shadow of the x8 chain branching.
+Proving the mass of the birth class and the lift-invariance of chain mass is the
+remaining weighting theorem.
+
 ## What remains
 
 1. Write the digit-position induction: the same affine law at general precision
