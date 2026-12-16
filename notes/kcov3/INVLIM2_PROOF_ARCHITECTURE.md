@@ -256,3 +256,22 @@ mass asymmetry 73 vs 71 within the birth pair — the enhancement carrier
 L2/L3 are therefore both reduced to the same finite algebraic target: the
 digit-marginal Walsh coefficients of the conditional input measure in closed
 form, which factor through the quantized piece spectra.
+
+## Single-character support law (artifacted, M5 in death_measure_exact.json)
+
+Every even-state conditional digit marginal at transition 3->4 has Walsh support
+EXACTLY on the trivial character plus at most the d-digit character:
+
+```text
+nonzero coefficients: chi_0 always, chi_d in {0, +2^37, -2^37} — nothing else
+clean chain states: chi_d = 0 (uniform marginal, exact death prob = uniform)
+deviating states: chi_d = +2^37 aligned with a digit-d death boundary
+(4,0,2,0) example: chi_d = -2^37 yet zero death — bias without boundary alignment
+```
+
+Lemma L3 sharpened to its final finite form: prove (a) the digit marginal of any
+even-state cylinder is supported on {0, chi_d}; (b) the coefficient is the
+quantized value determined by the piece spectra; (c) the zero/sign pattern per
+state class. Item (a) is a statement about the input measure restricted to
+cyinders — equivalently about the vanishing of all mixed digit characters,
+which should factor through the xor-convolution piece structure.

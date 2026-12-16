@@ -62,6 +62,11 @@
         ]
       ],
       "pass": true
+    },
+    "M5_single_character_support": {
+      "description": "every even-state digit marginal has Walsh support only on the d-digit character, coefficient exactly +-2^37",
+      "states_tested": 31,
+      "pass": true
     }
   },
   "details": {
