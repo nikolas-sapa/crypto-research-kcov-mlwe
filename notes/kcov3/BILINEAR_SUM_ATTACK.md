@@ -153,3 +153,27 @@ This reduces P1/P2 to classical finite algebra: compute the alternating-pairing
 radical and rank of the exponent per character, as a function of the character's
 digit support — finite F2 matrix algebra, uniform in L. No new analytic input
 is needed anywhere in L2/L3.
+
+## INNER SUM MAGNITUDE LAW — exact, validated at two precisions (2026-12-16)
+
+```text
+|S(chiD, lambda)| is either 0 or exactly 2^(2L - top),
+where top = highest position >= 1 in the support of chiD.
+Position 0 of chiD is purely linear (Frobenius digit N(b)[0]=bx[0]) and
+contributes no rank: characters supported only at position 0 behave as exact
+linear characters (magnitude 2^(2L) iff lambda exactly cancels, else 0).
+```
+
+Evidence: L3 exhaustive — all 128 characters, predicted magnitude set matches
+measured exactly (rank computed from the pairing matrix independently agrees);
+L4 sampled — 8/8 nonzero cases exact, the one zero case correctly explained by
+the linear-cancellation condition. The pairing matrix is anti-diagonal:
+position p of chiD contributes the anti-diagonal i+j=p-1 of the bx-by pairing;
+rank of a single position t is exactly t (number of independent anti-diagonal
+pairs), and lower positions are linearly subordinate — hence top-position
+dominance, the same phenomenon as the height laws throughout the campaign.
+
+Remaining for P1: the consistency conditions on lambda (when is S nonzero) and
+the sign — both finite F2 linear algebra, now explicitly reduced to the radical
+and image of the anti-diagonal pairing. The width-truncation of lambda (witness
+width L-1) interacts here and must be tracked exactly.
