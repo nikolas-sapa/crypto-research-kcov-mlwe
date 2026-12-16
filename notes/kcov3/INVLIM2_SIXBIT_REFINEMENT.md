@@ -581,6 +581,23 @@ with no dependence on higher digits, H, or D. Since stripping shifts positions,
 this is consistent with the constraint being a finite-width shadow of the
 unit-scale obstruction equation.
 
+## Base class closed form nearly complete: canonical-witness graph
+
+All 64 unit base states at L3 satisfy:
+
+```text
+D = H . N(A,B)                 exactly, for units H = 1 mod 4 (1,5): 32/32 exact
+D = H . N(A,B) ^ q^2 . A[0]    for units H = 3 mod 4 (3,7): correction is
+                               exactly q^2 times the bottom bit of A
+```
+
+The base class is therefore the graph of the canonical-witness condition
+F(A,B) = 0 up to a unit-parity correction concentrated in the bottom witness
+digit. The correction term q^2.A[0] for units with the q-bit set is the precise
+remaining bookkeeping for Lemma L1; its origin is presumably the cross-term
+interaction 2(A z1 ^ B z0) at z=(A,B) no longer vanishing against the unit's
+q-part. Evidence exact at precision 3; width-generalization open.
+
 ## What remains
 
 1. Write the digit-position induction: the same affine law at general precision
