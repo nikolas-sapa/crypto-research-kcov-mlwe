@@ -105,7 +105,13 @@ To upgrade the candidate to a theorem, prove all of the following with inverse-l
 
 The first two are the hard finite-automaton/quadratic-lifting part. The last two look routine but must be written explicitly.
 
-## 6. Hostile boundary
+## 6. Proof lead: degenerate polar lifting
+
+The likely mechanism behind the ladder is high-digit lifting. At the transition from output precision `L` to `L+1`, a witness modulo the lower precision is perturbed in its two new high digits. The quadratic perturbation term is beyond precision, so the new output bit is an affine linear equation in those two digits. Consequently a lower witness lifts whenever the corresponding linear coefficient vector is nonzero. Critical obstructions can occur only when that polar-linear coefficient vector degenerates and the obstruction bit is one.
+
+This makes the critical-ladder lemma a finite-automaton problem about degenerate polar witnesses. The coefficient family `(8^v-1)/7` is therefore a candidate count of valuation-dependent degeneracy patterns. This mechanism is plausible and structurally explains the `2^-L` leading decay, but it has not yet been proved or machine-reduced to a finite transition system.
+
+## 7. Hostile boundary
 
 - This is exact finite computation, not Monte Carlo.
 - The recurrence is validated only through q-length 7; no universal proof is claimed yet.
