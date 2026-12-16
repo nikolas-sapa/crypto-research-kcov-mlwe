@@ -105,6 +105,10 @@
     "critical_stripping": {
       "artifact": "results/critical_stripping.json",
       "all_pass": true
+    },
+    "sixbit_refinement": {
+      "artifact": "results/sixbit_refinement.json",
+      "all_pass": true
     }
   },
   "all_pass": true
