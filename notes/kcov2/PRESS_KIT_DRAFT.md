@@ -23,7 +23,7 @@ Lattice-based cryptography protects data against future quantum computers. Resea
 - Tail-translation invariance caps affine extraction at rank `n-2`.
 - Narrow nonuniform noise can statistically reweight tail translates in a small exact Bayesian model.
 - (Follow-up, post-revision) Exact norm-digit uniformity (Theorem U) is proved and hostile-verified.
-- (Follow-up, post-revision) K=9 exact evidence: the true acceptance sequence converges geometrically onto the candidate inverse-limit constants — residuals halve per digit-pair at four exact points — strong evidence the constants are correct even though one proof step remains open. The inverse-limit acceptance constants `143/280`, `4/7`, `9/20` are sharp conditional candidates with exact supporting evidence — NOT certified theorems; never present them as unconditional (corrected 2026-12-16).
+- (Follow-up, post-revision) The fixed-sample inverse limit is PROVED with corrected constants: unit `4/7`, nonunit `3923/8680`, total `1269/2480` — hostile-verified, artifact all_pass. The earlier candidates `9/20`/`143/280` are refuted as inverse-limit values (off by `17/8680`); `9/20` remains the relaxation floor. Joint scaling is also proved: acceptance tends to `9/20` along every joint precision/sample path (precision-uniform Fourier mixing). Note the honest history: an intermediate proof attempt was falsified by hostile review and corrected within a day — worth mentioning as methodology, never hide it.
 - (Follow-up) Exact norm-digit uniformity proved as a finite algebra theorem.
 - (Follow-up) Exact-test distinguishing advantage is capped at `11/20` regardless of precision or sample count, an unconditional structural limitation.
 
