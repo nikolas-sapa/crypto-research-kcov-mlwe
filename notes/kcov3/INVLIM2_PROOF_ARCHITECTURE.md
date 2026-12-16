@@ -61,6 +61,23 @@ T1+T2+T3 give d(v,L) exactly; geometric summation over L reproduces the ladder
 law; collapsed births plus the unit base give total invlim(2) = 9088/19685.
 Mechanical once T1-T3 stand.
 
+
+## Refinement: exact localization of the correction atom
+
+Measured exactly:
+- stratum masses are exactly 2^-(v+1) even at finite precision (L3, zero deviation);
+- complete-chain masses are exactly uniform-count (v1/L3: 8/1024 = 1/128 exact;
+  v1/L4: 64/16384 = 1/256 exact) — digit correlations cancel TOTALLY in chain sums;
+- therefore the correction atom -2^-(5L+v+1) lives entirely in the DEATH-PROBABILITY
+  deviations: the input measure conditioned on chain states has nonuniform extension
+  digits (the measured signed alternating-d correlation), and the per-state deviations
+  sum to exactly one atom per stratum-transition instead of canceling.
+
+T2 (chain mass cancellation) is therefore simpler than expected — total cancellation,
+exact uniformity — while T3 is precisely: sum of per-state death deviations equals
+-2^-(5L+v+1) conditional. Both are statements about the quantized Walsh coefficients
+restricted to explicit digit cylinders, now with exact target values.
+
 ## Boundary bookkeeping still open
 - H=0 deep boundary excluded throughout; must be bounded separately (measure zero
   or absorbed into v>=L strata).
