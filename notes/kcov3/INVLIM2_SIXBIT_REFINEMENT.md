@@ -167,6 +167,40 @@ This supersedes the "cross-precision marginal inconsistency" interpretation reco
 earlier in this memo; the witness-width concern is absorbed by exact cylinder
 consistency of state marginals.
 
+## BREAKTHROUGH: ladder law = uniform linear algebra minus one correction atom
+
+Uniform-digit death probabilities (the six-bit affine law with `(h,a,b,d)` uniform
+independent, `e0,e1` existential), mass-weighted by exact cylinder measures at
+precision 4, give conditional stratum losses:
+
+```text
+v0: 1/32          exact 65535/2097152 = 1/32   - 1/2^21
+v1: 1/128         exact 32767/4194304  = 1/128  - 1/2^22
+v2: 9/4096        exact 18431/8388608  = 9/4096 - 1/2^23
+v3: 73/131072     exact 9343/16777216  = 73/2^17 - 1/2^24
+v4: 585/4194304   exact 4679/33554432  = 585/2^22 - 1/2^25
+```
+
+The uniform main terms carry EXACTLY the critical coefficients
+`c_v = (8^v-1)/7 = 1, 9, 73, 585` — the mysterious ladder coefficient is the
+uniform-digit linear algebra of witness fibers, not a measure anomaly. The exact
+loss is the main term minus precisely `1/2^(5L+v+1)`, a single geometric correction
+atom per stratum-transition, consistent with the signed low-height digit correlations
+of the input measure.
+
+The proof program is therefore reduced to two finite computations and a summation:
+
+1. **Main term**: count/classify mortal states and fiber rank profiles by stratum;
+   the stripping recurrence `c_v = 8c_(v-1) + 1` should be the refinement recursion
+   of the uniform death counting (8 lifted digit patterns per strip plus one birth).
+2. **Correction atom**: prove the correction is exactly `2^-(5L+v+1)` from the
+   quantized Walsh coefficients of the input measure.
+3. Sum the geometric ladder: collapsed births, tails, total `9088/19685`.
+
+Evidence status: exact numerical agreement through precision 4->5 in this test;
+the decomposition is consistent with the ladder law through precision 7 already in
+`results/invlim2_critical_ladder.json`. Not yet a theorem.
+
 ## What remains
 
 1. Write the digit-position induction: the same affine law at general precision
