@@ -214,3 +214,28 @@ as a pointwise product of piece coefficients, each exactly quantized (proved pie
 laws). Lemma L3 therefore reduces to: (1) digit-marginal Walsh coefficients of the
 conditional measure in closed form; (2) death-boundary alignment classification
 per state class. Both are finite algebraic targets.
+
+## Exact measure cross-validation and the evenness-of-mortality law (2026-12-16)
+
+Independent pure-Python construction of the input measure at precision 4
+(xor-convolution initial ⊛ inc ⊛ inc, total mass exactly 2^56) reproduces the
+compiled compressed enumerator EXACTLY:
+
+```text
+v1 absolute dead mass: 2047/524288 — exact match
+v2 absolute dead mass: 1151/2097152 — exact match
+```
+
+New exact structural law, machine-measured with zero exceptions at transition 3->4:
+
+**EVENNESS OF MORTALITY.** Death is confined to all-even states: all 48 accepted
+odd-parity states at v2/L3 have exactly zero death mass. Odd states always rescue
+through witness-extension digits.
+
+Scope clarification (recorded as methodological correction): the fiber death test
+(death-rank law brute force) is valid only on all-even states — exactly the
+population of the death_rank.json audit (H,A,B even). On odd states it overestimates
+death: witness extensions rescue 4 of 8 test-dead patterns in the worst case.
+The original chain census (2 states at v2/L3 etc.) is correct as stated; an
+out-of-scope enumeration appearing to show 26 death-positive states at v2/L3 was
+a fiber-test artifact and is recorded here as negative knowledge.
