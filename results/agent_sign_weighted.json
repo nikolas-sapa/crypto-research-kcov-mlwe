@@ -1,0 +1,148 @@
+{
+  "experiment": "agent_sign_weighted",
+  "date": "2026-12-16",
+  "status": "L3 exhaustive; law decoded; exhaustive validation through L8",
+  "source_files_read": [
+    "experiments/verify_rank_law.py",
+    "experiments/verify_composition.py"
+  ],
+  "definitions": {
+    "interlaced_digits": "v[2*i]=x_i and v[2*i+1]=y_i for a=(x,y)",
+    "witness_height_r": "1+max({2*i: chiA_i=1} union {2*i+1: chiB_i=1}); equivalently 2*t+b",
+    "sign_sum": "sum over a with lambda(a)=0 of (-1)^parity(chiH & pnorm(a))",
+    "constraint_space_law": "lambda(a)=0 iff v_0=...=v_(r-1)=0; verified exhaustively L3 through L8"
+  },
+  "control": {
+    "method": "direct brute-force lambda(a)==(0,0), independent of nullspace row reduction",
+    "pass": true,
+    "rows": [
+      {
+        "chiA": 1,
+        "chiB": 0,
+        "solution_count": 32,
+        "sign_sums": [32, 32, 0, 0, 16, 16, -16, -16]
+      },
+      {
+        "chiA": 0,
+        "chiB": 1,
+        "solution_count": 16,
+        "sign_sums": [16, 16, 16, 16, 0, 0, 0, 0]
+      },
+      {
+        "chiA": 1,
+        "chiB": 1,
+        "solution_count": 16,
+        "sign_sums": [16, 16, 16, 16, 0, 0, 0, 0]
+      },
+      {
+        "chiA": 2,
+        "chiB": 0,
+        "solution_count": 8,
+        "sign_sums": [8, 8, 8, 8, 8, 8, 8, 8]
+      }
+    ]
+  },
+  "l3_exhaustive": {
+    "chiH_order": [0, 1, 2, 3, 4, 5, 6, 7],
+    "characters_tested": 15,
+    "table": [
+      {"chiA": 0, "chiB": 1, "top_t": 0, "top_block_b": 2, "rank": 2, "dimension": 4, "solution_count": 16, "pnorm_vanishes": false, "sign_sums": [16, 16, 16, 16, 0, 0, 0, 0]},
+      {"chiA": 0, "chiB": 2, "top_t": 1, "top_block_b": 2, "rank": 4, "dimension": 2, "solution_count": 4, "pnorm_vanishes": true, "sign_sums": [4, 4, 4, 4, 4, 4, 4, 4]},
+      {"chiA": 0, "chiB": 3, "top_t": 1, "top_block_b": 2, "rank": 4, "dimension": 2, "solution_count": 4, "pnorm_vanishes": true, "sign_sums": [4, 4, 4, 4, 4, 4, 4, 4]},
+      {"chiA": 1, "chiB": 0, "top_t": 0, "top_block_b": 1, "rank": 1, "dimension": 5, "solution_count": 32, "pnorm_vanishes": false, "sign_sums": [32, 32, 0, 0, 16, 16, -16, -16]},
+      {"chiA": 1, "chiB": 1, "top_t": 0, "top_block_b": 2, "rank": 2, "dimension": 4, "solution_count": 16, "pnorm_vanishes": false, "sign_sums": [16, 16, 16, 16, 0, 0, 0, 0]},
+      {"chiA": 1, "chiB": 2, "top_t": 1, "top_block_b": 2, "rank": 4, "dimension": 2, "solution_count": 4, "pnorm_vanishes": true, "sign_sums": [4, 4, 4, 4, 4, 4, 4, 4]},
+      {"chiA": 1, "chiB": 3, "top_t": 1, "top_block_b": 2, "rank": 4, "dimension": 2, "solution_count": 4, "pnorm_vanishes": true, "sign_sums": [4, 4, 4, 4, 4, 4, 4, 4]},
+      {"chiA": 2, "chiB": 0, "top_t": 1, "top_block_b": 1, "rank": 3, "dimension": 3, "solution_count": 8, "pnorm_vanishes": true, "sign_sums": [8, 8, 8, 8, 8, 8, 8, 8]},
+      {"chiA": 2, "chiB": 1, "top_t": 1, "top_block_b": 1, "rank": 3, "dimension": 3, "solution_count": 8, "pnorm_vanishes": true, "sign_sums": [8, 8, 8, 8, 8, 8, 8, 8]},
+      {"chiA": 2, "chiB": 2, "top_t": 1, "top_block_b": 2, "rank": 4, "dimension": 2, "solution_count": 4, "pnorm_vanishes": true, "sign_sums": [4, 4, 4, 4, 4, 4, 4, 4]},
+      {"chiA": 2, "chiB": 3, "top_t": 1, "top_block_b": 2, "rank": 4, "dimension": 2, "solution_count": 4, "pnorm_vanishes": true, "sign_sums": [4, 4, 4, 4, 4, 4, 4, 4]},
+      {"chiA": 3, "chiB": 0, "top_t": 1, "top_block_b": 1, "rank": 3, "dimension": 3, "solution_count": 8, "pnorm_vanishes": true, "sign_sums": [8, 8, 8, 8, 8, 8, 8, 8]},
+      {"chiA": 3, "chiB": 1, "top_t": 1, "top_block_b": 1, "rank": 3, "dimension": 3, "solution_count": 8, "pnorm_vanishes": true, "sign_sums": [8, 8, 8, 8, 8, 8, 8, 8]},
+      {"chiA": 3, "chiB": 2, "top_t": 1, "top_block_b": 2, "rank": 4, "dimension": 2, "solution_count": 4, "pnorm_vanishes": true, "sign_sums": [4, 4, 4, 4, 4, 4, 4, 4]},
+      {"chiA": 3, "chiB": 3, "top_t": 1, "top_block_b": 2, "rank": 4, "dimension": 2, "solution_count": 4, "pnorm_vanishes": true, "sign_sums": [4, 4, 4, 4, 4, 4, 4, 4]}
+    ],
+    "aggregate": {
+      "entries": 120,
+      "full_positive": 106,
+      "balanced_zero": 10,
+      "half_magnitude": 4,
+      "half_positive": 2,
+      "half_negative": 2
+    }
+  },
+  "decoded_law": {
+    "pnorm_digit_anf": "N_n(a)=v_n xor XOR_{i+j=2n-1, i<j} v_i v_j",
+    "shifted_staircase": "on v_0=...=v_(r-1)=0 with u_i=v_(r+i), N_(r+d)=u_d xor XOR_{i+j=2d-1, i<j} u_i u_j",
+    "sign_sum_cases": {
+      "chiH_zero_or_top_below_r": "+2^(2L-r)",
+      "top_equal_r": "0",
+      "top_above_r": "(-1)^(chiH_(p-1)) * 2^(2L-p), where p=top(chiH)"
+    },
+    "equivalent_magnitude_when_top_above_r": "Nconstraint/2^(p-r), which simplifies to 2^(2L-p)",
+    "sign_rule": "only the chiH digit immediately below its top digit matters; all lower digits are irrelevant",
+    "vanishing_criterion": "pnorm(a) vanishes identically on the constraint space iff rank r >= L",
+    "proof_status": "norm ANF and quadratic cascade are exact algebra; constraint coordinate cutoff verified exhaustively L3-L8 and explained by the triangular valuation/leading-digit mechanism"
+  },
+  "vanishing": {
+    "criterion": "r >= L",
+    "l3_vanishing_characters": [[0, 2], [0, 3], [1, 2], [1, 3], [2, 0], [2, 1], [2, 2], [2, 3], [3, 0], [3, 1], [3, 2], [3, 3]],
+    "count_formula": "sum_{r=L}^{2L-2} 2^(r-1) = 2^(2L-2)-2^(L-1)",
+    "observed_counts": {
+      "L3": {"vanishing": 12, "total_nonzero": 15},
+      "L4": {"vanishing": 56, "total_nonzero": 63},
+      "L5": {"vanishing": 240, "total_nonzero": 255},
+      "L6": {"vanishing": 992, "total_nonzero": 1023},
+      "L7": {"vanishing": 4032, "total_nonzero": 4095},
+      "L8": {"vanishing": 16256, "total_nonzero": 16383}
+    },
+    "width_boundary_example": {
+      "character": [2, 0],
+      "rank": 3,
+      "L3_sign_sums": [8, 8, 8, 8, 8, 8, 8, 8],
+      "L4_sign_sums": [32, 32, 32, 32, 32, 32, 32, 32, 0, 0, 0, 0, 0, 0, 0, 0]
+    }
+  },
+  "l4_examples": [
+    {"chiA": 1, "chiB": 0, "rank": 1, "solution_count": 128, "sign_sums": [128, 128, 0, 0, 64, 64, -64, -64, 32, 32, 32, 32, -32, -32, -32, -32]},
+    {"chiA": 0, "chiB": 1, "rank": 2, "solution_count": 64, "sign_sums": [64, 64, 64, 64, 0, 0, 0, 0, 32, 32, 32, 32, -32, -32, -32, -32]},
+    {"chiA": 2, "chiB": 0, "rank": 3, "solution_count": 32, "sign_sums": [32, 32, 32, 32, 32, 32, 32, 32, 0, 0, 0, 0, 0, 0, 0, 0]},
+    {"chiA": 0, "chiB": 2, "rank": 4, "solution_count": 16, "sign_sums": [16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16]},
+    {"chiA": 4, "chiB": 0, "rank": 5, "solution_count": 8, "sign_sums": [8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8]}
+  ],
+  "cross_precision_validation": {
+    "sign_law_exhaustive": [
+      {"L": 3, "nonzero_constraint_characters": 15, "chiH_values": 8, "pairs_tested": 120, "law_mismatches": 0, "coordinate_space_exceptions": 0},
+      {"L": 4, "nonzero_constraint_characters": 63, "chiH_values": 16, "pairs_tested": 1008, "law_mismatches": 0, "coordinate_space_exceptions": 0},
+      {"L": 5, "nonzero_constraint_characters": 255, "chiH_values": 32, "pairs_tested": 8160, "law_mismatches": 0, "coordinate_space_exceptions": 0},
+      {"L": 6, "nonzero_constraint_characters": 1023, "chiH_values": 64, "pairs_tested": 65472, "law_mismatches": 0, "coordinate_space_exceptions": 0},
+      {"L": 7, "nonzero_constraint_characters": 4095, "chiH_values": 128, "pairs_tested": 524160, "law_mismatches": 0, "coordinate_space_exceptions": 0},
+      {"L": 8, "nonzero_constraint_characters": 16383, "chiH_values": 256, "pairs_tested": 4194048, "law_mismatches": 0, "coordinate_space_exceptions": 0}
+    ],
+    "total_pairs_tested": 4792968,
+    "total_law_mismatches": 0,
+    "fast_extraction_equals_verbatim": {"L3": true, "L4": true, "L5": true}
+  },
+  "pnorm_anf_audit": [
+    {"L": 2, "points": 16, "digit_entries_audited": 32, "bad_digit_entries": 0},
+    {"L": 3, "points": 64, "digit_entries_audited": 192, "bad_digit_entries": 0},
+    {"L": 4, "points": 256, "digit_entries_audited": 1024, "bad_digit_entries": 0},
+    {"L": 5, "points": 1024, "digit_entries_audited": 5120, "bad_digit_entries": 0},
+    {"L": 6, "points": 4096, "digit_entries_audited": 24576, "bad_digit_entries": 0},
+    {"L": 7, "points": 16384, "digit_entries_audited": 114688, "bad_digit_entries": 0}
+  ],
+  "hypothesis_verdicts": {
+    "constant_below_threshold": "confirmed; threshold is exactly r",
+    "threshold_is_rank": "confirmed and sharpened; r is interlaced height 2t+b, not q-top t alone",
+    "sign_flips_follow_digit_parities": "refined; sign is (-1)^chiH_(p-1) in the top-above-r branch, total parity is false"
+  },
+  "negative_knowledge": [
+    "Top-position-only classification fails: (1,0) has threshold 1 while (0,1) and (1,1) have threshold 2 at the same q-top t=0.",
+    "Total-parity sign laws fail: at L3 rank 1, chiH=4 gives +16 and chiH=6 gives -16 despite chiH=6 having even total parity.",
+    "The L3 vanishing of pnorm for (2,0) is not intrinsic; it is the finite-width condition r>=L and disappears as a universal property when L increases.",
+    "Gauss-half is not the general magnitude law; it is only distance D=1. At L4 the D=2 branch has quarter magnitude, and generally the ratio is 2^(-D).",
+    "No width-independent vanishing classification exists; the criterion moves as r>=L.",
+    "The lambda system is homogeneous and its solution set is a coordinate linear subspace; no affine shift explains the signs.",
+    "Lower witness digits of (chiA,chiB) do not perturb the solution space after triangular elimination; additive lower-digit models are dead."
+  ]
+}
