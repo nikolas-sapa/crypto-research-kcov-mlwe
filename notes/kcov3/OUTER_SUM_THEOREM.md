@@ -117,3 +117,24 @@ orbit-sum bookkeeping already validated numerically, and general-L extension by
 the triangular induction that every layer so far has supported. The width
 firewall from INNER_SUM_THEOREM.md applies: witness-width truncation enters only
 through which lambda arise, never inside the inner sum.
+
+## L4 factorization spot check — payoff connection to the correction atom
+
+At L4 the pure H/D factorization re-verified exactly on the atom-relevant
+progression characters (chiD = D-top = 8):
+
+```text
+chiH:    0     1     2      4      8
+W:    8192     0  4096   2048   1024     (= S0.Nsum exactly, all five)
+```
+
+chiH position 0 vanishes (forbidden height); each higher position exactly halves
+the coefficient. This is the SAME arithmetic progression observed in the measure
+coefficients 2^41, 2^39, 2^37-chain — and since the input measure is the triple
+xor-convolution whose spectra multiply pointwise, the measure-level progression
+exponents are sums of per-piece progressions. The orbit characters driving the
+correction atom live substantially in this proof-complete layer; the remaining
+orbit bookkeeping involves annihilator variations with (chiA,chiB) nonzero,
+whose values follow the constraint-rank machinery of layer 1. No piece of the
+orbit sum requires unmechanized mathematics — assembling it symbolically is now
+transcription over validated layers, the top priority for the next phase.
