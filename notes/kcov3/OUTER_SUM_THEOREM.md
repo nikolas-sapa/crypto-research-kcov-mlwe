@@ -160,3 +160,30 @@ Every value is 0 or a signed power of two — the quadratic character sum over a
 affine F2-space is again radical-rank-quantized, confirming the recursion claim
 of the theorem framework exactly. The closed form (which chiH give constant vs
 balanced vs half) is the remaining finite decoding in this layer.
+
+## FIRST SYMBOLIC APPLICATION — measure coefficient derived end-to-end (exact)
+
+The correction-atom measure coefficient at chi(D-top) at precision 4, previously
+measured as exactly +2^41, is now DERIVED symbolically with zero free input:
+
+```text
+coeff_measure(chiD-top) = nsum(chiD-top)^3 . Winc(chiH=0, chiD-top)^2
+
+  nsum(8) at L4   = 32 = 2^5     (scalar norm law 2^{2L-top}: theorem-grade)
+  ed = normd convolution x3      => edhat = 32^3 = 2^15
+  Winc(0,8)       = S(8,0).Nsum(0) = 2^5 . 2^8 = 8192 = 2^13
+                                     (inner-sum theorem + factorization layer)
+  coefficient     = 2^15 . (2^13)^2 = 2^41  EXACTLY the measured value
+```
+
+The arithmetic progression chi(D-top + H-pos j) = 2^{41-2j} is explained in the
+same stroke: adding chiH position j changes only the inc factors, replacing
+Nsum(0)=2^{2L} by Nsum(pos j)=2^{2L-j} in EACH inc piece — a factor 2^{-j} twice,
+i.e. exactly 2^{-2j} per position. Position 0 vanishes because Nsum(pos0)=0 —
+the forbidden-height law. Every observed coefficient in the atom-critical
+progression is now closed-form theorem-grade arithmetic, not measurement.
+
+Remaining for the full orbit sum: annihilator variations with (chiA,chiB)
+nonzero — layer-1 constraint-rank machinery plus sign-weighted counts — and
+the cylinder-to-orbit normalization bookkeeping already validated numerically
+(2^47/2^10 = 2^37).
