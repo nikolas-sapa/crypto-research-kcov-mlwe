@@ -85,3 +85,31 @@ mixing rates, and non-uniform noise models remain open.
 
 
 Late addition: exact compressed finite evidence still makes `9088/19685` the sharp conditional total invlim(2) candidate. The unit row is proved; nonunit critical-ladder and collapsed-birth lemmas remain unproved and must not be presented as a theorem.
+
+## Update 2026-12-16 (evening): algebraic core mechanized, first symbolic derivation closed
+
+Since the last assessment the algebraic core underlying Lemmas L2/L3 advanced
+from "unclassified bilinear exponential sums" to a largely mechanized theory:
+
+- characteristic-2 unification: xor-digit arithmetic is F2[[q]] multiplication,
+  squaring is Frobenius-linear, so every exponential sum in the campaign is a
+  radical-rank object — explaining all observed quantization universally;
+- inner exponential sum COMPLETELY classified (support, magnitude, sign tables)
+  and hostile-reviewed with fixes; exhaustive evidence at two precisions
+  (artifacted, negative controls);
+- composition identity + H/D factorization artifacted exactly on all characters;
+- constraint-rank law rank = 2t+b decoded exactly and artifacted at three
+  precisions, dissolving the interference obstruction (non-additivity of max);
+- FIRST SYMBOLIC DERIVATION in the atom chain: the correction-atom measure
+  coefficient 2^41 is now closed-form theorem-grade arithmetic
+  (2^15 x 2^26), with general-L exponent law 2^{9L+5} confirmed at three
+  precisions and hostile-reviewed with normalization controls.
+
+Assessment impact: the proof program for L2/L3 is no longer exploratory —
+it is assembly over validated layers plus finite decodings (joint rank law at
+general chiD, sign-weighted closed forms, orbit normalization bookkeeping).
+This raises confidence that the full nonunit ladder is provable in principle,
+strengthening the eventual paper ceiling. Present status unchanged in kind:
+unit theorem proved, nonunit ladder and total invlim(2) OPEN, candidate
+9088/19685 sharp finite evidence conditioned on L1-L4. No security impact
+claims of any kind.
