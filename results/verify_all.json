@@ -37,6 +37,10 @@
     "norm_fourier_spectrum": {
       "artifact": "results/norm_fourier_spectrum.json",
       "all_pass": true
+    },
+    "joint_fourier_mixing": {
+      "artifact": "results/joint_fourier_mixing.json",
+      "all_pass": true
     }
   },
   "all_pass": true

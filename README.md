@@ -13,7 +13,7 @@ Known-Covariance Ring/Module-LWE at even moduli, the family left open by the
   <img src="docs/img/relaxation_convergence.svg" width="760" alt="Stationary relaxation acceptance converging to 9/20">
 </p>
 
-## 2026-12-16 theorem update: fixed-sample inverse limit closed
+## 2026-12-16 theorem update: inverse-limit asymptotics closed
 
 Current status on top of the ePrint version (notes in `notes/kcov3/`):
 
@@ -29,6 +29,12 @@ Current status on top of the ePrint version (notes in `notes/kcov3/`):
   `17/8680` and `17/17360`), while `9/20` remains the relaxation constant. Artifact:
   `results/invariance_proof_verification.json` (`all_pass: true`). The unconditional
   refutations `a_infty >= 111/256` and `r_infty >= 1801/3584` remain valid.
+- **Joint precision/sample scaling is proved.** Precision-uniform Fourier mixing of the
+  full Gram state gives `invlim(m) -> 9/20`; therefore random-branch exact-consistency
+  acceptance tends to `9/20` along every joint `(n,m)` path in the independent-covariance
+  uniform-bit rank-one model. See `notes/kcov3/JOINT_FOURIER_MIXING.md`, its hostile memo,
+  and `results/joint_fourier_mixing.json` (`all_pass: true`). Exact `invlim(2)` remains
+  open as a finite fixed-sample constant.
 - **High-digit scrambling closure is repaired precisely.** Sums and unit multiplication
   preserve uniformity at positions `2+`; degree-one bits are not uniformly distributed in
   general and must be handled separately (`SCRAMBLING_CLOSURE_PROOF.md`).
@@ -81,6 +87,7 @@ predicts the next two (`s=7: 242790283/536870912`,
 | six-rung stationary law `rho_s` | theorem in manuscript | exact rational derivation, zero Monte Carlo |
 | affine-hull witness extraction | prototype-validated | partial parity functionals only, rank cap `n-2` is a proved ceiling |
 | exact full-precision asymptotic acceptance, `m=1` | proved | unit `4/7`, nonunit `3923/8680`, total `1269/2480`; relaxation limit remains `9/20` |
+| joint precision/sample inverse-limit floor | proved | `invlim(m) -> 9/20`; joint-path random acceptance limit `9/20`; exact `invlim(2)` open |
 
 ## Theorem dependency map
 
@@ -117,7 +124,7 @@ recovery, and does not contradict the proved affine rank cap. Details:
 - No break of any standardized or deployed scheme (no Kyber/ML-KEM impact).
 - No contradiction of Boudgoust–Jeudy–Tairi–Wen search hardness.
 - No theorem-grade all-branch affine-hull algorithm; extraction is a validated prototype.
-- The `11/20` limiting relaxation advantage curve is not an exact full-precision asymptotic advantage.
+- The asymptotic `11/20` value is only a decisional acceptance gap in the exact-consistency game; it is not a finite-parameter security loss estimate or an operational attack.
 
 ## Reproduction
 

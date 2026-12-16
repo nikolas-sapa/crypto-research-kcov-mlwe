@@ -15,8 +15,11 @@ value $3923/8680$. The older candidates $9/20$ and $143/280$ are refuted as inve
 values; $9/20$ remains the separate relaxation stationary floor. The proof uses exact
 finite algebra, digit-uniformity of truncated norms, restricted primitive norm statistics,
 and a contracting valuation recursion.
-A monotonicity argument caps the test distinguishing advantage at $11/20$ regardless of
-precision or sample budget. No key recovery or deployed-scheme impact is claimed.
+We further prove precision-uniform Fourier mixing of the full joint Gram state. Hence
+$\operatorname{invlim}(m)\to 9/20$ as $m\to\infty$, and random-branch acceptance tends to
+$9/20$ along every joint precision/sample path in the independent-covariance uniform-bit
+rank-one model. The exact constant $\operatorname{invlim}(2)$ remains open. No key
+recovery or deployed-scheme impact is claimed.
 \end{abstract}
 
 \section{Introduction}
@@ -49,12 +52,16 @@ fibers therefore equipotent.
 unit-$V$ branch, the norm-unit factor $1+q^{s+2}V$, and why the stripped norm draw is
 restricted to valuations $0/1$.]
 
-\section{A resource-independent cap}
-\begin{theorem}[squeeze cap, unconditional]
-Along every joint path $(n,m)\to(\infty,\infty)$, $\liminf \mathrm{acc}(n,m) \ge 9/20$;
-the exact test distinguishing advantage never exceeds $11/20$.
+\section{Joint precision/sample scaling}
+\begin{theorem}[joint inverse-limit floor]
+In the independent-covariance uniform-bit rank-one model,
+$\operatorname{invlim}(m)\to 9/20$ as $m\to\infty$, and along every joint path
+$(n,m)\to(\infty,\infty)$, $\mathrm{acc}(n,m)\to 9/20$. Thus the exact-test distinguishing
+advantage has asymptotic cap $11/20$.
 \end{theorem}
-[EXPAND from notes/kcov3/JOINT_SCALING.md; state Conjecture J honestly as open.]
+[EXPAND from notes/kcov3/JOINT\_FOURIER\_MIXING.md: Boolean quadratic polar ranks,
+height-wise Fourier tail bounds uniform in q-adic precision, and uniform Gram-state
+acceptance. State explicitly that $\operatorname{invlim}(2)$ remains open.]
 
 \section{Integrity boundaries}
 No key recovery, plaintext recovery, complete encryption attack, deployed or

@@ -1,0 +1,200 @@
+{
+  "experiment": "precision-uniform joint Fourier mixing audit",
+  "method": "exact integer enumeration, exact GF(2) polar ranks, integer Walsh-Hadamard transforms; no randomness",
+  "parameters": {
+    "q_precision_rank_audit_max": 4,
+    "full_rank_precisions": [
+      2,
+      3
+    ],
+    "spectrum_precisions": [
+      1,
+      2,
+      3
+    ]
+  },
+  "multiplication_rank_law": {
+    "rows": [
+      {
+        "K": 1,
+        "nonzero_characters_tested": 3
+      },
+      {
+        "K": 2,
+        "nonzero_characters_tested": 15
+      },
+      {
+        "K": 3,
+        "nonzero_characters_tested": 63
+      },
+      {
+        "K": 4,
+        "nonzero_characters_tested": 255
+      }
+    ],
+    "failures": [],
+    "negative_control": {
+      "mutation": "omit q x1 b1 multiplication terms",
+      "wrong_law_rank_mismatches": 4,
+      "fails_as_expected": true
+    },
+    "all_pass": true
+  },
+  "norm_polar_rank_law": {
+    "rows": [
+      {
+        "K": 1,
+        "nonzero_characters_tested": 1
+      },
+      {
+        "K": 2,
+        "nonzero_characters_tested": 3
+      },
+      {
+        "K": 3,
+        "nonzero_characters_tested": 7
+      },
+      {
+        "K": 4,
+        "nonzero_characters_tested": 15
+      }
+    ],
+    "failures": [],
+    "negative_control": {
+      "mutation": "omit q x0 x1 cross term from the norm",
+      "wrong_law_rank_mismatches": 2,
+      "fails_as_expected": true
+    },
+    "all_pass": true
+  },
+  "full_increment_rank_lower_bounds": [
+    {
+      "K": 2,
+      "characters_checked": 256,
+      "rank_counts": {
+        "0": 4,
+        "2": 28,
+        "4": 32,
+        "6": 64,
+        "8": 128
+      },
+      "lower_bound_failures": [],
+      "all_pass": true
+    },
+    {
+      "K": 3,
+      "characters_checked": 4096,
+      "rank_counts": {
+        "0": 4,
+        "2": 28,
+        "4": 224,
+        "6": 256,
+        "8": 512,
+        "10": 1024,
+        "12": 2048
+      },
+      "lower_bound_failures": [],
+      "all_pass": true
+    }
+  ],
+  "increment_fourier_spectra": [
+    {
+      "K": 1,
+      "input_pairs": 16,
+      "magnitude_counts": {
+        "1": 1,
+        "1/2": 4,
+        "1/4": 8,
+        "0": 3
+      },
+      "nontrivial_unit_characters": [],
+      "nontrivial_unit_count": 0,
+      "max_proper_magnitude": "1/2",
+      "non_power_of_two_inconsistencies": [],
+      "height_bound_violations": [],
+      "all_pass": true
+    },
+    {
+      "K": 2,
+      "input_pairs": 256,
+      "magnitude_counts": {
+        "1": 1,
+        "1/2": 16,
+        "1/4": 32,
+        "1/8": 64,
+        "1/16": 128,
+        "0": 15
+      },
+      "nontrivial_unit_characters": [],
+      "nontrivial_unit_count": 0,
+      "max_proper_magnitude": "1/2",
+      "non_power_of_two_inconsistencies": [],
+      "height_bound_violations": [],
+      "all_pass": true
+    },
+    {
+      "K": 3,
+      "input_pairs": 4096,
+      "magnitude_counts": {
+        "1": 1,
+        "1/2": 16,
+        "1/4": 128,
+        "1/8": 256,
+        "1/16": 512,
+        "1/32": 1024,
+        "1/64": 2048,
+        "0": 111
+      },
+      "nontrivial_unit_characters": [],
+      "nontrivial_unit_count": 0,
+      "max_proper_magnitude": "1/2",
+      "non_power_of_two_inconsistencies": [],
+      "height_bound_violations": [],
+      "all_pass": true
+    }
+  ],
+  "uniform_gram_state_acceptance": {
+    "rows": [
+      {
+        "K": 1,
+        "accepts": 12,
+        "states": 16,
+        "acceptance": "3/4",
+        "expected_stationary": "3/4",
+        "trace_tau_coefficient_failures": 0
+      },
+      {
+        "K": 2,
+        "accepts": 152,
+        "states": 256,
+        "acceptance": "19/32",
+        "expected_stationary": "19/32",
+        "trace_tau_coefficient_failures": 0
+      },
+      {
+        "K": 3,
+        "accepts": 2136,
+        "states": 4096,
+        "acceptance": "267/512",
+        "expected_stationary": "267/512",
+        "trace_tau_coefficient_failures": 0
+      }
+    ],
+    "failures": [],
+    "all_pass": true
+  },
+  "uniform_gram_state_acceptance_c4": {
+    "K": 4,
+    "accepts": 31832,
+    "states": 65536,
+    "acceptance": "3979/8192",
+    "expected_stationary": "3979/8192",
+    "method": "independent optimized C enumeration compiled from experiments/uniform_gram_accept.c",
+    "all_pass": true
+  },
+  "negative_controls": {
+    "wrong_multiplication_law_fails": true,
+    "t_coordinate_warning": "flattened t-bit coordinates create spurious norm parity constraints; q-pair coordinates are the canonical inverse-limit coordinates"
+  },
+  "all_pass": true
+}

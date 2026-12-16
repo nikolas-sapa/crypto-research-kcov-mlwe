@@ -20,6 +20,7 @@ ARTIFACTS = {
     "unit_input_scaling": ("experiments/verify_unit_input_scaling.py", "results/unit_input_scaling_verification.json"),
     "inverse_limit_invariance": ("experiments/verify_invariance_proof.py", "results/invariance_proof_verification.json"),
     "norm_fourier_spectrum": ("experiments/verify_norm_fourier_spectrum.py", "results/norm_fourier_spectrum.json"),
+    "joint_fourier_mixing": ("experiments/verify_joint_fourier_mixing.py", "results/joint_fourier_mixing.json"),
 }
 
 

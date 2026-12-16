@@ -8,7 +8,10 @@
 
 ## 2026-12-16 inverse-limit invariance status
 
-The fixed-sample `m=1` inverse-limit problem in the rank-one uniform-bit model is now closed by exact algebra and hostile-verified in `INVERSE_LIMIT_INVARIANCE_PROOF.md` and `INVERSE_LIMIT_INVARIANCE_HOSTILE_VERIFICATION.md`: unit stratum `4/7`, nonunit stratum `3923/8680`, total `1269/2480`, with `O(2^-L)` error per q-adic digit-pair. This supersedes the prior candidates `9/20` and `143/280`, which are refuted as inverse-limit values (exact differences `17/8680` and `17/17360`) while remaining valid relaxation constants. Theorem U, the unconditional bounds, and the squeeze cap are unchanged; `m>=2`, joint `(n,m)` scaling, and non-uniform noise models remain open. Artifact: `results/invariance_proof_verification.json` (`all_pass: true`).
+The fixed-sample `m=1` inverse-limit problem in the rank-one uniform-bit model is now closed by exact algebra and hostile-verified in `INVERSE_LIMIT_INVARIANCE_PROOF.md` and `INVERSE_LIMIT_INVARIANCE_HOSTILE_VERIFICATION.md`: unit stratum `4/7`, nonunit stratum `3923/8680`, total `1269/2480`, with `O(2^-L)` error per q-adic digit-pair. This supersedes the prior candidates `9/20` and `143/280`, which are refuted as inverse-limit values (exact differences `17/8680` and `17/17360`) while remaining valid relaxation constants. Theorem U, the unconditional bounds, and the squeeze cap are unchanged. Joint `(n,m)`
+asymptotic scaling is now closed by `JOINT_FOURIER_MIXING.md` (limit `9/20` along every
+joint path); exact `invlim(2)`, finite-`m` rates, and non-uniform noise models remain open.
+Artifact: `results/invariance_proof_verification.json` (`all_pass: true`).
 
 Date: 2026-12-15. Everything below is live on `main` of
 `github.com/nikolas-sapa/crypto-research-kcov-mlwe`.
@@ -21,6 +24,7 @@ Date: 2026-12-15. Everything below is live on `main` of
 | Fixed-n growing-m exact acceptance = even-rung law; diagonal `9/20` | `notes/kcov3/EXACT_FULL_PRECISION_ASYMPTOTICS.md` |
 | Affine-hull extraction theorem (canonical inputs, power-of-two precision) | `notes/kcov3/AFFINE_HULL_THEOREM.md` + hostile audit |
 | Inverse limit `m=1`: `a_infty = 3923/8680`, `r_infty = 1269/2480` | `notes/kcov3/INVERSE_LIMIT_INVARIANCE_PROOF.md` |
+| Joint `(n,m)` random-branch acceptance limit `9/20` along every joint path | `notes/kcov3/JOINT_FOURIER_MIXING.md` + hostile audit |
 | Unconditional refutations `a_infty >= 111/256 > 3/7`, `r_infty >= 1801/3584 > 1/2` | same |
 | Scrambling ingredients exact-verified finite math (norms, sums, unit multiplication) | `notes/kcov3/SCRAMBLING_UNIFORMITY.md` |
 | ePrint erratum package (norm-image proof line, needs submitter access) | `notes/kcov3/EPRINT_ERRATUM.md` |
@@ -52,9 +56,9 @@ The relaxation stationary floor remains `9/20`, but the nonunit inverse limit is
 `3923/8680`. The earlier equality claim is therefore false; shared stripping machinery
 still explains the common denominator structure. See `INVERSE_LIMIT_INVARIANCE_PROOF.md`.
 
-## Mission 3: PARTIAL — see JOINT_SCALING.md
+## Mission 3: CLOSED ASYMPTOTICALLY — exact finite `invlim(2)` remains open
 
-Squeeze theorem proved (liminf >= 9/20 every path; advantage capped at 11/20). Reduced to one-dimensional convergence invlim(m) -> 9/20 (Conjecture J). Gram-completion reduction discovered: m-dependence enters only through joint (H,y,D,W) distribution; xor-mixing exponential in m. Hardest concrete subproblem sharpened to invlim(2) joint digit analysis. Release cut: kcov-iii-inverse-limit-20261215.
+Squeeze theorem proved (liminf `>= 9/20` every path; advantage capped at `11/20`). The missing upper-side convergence is now proved by precision-uniform joint Fourier mixing: `invlim(m) -> 9/20`, hence random-branch acceptance tends to `9/20` along every joint `(n,m)` path in the independent-covariance uniform-bit rank-one model. See `JOINT_FOURIER_MIXING.md`, its hostile memo, and `results/joint_fourier_mixing.json` (`all_pass: true`). The exact value `invlim(2)` and optimized finite-`m` mixing rates remain open.
 
 ## User-action items (agent cannot do)
 
