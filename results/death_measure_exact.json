@@ -1,0 +1,146 @@
+{
+  "experiment": "exact death-measure decomposition at transition 3->4",
+  "checks": {
+    "M1_compressed_enumerator_exact_match": {
+      "v1": true,
+      "v2": true,
+      "total_mass_2^56": true
+    },
+    "M2_evenness_of_mortality": {
+      "pass": true,
+      "v1_odd_states_cyl_fraction": "41/512",
+      "v2_odd_states_cyl_fraction": "3/64",
+      "odd_dead_mass": [
+        0,
+        0
+      ]
+    },
+    "M3_correction_atom_exact": {
+      "1": {
+        "chain_states": 8,
+        "conditional_deviation": "-1/131072",
+        "expected_atom": "-1/131072",
+        "pass": true
+      },
+      "2": {
+        "chain_states": 2,
+        "conditional_deviation": "-1/262144",
+        "expected_atom": "-1/262144",
+        "pass": true
+      }
+    },
+    "M4_deviation_concentration": {
+      "v1_deviating": [
+        [
+          [
+            2,
+            0,
+            2,
+            0
+          ],
+          "-1/880"
+        ],
+        [
+          [
+            6,
+            0,
+            2,
+            0
+          ],
+          "-1/880"
+        ]
+      ],
+      "v2_deviating": [
+        [
+          [
+            4,
+            0,
+            0,
+            0
+          ],
+          "-1/2336"
+        ]
+      ],
+      "pass": true
+    }
+  },
+  "details": {
+    "v2_even_state_accounting": [
+      {
+        "state": [
+          4,
+          0,
+          0,
+          0
+        ],
+        "cyl_fraction": "73/65536",
+        "dead_fraction": "583/2097152"
+      },
+      {
+        "state": [
+          4,
+          0,
+          0,
+          4
+        ],
+        "cyl_fraction": "71/65536",
+        "dead_fraction": "71/262144"
+      },
+      {
+        "state": [
+          4,
+          0,
+          2,
+          0
+        ],
+        "cyl_fraction": "73/65536",
+        "dead_fraction": "0"
+      },
+      {
+        "state": [
+          4,
+          2,
+          0,
+          0
+        ],
+        "cyl_fraction": "71/65536",
+        "dead_fraction": "0"
+      },
+      {
+        "state": [
+          4,
+          2,
+          0,
+          4
+        ],
+        "cyl_fraction": "73/65536",
+        "dead_fraction": "0"
+      },
+      {
+        "state": [
+          4,
+          2,
+          2,
+          0
+        ],
+        "cyl_fraction": "71/65536",
+        "dead_fraction": "0"
+      },
+      {
+        "state": [
+          4,
+          2,
+          2,
+          4
+        ],
+        "cyl_fraction": "73/65536",
+        "dead_fraction": "0"
+      }
+    ]
+  },
+  "negative_control_scope": {
+    "description": "fiber death test applied to odd-parity states overestimates death (4 of 16 patterns mispredicted at (4,0,1,0)); validated scope is all-even states only",
+    "pass": true
+  },
+  "all_pass": true
+}

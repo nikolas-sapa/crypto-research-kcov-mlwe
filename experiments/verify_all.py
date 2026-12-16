@@ -41,6 +41,7 @@ ARTIFACTS = {
     "input_spectrum": ("experiments/verify_input_spectrum.py", "results/input_spectrum.json"),
     "death_rank": ("experiments/verify_death_rank.py", "results/death_rank.json"),
     "regeneration_law": ("experiments/verify_regeneration_law.py", "results/regeneration_law.json"),
+    "death_measure_exact": ("experiments/verify_death_measure_exact.py", "results/death_measure_exact.json"),
 }
 
 
