@@ -413,6 +413,23 @@ at precision L+1 is therefore a single explicit linear condition on the new digi
 whose coefficients are parent digits — the automaton is now closed-form in both
 directions: stripping backward, linear regeneration forward.
 
+## Constraint law is valuation-uniform: digits at the valuation position
+
+Validation at v2/L4->L5: all 8 regenerating parents match the SAME direction law
+when alpha,beta are read at the valuation position v (not fixed position 1):
+
+```text
+w = (A[v], 1 ^ B[v], A[v], 1)     exact for all 8 v1 parents at L3 (v=1, pos 1)
+                                  exact for all 8 v2 parents at L4 (v=2, pos 2)
+```
+
+The valuation-position dependence is strong evidence that the regeneration
+constraint is the shadow of the stripped unit-stratum problem: stripping divides
+by q^v and the digit at position v is precisely the leading digit of the stripped
+unit-scale witness equation. Regenerating parents at stratum v have H = q^v.u
+with u in {1,3} at tested precisions, plus constraints on (A,B,D) — they are the
+birth-like states of their stratum, regenerated every precision.
+
 ## What remains
 
 1. Write the digit-position induction: the same affine law at general precision
