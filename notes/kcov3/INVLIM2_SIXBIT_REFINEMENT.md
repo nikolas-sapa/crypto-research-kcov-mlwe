@@ -531,6 +531,26 @@ corrections — inside the PROVED unit stratum. Identifying corr_H in closed for
 (is it a norm of unit-times-witness or completion correction?) is the next
 concrete algebraic question.
 
+## Count recursion forward-validated to L5; canonical witness of norm-graph states
+
+Forward regeneration from the 64 REGEN parents at v1/L4 produces EXACTLY 512
+death-positive states at v1/L5 (8 lifts each), all with death probability 1/2.
+Growth chain 8 -> 64 -> 512 confirmed; probability 1/4 appears exclusive to
+birth states, interior chain states always 1/2.
+
+Mechanistic insight into the norm-graph shape: for unit-1 states (1,A,B,N(A,B)),
+the point z=(A,B) is ALWAYS a witness, because the cross term vanishes
+identically:
+
+```text
+F(A,B) = D ^ H.N(A,B) ^ 2(A.B ^ B.A) = N(A,B) ^ N(A,B) ^ 0 = 0
+```
+
+The norm-graph class is therefore the class of states admitting this canonical
+diagonal witness. The low-bit corrections corr_H for units 3,5,7 presumably encode
+the analogous canonical-witness condition for nonunit-part H — partially matches
+(H-1)N(a,b) but not exactly; exact algebraic identification open.
+
 ## What remains
 
 1. Write the digit-position induction: the same affine law at general precision
