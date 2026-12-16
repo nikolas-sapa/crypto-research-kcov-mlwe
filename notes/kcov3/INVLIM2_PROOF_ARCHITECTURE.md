@@ -309,3 +309,30 @@ All coefficients exact powers of two with arithmetic-progression scaling — the
 digit-bias factorization through the piece spectra is a finite exact computation,
 not an asymptotic one. The cylinder-restriction orbit sum (which characters agree
 on cylinder digits) is the remaining bookkeeping linking 2^41 to the observed 2^37.
+
+## Orbit-sum bookkeeping closed exactly (precision 4, deviating v1 cylinder)
+
+The cylinder-restricted digit-bias coefficient equals the annihilator orbit sum
+exactly:
+
+```text
+2^-10 . sum_{psi supported on the 10 fixed digit positions} spec(chi_d . psi)
+  = 2^-10 . 2^47 = 2^37  = measured restricted coefficient EXACTLY
+```
+
+The chain from measure spectrum to death-probability deviation is therefore
+finite exact arithmetic end-to-end:
+
+```text
+piece spectra (quantized, partial laws known)
+  -> pointwise product (xor-convolution factorization)
+  -> measure spectrum coefficients (exact powers of two, arithmetic progressions)
+  -> orbit sum over cylinder annihilator (2^10 characters, normalization exact)
+  -> digit marginal bias (single-character support law)
+  -> death deviation when boundary aligns (alignment classification)
+  -> correction atom 2^-(5L+v+1)
+```
+
+Every link is now machine-verified exact at precision 4. What remains for L2/L3
+as proof: the closed form of the piece spectra coefficients — the bilinear
+exponential-sum classification — plus general-L extension of each finite link.
