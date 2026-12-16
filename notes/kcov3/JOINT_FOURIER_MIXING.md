@@ -303,7 +303,7 @@ monotonicity half is immediate because adding a sample only adds constraints.
 ## 8. What is not claimed
 
 - No exact value of `invlim(2)` is proved here. The exact finite evidence still supports
-  `invlim(2)=9/20`, but that remains a separate sharp conjecture.
+  `invlim(2)`, which remains open; the current compressed-evidence candidate is `9088/19685`, not the large-m floor.
 - The mixing theorem uses independence of covariance noise from sample increments. It does
   not cover adversarially correlated transcript generation.
 - This is a uniform-bit rank-one asymptotic acceptance result. No key recovery, plaintext

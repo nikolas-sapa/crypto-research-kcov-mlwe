@@ -1,4 +1,4 @@
-"""Exact compressed invlim(2) q-coordinate evidence through q-length 6."""
+"""Exact compressed invlim(2) q-coordinate evidence through q-length 7."""
 import json
 import subprocess
 import sys
@@ -30,7 +30,7 @@ def main():
     compile_binary()
     rows = []
     controls = []
-    for L in range(2, 7):
+    for L in range(2, 8):
         raw = json.loads(subprocess.check_output([str(BINARY), str(L)], text=True))
         accepts = int(raw["accepts"])
         total = int(raw["total"])
@@ -59,7 +59,7 @@ def main():
     result = {
         "experiment": "compressed exact invlim(2) q-coordinate finite evidence",
         "method": "exact q-pair compressed state convolution with inert high polar digits removed; signed 128-bit Walsh-Hadamard transforms; exhaustive reduced witnesses; no randomness",
-        "compression": "q-length L uses state dimension 4L-2 rather than the naive flattened t dimension; q-length 5 exactly reproduces the prior K=9 row, confirming the precision pairing and compression",
+        "compression": "q-length L uses state dimension 4L-2 rather than the naive flattened t dimension; q-length 5 exactly reproduces the prior K=9 row, confirming the precision pairing and compression; q-lengths 6 and 7 are new exact rows",
         "scope": "uniform-bit rank-one independent-covariance model; exact finite evidence, not an inverse-limit theorem",
         "rows": rows,
         "validation_controls": controls,

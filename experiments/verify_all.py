@@ -22,6 +22,7 @@ ARTIFACTS = {
     "norm_fourier_spectrum": ("experiments/verify_norm_fourier_spectrum.py", "results/norm_fourier_spectrum.json"),
     "joint_fourier_mixing": ("experiments/verify_joint_fourier_mixing.py", "results/joint_fourier_mixing.json"),
     "invlim2_qcompressed": ("experiments/invlim2_qcompressed_verify.py", "results/invlim2_qcompressed.json"),
+    "invlim2_critical_ladder": ("experiments/verify_invlim2_critical_ladder.py", "results/invlim2_critical_ladder.json"),
 }
 
 

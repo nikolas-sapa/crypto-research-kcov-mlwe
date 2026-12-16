@@ -84,7 +84,7 @@ The asymptotic convergence theorem does **not** determine the exact fixed-sample
 `invlim(2)`. Exact finite evidence through `K=9` still supports the sharp conjecture
 
 ```text
-invlim(2) = 9/20,
+invlim(2) is open (current sharp conditional candidate: 9088/19685, not 9/20),
 ```
 
 but this is not proved. The difficulty is the precise finite coupling of `(H,y,D)` at

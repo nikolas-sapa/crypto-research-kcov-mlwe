@@ -1,0 +1,355 @@
+{
+  "experiment": "invlim(2) valuation-critical ladder hostile finite audit",
+  "status": "exact finite evidence and sharp inverse-limit candidate; no inverse-limit theorem claimed",
+  "critical_law": "v=0: (2^(4L)-1)/2^(5L+1); v>=1: [((8^v-1)/7)2^(4L-4v+3)-1]/2^(5L+v+1)",
+  "transition_checks": [
+    {
+      "valuation": 0,
+      "transition": [
+        2,
+        3
+      ],
+      "actual": "255/2048",
+      "expected": "255/2048",
+      "pass": true
+    },
+    {
+      "valuation": 1,
+      "transition": [
+        2,
+        3
+      ],
+      "actual": "127/4096",
+      "expected": "127/4096",
+      "pass": true
+    },
+    {
+      "valuation": 2,
+      "transition": [
+        2,
+        3
+      ],
+      "actual": "71/8192",
+      "expected": "71/8192",
+      "pass": true
+    },
+    {
+      "valuation": 0,
+      "transition": [
+        3,
+        4
+      ],
+      "actual": "4095/65536",
+      "expected": "4095/65536",
+      "pass": true
+    },
+    {
+      "valuation": 1,
+      "transition": [
+        3,
+        4
+      ],
+      "actual": "2047/131072",
+      "expected": "2047/131072",
+      "pass": true
+    },
+    {
+      "valuation": 2,
+      "transition": [
+        3,
+        4
+      ],
+      "actual": "1151/262144",
+      "expected": "1151/262144",
+      "pass": true
+    },
+    {
+      "valuation": 3,
+      "transition": [
+        3,
+        4
+      ],
+      "actual": "583/524288",
+      "expected": "583/524288",
+      "pass": true
+    },
+    {
+      "valuation": 0,
+      "transition": [
+        4,
+        5
+      ],
+      "actual": "65535/2097152",
+      "expected": "65535/2097152",
+      "pass": true
+    },
+    {
+      "valuation": 1,
+      "transition": [
+        4,
+        5
+      ],
+      "actual": "32767/4194304",
+      "expected": "32767/4194304",
+      "pass": true
+    },
+    {
+      "valuation": 2,
+      "transition": [
+        4,
+        5
+      ],
+      "actual": "18431/8388608",
+      "expected": "18431/8388608",
+      "pass": true
+    },
+    {
+      "valuation": 3,
+      "transition": [
+        4,
+        5
+      ],
+      "actual": "9343/16777216",
+      "expected": "9343/16777216",
+      "pass": true
+    },
+    {
+      "valuation": 4,
+      "transition": [
+        4,
+        5
+      ],
+      "actual": "4679/33554432",
+      "expected": "4679/33554432",
+      "pass": true
+    },
+    {
+      "valuation": 0,
+      "transition": [
+        5,
+        6
+      ],
+      "actual": "1048575/67108864",
+      "expected": "1048575/67108864",
+      "pass": true
+    },
+    {
+      "valuation": 1,
+      "transition": [
+        5,
+        6
+      ],
+      "actual": "524287/134217728",
+      "expected": "524287/134217728",
+      "pass": true
+    },
+    {
+      "valuation": 2,
+      "transition": [
+        5,
+        6
+      ],
+      "actual": "294911/268435456",
+      "expected": "294911/268435456",
+      "pass": true
+    },
+    {
+      "valuation": 3,
+      "transition": [
+        5,
+        6
+      ],
+      "actual": "149503/536870912",
+      "expected": "149503/536870912",
+      "pass": true
+    },
+    {
+      "valuation": 4,
+      "transition": [
+        5,
+        6
+      ],
+      "actual": "74879/1073741824",
+      "expected": "74879/1073741824",
+      "pass": true
+    },
+    {
+      "valuation": 5,
+      "transition": [
+        5,
+        6
+      ],
+      "actual": "37447/2147483648",
+      "expected": "37447/2147483648",
+      "pass": true
+    },
+    {
+      "valuation": 0,
+      "transition": [
+        6,
+        7
+      ],
+      "actual": "16777215/2147483648",
+      "expected": "16777215/2147483648",
+      "pass": true
+    },
+    {
+      "valuation": 1,
+      "transition": [
+        6,
+        7
+      ],
+      "actual": "8388607/4294967296",
+      "expected": "8388607/4294967296",
+      "pass": true
+    },
+    {
+      "valuation": 2,
+      "transition": [
+        6,
+        7
+      ],
+      "actual": "4718591/8589934592",
+      "expected": "4718591/8589934592",
+      "pass": true
+    },
+    {
+      "valuation": 3,
+      "transition": [
+        6,
+        7
+      ],
+      "actual": "2392063/17179869184",
+      "expected": "2392063/17179869184",
+      "pass": true
+    },
+    {
+      "valuation": 4,
+      "transition": [
+        6,
+        7
+      ],
+      "actual": "1198079/34359738368",
+      "expected": "1198079/34359738368",
+      "pass": true
+    },
+    {
+      "valuation": 5,
+      "transition": [
+        6,
+        7
+      ],
+      "actual": "599167/68719476736",
+      "expected": "599167/68719476736",
+      "pass": true
+    },
+    {
+      "valuation": 6,
+      "transition": [
+        6,
+        7
+      ],
+      "actual": "299591/137438953472",
+      "expected": "299591/137438953472",
+      "pass": true
+    }
+  ],
+  "collapsed_birth_checks": [
+    {
+      "valuation_transition": [
+        2,
+        3
+      ],
+      "actual": "71/8192",
+      "expected": "71/8192",
+      "pass": true
+    },
+    {
+      "valuation_transition": [
+        3,
+        4
+      ],
+      "actual": "583/524288",
+      "expected": "583/524288",
+      "pass": true
+    },
+    {
+      "valuation_transition": [
+        4,
+        5
+      ],
+      "actual": "4679/33554432",
+      "expected": "4679/33554432",
+      "pass": true
+    },
+    {
+      "valuation_transition": [
+        5,
+        6
+      ],
+      "actual": "37447/2147483648",
+      "expected": "37447/2147483648",
+      "pass": true
+    },
+    {
+      "valuation_transition": [
+        6,
+        7
+      ],
+      "actual": "299591/137438953472",
+      "expected": "299591/137438953472",
+      "pass": true
+    }
+  ],
+  "stratum_limit_candidates": {
+    "0": "16/31",
+    "1": "95/248",
+    "2": "6791/15872",
+    "3": "441287/1015808",
+    "4": "28296647/65011712",
+    "5": "1811420615/4160749568",
+    "6": "115934401991/266287972352",
+    "7": "7419829589447/17042430230528"
+  },
+  "candidate": {
+    "value": "9088/19685",
+    "numerator": 9088,
+    "denominator": 19685,
+    "decimal": 0.4616713233426467,
+    "difference_from_9_over_20": "919/78740"
+  },
+  "residuals_from_candidate": [
+    {
+      "q_precision": 2,
+      "residual_from_candidate": "724647/5039360"
+    },
+    {
+      "q_precision": 3,
+      "residual_from_candidate": "46199791/645038080"
+    },
+    {
+      "q_precision": 4,
+      "residual_from_candidate": "2954898063/82564874240"
+    },
+    {
+      "q_precision": 5,
+      "residual_from_candidate": "189096680719/10568303902720"
+    },
+    {
+      "q_precision": 6,
+      "residual_from_candidate": "12102046639887/1352742899548160"
+    },
+    {
+      "q_precision": 7,
+      "residual_from_candidate": "774529831472911/173151091142164480"
+    }
+  ],
+  "negative_control": {
+    "mutation": "replace the exact coefficient a_v=(8^v-1)/7 by the nearby geometric coefficient 8^(v-1)",
+    "mutant_at_v2_L5": "262143/268435456",
+    "true_at_v2_L5": "294911/268435456",
+    "fails_as_required": true
+  },
+  "scope_boundary": "uniform-bit rank-one independent-covariance model; exact finite q-length rows through 7 only",
+  "all_pass": true
+}

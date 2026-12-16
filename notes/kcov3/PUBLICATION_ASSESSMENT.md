@@ -39,3 +39,6 @@ model and implies no deployed-scheme attack.
 No key recovery, plaintext recovery, complete encryption attack, deployed or standardized
 scheme impact, or contradiction of BJTW is claimed. Exact `invlim(2)`, optimized finite-`m`
 mixing rates, and non-uniform noise models remain open.
+
+
+Late addition: exact compressed finite evidence now makes `9088/19685` the sharp conditional invlim(2) candidate, but the critical-ladder lemmas remain unproved; this must not be presented as a theorem.

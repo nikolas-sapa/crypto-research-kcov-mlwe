@@ -71,6 +71,6 @@ finite evidence.
 ## Remaining limitations
 
 1. The mixing rate is not optimized and does not give useful numerical constants at `m=2`.
-2. Exact finite `invlim(2)` remains open despite strong evidence for `9/20`.
+2. Exact finite `invlim(2)` remains open; compressed exact evidence now favors the conditional candidate `9088/19685`, not `9/20`.
 3. The theorem is asymptotic and uniform-bit only; it does not analyze nonuniform noise,
    module rank, or correlated covariance.

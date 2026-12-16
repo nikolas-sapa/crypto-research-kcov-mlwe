@@ -1,7 +1,7 @@
 {
   "experiment": "compressed exact invlim(2) q-coordinate finite evidence",
   "method": "exact q-pair compressed state convolution with inert high polar digits removed; signed 128-bit Walsh-Hadamard transforms; exhaustive reduced witnesses; no randomness",
-  "compression": "q-length L uses state dimension 4L-2 rather than the naive flattened t dimension; q-length 5 exactly reproduces the prior K=9 row, confirming the precision pairing and compression",
+  "compression": "q-length L uses state dimension 4L-2 rather than the naive flattened t dimension; q-length 5 exactly reproduces the prior K=9 row, confirming the precision pairing and compression; q-lengths 6 and 7 are new exact rows",
   "scope": "uniform-bit rank-one independent-covariance model; exact finite evidence, not an inverse-limit theorem",
   "rows": [
     {
@@ -340,6 +340,104 @@
             "numerator": 934964217,
             "denominator": 2147483648,
             "decimal": 0.4353766408748925
+          }
+        }
+      ]
+    },
+    {
+      "q_precision": 7,
+      "state_dimension": 26,
+      "accepts": "147727078577688955070239997952",
+      "total": "316912650057057350374175801344",
+      "acceptance": {
+        "numerator": 4100250099939,
+        "denominator": 8796093022208,
+        "decimal": 0.466144467729805
+      },
+      "residual_from_9_over_20": {
+        "numerator": 710041199727,
+        "denominator": 43980465111040,
+        "decimal": 0.016144467729805
+      },
+      "by_H_q_valuation": [
+        {
+          "q_valuation": 0,
+          "accepts": "83021849729048987587756163072",
+          "total": "158456325028528675187087900672",
+          "acceptance": {
+            "numerator": 1125155873,
+            "denominator": 2147483648,
+            "decimal": 0.5239415322430432
+          }
+        },
+        {
+          "q_valuation": 1,
+          "accepts": "30504240241634616561769644032",
+          "total": "79228162514264337593543950336",
+          "acceptance": {
+            "numerator": 1653638177,
+            "denominator": 4294967296,
+            "decimal": 0.3850176411215216
+          }
+        },
+        {
+          "q_valuation": 2,
+          "accepts": "16971056646029737660921151488",
+          "total": "39614081257132168796771975168",
+          "acceptance": {
+            "numerator": 3680011297,
+            "denominator": 8589934592,
+            "decimal": 0.4284096994670108
+          }
+        },
+        {
+          "q_valuation": 3,
+          "accepts": "8607326380703012350374969344",
+          "total": "19807040628566084398385987584",
+          "acceptance": {
+            "numerator": 7465665569,
+            "denominator": 17179869184,
+            "decimal": 0.4345589299337007
+          }
+        },
+        {
+          "q_valuation": 4,
+          "accepts": "4310898141439565238001205248",
+          "total": "9903520314283042199192993792",
+          "acceptance": {
+            "numerator": 14956432417,
+            "denominator": 34359738368,
+            "decimal": 0.4352894733019639
+          }
+        },
+        {
+          "q_valuation": 5,
+          "accepts": "2155837529101958228341686272",
+          "total": "4951760157141521099596496896",
+          "acceptance": {
+            "numerator": 29918255777,
+            "denominator": 68719476736,
+            "decimal": 0.43536792184750084
+          }
+        },
+        {
+          "q_valuation": 6,
+          "accepts": "1077934954865538721537589248",
+          "total": "2475880078570760549798248448",
+          "acceptance": {
+            "numerator": 59837410297,
+            "denominator": 137438953472,
+            "decimal": 0.4353744610634749
+          }
+        },
+        {
+          "q_valuation": 7,
+          "accepts": "1077934954865538721537589248",
+          "total": "2475880078570760549798248448",
+          "acceptance": {
+            "numerator": 59837410297,
+            "denominator": 137438953472,
+            "decimal": 0.4353744610634749
           }
         }
       ]

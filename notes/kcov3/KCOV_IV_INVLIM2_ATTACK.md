@@ -32,7 +32,7 @@ H has valuation distribution exactly concentrated on 0 and even valuations: P(v(
 
 ## Conjecture
 
-The evidence supports the sharp conjecture invlim(2)=9/20. If true, the first sample beyond m=1 produces much of the decrease, but the conjecture is not proved. The squeeze theorem still guarantees every finite (K,2) acceptance above the current even rung floor, and liminf along joint paths remains at least 9/20.
+The early rows initially motivated the sharp conjecture invlim(2)=9/20. Later compressed exact evidence and the valuation-critical ladder retired that candidate in favor of the conditional candidate 9088/19685. Neither value is proved as invlim(2). The squeeze theorem and joint mixing results still concern the large-m relaxation floor 9/20, not fixed m=2.
 
 ## Controls and obstacles
 
@@ -90,12 +90,25 @@ f4-f5 ratio to f3-f4: approximately 0.49941
 f5-f6 ratio to f4-f5: approximately 0.49992
 ```
 
-A transparent two-scale fit to the exact q-length 4,5,6 differences extrapolates to approximately 0.479563913, not 0.45. This is only hypothesis generation, not evidence of a limit. It does, however, mean the sharp conjecture invlim(2)=9/20 is now numerically uncertain and may be false. The proved large-m joint Fourier mixing theorem does not resolve fixed m=2.
-
-The compressed implementation makes q-length 7 computationally feasible with parallel witness enumeration; that row is the next decisive finite test. Until then the correct status is:
+q-length 7 has now been computed exactly:
 
 ```text
-exact evidence now extends through q-length 6;
+4100250099939/8796093022208 = 0.466144467729805
+```
+
+The stratified rows satisfy a precise valuation-critical ladder through every available transition; see `INVLIM2_CRITICAL_LADDER.md`. If that finite ladder is proved for all precisions, exact telescoping gives
+
+```text
+invlim(2) = 9088/19685 = 0.4616713233426467...
+```
+
+rather than `9/20`. This is currently a sharp proof target, not a theorem. The proved large-m joint Fourier mixing theorem does not resolve fixed m=2 and is not contradicted by the candidate.
+
+Correct current status:
+
+```text
+exact evidence now extends through q-length 7;
 invlim(2) remains open;
+9088/19685 is the sharp candidate conditional on the critical ladder;
 9/20 remains proved as the large-m floor, not established as the m=2 value.
 ```

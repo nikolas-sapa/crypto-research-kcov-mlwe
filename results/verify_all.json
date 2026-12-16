@@ -45,6 +45,10 @@
     "invlim2_qcompressed": {
       "artifact": "results/invlim2_qcompressed.json",
       "all_pass": true
+    },
+    "invlim2_critical_ladder": {
+      "artifact": "results/invlim2_critical_ladder.json",
+      "all_pass": true
     }
   },
   "all_pass": true
