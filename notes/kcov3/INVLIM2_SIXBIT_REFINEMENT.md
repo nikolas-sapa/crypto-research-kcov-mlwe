@@ -514,6 +514,23 @@ now ONE phenomenon: graph-lift combinatorics of the unit base class. Remaining
 for T1: identify f_H (norm-like function of the unit stratum), prove the graph
 shape, then count mass-weighted lifts for T2.
 
+## Unit base class = norm graph with explicit low-bit corrections
+
+All 64 unit-class states at L3 satisfy D = N(a,b) ^ corr_H(a,b) with zero
+exceptions, where corr depends only on the bottom bits of (a,b) and the unit:
+
+```text
+unit 1: corr = 0 everywhere — exact norm graph (16/16)
+unit 3: corr = 0 (a0=0,b0=0), 4 (a0=0,b0=1), 6 (a0=1)
+units 5,7: similar low-bit structure (8/16 and 4/16 exact-norm respectively)
+```
+
+The death combinatorics of the entire nonunit ladder is therefore the iterated
+strip-pullback of an essentially explicit object — the norm graph with low-bit
+corrections — inside the PROVED unit stratum. Identifying corr_H in closed form
+(is it a norm of unit-times-witness or completion correction?) is the next
+concrete algebraic question.
+
 ## What remains
 
 1. Write the digit-position induction: the same affine law at general precision
