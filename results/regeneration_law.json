@@ -1,0 +1,90 @@
+{
+  "experiment": "death-positive regeneration law exact audit",
+  "rows": [
+    {
+      "valuation": 1,
+      "transition": [
+        3,
+        4
+      ],
+      "accepted": 24,
+      "death_positive_parents": 8,
+      "pos_parents_with_pos_lifts": 0,
+      "zero_parents": 16,
+      "regen_parents": 8,
+      "nonregen_parents": 8,
+      "regen_lift_count_values": [
+        8
+      ],
+      "death_positive_lifts_total": 64,
+      "lift_prob_histogram": {
+        "1/2": 64
+      },
+      "direction_law_failures": 0,
+      "coset_failures": 0
+    },
+    {
+      "valuation": 1,
+      "transition": [
+        4,
+        5
+      ],
+      "accepted": 320,
+      "death_positive_parents": 64,
+      "pos_parents_with_pos_lifts": 0,
+      "zero_parents": 256,
+      "regen_parents": 64,
+      "nonregen_parents": 192,
+      "regen_lift_count_values": [
+        8
+      ],
+      "death_positive_lifts_total": 512,
+      "lift_prob_histogram": {
+        "1/2": 512
+      },
+      "direction_law_failures": 64,
+      "coset_failures": 0
+    },
+    {
+      "valuation": 2,
+      "transition": [
+        4,
+        5
+      ],
+      "accepted": 104,
+      "death_positive_parents": 8,
+      "pos_parents_with_pos_lifts": 0,
+      "zero_parents": 96,
+      "regen_parents": 8,
+      "nonregen_parents": 88,
+      "regen_lift_count_values": [
+        8
+      ],
+      "death_positive_lifts_total": 64,
+      "lift_prob_histogram": {
+        "1/2": 64
+      },
+      "direction_law_failures": 0,
+      "coset_failures": 0
+    }
+  ],
+  "checks": {
+    "R1_no_vertical_inheritance": true,
+    "R2_regen_lift_count_exactly_8": true,
+    "R3_coset_structure": true,
+    "R4_direction_law_at_validated_boundaries": true,
+    "R5_count_recursion": true,
+    "R6_prob_half_only": true
+  },
+  "direction_law_open": {
+    "status": "OPEN / partially refuted",
+    "detail": "valuation-position direction law exact at v1/L3 and v2/L4 but fails at v1/L4 (64/64); top-position hypothesis fails there too (48/64). Direction dependence at larger width unclassified.",
+    "v1_L4_valuation_position_failures": 64
+  },
+  "negative_control": {
+    "mutation": "direction digits read at fixed position 1 instead of valuation position v (v2 census)",
+    "direction_law_failures": 6,
+    "fails_as_required": true
+  },
+  "all_pass": true
+}

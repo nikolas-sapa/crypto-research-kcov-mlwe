@@ -551,6 +551,17 @@ diagonal witness. The low-bit corrections corr_H for units 3,5,7 presumably enco
 the analogous canonical-witness condition for nonunit-part H — partially matches
 (H-1)N(a,b) but not exactly; exact algebraic identification open.
 
+## Negative knowledge: direction law does not generalize across width
+
+The regeneration direction law w=(A[v],1^B[v],A[v],1) is exact at v1/L3 and
+v2/L4 but FAILS at v1/L4 (64/64 parents); the top-position hypothesis also fails
+there (48/64). The direction dependence on parent digits at larger width is
+UNCLASSIFIED — the constraint exists (coset structure validates universally)
+but its coefficients are not a simple function of single digit positions.
+Everything else in the regeneration law validates exactly and is now artifacted
+in results/regeneration_law.json: no vertical inheritance (R1), exactly 8 lifts
+(R2), affine cosets (R3), count recursion 64/512/64 (R5), probability 1/2 (R6).
+
 ## What remains
 
 1. Write the digit-position induction: the same affine law at general precision

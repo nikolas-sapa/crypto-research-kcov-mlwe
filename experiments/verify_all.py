@@ -40,6 +40,7 @@ ARTIFACTS = {
     "sixbit_refinement": ("experiments/verify_sixbit_refinement.py", "results/sixbit_refinement.json"),
     "input_spectrum": ("experiments/verify_input_spectrum.py", "results/input_spectrum.json"),
     "death_rank": ("experiments/verify_death_rank.py", "results/death_rank.json"),
+    "regeneration_law": ("experiments/verify_regeneration_law.py", "results/regeneration_law.json"),
 }
 
 
