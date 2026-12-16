@@ -21,3 +21,17 @@ Date: 2026-12-16.
 ## Verdict
 
 The reduction is real and materially simplifies the problem: the unit ladder now depends on two named distribution lemmas about `W=HD+N(y)`. Those lemmas are still unproved, so `invlim(2)` and even its unit-stratum constant remain conditional in the m=2 campaign.
+
+
+## 2026-12-16 sharpened hostile check: exact-H fiber identity
+
+The regenerated critical-states artifact now compares every exact odd unit fiber of
+`W mod q^L` with the exact xor-five norm distribution. Through output precision 6 all
+fibers match; even-H fibers have zero mass and the xor-four negative control mismatches.
+This is strong exact evidence but not a proof. The same artifact also records two rejected
+mechanisms: exact-y invariance is false, and fixed-`(a1,a2)` two-variable equivalence is
+false. Any proof that relies on either shortcut should be rejected.
+
+Theorem X5 proves the xor-five valuation/critical-bit law independently. It does not close
+the unit ladder because the fixed-H identity linking `W` to that convolution remains
+unproved.

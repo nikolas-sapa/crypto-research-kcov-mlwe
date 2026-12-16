@@ -7,6 +7,7 @@ Artifacts:
 - `results/invlim2_critical_states.json`
 - `results/invlim2_polar_lifting.json`
 - `results/invlim2_critical_ladder.json`
+- `results/invlim2_xor5_norm_law.json`
 
 ## 1. Proved completion reduction
 
@@ -100,22 +101,45 @@ P(v=L-1) p_(L-1)
 
 This is exactly the observed unit-stratum critical law. Telescoping it gives the unit inverse-limit candidate `16/31` already recorded in the critical-ladder memo.
 
-## 5. Remaining hard lemmas
+## 5. Stronger exact finite identity
 
-The reduction isolates exactly two unproved statements:
+The enumerated `W` statistics are not merely similar to a norm convolution. At every audited precision they are exactly the statistics of an xor of five independent norm draws. The stronger statement validated in `results/invlim2_critical_states.json` is:
 
-1. **Base critical-bit imbalance.**
-   ```text
-   P([q^1]W=1 | v_q(W)=0, unit H) = 15/32.
-   ```
-2. **Depth recurrence.**
-   ```text
-   epsilon_(v+1) = epsilon_v/16,
-   epsilon_v := 1/2 - P([q^(v+1)]W=1 | v_q(W)=v, unit H).
-   ```
+```text
+law(W mod q^L | H=h) = law(X1+...+X5 mod q^L)
+```
 
-Together with exact valuation geometricity these imply the general formula. The factor `16` is consistent with the factor-8 valuation stripping observed in the full ladder, but no proof is claimed yet.
+for every exact unit value `h`, through output precision `L=6`. Even-H fibers have zero mass as expected, every odd unit fiber is checked individually, and an xor-four negative control mismatches. Exact-H equality already holds at precision 3, so it is not a high-precision boundary accident.
 
-## 6. Boundary
+This identity is sharp but remains unproved. Two mechanism shortcuts were explicitly falsified and must not be resurrected:
 
-This note does not prove the full unit ladder and says nothing complete about nonunit `H`. It is a reduction of the unit problem to named finite distribution lemmas about one scalar completed element `W`. Exact finite evidence is machine-checkable, but inverse-limit claims remain conditional.
+1. the identity is false conditioned on exact `y`; averaging over `y` is essential;
+2. the fixed-`(a1,a2)` quadratic part is not by itself distributionally equivalent to a sum of two norms, so the proof must use the full joint input fiber, not a per-`a` two-variable equivalence.
+
+## 6. Proved xor-five distribution half
+
+Independently of the unproved identity, Theorem X5 in `INVLIM2_XOR5_NORM_LAW.md` now proves that an xor of five independent norm draws has exactly the required valuation/critical-bit law:
+
+```text
+P(v_q(S)=v, [q^(v+1)]S=cb)
+  = 2^-(v+2)(1+(-1)^cb 2^-4(v+1)).
+```
+
+Hence
+
+```text
+P(v_q(S)=v)=2^-(v+1),
+P(critical bit 1 | v_q(S)=v)=1/2-2^-(4v+5).
+```
+
+Therefore the entire remaining unit-ladder problem is reduced to one finite identity:
+
+```text
+law(W | H=h) = law(X1+...+X5)   for every unit h,
+```
+
+with cylinder compatibility. No separate base-case or factor-16 recurrence proof is needed once that identity is proved.
+
+## 7. Boundary
+
+This note does not prove the full unit ladder and says nothing complete about nonunit `H`. It reduces the unit problem to one exact fixed-H distribution identity. The xor-five side of that identity is proved; the identity itself remains conditional despite exact evidence through precision 6.

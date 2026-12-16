@@ -15,6 +15,44 @@ def run(L):
     return json.loads(subprocess.check_output([str(BIN), str(L)], text=True))
 
 
+def qmul(a, b, k):
+    r = 0
+    m = (1 << k) - 1
+    for i in range(k):
+        if (a >> i) & 1:
+            r ^= (b << i) & m
+    return r
+
+
+def qnorm(a0, a1, k):
+    m = (1 << k) - 1
+    return qmul(a0, a0, k) ^ (((qmul(a0, a1, k) ^ qmul(a1, a1, k)) << 1) & m)
+
+
+def xor_convolve(a, b):
+    n = len(a)
+    out = [0] * n
+    for i, x in enumerate(a):
+        if not x:
+            continue
+        for j, y in enumerate(b):
+            if y:
+                out[i ^ j] += x * y
+    return out
+
+
+def norm_xor_distribution(k, power=5):
+    n = 1 << k
+    base = [0] * n
+    for a0 in range(n):
+        for a1 in range(n):
+            base[qnorm(a0, a1, k)] += 1
+    out = [1] + [0] * (n - 1)
+    for _ in range(power):
+        out = xor_convolve(out, base)
+    return out
+
+
 def nonzero_entries(arr):
     return {i: int(x) for i, x in enumerate(arr) if x is not None and int(x)}
 
@@ -68,7 +106,43 @@ def main():
                 if int(rr[cb]):
                     crit_entries.append((v, cb))
         critical_concentrated = crit_entries == [(lowL - 1, 1)]
+        upperL = lowL + 1
+        n = 1 << upperL
+        reference = norm_xor_distribution(upperL, 5)
+        reference_total = sum(reference)
+        exacth_rows = x["unit_W_counts_exacth"]
+        exacth_failures = []
+        exacth_fibers = 0
+        for h in range(1, n, 2):
+            counts = list(map(int, exacth_rows[h][:n]))
+            total = sum(counts)
+            if not total:
+                exacth_failures.append({"h": h, "reason": "missing unit fiber"})
+                continue
+            exacth_fibers += 1
+            bad_positions = [z for z, (a, b) in enumerate(zip(counts, reference)) if Fraction(a, total) != Fraction(b, reference_total)]
+            if bad_positions:
+                exacth_failures.append({"h": h, "bad_positions": bad_positions[:8], "count": len(bad_positions)})
+        even_h_mass = sum(sum(map(int, exacth_rows[h][:n])) for h in range(0, n, 2))
+        control4 = norm_xor_distribution(upperL, 4)
+        control4_total = sum(control4)
+        aggregate_counts = list(map(int, x["unit_W_counts"][:n]))
+        aggregate_total = sum(aggregate_counts)
+        xor4_mismatches = sum(
+            Fraction(a, aggregate_total) != Fraction(b, control4_total)
+            for a, b in zip(aggregate_counts, control4)
+        )
+        exacth_identity_pass = not exacth_failures and exacth_fibers == n // 2 and even_h_mass == 0
+        row["unit_W_counts_exacth"] = exacth_rows
         row["unit_completion_exact"] = completion_pass
+        row["unit_W_exacth_xor5_identity"] = {
+            "fibers_checked": exacth_fibers,
+            "expected_odd_unit_fibers": n // 2,
+            "failures": exacth_failures[:5],
+            "even_h_mass": str(even_h_mass),
+            "xor4_negative_control_mismatches": xor4_mismatches,
+            "pass": exacth_identity_pass and xor4_mismatches > 0,
+        }
         row["unit_W_distribution_checks"] = unit_checks
         row["unit_critical_concentrated_at_boundary"] = critical_concentrated
         row["pass"] = (
@@ -80,6 +154,7 @@ def main():
             and support_powers
             and all(c["support_present"] for c in witness_law_checks)
             and completion_pass
+            and row["unit_W_exacth_xor5_identity"]["pass"]
             and critical_concentrated
             and all(c["geometric_valuation"] and c["deficit_formula"] for c in unit_checks)
         )

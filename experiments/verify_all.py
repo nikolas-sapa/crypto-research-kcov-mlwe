@@ -25,6 +25,7 @@ ARTIFACTS = {
     "invlim2_critical_ladder": ("experiments/verify_invlim2_critical_ladder.py", "results/invlim2_critical_ladder.json"),
     "invlim2_polar_lifting": ("experiments/verify_invlim2_polar_lifting.py", "results/invlim2_polar_lifting.json"),
     "invlim2_critical_states": ("experiments/verify_invlim2_critical_states.py", "results/invlim2_critical_states.json"),
+    "invlim2_xor5_norm_law": ("experiments/verify_invlim2_xor5_norm_law.py", "results/invlim2_xor5_norm_law.json"),
 }
 
 

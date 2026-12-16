@@ -57,6 +57,10 @@
     "invlim2_critical_states": {
       "artifact": "results/invlim2_critical_states.json",
       "all_pass": true
+    },
+    "invlim2_xor5_norm_law": {
+      "artifact": "results/invlim2_xor5_norm_law.json",
+      "all_pass": true
     }
   },
   "all_pass": true

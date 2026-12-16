@@ -1,0 +1,52 @@
+{
+  "experiment": "xor-five norm valuation and critical-bit law",
+  "method": "exact integer xor convolution plus independent Fourier inversion using the proved norm spectrum",
+  "theorem_law": "P(v_q(S)=v, critical bit cb)=2^-(v+2)(1+(-1)^cb 2^-4(v+1)); hence P(v)=2^-(v+1) and P(cb=1|v)=1/2-2^-(4v+5)",
+  "rows": [
+    {
+      "precision": 3,
+      "cylinders_checked": 4,
+      "failures": [],
+      "pass": true
+    },
+    {
+      "precision": 4,
+      "cylinders_checked": 6,
+      "failures": [],
+      "pass": true
+    },
+    {
+      "precision": 5,
+      "cylinders_checked": 8,
+      "failures": [],
+      "pass": true
+    },
+    {
+      "precision": 6,
+      "cylinders_checked": 10,
+      "failures": [],
+      "pass": true
+    },
+    {
+      "precision": 7,
+      "cylinders_checked": 12,
+      "failures": [],
+      "pass": true
+    }
+  ],
+  "negative_controls": [
+    {
+      "power": 4,
+      "precision": 6,
+      "cylinders_checked": 10,
+      "closed_law_mismatches": 10
+    },
+    {
+      "power": 6,
+      "precision": 6,
+      "cylinders_checked": 10,
+      "closed_law_mismatches": 10
+    }
+  ],
+  "all_pass": true
+}

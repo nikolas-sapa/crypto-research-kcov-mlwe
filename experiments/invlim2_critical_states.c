@@ -111,7 +111,7 @@ int main(int argc,char**argv){
     u128 crit_val[16]={0},crit_witnesses[512]={0},crit_patterns[16]={0};
     u128 crit_ab[4]={0},lower_ab[4]={0},crit_val_ab[16][4]={0},lower_val_ab[16][4]={0};
     u128 all_deg_weight=0,nondeg_weight=0,obs0_weight=0;
-    u128 unit_weight=0,unit_completion_mismatch=0,unit_w_val[16][2]={0},unit_crit_w_val[16][2]={0};
+    u128 unit_weight=0,unit_completion_mismatch=0,unit_w_val[16][2]={0},unit_crit_w_val[16][2]={0},unit_w_counts[64]={0},unit_w_counts_hclass[4][64]={0},unit_w_counts_exacth[64][64]={0};
     for(size_t st=0;st<size;st++){
         if(initial[st]<=0)continue;
         u128 w=(u128)initial[st];total+=w;
@@ -128,6 +128,7 @@ int main(int argc,char**argv){
             unsigned wv=qval(W,L);
             unsigned cb=(wv+1<L)?((W>>(wv+1))&1):0;
             if(wv<16)unit_w_val[wv][cb]+=w;
+            if(W<64){unit_w_counts[W]+=w;unit_w_counts_hclass[H&3][W]+=w;if(H<64)unit_w_counts_exacth[H][W]+=w;}
         }
         if(up)upperacc+=w;
         if(!low)continue;
@@ -208,6 +209,9 @@ int main(int argc,char**argv){
     for(int v=0;v<16;v++){printf("%s[",v?",":"");for(int j=0;j<2;j++){printf("\"");print_u128(unit_w_val[v][j],s);printf("%s",s);printf("\"");if(j<1)printf(",");}printf("]");}
     printf("],\"unit_critical_W_valuation_criticalbit\":[");
     for(int v=0;v<16;v++){printf("%s[",v?",":"");for(int j=0;j<2;j++){printf("\"");print_u128(unit_crit_w_val[v][j],s);printf("%s",s);printf("\"");if(j<1)printf(",");}printf("]");}
-    printf("]}\n");
+    printf("],\"unit_W_counts\":[");
+    for(int v=0;v<64;v++){printf("%s\"",v?",":"");print_u128(unit_w_counts[v],s);printf("%s",s);printf("\"");}printf("],\"unit_W_counts_hclass\":[");
+    for(int h=0;h<4;h++){printf("%s[",h?",":"");for(int v=0;v<64;v++){printf("%s\"",v?",":"");print_u128(unit_w_counts_hclass[h][v],s);printf("%s",s);printf("\"");}printf("]");}printf("],\"unit_W_counts_exacth\":[");
+    for(int h=0;h<64;h++){printf("%s[",h?",":"");for(int v=0;v<64;v++){printf("%s\"",v?",":"");print_u128(unit_w_counts_exacth[h][v],s);printf("%s",s);printf("\"");}printf("]");}printf("]}\n");
     return 0;
 }
