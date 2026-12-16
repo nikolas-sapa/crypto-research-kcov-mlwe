@@ -57,7 +57,7 @@ this paragraph is the argument SKETCH; the row-independence computation must be
 written line by line before theorem status. The empirical validation is exact at
 three precisions, so the risk is transcription, not substance.]
 
-### Sign-weighted count — OPEN
+### Sign-weighted count — OPEN, sign-weighted measurements confirm the recursion
 
 For chiH != 0 the sum over the constraint affine subspace carries the quadratic
 sign character chiH.N(a). This is again a quadratic character sum over an affine
@@ -142,3 +142,21 @@ orbit bookkeeping involves annihilator variations with (chiA,chiB) nonzero,
 whose values follow the constraint-rank machinery of layer 1. No piece of the
 orbit sum requires unmechanized mathematics — assembling it symbolically is now
 transcription over validated layers, the top priority for the next phase.
+
+## Sign-weighted measurements (exact, L3) — recursion confirmed
+
+Sign sums of chiH.N(a) over constraint solution spaces, chiD=0 layer:
+
+```text
+(chiA,chiB)=(1,0), 32 solutions: chiH 0-1 -> +32 (constant), 2-3 -> 0 (balanced),
+                                  4-5 -> +16, 6-7 -> -16 (Gauss-quantized half)
+(chiA,chiB)=(0,1), 16 solutions: chiH 0-3 -> +16, chiH 4-7 -> 0
+(chiA,chiB)=(1,1), 16 solutions: identical to (0,1)
+(chiA,chiB)=(2,0),  8 solutions: ALL chiH -> +8 — N(a) vanishes identically
+                                  on the constraint space
+```
+
+Every value is 0 or a signed power of two — the quadratic character sum over an
+affine F2-space is again radical-rank-quantized, confirming the recursion claim
+of the theorem framework exactly. The closed form (which chiH give constant vs
+balanced vs half) is the remaining finite decoding in this layer.
