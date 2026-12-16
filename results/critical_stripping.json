@@ -1,0 +1,178 @@
+{
+  "experiment": "q-stripping recurrence of stateless critical witness states",
+  "method": "exhaustive exact enumeration; strip H,A,B,D by one q digit; test criticality and fiber reduction at one lower precision",
+  "law": "for v>=1 and stripped target precision >=3, every critical state has even coefficients, strips to a critical state at valuation v-1, and its witness fiber reduces exactly onto the stripped fiber",
+  "rows": [
+    {
+      "precision_pair": [
+        4,
+        3
+      ],
+      "nonunit_critical_states": 21,
+      "stripped_critical_matches": 21,
+      "fiber_reduction_matches": 21,
+      "even_coefficient_failures": 0,
+      "failures": [],
+      "pass": true
+    },
+    {
+      "precision_pair": [
+        3,
+        2
+      ],
+      "nonunit_critical_states": 1,
+      "stripped_critical_matches": 0,
+      "fiber_reduction_matches": 0,
+      "even_coefficient_failures": 0,
+      "failures": [
+        {
+          "state": [
+            6,
+            1,
+            0,
+            0,
+            4
+          ],
+          "kind": "stripped state not critical",
+          "stripped": [
+            3,
+            0,
+            0,
+            0,
+            2
+          ]
+        }
+      ],
+      "pass": false
+    }
+  ],
+  "claimed_rows": [
+    {
+      "precision_pair": [
+        4,
+        3
+      ],
+      "nonunit_critical_states": 21,
+      "stripped_critical_matches": 21,
+      "fiber_reduction_matches": 21,
+      "even_coefficient_failures": 0,
+      "failures": [],
+      "pass": true
+    }
+  ],
+  "boundary": {
+    "note": "L3->L2 pair fails because the width-1 witness boundary is degenerate; recurrence is only claimed for stripped target precision >= 3.",
+    "l3_to_l2": {
+      "precision_pair": [
+        3,
+        2
+      ],
+      "nonunit_critical_states": 1,
+      "stripped_critical_matches": 0,
+      "fiber_reduction_matches": 0,
+      "even_coefficient_failures": 0,
+      "failures": [
+        {
+          "state": [
+            6,
+            1,
+            0,
+            0,
+            4
+          ],
+          "kind": "stripped state not critical",
+          "stripped": [
+            3,
+            0,
+            0,
+            0,
+            2
+          ]
+        }
+      ],
+      "pass": false
+    }
+  },
+  "scrambled_negative_control": {
+    "precision_pair": [
+      4,
+      3
+    ],
+    "nonunit_critical_states": 21,
+    "stripped_critical_matches": 13,
+    "fiber_reduction_matches": 13,
+    "even_coefficient_failures": 0,
+    "failures": [
+      {
+        "state": [
+          2,
+          1,
+          2,
+          4,
+          2
+        ],
+        "kind": "stripped state not critical",
+        "stripped": [
+          1,
+          0,
+          1,
+          2,
+          1
+        ]
+      },
+      {
+        "state": [
+          2,
+          1,
+          2,
+          6,
+          2
+        ],
+        "kind": "stripped state not critical",
+        "stripped": [
+          1,
+          0,
+          1,
+          3,
+          1
+        ]
+      },
+      {
+        "state": [
+          6,
+          1,
+          6,
+          0,
+          14
+        ],
+        "kind": "stripped state not critical",
+        "stripped": [
+          3,
+          0,
+          3,
+          0,
+          7
+        ]
+      },
+      {
+        "state": [
+          6,
+          1,
+          6,
+          6,
+          14
+        ],
+        "kind": "stripped state not critical",
+        "stripped": [
+          3,
+          0,
+          3,
+          3,
+          7
+        ]
+      }
+    ],
+    "pass": false
+  },
+  "all_pass": true
+}

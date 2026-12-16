@@ -101,6 +101,10 @@
     "critical_witness_fibers": {
       "artifact": "results/critical_witness_fibers.json",
       "all_pass": true
+    },
+    "critical_stripping": {
+      "artifact": "results/critical_stripping.json",
+      "all_pass": true
     }
   },
   "all_pass": true
