@@ -90,9 +90,13 @@ W(chi) = 2^{2L - top(chiD)} . sum_{a : lambda(a) in Box} s(chiH, a) . sgn(a)
 
 where s is the H-sign and sgn(a) the inner-sum sign. The box constraint is again
 digit-linear in a with rank determined by top(chiD) and (chiA,chiB) jointly; the
-sum is a quadratic character sum over the constraint space. [OPEN: rank law for
-the joint system untested; sign interactions unmeasured. This is the remaining
-empirical piece of the piece-spectrum classification.]
+sum is a quadratic character sum over the constraint space. [PARTIAL: joint box-constraint ranks measured at L3. Consistency check passed:
+at top=2 with witness width 2 the box is vacuous (no positions >= 2 exist) and
+measured rank is exactly 0 for all characters, meaning every a contributes as
+the framework demands. At top=1 ranks range 0-2 depending on the interaction
+of (chiA,chiB) digit positions — the full joint law is not yet decoded in
+closed form; sign interactions unmeasured. This remains the remaining empirical
+piece of the piece-spectrum classification.]
 
 ## What is theorem-grade now vs open
 
