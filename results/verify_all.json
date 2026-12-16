@@ -41,6 +41,10 @@
     "joint_fourier_mixing": {
       "artifact": "results/joint_fourier_mixing.json",
       "all_pass": true
+    },
+    "invlim2_qcompressed": {
+      "artifact": "results/invlim2_qcompressed.json",
+      "all_pass": true
     }
   },
   "all_pass": true

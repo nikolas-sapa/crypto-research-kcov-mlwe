@@ -1,0 +1,379 @@
+{
+  "experiment": "compressed exact invlim(2) q-coordinate finite evidence",
+  "method": "exact q-pair compressed state convolution with inert high polar digits removed; signed 128-bit Walsh-Hadamard transforms; exhaustive reduced witnesses; no randomness",
+  "compression": "q-length L uses state dimension 4L-2 rather than the naive flattened t dimension; q-length 5 exactly reproduces the prior K=9 row, confirming the precision pairing and compression",
+  "scope": "uniform-bit rank-one independent-covariance model; exact finite evidence, not an inverse-limit theorem",
+  "rows": [
+    {
+      "q_precision": 2,
+      "state_dimension": 6,
+      "accepts": "162529280",
+      "total": "268435456",
+      "acceptance": {
+        "numerator": 155,
+        "denominator": 256,
+        "decimal": 0.60546875
+      },
+      "residual_from_9_over_20": {
+        "numerator": 199,
+        "denominator": 1280,
+        "decimal": 0.15546875
+      },
+      "by_H_q_valuation": [
+        {
+          "q_valuation": 0,
+          "accepts": "102760448",
+          "total": "134217728",
+          "acceptance": {
+            "numerator": 49,
+            "denominator": 64,
+            "decimal": 0.765625
+          }
+        },
+        {
+          "q_valuation": 1,
+          "accepts": "29884416",
+          "total": "67108864",
+          "acceptance": {
+            "numerator": 57,
+            "denominator": 128,
+            "decimal": 0.4453125
+          }
+        },
+        {
+          "q_valuation": 2,
+          "accepts": "29884416",
+          "total": "67108864",
+          "acceptance": {
+            "numerator": 57,
+            "denominator": 128,
+            "decimal": 0.4453125
+          }
+        }
+      ]
+    },
+    {
+      "q_precision": 3,
+      "state_dimension": 10,
+      "accepts": "2345454796800",
+      "total": "4398046511104",
+      "acceptance": {
+        "numerator": 17475,
+        "denominator": 32768,
+        "decimal": 0.533294677734375
+      },
+      "residual_from_9_over_20": {
+        "numerator": 13647,
+        "denominator": 163840,
+        "decimal": 0.083294677734375
+      },
+      "by_H_q_valuation": [
+        {
+          "q_valuation": 0,
+          "accepts": "1409823014912",
+          "total": "2199023255552",
+          "acceptance": {
+            "numerator": 1313,
+            "denominator": 2048,
+            "decimal": 0.64111328125
+          }
+        },
+        {
+          "q_valuation": 1,
+          "accepts": "455534968832",
+          "total": "1099511627776",
+          "acceptance": {
+            "numerator": 1697,
+            "denominator": 4096,
+            "decimal": 0.414306640625
+          }
+        },
+        {
+          "q_valuation": 2,
+          "accepts": "240048406528",
+          "total": "549755813888",
+          "acceptance": {
+            "numerator": 3577,
+            "denominator": 8192,
+            "decimal": 0.4366455078125
+          }
+        },
+        {
+          "q_valuation": 3,
+          "accepts": "240048406528",
+          "total": "549755813888",
+          "acceptance": {
+            "numerator": 3577,
+            "denominator": 8192,
+            "decimal": 0.4366455078125
+          }
+        }
+      ]
+    },
+    {
+      "q_precision": 4,
+      "state_dimension": 14,
+      "accepts": "35845779872546816",
+      "total": "72057594037927936",
+      "acceptance": {
+        "numerator": 2086499,
+        "denominator": 4194304,
+        "decimal": 0.49746012687683105
+      },
+      "residual_from_9_over_20": {
+        "numerator": 995311,
+        "denominator": 20971520,
+        "decimal": 0.04746012687683106
+      },
+      "by_H_q_valuation": [
+        {
+          "q_valuation": 0,
+          "accepts": "20847290218446848",
+          "total": "36028797018963968",
+          "acceptance": {
+            "numerator": 37921,
+            "denominator": 65536,
+            "decimal": 0.5786285400390625
+          }
+        },
+        {
+          "q_valuation": 1,
+          "accepts": "7182147391586304",
+          "total": "18014398509481984",
+          "acceptance": {
+            "numerator": 52257,
+            "denominator": 131072,
+            "decimal": 0.39868927001953125
+          }
+        },
+        {
+          "q_valuation": 2,
+          "accepts": "3893405033693184",
+          "total": "9007199254740992",
+          "acceptance": {
+            "numerator": 113313,
+            "denominator": 262144,
+            "decimal": 0.4322547912597656
+          }
+        },
+        {
+          "q_valuation": 3,
+          "accepts": "1961468614410240",
+          "total": "4503599627370496",
+          "acceptance": {
+            "numerator": 228345,
+            "denominator": 524288,
+            "decimal": 0.4355335235595703
+          }
+        },
+        {
+          "q_valuation": 4,
+          "accepts": "1961468614410240",
+          "total": "4503599627370496",
+          "acceptance": {
+            "numerator": 228345,
+            "denominator": 524288,
+            "decimal": 0.4355335235595703
+          }
+        }
+      ]
+    },
+    {
+      "q_precision": 5,
+      "state_dimension": 18,
+      "accepts": "566169400433254072320",
+      "total": "1180591620717411303424",
+      "acceptance": {
+        "numerator": 257464035,
+        "denominator": 536870912,
+        "decimal": 0.47956413589417934
+      },
+      "residual_from_9_over_20": {
+        "numerator": 79360623,
+        "denominator": 2684354560,
+        "decimal": 0.029564135894179343
+      },
+      "by_H_q_valuation": [
+        {
+          "q_valuation": 0,
+          "accepts": "323115540340300316672",
+          "total": "590295810358705651712",
+          "acceptance": {
+            "numerator": 1147937,
+            "denominator": 2097152,
+            "decimal": 0.5473790168762207
+          }
+        },
+        {
+          "q_valuation": 1,
+          "accepts": "115366530223280488448",
+          "total": "295147905179352825856",
+          "acceptance": {
+            "numerator": 1639457,
+            "denominator": 4194304,
+            "decimal": 0.39087700843811035
+          }
+        },
+        {
+          "q_valuation": 2,
+          "accepts": "63465306491044495360",
+          "total": "147573952589676412928",
+          "acceptance": {
+            "numerator": 3607585,
+            "denominator": 8388608,
+            "decimal": 0.4300576448440552
+          }
+        },
+        {
+          "q_valuation": 3,
+          "accepts": "32095610829944127488",
+          "total": "73786976294838206464",
+          "acceptance": {
+            "numerator": 7297697,
+            "denominator": 16777216,
+            "decimal": 0.43497663736343384
+          }
+        },
+        {
+          "q_valuation": 4,
+          "accepts": "16063206274342322176",
+          "total": "36893488147419103232",
+          "acceptance": {
+            "numerator": 14609401,
+            "denominator": 33554432,
+            "decimal": 0.4353940784931183
+          }
+        },
+        {
+          "q_valuation": 5,
+          "accepts": "16063206274342322176",
+          "total": "36893488147419103232",
+          "acceptance": {
+            "numerator": 14609401,
+            "denominator": 33554432,
+            "decimal": 0.4353940784931183
+          }
+        }
+      ]
+    },
+    {
+      "q_precision": 6,
+      "state_dimension": 22,
+      "accepts": "9103068776969137163337728",
+      "total": "19342813113834066795298816",
+      "acceptance": {
+        "numerator": 32340596963,
+        "denominator": 68719476736,
+        "decimal": 0.47061762544035446
+      },
+      "residual_from_9_over_20": {
+        "numerator": 7084162159,
+        "denominator": 343597383680,
+        "decimal": 0.02061762544035446
+      },
+      "by_H_q_valuation": [
+        {
+          "q_valuation": 0,
+          "accepts": "5142809429598839817371648",
+          "total": "9671406556917033397649408",
+          "acceptance": {
+            "numerator": 35685409,
+            "denominator": 67108864,
+            "decimal": 0.5317540317773819
+          }
+        },
+        {
+          "q_valuation": 1,
+          "accepts": "1871275801275545960841216",
+          "total": "4835703278458516698824704",
+          "acceptance": {
+            "numerator": 51938337,
+            "denominator": 134217728,
+            "decimal": 0.38697076588869095
+          }
+        },
+        {
+          "q_valuation": 2,
+          "accepts": "1037159259409858091286528",
+          "total": "2417851639229258349412352",
+          "acceptance": {
+            "numerator": 115147809,
+            "denominator": 268435456,
+            "decimal": 0.4289590157568455
+          }
+        },
+        {
+          "q_valuation": 3,
+          "accepts": "525517837010259199131648",
+          "total": "1208925819614629174706176",
+          "acceptance": {
+            "numerator": 233376801,
+            "denominator": 536870912,
+            "decimal": 0.43469816632568836
+          }
+        },
+        {
+          "q_valuation": 4,
+          "accepts": "263137418469262372110336",
+          "total": "604462909807314587353088",
+          "acceptance": {
+            "numerator": 467425953,
+            "denominator": 1073741824,
+            "decimal": 0.43532434199005365
+          }
+        },
+        {
+          "q_valuation": 5,
+          "accepts": "131584515602685861298176",
+          "total": "302231454903657293676544",
+          "acceptance": {
+            "numerator": 934964217,
+            "denominator": 2147483648,
+            "decimal": 0.4353766408748925
+          }
+        },
+        {
+          "q_valuation": 6,
+          "accepts": "131584515602685861298176",
+          "total": "302231454903657293676544",
+          "acceptance": {
+            "numerator": 934964217,
+            "denominator": 2147483648,
+            "decimal": 0.4353766408748925
+          }
+        }
+      ]
+    }
+  ],
+  "validation_controls": [
+    {
+      "q_precision": 2,
+      "matches_prior_exact_row": true,
+      "expected": "155/256",
+      "actual": "155/256"
+    },
+    {
+      "q_precision": 3,
+      "matches_prior_exact_row": true,
+      "expected": "17475/32768",
+      "actual": "17475/32768"
+    },
+    {
+      "q_precision": 4,
+      "matches_prior_exact_row": true,
+      "expected": "2086499/4194304",
+      "actual": "2086499/4194304"
+    },
+    {
+      "q_precision": 5,
+      "matches_prior_exact_row": true,
+      "expected": "257464035/536870912",
+      "actual": "257464035/536870912"
+    }
+  ],
+  "negative_control": {
+    "prior_direct_control": "results/invlim2_exact.json already shows omission of the polar term fails at K=3",
+    "compression_control": "q-lengths 2 through 5 exactly reproduce independently computed flattened-t rows"
+  },
+  "all_pass": true
+}
