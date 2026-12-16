@@ -57,14 +57,28 @@ Gap: corr_H closed form unproven; general-L proof absent.
 The input-measure mass of complete death-positive chains equals uniform-count times
 `c_v/8^(v-1)` exactly. Evidence: exact integer distributions at L3/L4, ratios
 1, 9/8, 73/64 measured with zero deviation. Gap: proof requires the bilinear
-exponential-sum classification of the convolution-piece spectrum (partial exact
-laws known: single-block arithmetic progressions, H+D additive, quantization
-universal; A/B interference unclassified).
+exponential-sum classification of the convolution-piece spectrum. MAJOR PROGRESS
+since first writing: the characteristic-2 unification reduced all such sums to
+F2 radical-rank objects; the inner sum is now theorem-grade (INNER_SUM_THEOREM.md,
+hostile-reviewed with fixes, exhaustive evidence at TWO precisions); the outer
+composition layer is proof-complete for H/D characters and constraint-rank-exact
+(rank law 2t+b, three-precision validated) for the chiD=0 layer
+(OUTER_SUM_THEOREM.md). Remaining finite pieces: joint chiD-nonzero rank law,
+chiH sign-weighted counts, sign-law closed form, then orbit-sum bookkeeping
+linking spectra to chain masses. The interference obstruction that originally
+blocked L2 is dissolved — it is exactly the non-additivity of maximum rank.
 
 ### L3 (correction atom). Conditional loss equals main term minus `2^-(5L+v+1)`.
-Evidence: exact at every measured transition, consistent with measured signed
-low-height digit correlations; stratum masses exactly `2^-(v+1)`. Gap: proof that
-per-state death-probability deviations sum to exactly one atom; mechanism open.
+Evidence: exact at every measured transition; stratum masses exactly `2^-(v+1)`.
+MAJOR PROGRESS since first writing: the mechanism is no longer open — it is
+machine-measured end to end (death_measure_exact.json). Death deviations arise
+exactly when the death boundary aligns with a biased digit character of the
+conditional input measure; every even-state digit marginal has Walsh support on
+{0, chi_d} only with coefficient in {0, +-2^37}; the measure-level coefficients
+are exact power-of-two arithmetic progressions closing through the annihilator
+orbit sum with normalization exactly 2^10. Gap narrowed to: the unit-scale
+zero/sign rule for the bias and its derivation from the (now largely mechanized)
+piece spectra — the SAME algebraic core as L2.
 
 ### L4 (boundary control). Deep boundary `H=0` and width-1 degenerate cases
 contribute nothing to the inverse limit beyond their stratified treatment.
