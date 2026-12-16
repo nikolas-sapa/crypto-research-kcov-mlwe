@@ -121,3 +121,35 @@ low norm digits are EXACTLY linear in input digits (hence forbidden/linear
 characters), high digits carry uniformly distributed correlation magnitude.
 P1 is now a classification exercise over digit positions, not an open-ended
 analytic problem.
+
+## STRUCTURAL UNIFICATION: characteristic-2 power series, quantization as radical-rank
+
+Key realization (2026-12-16): the xor-digit algebra IS multiplication of power
+series over F2 — qmul is multiplication in F2[[q]] reduced mod q^L, and the
+shift `2x` is multiplication by q. In characteristic 2, SQUARING IS LINEAR
+(Frobenius): x^2 = sum x_i q^{2i} — digit-spreading with no carries. Hence
+
+```text
+N(x,y) = x^2 + q.xy + q.y^2  =  (linear digit-spreadings)  +  q.(x y)
+```
+
+and the ONLY genuinely quadratic part of the norm is the single cross term xy.
+Every exponential sum in the campaign therefore has the shape
+
+```text
+sum over uniform digit vectors of (-1)^{ linear(b) + Q(b) }
+```
+
+with Q a quadratic expression over F2. By the classical radical-rank theory of
+quadratic/alternating expressions in characteristic 2, such a sum is either ZERO
+or plus/minus a power of two — ALWAYS a signed power of two. THE QUANTIZATION
+OBSERVED EVERYWHERE (piece spectra, digit marginals, orbit sums) IS THE
+RADICAL-RANK THEOREM, not a coincidence. The forbidden-height law is the
+linearity of low Frobenius digits; the arithmetic-progression decrement laws
+are rank stratification; the bilinear interference in A/B characters is the
+cross-term xy doing exactly what a bilinear pairing should.
+
+This reduces P1/P2 to classical finite algebra: compute the alternating-pairing
+radical and rank of the exponent per character, as a function of the character's
+digit support — finite F2 matrix algebra, uniform in L. No new analytic input
+is needed anywhere in L2/L3.
