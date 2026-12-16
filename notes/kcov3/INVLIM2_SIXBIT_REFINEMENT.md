@@ -141,6 +141,32 @@ precision automaton state includes the witness marginal structure, or equivalent
 the loss must be computed within one fixed precision from the six-bit affine law
 with the correct input measure at that precision.
 
+## RESOLVED: the 2^(v+1) factor is stratum conditioning, not inconsistency
+
+Two exact facts dissolve the apparent discrepancy:
+
+1. The compressed input measure is perfectly cylinder-consistent across precisions:
+   all 896 positive-mass precision-3 states have precision-4 marginal exactly equal
+   to their precision-3 measure (ratio 1, zero exceptions).
+2. The critical-ladder artifact defines `d(v,L)` as **conditional within-stratum**
+   acceptance differences (`accepts/total` inside each valuation stratum). Since
+   `P(v_q(H)=v) = 2^-(v+1)`, converting absolute death masses to conditional ones
+   multiplies by exactly `2^(v+1)`.
+
+Therefore the six-bit automaton weighted by correct input marginals reproduces the
+exact compressed transition losses with NO residual discrepancy: numerators agreed
+because both are the same loss events; the factor was purely normalization.
+Consequence: the refinement automaton is validated end-to-end, and the remaining
+problem is exactly the closed-form asymptotic evaluation of per-state-class death
+probabilities and their summation — no hidden measure correction exists. The
+correction atoms measured earlier (signed 2^33 alternating in `d`) are genuine
+within-level digit correlations of the input measure and still must be tracked in
+the closed-form evaluation, but they are the only nonuniformity.
+
+This supersedes the "cross-precision marginal inconsistency" interpretation recorded
+earlier in this memo; the witness-width concern is absorbed by exact cylinder
+consistency of state marginals.
+
 ## What remains
 
 1. Write the digit-position induction: the same affine law at general precision
