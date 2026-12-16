@@ -1,6 +1,6 @@
 # invlim(2): valuation-critical ladder and exact candidate
 
-Date: 2026-12-16. Status: exact finite evidence plus a sharp proof target. This is not yet an inverse-limit theorem.
+Date: 2026-12-16. Status: exact finite evidence plus a sharp proof target. The unit (`v=0`) row is now proved separately in `INVLIM2_UNIT_STRATUM_THEOREM.md`; the nonunit rows and total inverse limit remain unproved.
 
 Artifacts:
 
@@ -139,25 +139,7 @@ P(critical at L | unit H)
   = (2^(4L)-1)/2^(5L+1).
 ```
 
-Thus the unit half of the finite-automaton problem is reduced to proving valuation geometricity and the critical-bit deficit of the single completed scalar `W`. This is substantially smaller than analyzing the full witness set.
-
-
-The frontier has sharpened further. Exact enumeration through output precision 6 validates
-the stronger fixed-H identity
-
-```text
-law(W mod q^L | H=h) = law(X1+...+X5 mod q^L)
-```
-
-for every exact unit `h`, where the `X_i` are independent norm draws. Independently,
-Theorem X5 in `INVLIM2_XOR5_NORM_LAW.md` proves that this xor-five law has exactly the
-valuation mass and critical-bit deficit displayed above. Thus the unit half no longer
-requires separate geometricity and factor-16 recurrence proofs; it requires exactly the
-fixed-H distribution identity plus cylinder compatibility. Exact-y invariance is a
-falsified shortcut. The fixed-`(a1,a2)` route is instead a live positive lead after a
-multiplication-convention erratum: exhaustive q-length-2 fixed-`a` fibers and representative
-q-length-3 fibers match xor-five. Polar completion gives a precise scaled-norm convolution
-mechanism in the nondegenerate case, but the general theorem remains unproved.
+The unit half is now closed. The fixed-`a` proof combines the nondegenerate completion theorem with Theorem TN for the degenerate ternary form; see `INVLIM2_UNIT_STRATUM_THEOREM.md`. Consequently the displayed unit critical law and `unitlim(2)=16/31` are proved. The remaining open ladder problem is the nonunit valuation family `v>=1`.
 
 ## 7. Proof lead: degenerate polar lifting
 

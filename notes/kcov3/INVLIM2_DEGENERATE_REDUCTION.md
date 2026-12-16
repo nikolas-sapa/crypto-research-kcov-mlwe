@@ -4,7 +4,7 @@ Date: 2026-12-16. Branch: `research/kcov-iv-invariance-20261216`.
 Artifacts: `results/polar_binary_form.json`, `results/invlim2_triple_invariance.json`,
 `results/invlim2_xor5_norm_law.json` (all `all_pass: true`).
 
-Status: exact conditional reduction. The final ternary Fourier lemma remains unproved.
+Status: completed reduction. The former ternary Fourier lemma is now proved as Theorem TN in `TERNARY_NORMUNIT_FOURIER.md`.
 
 ## 1. Hard-case inversion
 
@@ -63,7 +63,7 @@ the polar form has identically zero constant digit.
 
 ## 3. Remaining lemma
 
-**Lemma TF (unproved).** For units `alpha,beta`, every positive-height additive
+**Lemma TF (now Theorem TN).** For units `alpha,beta`, every positive-height additive
 character of
 
 ```text
@@ -86,9 +86,9 @@ L5 unit_pairs=255 bad=0
 Negative information: the stronger all-coefficient statement is false when the diagonal
 perturbations are not unit-derived/even, so any proof must use the unit/even structure.
 
-## 4. Conditional degenerate fixed-`a` theorem
+## 4. Degenerate fixed-`a` theorem
 
-Assume Lemma TF. Then, at every positive-height character `c` of height `h`, Theorem PB
+By Theorem TN, at every positive-height character `c` of height `h`, Theorem PB
 and the norm Fourier spectrum give
 
 ```text
@@ -110,7 +110,7 @@ gives the exact finite-precision identity
 law(W | fixed degenerate a1,a2) = law(X1+...+X5).
 ```
 
-Thus the nondegenerate completion theorem plus Lemma TF would prove the fixed-`a`
+Thus the nondegenerate completion theorem plus Theorem TN proves the fixed-`a`
 identity in all cases.
 
 ## 5. Sharpened proof target
@@ -133,6 +133,6 @@ need not be controlled because the noise character vanishes there.
 
 ## Boundary
 
-This note proves a conditional reduction only. It does not yet prove the degenerate
-fixed-`a` identity, the fixed-H identity, the unit critical ladder, or
-`invlim(2)=9088/19685`.
+This note now supports a proved degenerate fixed-`a` identity through Theorem TN. The
+consolidated unit-stratum consequences are in `INVLIM2_UNIT_STRATUM_THEOREM.md`. The
+total nonunit-stratum problem and `invlim(2)=9088/19685` remain open.

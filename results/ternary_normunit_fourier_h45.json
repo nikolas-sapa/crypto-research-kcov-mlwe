@@ -1,0 +1,17 @@
+{
+  "experiment": "larger ternary norm-unit Fourier hostile audit",
+  "rows": [
+    {
+      "height": 4,
+      "scope": "all q^2 residue coefficient pairs and all height characters",
+      "expected_output": "h4 total=1024 bad=0"
+    },
+    {
+      "height": 5,
+      "scope": "representative coefficient pairs and all height characters",
+      "expected_output": "h5 representative total=224 bad=0"
+    }
+  ],
+  "output": "h4 total=1024 bad=0\nh5 representative total=224 bad=0",
+  "all_pass": true
+}

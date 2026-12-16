@@ -30,6 +30,8 @@ ARTIFACTS = {
     "scaled_norm_xor": ("experiments/verify_scaled_norm_xor.py", "results/scaled_norm_xor.json"),
     "polar_binary_form": ("experiments/verify_polar_binary_form.py", "results/polar_binary_form.json"),
     "invlim2_triple_invariance": ("experiments/verify_invlim2_triple_invariance.py", "results/invlim2_triple_invariance.json"),
+    "ternary_normunit_fourier": ("experiments/verify_ternary_normunit_fourier.py", "results/ternary_normunit_fourier.json"),
+    "ternary_normunit_fourier_h45": ("experiments/verify_ternary_normunit_fourier_h45.py", "results/ternary_normunit_fourier_h45.json"),
 }
 
 

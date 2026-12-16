@@ -33,9 +33,9 @@ Current status on top of the ePrint version (notes in `notes/kcov3/`):
   full Gram state gives `invlim(m) -> 9/20`; therefore random-branch exact-consistency
   acceptance tends to `9/20` along every joint `(n,m)` path in the independent-covariance
   uniform-bit rank-one model. See `notes/kcov3/JOINT_FOURIER_MIXING.md`, its hostile memo,
-  and `results/joint_fourier_mixing.json` (`all_pass: true`). Exact `invlim(2)` remains
-  open; compressed exact evidence through q-length 7 supports the conditional candidate
-  `9088/19685` via an unproved valuation-critical ladder.
+  and `results/joint_fourier_mixing.json` (`all_pass: true`). The fixed-`m=2` unit stratum is now proved
+  (`unitlim(2)=16/31`); compressed exact evidence through q-length 7 supports the total
+  conditional candidate `9088/19685` via the remaining nonunit valuation-critical ladder.
 - **High-digit scrambling closure is repaired precisely.** Sums and unit multiplication
   preserve uniformity at positions `2+`; degree-one bits are not uniformly distributed in
   general and must be handled separately (`SCRAMBLING_CLOSURE_PROOF.md`).
@@ -88,7 +88,7 @@ predicts the next two (`s=7: 242790283/536870912`,
 | six-rung stationary law `rho_s` | theorem in manuscript | exact rational derivation, zero Monte Carlo |
 | affine-hull witness extraction | prototype-validated | partial parity functionals only, rank cap `n-2` is a proved ceiling |
 | exact full-precision asymptotic acceptance, `m=1` | proved | unit `4/7`, nonunit `3923/8680`, total `1269/2480`; relaxation limit remains `9/20` |
-| joint precision/sample inverse-limit floor | proved | `invlim(m) -> 9/20`; joint-path random acceptance limit `9/20`; exact `invlim(2)` open, conditional candidate `9088/19685`; unit proof frontier reduced to fixed-H identity |
+| joint precision/sample inverse-limit floor | proved | `invlim(m) -> 9/20`; joint-path random acceptance limit `9/20`; fixed-`m=2` unit stratum proved (`16/31`); total exact `invlim(2)` open, conditional candidate `9088/19685` |
 
 ## Theorem dependency map
 

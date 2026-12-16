@@ -1,6 +1,6 @@
 # invlim(2) unit stratum: reduction to completed-scalar statistics
 
-Date: 2026-12-16. Status: exact algebraic reduction plus exact finite evidence. The two final distribution lemmas remain unproved.
+Date: 2026-12-16. Status: completed reduction. The two final distribution lemmas are now proved through the fixed-`a` theorem chain; see `INVLIM2_UNIT_STRATUM_THEOREM.md`. This note is retained as the derivation record.
 
 Artifacts:
 
@@ -112,7 +112,7 @@ law(W mod q^L | H=h) = law(X1+...+X5 mod q^L)
 
 for every exact unit value `h`, through output precision `L=6`. Even-H fibers have zero mass as expected, every odd unit fiber is checked individually, and an xor-four negative control mismatches. Exact-H equality already holds at precision 3, so it is not a high-precision boundary accident.
 
-This identity is sharp but remains unproved. Exact-y invariance is false, so conditioning on `y` alone cannot be the mechanism. By contrast, the fixed-`(a1,a2)` route is now a positive proof lead: after correcting an exploratory multiplication-convention error, exhaustive q-length-2 computation shows that for every fixed unit-fiber pair `(a1,a2)`, the distribution of `W` over `(s,e1,e2,b1,b2)` is exactly xor-five. Representative degenerate and nondegenerate pairs also pass exhaustively at q-length 3. This does not yet prove the general theorem, but it is much stronger than the exact-H corollary.
+This identity is sharp and is now proved through the fixed-`a` theorem chain. Exact-y invariance is false, so conditioning on `y` alone cannot be the mechanism. By contrast, the fixed-`(a1,a2)` route is now a positive proof lead: after correcting an exploratory multiplication-convention error, exhaustive q-length-2 computation shows that for every fixed unit-fiber pair `(a1,a2)`, the distribution of `W` over `(s,e1,e2,b1,b2)` is exactly xor-five. Representative degenerate and nondegenerate pairs also pass exhaustively at q-length 3. This does not yet prove the general theorem, but it is much stronger than the exact-H corollary.
 
 A promising algebraic mechanism is polar completion. Write `C_i=N(a_i)` and `c=1+C_2`. When `c` is a unit, exact algebra gives
 
@@ -146,14 +146,14 @@ P(v_q(S)=v)=2^-(v+1),
 P(critical bit 1 | v_q(S)=v)=1/2-2^-(4v+5).
 ```
 
-Therefore the entire remaining unit-ladder problem is reduced to one finite identity:
+Therefore the unit-ladder problem reduces to one finite identity, now proved:
 
 ```text
 law(W | H=h) = law(X1+...+X5)   for every unit h,
 ```
 
-with cylinder compatibility. No separate base-case or factor-16 recurrence proof is needed once that identity is proved.
+with cylinder compatibility. No separate base-case or factor-16 recurrence proof is needed; the identity is proved in `INVLIM2_UNIT_STRATUM_THEOREM.md`.
 
 ## 7. Boundary
 
-This note does not prove the full unit ladder and says nothing complete about nonunit `H`. It reduces the unit problem to one exact fixed-H distribution identity. The xor-five side of that identity is proved; the identity itself remains conditional despite exact evidence through precision 6.
+This note now supports a proved unit ladder through the fixed-H identity. It still says nothing complete about nonunit `H`; those strata remain open.

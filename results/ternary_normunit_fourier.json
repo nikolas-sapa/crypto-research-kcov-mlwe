@@ -1,0 +1,76 @@
+{
+  "experiment": "q^2-even ternary Fourier stripping theorem",
+  "method": "exhaustive exact rational character sums",
+  "theorem": "for a,b in q^2O and character height h>=1, the alpha=1+a,beta=1+b ternary norm form has positive Fourier coefficient 2^-2h",
+  "rows": {
+    "strip_recurrence": [
+      {
+        "precision_height": 1,
+        "tested": 8,
+        "failures": [],
+        "pass": true
+      },
+      {
+        "precision_height": 2,
+        "tested": 64,
+        "failures": [],
+        "pass": true
+      },
+      {
+        "precision_height": 3,
+        "tested": 512,
+        "failures": [],
+        "pass": true
+      }
+    ],
+    "pair_recurrence": [
+      {
+        "precision_height": 2,
+        "tested": 16,
+        "failures": [],
+        "pass": true
+      },
+      {
+        "precision_height": 3,
+        "tested": 128,
+        "failures": [],
+        "pass": true
+      }
+    ],
+    "final_law": [
+      {
+        "precision_height": 1,
+        "tested": 2,
+        "failures": [],
+        "pass": true
+      },
+      {
+        "precision_height": 2,
+        "tested": 16,
+        "failures": [],
+        "pass": true
+      },
+      {
+        "precision_height": 3,
+        "tested": 128,
+        "failures": [],
+        "pass": true
+      }
+    ],
+    "odd_coefficient_negative_control": [
+      {
+        "precision_height": 2,
+        "tested": 64,
+        "law_failures": 64,
+        "pass": true
+      },
+      {
+        "precision_height": 3,
+        "tested": 512,
+        "law_failures": 512,
+        "pass": true
+      }
+    ]
+  },
+  "all_pass": true
+}
