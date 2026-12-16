@@ -224,3 +224,9 @@ powers of two — the radical-rank structure holds at measure level universally.
 Position-0-invariance (chiA/chiB/D-pos0 variations leave the coefficient
 unchanged) is itself structure to be explained — plausibly the bottom-digit
 invariance of the convolution pieces.
+
+Refinement: the position-0 invariance is NOT support concentration — marginals
+at L4 are A-pos0 {0: 5/8, 1: 3/8}, B-pos0 {0: 17/32, 1: 15/32}, D-pos0 and
+H-pos0 exactly uniform. The invariance instead means the chiD-top-weighted mass
+inside the A0=1 (resp. B0=1, D0=1) half is exactly zero — a cancellation
+structure within the weighted measure, not a support fact. Open finite algebra.
