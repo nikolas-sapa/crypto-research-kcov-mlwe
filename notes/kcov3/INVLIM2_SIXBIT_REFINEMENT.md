@@ -277,6 +277,27 @@ weighted loss is the input-measure mass of these explicit chains, and the
 Proving the mass of the birth class and the lift-invariance of chain mass is the
 remaining weighting theorem.
 
+## Exact chain masses: correlations cancel within complete chains
+
+Exact input-measure masses of death-positive states at precision 3:
+
+```text
+individual states deviate from uniform 1/1024 by small dyadic atoms:
+  ratios-to-uniform 57/64, 55/64, 9/8 (interior v1 chain)
+  ratios-to-uniform 73/64, 71/64 (v2 birth states)
+but complete-chain totals are EXACT dyadics:
+  v1 interior chain (8 states): total mass exactly 1/128
+  v2 birth class (2 states):    total mass exactly 9/4096
+```
+
+Consistency check: absolute v1 loss at transition 3->4 = chain mass x death prob
+= (1/128)(1/2) = 1/256; conditional (stratum mass 1/4) = 1/64 — matching the exact
+main term of `d(1,3)`. The weighting theorem therefore reduces to a cancellation
+statement: low-height digit correlations of the input measure cancel exactly when
+summed over complete death-positive chains, leaving exact dyadic chain masses.
+This is the same quantized-Walsh structure measured in `results/input_spectrum.json`,
+now localized to chain sums.
+
 ## What remains
 
 1. Write the digit-position induction: the same affine law at general precision
