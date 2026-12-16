@@ -101,13 +101,61 @@ def audit_pair(k, scramble=False):
     }
 
 
+def run_compiled_l5():
+    """Compile and run the exhaustive precision 5->4 audit; parse its output."""
+    import subprocess, tempfile, os, re
+    src = ROOT / "experiments" / "critical_stripping_l5.c"
+    if not src.exists():
+        return None
+    with tempfile.TemporaryDirectory() as td:
+        binary = os.path.join(td, "cs5")
+        cc = subprocess.run(["cc", "-O3", "-o", binary, str(src)], capture_output=True)
+        if cc.returncode != 0:
+            cc = subprocess.run(["gcc", "-O3", "-o", binary, str(src)], capture_output=True)
+            if cc.returncode != 0:
+                return None
+        run = subprocess.run([binary], capture_output=True, text=True)
+    out = run.stdout
+
+    def grab(pat, cast=int):
+        m = re.search(pat, out)
+        return cast(m.group(1)) if m else None
+
+    row = {
+        "precision_pair": [5, 4],
+        "method": "compiled exhaustive C audit (experiments/critical_stripping_l5.c)",
+        "l5_critical_by_valuation": dict(zip(["v0", "v1", "v2", "v3", "v4", "v5"], [grab(r"v%d=(\d+)" % v) for v in range(6)])),
+        "nonunit_critical_states": grab(r"nonunit5 (\d+)"),
+        "stripped_critical_matches": grab(r"stripped_ok (\d+)"),
+        "even_coefficient_failures": grab(r"even_bad (\d+)"),
+        "strip_failures": grab(r"strip_bad (\d+)"),
+        "characterization_states_checked": grab(r"accepted_checked (\d+)"),
+        "characterization_mismatches": grab(r"mismatches (\d+)"),
+    }
+    fib_bad = grab(r"fib_bad (\d+)")
+    row["fiber_reduction_failures"] = fib_bad
+    row["pass"] = bool(
+        run.returncode == 0
+        and row["nonunit_critical_states"]
+        and row["stripped_critical_matches"] == row["nonunit_critical_states"]
+        and row["even_coefficient_failures"] == 0
+        and row["strip_failures"] == 0
+        and fib_bad == 0
+        and row["characterization_mismatches"] == 0
+    )
+    return row
+
+
 def main():
     rows = [audit_pair(4), audit_pair(3)]
+    l5row = run_compiled_l5()
+    if l5row is not None:
+        rows.append(l5row)
     boundary = {
         "note": "L3->L2 pair fails because the width-1 witness boundary is degenerate; recurrence is only claimed for stripped target precision >= 3.",
         "l3_to_l2": rows[1],
     }
-    recurrence_rows = [rows[0]]
+    recurrence_rows = [rows[0]] + ([rows[2]] if len(rows) > 2 else [])
     control = audit_pair(4, scramble=True)
     ok = all(r["pass"] for r in recurrence_rows) and not control["pass"]
     out = {

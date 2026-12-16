@@ -95,6 +95,33 @@ written for all widths), the width-reduction bookkeeping in step 4, and — the 
 remaining difficulty — the weighted refinement counting that turns the residue-level
 recurrence into the critical-loss law `d(v,L)` with coefficient `(8^v-1)/7`.
 
+## Precision-5 hostile validation
+
+Compiled exhaustive audit (`experiments/critical_stripping_l5.c`, 1.3 s):
+
+```text
+L5 critical by valuation: v0=1856, v1=208, v2=20, v3=1   (total 2085)
+L4 critical by valuation: v0=208,  v1=20,  v2=1          (total 229)
+```
+
+- all 229 nonunit critical states at precision 5 are even, strip to critical states
+  at precision 4, injectively cover all 229 critical states at precision 4, and their
+  witness fibers reduce exactly: zero failures of every kind;
+- sharpened characterization re-verified: zero mismatches across all 49,503 accepted
+  nonunit states at precision 5;
+- count recursions now visible exactly:
+
+```text
+nonunit-critical-count(L) = total-critical-count(L-1)
+count(v,L) = count(v-1,L-1)   for v >= 1
+unit critical counts: 20 (L3), 208 (L4), 1856 (L5)
+```
+
+The residue-level recurrence is therefore machine-validated through precision 5.
+The remaining mathematical content of the ladder is entirely in (a) proving the
+recurrence for all widths and (b) lifting it from uniform residue counts to the
+weighted Gram-state measure.
+
 ## What remains for the critical-ladder proof
 
 1. Prove the stripping bijection for all `L,v` (the algebra above is the core; the

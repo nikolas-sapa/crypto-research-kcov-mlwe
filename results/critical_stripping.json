@@ -44,6 +44,29 @@
         }
       ],
       "pass": false
+    },
+    {
+      "precision_pair": [
+        5,
+        4
+      ],
+      "method": "compiled exhaustive C audit (experiments/critical_stripping_l5.c)",
+      "l5_critical_by_valuation": {
+        "v0": 1856,
+        "v1": 208,
+        "v2": 20,
+        "v3": 1,
+        "v4": 0,
+        "v5": 0
+      },
+      "nonunit_critical_states": 229,
+      "stripped_critical_matches": 229,
+      "even_coefficient_failures": 0,
+      "strip_failures": 0,
+      "characterization_states_checked": 49503,
+      "characterization_mismatches": 0,
+      "fiber_reduction_failures": 0,
+      "pass": true
     }
   ],
   "claimed_rows": [
@@ -57,6 +80,29 @@
       "fiber_reduction_matches": 21,
       "even_coefficient_failures": 0,
       "failures": [],
+      "pass": true
+    },
+    {
+      "precision_pair": [
+        5,
+        4
+      ],
+      "method": "compiled exhaustive C audit (experiments/critical_stripping_l5.c)",
+      "l5_critical_by_valuation": {
+        "v0": 1856,
+        "v1": 208,
+        "v2": 20,
+        "v3": 1,
+        "v4": 0,
+        "v5": 0
+      },
+      "nonunit_critical_states": 229,
+      "stripped_critical_matches": 229,
+      "even_coefficient_failures": 0,
+      "strip_failures": 0,
+      "characterization_states_checked": 49503,
+      "characterization_mismatches": 0,
+      "fiber_reduction_failures": 0,
       "pass": true
     }
   ],
