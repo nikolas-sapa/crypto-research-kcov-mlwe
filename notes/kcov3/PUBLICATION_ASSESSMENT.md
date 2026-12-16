@@ -14,6 +14,25 @@ This supersedes the historical candidates `9/20` and `143/280` as inverse-limit 
 with `3923/8680 - 9/20 = 17/8680`. That distinction is scientifically interesting and
 should be explicit rather than hidden.
 
+## 2026-12-16 invlim(2) update
+
+The fixed-`m=2` problem has advanced materially:
+
+- the unit stratum is now proved, including the fixed-`a` xor-five identity and
+  `unitlim(2)=16/31` (`INVLIM2_UNIT_STRATUM_THEOREM.md`);
+- the degenerate quadratic-form case is solved by a new alternating digit-stripping
+  Fourier theorem (`TERNARY_NORMUNIT_FOURIER.md`);
+- the nonunit completed scalar has an exact signed valuation-shifted Fourier spectrum
+  (`INVLIM2_NONUNIT_SIGNED_SPECTRUM.md`);
+- critical witness fibers have exact affine rectangular tail geometry in stateless
+  finite audits (`results/critical_witness_fibers.json`).
+
+This raises the paper's technical significance: the proof is no longer only an
+asymptotic mixing result but includes a nontrivial exact fixed-sample stratum. However,
+the total fixed-`m=2` inverse limit remains open. The correct framing is therefore a
+substantial exact-mechanism cryptanalysis paper with a proved unit theorem and a sharp,
+well-validated nonunit automaton frontier, not a completed fixed-`m=2` constant.
+
 ## Venue assessment
 
 The strongest publishable package is a specialist finite-fields/computational-number-
@@ -37,8 +56,8 @@ model and implies no deployed-scheme attack.
 ## Non-claims
 
 No key recovery, plaintext recovery, complete encryption attack, deployed or standardized
-scheme impact, or contradiction of BJTW is claimed. Exact `invlim(2)`, optimized finite-`m`
+scheme impact, or contradiction of BJTW is claimed. Total exact `invlim(2)`, the nonunit valuation-critical ladder, optimized finite-`m`
 mixing rates, and non-uniform noise models remain open.
 
 
-Late addition: exact compressed finite evidence now makes `9088/19685` the sharp conditional invlim(2) candidate, but the critical-ladder lemmas remain unproved; this must not be presented as a theorem.
+Late addition: exact compressed finite evidence still makes `9088/19685` the sharp conditional total invlim(2) candidate. The unit row is proved; nonunit critical-ladder and collapsed-birth lemmas remain unproved and must not be presented as a theorem.
