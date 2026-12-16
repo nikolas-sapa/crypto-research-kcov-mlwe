@@ -163,3 +163,31 @@ No component of the nonunit ladder is yet a theorem. Total invlim(2) is open.
 Candidate 9088/19685 is sharp finite evidence only. Unit stratum 16/31 proved.
 No deployed-scheme implications in any case: the model is rank-one uniform-bit
 consistency in a research cryptanalysis framework.
+
+## Lemma L3 mechanism measured exactly (2026-12-16, transition 3->4, v1)
+
+Exact input measure at precision 4 constructed in pure Python as the xor-convolution
+initial ⊛ inc ⊛ inc (total mass exactly 2^56, matching the compiled enumerator).
+Exact per-state death probabilities of the eight death-positive v1/L3 states:
+
+```text
+six states:  death probability EXACTLY 1/2 — zero deviation
+two states:  (2,0,2,0) and (6,0,2,0) — exact death probability 439/880 = 1/2 - 1/880
+```
+
+Chain-level accounting:
+
+```text
+chain cylinder mass fraction of total measure: exactly 1/128 (uniform, as expected at v1)
+exact absolute dead mass: 2047/524288
+uniform-predicted dead mass: 1/256 = 2048/524288
+absolute deviation: -2^-19
+converted to conditional within-stratum loss (x2^(v+1)=x4): EXACTLY -2^-17 = -2^-(5L+v+1)
+```
+
+The correction atom is therefore exactly accounted for: death-probability deviations
+are concentrated in the two chain states with (A,B)=(0,2), each deviating by -1/880,
+and the chain-aggregate deviation converted to conditional loss is precisely the atom.
+Remaining proof content of L3: explain the concentration on (A,B)=(0,2) and the
+deviation magnitude 1/880 = 1/(16.55) in terms of the quantized Walsh coefficients
+of the digit marginal, then generalize to all (v,L).
