@@ -245,3 +245,23 @@ Every entry a signed power of two or zero. The per-block decrement laws differ
 in kind (H linear, B superlinear, A with internal vanishing, D flat-then-flip) —
 the joint law is multiplicative structure across convolution pieces, not a
 single rank. Exact finite data for the orbit-assembly phase; decoding open.
+
+## PIECE-LEVEL CONFIRMATION (exact, L4) — multiplicative structure validated
+
+Since the measure is initial conv inc conv inc, every measure coefficient factors
+as initial x inc x inc pointwise. Direct test of the piece-level origin of the
+variation table:
+
+```text
+variation    inc-piece coeff    measure coeff    relation
+base         2^13               2^41             derivation as before
+chiB-pos1    2^12 = half        2^39 = quarter   measure dec = 2 x piece dec EXACT
+chiA-pos0    2^13 unchanged     2^41 unchanged   piece-level invariance
+chiA-pos1    0                  0                vanishing originates at piece level
+```
+
+The piece-by-piece organization of the orbit assembly is therefore correct:
+interference-character coefficients are determined entirely inside each inc
+piece by the constraint-rank/sign machinery, and measure-level decrements are
+exactly twice piece-level decrements (plus the initial piece's contribution).
+This reduces the orbit assembly to single-piece analysis.
