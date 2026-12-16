@@ -33,6 +33,7 @@ ARTIFACTS = {
     "ternary_normunit_fourier": ("experiments/verify_ternary_normunit_fourier.py", "results/ternary_normunit_fourier.json"),
     "ternary_normunit_fourier_h45": ("experiments/verify_ternary_normunit_fourier_h45.py", "results/ternary_normunit_fourier_h45.json"),
     "nonunit_scaled_spectrum": ("experiments/verify_nonunit_scaled_spectrum.py", "results/nonunit_scaled_spectrum.json"),
+    "nonunit_completion_classification": ("experiments/verify_nonunit_completion_classification.py", "results/nonunit_completion_classification.json"),
 }
 
 

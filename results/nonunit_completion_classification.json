@@ -1,0 +1,92 @@
+{
+  "experiment": "valuation/q-bit classification of completed nonunit scaled convolution",
+  "status": "exact finite evidence for an unproved classification theorem",
+  "classification": "at fixed q-precision, distribution depends only on v_q(H) and the q-degree-one bit of completion unit c, not on the unit part of H or other digits of c",
+  "rows": [
+    {
+      "precision": 4,
+      "scale_pairs": 56,
+      "rows": [
+        {
+          "valuation": 1,
+          "completion_q_bit": 0,
+          "distinct_distributions": 1
+        },
+        {
+          "valuation": 1,
+          "completion_q_bit": 1,
+          "distinct_distributions": 1
+        },
+        {
+          "valuation": 2,
+          "completion_q_bit": 0,
+          "distinct_distributions": 1
+        },
+        {
+          "valuation": 2,
+          "completion_q_bit": 1,
+          "distinct_distributions": 1
+        },
+        {
+          "valuation": 3,
+          "completion_q_bit": 0,
+          "distinct_distributions": 1
+        },
+        {
+          "valuation": 3,
+          "completion_q_bit": 1,
+          "distinct_distributions": 1
+        }
+      ],
+      "pass": true
+    },
+    {
+      "precision": 5,
+      "scale_pairs": 240,
+      "rows": [
+        {
+          "valuation": 1,
+          "completion_q_bit": 0,
+          "distinct_distributions": 1
+        },
+        {
+          "valuation": 1,
+          "completion_q_bit": 1,
+          "distinct_distributions": 1
+        },
+        {
+          "valuation": 2,
+          "completion_q_bit": 0,
+          "distinct_distributions": 1
+        },
+        {
+          "valuation": 2,
+          "completion_q_bit": 1,
+          "distinct_distributions": 1
+        },
+        {
+          "valuation": 3,
+          "completion_q_bit": 0,
+          "distinct_distributions": 1
+        },
+        {
+          "valuation": 3,
+          "completion_q_bit": 1,
+          "distinct_distributions": 1
+        },
+        {
+          "valuation": 4,
+          "completion_q_bit": 0,
+          "distinct_distributions": 1
+        },
+        {
+          "valuation": 4,
+          "completion_q_bit": 1,
+          "distinct_distributions": 1
+        }
+      ],
+      "pass": true
+    }
+  ],
+  "all_pass": true
+}

@@ -71,3 +71,18 @@ restricted-image quadratic lifting problem. The magnitude theorem characterizes 
 completed scalar distribution. It does not prove the nonunit critical-ladder rows, the
 collapsed-birth recurrence, valuation-only exact-H dependence, or the total candidate
 `invlim(2)=9088/19685`.
+
+## 5. Exact classification evidence
+
+`results/nonunit_completion_classification.json` strengthens the finite picture. At
+q-lengths 4 and 5 the full completed scaled-convolution distribution depends only on
+
+```text
+(v_q(H), [q]c),
+```
+
+not on the unit part of `H` or any higher digits of `c`. Thus there are exactly two
+distribution classes per valuation, indexed by the q-degree-one bit of the completion
+unit. A naive sign law in which the four H-type signs cancel independently fails for the
+nontrivial q-bit class, so the signed Fourier correlations are part of the remaining
+proof problem. This classification is exact finite evidence, not yet a theorem.
