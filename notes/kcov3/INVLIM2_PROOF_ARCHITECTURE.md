@@ -66,12 +66,16 @@ Mechanical once T1-T3 stand.
 
 Measured exactly:
 - stratum masses are exactly 2^-(v+1) even at finite precision (L3, zero deviation);
-- complete-chain masses are exactly uniform-count (v1/L3: 8/1024 = 1/128 exact;
-  v1/L4: 64/16384 = 1/256 exact) — digit correlations cancel TOTALLY in chain sums;
-- therefore the correction atom -2^-(5L+v+1) lives entirely in the DEATH-PROBABILITY
-  deviations: the input measure conditioned on chain states has nonuniform extension
-  digits (the measured signed alternating-d correlation), and the per-state deviations
-  sum to exactly one atom per stratum-transition instead of canceling.
+- CORRECTED: chain masses are uniform-count ONLY at v1. Deeper strata are enhanced:
+  at L4 the exact ratios chain-mass/uniform-count are
+    v1: 1 = c1/1    v2: 9/8 = c2/8    v3: 73/64 = c3/64    ratio(v) = c_v/8^(v-1)
+  The ladder coefficients c_v therefore live in the MASS ENHANCEMENT of deep-chain
+  digit cylinders — the input measure is genuinely nonuniform on deep-chain
+  cylinders, and the enhancement factor carries exactly the (8^v-1)/7 structure.
+  T2 must therefore compute these enhancements via the quantized Walsh spectrum,
+  not prove total cancellation. The cancellation is total only at v1.
+- the correction atom -2^-(5L+v+1) is the residual after enhancement: per-state
+  death-probability deviations summing to one atom per stratum-transition.
 
 T2 (chain mass cancellation) is therefore simpler than expected — total cancellation,
 exact uniformity — while T3 is precisely: sum of per-state death deviations equals
