@@ -191,3 +191,26 @@ and the chain-aggregate deviation converted to conditional loss is precisely the
 Remaining proof content of L3: explain the concentration on (A,B)=(0,2) and the
 deviation magnitude 1/880 = 1/(16.55) in terms of the quantized Walsh coefficients
 of the digit marginal, then generalize to all (v,L).
+
+## Correction atom is a digit-bias alignment effect (measured exactly, v1/L3->L4)
+
+Digit marginals of death-positive states conditional on their cylinders:
+
+```text
+deviating states (A,B)=(0,2): dead iff digit d=1 (single-digit death boundary);
+  ALL 8 alive patterns mass exactly 441/7040, ALL 8 dead patterns exactly 439/7040
+  — the digit marginal is exactly two-valued, biased only in digit d.
+clean states: digit marginal EXACTLY uniform (1/16 each); death boundary
+  d^a=1 (independent of b,h) — even if digits were biased, non-aligned
+  boundaries average the bias out.
+```
+
+Mechanism: the correction atom arises exactly when the death boundary in digit
+space aligns with a biased digit character of the conditional input measure.
+The digit bias P(d=0)-P(d=1) = 1/440 within the deviating cylinders is a single
+Walsh coefficient of the input measure at the new-digit character — and since the
+input measure is the xor-convolution initial ⊛ inc ⊛ inc, that coefficient factors
+as a pointwise product of piece coefficients, each exactly quantized (proved piece
+laws). Lemma L3 therefore reduces to: (1) digit-marginal Walsh coefficients of the
+conditional measure in closed form; (2) death-boundary alignment classification
+per state class. Both are finite algebraic targets.
