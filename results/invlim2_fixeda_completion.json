@@ -1,0 +1,70 @@
+{
+  "experiment": "invlim2 fixed-a completion and xor-five equivalence proof lead",
+  "status": "exact finite proof-lead validation; not yet a general proof",
+  "completion_rows": [
+    {
+      "precision": 3,
+      "tested": 128,
+      "adjoint_failures": 0,
+      "completion_failures": 0,
+      "pass": true
+    },
+    {
+      "precision": 4,
+      "tested": 128,
+      "adjoint_failures": 0,
+      "completion_failures": 0,
+      "pass": true
+    },
+    {
+      "precision": 5,
+      "tested": 128,
+      "adjoint_failures": 0,
+      "completion_failures": 0,
+      "pass": true
+    }
+  ],
+  "fixeda_q2_exhaustive": {
+    "output_tail": "corrected L2 fixed-a unitpairs=128 tested=128 bad=0",
+    "pass": true
+  },
+  "fixeda_q3_representative_probes": [
+    {
+      "args": [
+        0,
+        0
+      ],
+      "output": "a1=0 a2=0 H=1 c1=0 c2=0 bad=0",
+      "pass": true
+    },
+    {
+      "args": [
+        1,
+        1
+      ],
+      "output": "a1=1 a2=1 H=1 c1=1 c2=1 bad=0",
+      "pass": true
+    },
+    {
+      "args": [
+        1,
+        9
+      ],
+      "output": "a1=1 a2=9 H=1 c1=1 c2=1 bad=0",
+      "pass": true
+    },
+    {
+      "args": [
+        0,
+        8
+      ],
+      "output": "a1=0 a2=8 H=3 c1=0 c2=2 bad=0",
+      "pass": true
+    }
+  ],
+  "negative_control": {
+    "wrong_multiplication_control": "exploratory yv-instead-of-q*yv implementation produced false failures; correct harness passes",
+    "pass": true
+  },
+  "all_pass": true
+}

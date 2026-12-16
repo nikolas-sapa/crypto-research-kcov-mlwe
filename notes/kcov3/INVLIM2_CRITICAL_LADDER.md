@@ -153,8 +153,11 @@ for every exact unit `h`, where the `X_i` are independent norm draws. Independen
 Theorem X5 in `INVLIM2_XOR5_NORM_LAW.md` proves that this xor-five law has exactly the
 valuation mass and critical-bit deficit displayed above. Thus the unit half no longer
 requires separate geometricity and factor-16 recurrence proofs; it requires exactly the
-fixed-H distribution identity plus cylinder compatibility. Exact-y invariance and
-fixed-`(a1,a2)` two-variable equivalence are falsified shortcuts, not viable proof routes.
+fixed-H distribution identity plus cylinder compatibility. Exact-y invariance is a
+falsified shortcut. The fixed-`(a1,a2)` route is instead a live positive lead after a
+multiplication-convention erratum: exhaustive q-length-2 fixed-`a` fibers and representative
+q-length-3 fibers match xor-five. Polar completion gives a precise scaled-norm convolution
+mechanism in the nondegenerate case, but the general theorem remains unproved.
 
 ## 7. Proof lead: degenerate polar lifting
 

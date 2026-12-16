@@ -28,9 +28,12 @@ The reduction is real and materially simplifies the problem: the unit ladder now
 The regenerated critical-states artifact now compares every exact odd unit fiber of
 `W mod q^L` with the exact xor-five norm distribution. Through output precision 6 all
 fibers match; even-H fibers have zero mass and the xor-four negative control mismatches.
-This is strong exact evidence but not a proof. The same artifact also records two rejected
-mechanisms: exact-y invariance is false, and fixed-`(a1,a2)` two-variable equivalence is
-false. Any proof that relies on either shortcut should be rejected.
+This is strong exact evidence but not a proof. Exact-y invariance is false and remains a
+rejected shortcut. An earlier exploratory claim that fixed-`(a1,a2)` equivalence was also
+false has been retracted: the implementation used an incorrect multiplication component.
+After correction, all q-length-2 fixed-`a` unit pairs pass, and representative q-length-3
+pairs pass. Fixed-`a` quadratic completion is therefore a live proof lead, but still not a
+proved theorem.
 
 Theorem X5 proves the xor-five valuation/critical-bit law independently. It does not close
 the unit ladder because the fixed-H identity linking `W` to that convolution remains

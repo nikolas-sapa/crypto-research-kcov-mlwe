@@ -8,6 +8,7 @@ Artifacts:
 - `results/invlim2_polar_lifting.json`
 - `results/invlim2_critical_ladder.json`
 - `results/invlim2_xor5_norm_law.json`
+- `results/invlim2_fixeda_completion.json`
 
 ## 1. Proved completion reduction
 
@@ -111,10 +112,23 @@ law(W mod q^L | H=h) = law(X1+...+X5 mod q^L)
 
 for every exact unit value `h`, through output precision `L=6`. Even-H fibers have zero mass as expected, every odd unit fiber is checked individually, and an xor-four negative control mismatches. Exact-H equality already holds at precision 3, so it is not a high-precision boundary accident.
 
-This identity is sharp but remains unproved. Two mechanism shortcuts were explicitly falsified and must not be resurrected:
+This identity is sharp but remains unproved. Exact-y invariance is false, so conditioning on `y` alone cannot be the mechanism. By contrast, the fixed-`(a1,a2)` route is now a positive proof lead: after correcting an exploratory multiplication-convention error, exhaustive q-length-2 computation shows that for every fixed unit-fiber pair `(a1,a2)`, the distribution of `W` over `(s,e1,e2,b1,b2)` is exactly xor-five. Representative degenerate and nondegenerate pairs also pass exhaustively at q-length 3. This does not yet prove the general theorem, but it is much stronger than the exact-H corollary.
 
-1. the identity is false conditioned on exact `y`; averaging over `y` is essential;
-2. the fixed-`(a1,a2)` quadratic part is not by itself distributionally equivalent to a sum of two norms, so the proof must use the full joint input fiber, not a per-`a` two-variable equivalence.
+A promising algebraic mechanism is polar completion. Write `C_i=N(a_i)` and `c=1+C_2`. When `c` is a unit, exact algebra gives
+
+```text
+B(y1,y2)=B(b1,a1 sigma(a2)b2),
+u=c^-1 a1 sigma(a2)b2,
+```
+
+and the b-dependent quadratic part satisfies
+
+```text
+(1+C2)N(b1)+(1+C1)N(b2)+B(y1,y2)
+  = c N(b1+u) + (H/c)N(b2).
+```
+
+Deterministic exact tests at q-lengths 3,4,5 in `results/invlim2_fixeda_completion.json` found zero adjoint failures and zero completion failures; exhaustive q-length-2 fixed-`a` equivalence and representative q-length-3 probes also pass. Thus the remaining proof may reduce to a unit-scaled xor-five norm convolution theorem, together with the degenerate case in which both `1+C_i` are nonunits. That reduction is a proof lead, not yet a theorem.
 
 ## 6. Proved xor-five distribution half
 
