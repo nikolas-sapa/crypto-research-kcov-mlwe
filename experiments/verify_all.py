@@ -32,6 +32,7 @@ ARTIFACTS = {
     "invlim2_triple_invariance": ("experiments/verify_invlim2_triple_invariance.py", "results/invlim2_triple_invariance.json"),
     "ternary_normunit_fourier": ("experiments/verify_ternary_normunit_fourier.py", "results/ternary_normunit_fourier.json"),
     "ternary_normunit_fourier_h45": ("experiments/verify_ternary_normunit_fourier_h45.py", "results/ternary_normunit_fourier_h45.json"),
+    "nonunit_scaled_spectrum": ("experiments/verify_nonunit_scaled_spectrum.py", "results/nonunit_scaled_spectrum.json"),
 }
 
 

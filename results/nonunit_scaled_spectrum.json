@@ -1,0 +1,34 @@
+{
+  "experiment": "valuation-shifted spectrum of completed nonunit W",
+  "method": "exact scaled norm convolutions and rational Fourier coefficients",
+  "magnitude_law": "height h<v: 2^-h for positive h; height h=v: zero; height h>v: 2^-(5h-4v); nonzero height zero also zero",
+  "rows": [
+    {
+      "precision": 3,
+      "tested": 84,
+      "failures": [],
+      "pass": true
+    },
+    {
+      "precision": 4,
+      "tested": 840,
+      "failures": [],
+      "pass": true
+    }
+  ],
+  "forbidden_height_negative_control": [
+    {
+      "precision": 3,
+      "tested": 21,
+      "law_failures": 11,
+      "pass": true
+    },
+    {
+      "precision": 4,
+      "tested": 105,
+      "law_failures": 31,
+      "pass": true
+    }
+  ],
+  "all_pass": true
+}

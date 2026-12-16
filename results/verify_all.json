@@ -85,6 +85,10 @@
     "ternary_normunit_fourier_h45": {
       "artifact": "results/ternary_normunit_fourier_h45.json",
       "all_pass": true
+    },
+    "nonunit_scaled_spectrum": {
+      "artifact": "results/nonunit_scaled_spectrum.json",
+      "all_pass": true
     }
   },
   "all_pass": true
