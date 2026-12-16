@@ -1,0 +1,39 @@
+{
+ "experiment": "rank_law",
+ "all_pass": true,
+ "checks": {
+  "L3_rank_law": {
+   "pass": true,
+   "violations": 0,
+   "characters": 15
+  },
+  "L3_additive_control_must_fail": {
+   "pass": true,
+   "joint_characters": 11,
+   "additive_law_matches": 0,
+   "note": "control passes when additive law fails on most joint characters"
+  },
+  "L4_rank_law": {
+   "pass": true,
+   "violations": 0,
+   "characters": 63
+  },
+  "L4_additive_control_must_fail": {
+   "pass": true,
+   "joint_characters": 57,
+   "additive_law_matches": 0,
+   "note": "control passes when additive law fails on most joint characters"
+  },
+  "L5_rank_law": {
+   "pass": true,
+   "violations": 0,
+   "characters": 255
+  },
+  "L5_additive_control_must_fail": {
+   "pass": true,
+   "joint_characters": 247,
+   "additive_law_matches": 0,
+   "note": "control passes when additive law fails on most joint characters"
+  }
+ }
+}

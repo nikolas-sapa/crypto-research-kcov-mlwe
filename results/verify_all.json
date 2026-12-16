@@ -133,6 +133,10 @@
     "inner_sum_l4": {
       "artifact": "results/inner_sum_l4_exhaustive.json",
       "all_pass": true
+    },
+    "rank_law": {
+      "artifact": "results/rank_law.json",
+      "all_pass": true
     }
   },
   "all_pass": true
