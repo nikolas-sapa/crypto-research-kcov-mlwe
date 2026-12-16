@@ -93,6 +93,10 @@
     "nonunit_completion_classification": {
       "artifact": "results/nonunit_completion_classification.json",
       "all_pass": true
+    },
+    "nonunit_signed_spectrum": {
+      "artifact": "results/nonunit_signed_spectrum.json",
+      "all_pass": true
     }
   },
   "all_pass": true

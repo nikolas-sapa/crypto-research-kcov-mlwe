@@ -1,0 +1,104 @@
+{
+  "experiment": "signed valuation-shifted spectrum of completed nonunit W",
+  "method": "exact scaled norm convolutions and rational Fourier coefficients",
+  "signed_law": "height h<v: (-1)^(r_(h-1)+epsilon)2^-h; h=v or h=0: zero; h>v: (-1)^r_(h-1)2^-(5h-4v), epsilon=[q]c",
+  "rows": [
+    {
+      "precision": 4,
+      "tested": 840,
+      "failures": [],
+      "failure_count": 0,
+      "pass": true
+    },
+    {
+      "precision": 5,
+      "tested": 7440,
+      "failures": [],
+      "failure_count": 0,
+      "pass": true
+    }
+  ],
+  "wrong_sign_negative_control": [
+    {
+      "precision": 4,
+      "tested": 840,
+      "failures": [
+        {
+          "k": 4,
+          "H": 4,
+          "cunit": 3,
+          "character": 2,
+          "got": "-1/2",
+          "expected": "1/2"
+        },
+        {
+          "k": 4,
+          "H": 4,
+          "cunit": 3,
+          "character": 3,
+          "got": "1/2",
+          "expected": "-1/2"
+        },
+        {
+          "k": 4,
+          "H": 4,
+          "cunit": 7,
+          "character": 2,
+          "got": "-1/2",
+          "expected": "1/2"
+        },
+        {
+          "k": 4,
+          "H": 4,
+          "cunit": 7,
+          "character": 3,
+          "got": "1/2",
+          "expected": "-1/2"
+        }
+      ],
+      "failure_count": 40,
+      "pass": true
+    },
+    {
+      "precision": 5,
+      "tested": 7440,
+      "failures": [
+        {
+          "k": 5,
+          "H": 4,
+          "cunit": 3,
+          "character": 2,
+          "got": "-1/2",
+          "expected": "1/2"
+        },
+        {
+          "k": 5,
+          "H": 4,
+          "cunit": 3,
+          "character": 3,
+          "got": "1/2",
+          "expected": "-1/2"
+        },
+        {
+          "k": 5,
+          "H": 4,
+          "cunit": 7,
+          "character": 2,
+          "got": "-1/2",
+          "expected": "1/2"
+        },
+        {
+          "k": 5,
+          "H": 4,
+          "cunit": 7,
+          "character": 3,
+          "got": "1/2",
+          "expected": "-1/2"
+        }
+      ],
+      "failure_count": 272,
+      "pass": true
+    }
+  ],
+  "all_pass": true
+}
