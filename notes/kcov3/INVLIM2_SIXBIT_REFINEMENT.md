@@ -486,6 +486,34 @@ Consequences:
   small-precision boundary effect. Direct count validation at L5 required
   (flagged as the decisive next measurement).
 
+## Counting skeleton resolved: unit base class is a graph of size 2^(3L-3)
+
+Decisive census at v1/L4: 64 REGEN parents (not 8 — the v2 bijection was a
+boundary artifact), predicting 512 death-positive states at v1/L5 (growth x8
+continues: 8 -> 64 -> 512). Structure:
+
+```text
+REGEN(v,L) strips bijectively onto the UNIT base class at precision L-v
+unit base class = graph of a function D = f_H(a,b) over all width-(L-1)
+  digit pairs (a,b), for every odd H:
+  size = 2^(L-1) odd H values  x  4^(L-1) pairs (a,b)  =  2^(3L-3)
+  L2: 2^3 = 8    L3: 2^6 = 64   — growth exactly x8 per precision
+```
+
+Verified: strip images of the 64 v1/L4 REGEN states are exactly the 64 unit
+states at L3 with H in {1,3,5,7}, all 16 (a,b) combos per unit, exactly one D
+each. The entire nonunit counting recursion is therefore the pullback of a
+graph-shaped class in the PROVED unit stratum:
+
+```textndeath-positive count(v,L) = 8 x 2^(3(L-1-v)-3)-ish scaling — exact indexing
+  to be fixed in the counting theorem writeup
+```
+
+The x8-per-precision growth, the strip bijections, and the birth propagation are
+now ONE phenomenon: graph-lift combinatorics of the unit base class. Remaining
+for T1: identify f_H (norm-like function of the unit stratum), prove the graph
+shape, then count mass-weighted lifts for T2.
+
 ## What remains
 
 1. Write the digit-position induction: the same affine law at general precision
