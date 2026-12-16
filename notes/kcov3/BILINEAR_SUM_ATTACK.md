@@ -99,3 +99,25 @@ proof becomes a theorem modulo L1/L4.
 - General-L: the stratification is uniform in L so induction is plausible, but
   the width-truncation interaction has been the source of every refuted naive
   law so far. Treat with hostility.
+
+## Inner-sum exact evidence (L3, machine-computed 2026-12-16)
+
+S(chiD, lambda) = sum_b (-1)^{chiD.N(b)+lambda.b_trunc} over all 128 characters:
+
+```text
+all nonzero values exact powers of two: 2^4, 2^5, 2^6 only — quantization holds
+chiD=0: S=64 iff lambda=0 else 0 — exact linear orthogonality (control passes)
+chiD=pos0 only: S=64 exactly at lambda=(bx0), zero elsewhere — EXACTLY because
+  N(b)[0] = bx[0] in the xor algebra (bottom digit of the norm is the bottom
+  digit of x): the norm character at position 0 is literally a linear character,
+  explaining the forbidden-height phenomenon mechanistically
+chiD=top only: magnitude exactly 2^4 for ALL 16 lambda values — magnitude
+  independent of the linear deformation; signs follow a bilinear pattern in
+  (lx,ly) digits consistent with xor-algebra multiplication structure
+```
+
+The triangular-linear-algebra prediction is confirmed in its sharpest form:
+low norm digits are EXACTLY linear in input digits (hence forbidden/linear
+characters), high digits carry uniformly distributed correlation magnitude.
+P1 is now a classification exercise over digit positions, not an open-ended
+analytic problem.
