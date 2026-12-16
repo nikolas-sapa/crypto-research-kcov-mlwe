@@ -265,3 +265,17 @@ piece spectrum is exact factorization through the composition. The scalar norm
 character sum itself obeys the same universal law: top-position magnitudes
 2^6/2^5/2^4, pos0 forbidden (exactly zero), signs varying. One law governs
 every level: inner sum, outer scalar sum, piece spectrum.
+
+## Outer-sum empirical state (exact observations, L3)
+
+- chiD with maximal top position: ALL a contribute nonzero S trivially — the box
+  covers the full witness width; the outer sum is unconstrained there.
+- chiD=2 (top 1): all 64 a still contribute — the inner-sum support law was
+  derived for TRUNCATED lambda, but the composition induces characters on full
+  width-L digits of b. The support law for full-width linear characters is open
+  bookkeeping: position bits beyond the witness truncation must be classified
+  before the constraint counting is exact. This is the same width-truncation
+  phenomenon flagged throughout — handle with hostility, it has killed every
+  naive generalization so far.
+- contributing a-sets measured are affine subspaces (closure verified) — the
+  digit-linear constraint structure is confirmed wherever the box bites.
