@@ -115,6 +115,32 @@ top-bit signatures. The quantization law already implies that every digit-cylind
 mass of the input measure is a dyadic rational with explicitly bounded denominator —
 the exactness required for the ladder summation.
 
+## Cross-precision marginal inconsistency: the 2^(v+1) factor located
+
+End-to-end automaton test at transition 3->4: weighting per-state death fractions
+(which are exact within-level measurements) by the precision-3 state marginals gives
+stratum death masses whose NUMERATORS agree exactly with the compressed exact losses
+(4095, 2047, 1151, 583) but whose values are smaller by exactly `2^(v+1)` for
+v = 0,1,2 (and by 8 at the v=3 boundary row):
+
+```text
+v0: automaton 4095/131072  vs exact 4095/65536   factor 2
+v1: automaton 2047/524288  vs exact 2047/131072  factor 4
+v2: automaton 1151/2097152 vs exact 1151/262144  factor 8
+v3: automaton 583/4194304  vs exact 583/524288   factor 8 (boundary)
+```
+
+Hence the enhancement factor is not noise: the compressed precision-`L+1` measure
+effectively re-weights stratum-`v` states by `2^(v+1)` relative to the precision-`L`
+marginal. This is a cross-precision cylinder inconsistency of the compressed
+witness-width truncation (witness width `L-1` grows with `L`, so reduction of state
+digits alone is not the correct marginal), and it is exactly rigid — the same factor
+seen in the enhancement-ratio measurement. The final ladder proof must therefore
+track witness-width refinement, not just coefficient digits: the correct cross-
+precision automaton state includes the witness marginal structure, or equivalently
+the loss must be computed within one fixed precision from the six-bit affine law
+with the correct input measure at that precision.
+
 ## What remains
 
 1. Write the digit-position induction: the same affine law at general precision
