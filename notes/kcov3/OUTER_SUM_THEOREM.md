@@ -284,3 +284,27 @@ to any variation changes nothing. The triangular B-decrement plausibly reflects
 the cumulative convolution depth of witness position p in y1 = sx.by + sy.bx +
 q(sy.by) — the q-shift makes position p depend on digit pairs summing below p.
 This is the concrete decoding target for the piece-level interference law.
+
+## WIDTH-DEPENDENCE REFUTATION (exact, L5) — triangular decoding was wrong
+
+The inc-piece variation table at L5 (base 2^16, chiD-top=16) contradicts the
+L4-derived per-block laws:
+
+```text
+block  L4 law (wl3)            L5 measured (wl4)
+B      0, -1, -3 triangular    0, VANISH, -2, -4
+A      0, vanish, -2           0, 0, -1, -3
+H      vanish, -1, -2, -3      vanish, -1, -2, -3, -4   (STABLE across widths)
+D      flat flat signflip      flat flat flat signflip  (stable, shift with width)
+```
+
+The H and D laws are width-stable (H linear, D flat-then-flip at top-1), but the
+witness-block (A/B) laws are WIDTH-DEPENDENT — vanishing positions move and the
+triangular reading at L4 was coincidence. This is exactly the width-truncation
+interference flagged hostilely throughout the campaign. NEGATIVE KNOWLEDGE:
+no width-independent witness-block decrement law exists in this form; the
+correct invariant object must account for the witness-width boundary (plausibly
+anchored to the width rather than absolute position). The premature triangular
+decoding is refuted and recorded so it is not re-attempted. Note the artifacted
+rank law (2t+b) is unaffected — it concerns chiD=0 support structure, not these
+top-anchored coefficient magnitudes.
