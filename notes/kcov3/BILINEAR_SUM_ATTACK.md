@@ -279,3 +279,13 @@ every level: inner sum, outer scalar sum, piece spectrum.
   naive generalization so far.
 - contributing a-sets measured are affine subspaces (closure verified) — the
   digit-linear constraint structure is confirmed wherever the box bites.
+
+## RESOLVED: support law uniform on full width (exact, L3)
+
+The inner-sum support law extends to full-width linear characters with NO
+truncation subtlety: nonzero iff lambda vanishes on digit positions >= top
+within each component over the full width L. chiD=2: nonzero lambda exactly
+{0,1,8,9} (position-0 box); chiD=4: exactly the 16 values on positions 0-1.
+The width-truncated support law observed earlier was the shadow of this uniform
+law. The outer-sum constraint is therefore exactly digit-linear with no hidden
+width bookkeeping at this level.
