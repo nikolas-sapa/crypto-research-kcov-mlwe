@@ -177,3 +177,24 @@ Remaining for P1: the consistency conditions on lambda (when is S nonzero) and
 the sign — both finite F2 linear algebra, now explicitly reduced to the radical
 and image of the anti-diagonal pairing. The width-truncation of lambda (witness
 width L-1) interacts here and must be tracked exactly.
+
+## INNER SUM COMPLETE CLASSIFICATION (exact evidence L3 exhaustive, L4 sampled)
+
+```text
+S(chiD, lambda) nonzero  <=>  lambda vanishes on digit positions >= top,
+                              where top = highest position >= 1 in supp(chiD)
+|nonzero S|              = exactly 2^(2L - top)
+support size over lambda = 4^top (box: bottom `top` positions of each component)
+support and magnitude depend only on top, not on lower chiD digits
+```
+
+Mechanism (triangularity): the anti-diagonal pairing of rank top can absorb
+linear characters on the bottom `top` digit positions only; linear characters
+on higher positions cannot be canceled by the quadratic part because the cross
+term never reaches them — the triangular digit structure in its purest form.
+Position 0 of chiD is purely linear (Frobenius), contributing no rank and no
+quadratic reach.
+
+This completes the empirical classification of the inner sum up to the sign
+pattern. The sign is the remaining finite detail; everything else in P1 is now
+a matter of writing the proof in the same shape as the evidence.
