@@ -129,6 +129,10 @@
     "inner_sum": {
       "artifact": "results/inner_sum.json",
       "all_pass": true
+    },
+    "inner_sum_l4": {
+      "artifact": "results/inner_sum_l4_exhaustive.json",
+      "all_pass": true
     }
   },
   "all_pass": true
