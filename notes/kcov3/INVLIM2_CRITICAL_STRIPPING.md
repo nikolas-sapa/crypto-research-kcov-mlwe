@@ -122,6 +122,45 @@ The remaining mathematical content of the ladder is entirely in (a) proving the
 recurrence for all widths and (b) lifting it from uniform residue counts to the
 weighted Gram-state measure.
 
+## Weighted-recursion probes (exact data, mixed verdict)
+
+Two exact probes on the weighting problem:
+
+### Negative: naive distributional self-similarity is false
+
+The exact joint input distribution of `(H,A,B,D)` was computed by integer
+xor-convolution at precisions 3 and 4 (4398046511104 and 72057594037927936 total
+input counts respectively). The conditional distribution of stripped states given
+all-even coefficients does **not** equal the unconditional precision-3 distribution:
+966 of 1024 support keys mismatch, and the stripped support has 128 extra keys.
+However the mismatches are small dyadic perturbations — e.g. key 0 has stripped
+mass `585/524288` vs unconditional `73/65536 = 584/524288`, off by exactly one
+dyadic unit `2^-19`. This near-miss structure is consistent with correction mass
+concentrated on low-height characters, i.e. exactly what the proved signed Fourier
+spectrum describes. The correct self-similarity statement, if any, is therefore a
+convolution identity with a small correction measure, not raw equality.
+
+### Positive: weighted losses obey the asymptotic stripping ratios
+
+From the exact transition data in `results/invlim2_critical_ladder.json`, the ratios
+`d(v,L)/d(v-1,L-1)` converge with L to exactly
+
+```text
+(c_v / c_(v-1)) / 64,   c_v = (8^v - 1)/7:
+v=1 -> 1/8        (observed 0.12500010 at L6)
+v=2 -> 9/64       (observed 0.14062524 at L6)
+v=3 -> 73/576     (observed 0.12673649 at L6)
+```
+
+and the unit-stratum step ratio `d(0,L)/d(0,L-1) -> 1/4`. These are consequences of
+the empirical ladder law rather than independent evidence, but they fix the exact
+target: the stripping recurrence must lift to weighted cylinders with factor
+`1/64` per step times the coefficient recursion `c_v = 8c_(v-1) + 1`. The factor
+64 = 2^6 matches the six new q-digits per precision refinement step (one each for
+H,A,B,D and two for the widened witness digits), while numerator growth `2^4` per
+step accounts for the four state-coefficient digits. This arithmetic is the finite
+refinement skeleton a proof must reproduce.
+
 ## What remains for the critical-ladder proof
 
 1. Prove the stripping bijection for all `L,v` (the algebra above is the core; the
