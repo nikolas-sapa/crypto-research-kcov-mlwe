@@ -201,6 +201,27 @@ Evidence status: exact numerical agreement through precision 4->5 in this test;
 the decomposition is consistent with the ladder law through precision 7 already in
 `results/invlim2_critical_ladder.json`. Not yet a theorem.
 
+## Raw death-probability sums: exact geometric factor 8 per stratum
+
+Stateless enumeration at precision 4 of the uniform-digit death probability,
+summed WITHOUT measure weights over all accepted states in each stratum:
+
+```text
+v0: 256 = 2^8
+v1: 32  = 2^5
+v2: 4   = 2^2
+v3: 1/2 = 2^-1
+v4: 1/8 = 2^-3
+```
+
+Exact factor 8 per valuation step through v3 — the stripping recursion visible in
+pure counting. Combined with the main-term coefficients `c_v = (8^v-1)/7`, this is
+the combinatorial skeleton: each stripping step contributes factor 8 (three free
+coefficient digit patterns per strip, or the refinement branching), and the geometric
+series `(8^v-1)/7 = 1+8+...+8^(v-1)` is the telescoping of stripped contributions.
+The measure weighting redistributes this raw counting into the exact conditional
+losses; making that redistribution exact is the remaining weighting theorem.
+
 ## What remains
 
 1. Write the digit-position induction: the same affine law at general precision
