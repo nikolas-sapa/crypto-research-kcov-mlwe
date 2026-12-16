@@ -53,6 +53,30 @@ workshop/conference track). The work is rigorous and novel within its niche, but
 not a broad top-tier security break because it analyzes a rank-one uniform-bit consistency
 model and implies no deployed-scheme attack.
 
+## 2026-12-16 late update: nonunit automaton mechanism exposed
+
+Since the assessment above, the nonunit frontier advanced from "restricted-image
+open problem" to a fully exposed finite automaton (all machine-validated,
+none yet inverse-limit theorems):
+
+- six-bit affine refinement law + death-rank classification (exact finite theorems
+  with artifacts and negative controls);
+- birth class closed form, regeneration law, count recursion validated through
+  precision 5 (8 -> 64 -> 512 at v1);
+- chain masses exact dyadics; mass enhancement ratios exactly c_v/8^(v-1),
+  locating the ladder coefficients in deep-chain digit-cylinder enhancement;
+- counting rooted in the proved unit stratum via exact strip bijections onto a
+  corrected-norm-graph base class;
+- input measure Walsh spectrum exactly quantized (signed powers of two).
+
+Assessment impact: if T1-T4 of `INVLIM2_PROOF_ARCHITECTURE.md` close, the paper
+upgrades from "unit theorem plus sharp conjecture" to a complete exact inverse-limit
+theory at fixed m=2 with an exact rational constant — a meaningfully stronger
+specialist result, plausibly the upper end of the same venue tier (still not a
+broad security break: the model remains rank-one uniform-bit consistency).
+The honest present status remains: nonunit ladder OPEN, total invlim(2) OPEN,
+candidate 9088/19685 sharp finite evidence only.
+
 ## Non-claims
 
 No key recovery, plaintext recovery, complete encryption attack, deployed or standardized
