@@ -217,3 +217,11 @@ pure-pos0 characters: exact linear cancellation law
 ```
 
 Artifact checks C1-C4 all pass; wrong-lowest-position control fails as required.
+
+## Sign pattern decoded exactly (chiD=top at L3)
+
+sign(S) = (-1)^{ lx0.ly1 ^ lx1.ly0 ^ ly0 } — the bilinear part is exactly
+position 1 of the xor-multiplication product lx.ly: the sign law lives in the
+same digit algebra recursively. Exact fit, all 16 lambda values. The inner sum
+is now completely classified at L3: support, magnitude, and sign — every aspect
+finite F2 algebra inside the same power-series structure.
