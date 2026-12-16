@@ -82,6 +82,21 @@ exact uniformity — while T3 is precisely: sum of per-state death deviations eq
 -2^-(5L+v+1) conditional. Both are statements about the quantized Walsh coefficients
 restricted to explicit digit cylinders, now with exact target values.
 
+
+## T2 proof route: convolution factorization of the input-measure spectrum
+
+Key algebraic fact: the input measure is a xor-convolution of structured pieces,
+mu = nu_E (x) inc (x) inc, so its Walsh spectrum factors POINTWISE as products of
+the piece spectra. The exact quantization of all coefficients (signed powers of
+two) is therefore inherited from the pieces, and multi-block coefficients are
+products of per-piece coefficients. The piece `inc` is the joint distribution of
+(N(a), y0, y1, N(b)) over uniform independent (a,b) — a joint Fourier transform
+of norm-type, the same family whose height-only quantization is already proved
+for the completed scalar. T2 therefore reduces to: (1) classify the piece spectra
+(extension of the proved scalar spectrum to the joint witness blocks), (2) track
+which products survive on chain digit-cylinder cosets, (3) sum the surviving
+contributions into the enhancement c_v/8^(v-1) and the correction atom.
+
 ## Boundary bookkeeping still open
 - H=0 deep boundary excluded throughout; must be bounded separately (measure zero
   or absorbed into v>=L strata).
