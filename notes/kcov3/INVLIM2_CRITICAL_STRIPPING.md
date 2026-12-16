@@ -62,6 +62,39 @@ claimed (as evidence) for stripped target precision `>= 3`. The unit base case a
 precision must be analyzed with the unit-stratum norm-image criterion, not the
 stateless witness-lifting test.
 
+## Sharpened criticality characterization (exact at precision 4)
+
+Exhaustive check over all 2911 accepted `v>=1` states at q-precision 4 gives zero
+mismatches for:
+
+```text
+critical  <=>  A0 = B0 = 0  AND  obs(z) = 1 for every witness z,
+```
+
+where `obs(z)` is the precision-`L+1` obstruction bit of the witness equation.
+
+Proof skeleton for the evenness/stripping chain:
+
+1. `H` even (`v>=1`) makes `H z0, H z1` even, so the lift-compensation coefficients
+   reduce to constant bits: `c0 = B0`, `c1 = A0`.
+2. If `(c0,c1) != (0,0)`, the two free lift digits `(e0,e1)` range over all four
+   values and `(c0 e1) ^ (c1 e0)` attains both 0 and 1, so some lift always cancels
+   the obstruction bit: no criticality. Hence critical implies `A0 = B0 = 0`.
+3. With `H,A,B` all even, the witness equation modulo `q^L` forces `D` even,
+   since every non-`D` term is even. Acceptance itself therefore implies even `D`.
+4. All-even states strip exactly: exhaustive check over all 1024 even states at
+   precision 4 shows acceptance status and witness-fiber reduction match the stripped
+   precision-3 system in every case. This step is purely algebraic (exact division
+   of the witness equation by `q`) and should be directly provable.
+5. Iterating the strip descends `(L,v) -> (L-1,v-1) -> ... -> (L-v,0)`, the unit
+   stratum, where criticality is governed by the proved norm-image obstruction.
+
+What this does not yet prove: the degeneracy direction of step 2 (the four-digit
+lift test is currently a finite enumeration; the algebra is trivial but must be
+written for all widths), the width-reduction bookkeeping in step 4, and — the main
+remaining difficulty — the weighted refinement counting that turns the residue-level
+recurrence into the critical-loss law `d(v,L)` with coefficient `(8^v-1)/7`.
+
 ## What remains for the critical-ladder proof
 
 1. Prove the stripping bijection for all `L,v` (the algebra above is the core; the
