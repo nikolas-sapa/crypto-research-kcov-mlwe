@@ -73,6 +73,29 @@ bit_L(F') = obs(z) ^ d ^ z1[0] (a ^ H0 e0) ^ z0[0] (b ^ H0 e1) ^ B0 e0 ^ A0 e1 ^
    completion proof where acceptance is norm membership and the loss is governed by
    the valuation/bit obstruction of `W` alone.
 
+## Validation against measured death fractions and the correction-atom discovery
+
+Exact test at precision 3 -> 4 (both integer-exact input distributions):
+
+1. **Immortality confirmed exactly**: every accepted nonunit state with `A0` or `B0`
+   nonzero has zero death mass — no violations.
+2. Uniform-digit prediction of the affine law matches the mass-weighted measurement
+   in 34 of 38 positive-mass mortal states exactly.
+3. The four mismatches deviate by exactly one correction atom each
+   (`583/4672` vs `584/4672`, `439/880` vs `440/880`, ...).
+4. Decomposing state `(H,A,B,D)=(2,0,2,0)` by extension digits `(h,a,b,d)` shows the
+   exact structure: acceptance depends only on `d` precisely as the affine law
+   predicts (`d=0` patterns all survive, `d=1` all die); the digits `h,a,b` are
+   perfectly uniform-independent; the sole nonuniformity is a signed correction
+   `+/- 2^33` per pattern alternating in `d` — exactly the low-height Fourier
+   correlation of the noise/input measure described by the signed spectrum theorem.
+
+Hence the refinement automaton is exactly the affine law, and the full weighting
+problem reduces to the exact joint digit-correlation law of the input measure.
+The marginal digit deficits already decay geometrically in position
+(`2^-(5k+1)` for `D`), so the corrections are geometrically controlled — the raw
+material of the final summation.
+
 ## What remains
 
 1. Write the digit-position induction: the same affine law at general precision
