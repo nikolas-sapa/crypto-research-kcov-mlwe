@@ -195,3 +195,32 @@ Remaining for the full orbit sum: annihilator variations with (chiA,chiB)
 nonzero — layer-1 constraint-rank machinery plus sign-weighted counts — and
 the cylinder-to-orbit normalization bookkeeping already validated numerically
 (2^47/2^10 = 2^37).
+
+## ORBIT-VARIATION MEASUREMENTS (exact, L4 measure, unnormalized FWHT)
+
+Measure coefficients at chi(D-top) with single-digit variations — the decisive
+test of whether the orbit assembly needs the interference machinery:
+
+```text
+variation            coefficient    note
+(none)               +2^41          matches symbolic derivation exactly
+H-pos0               0              forbidden height, as derived
+H-pos1/2/3           +2^39/37/35    progression, as derived
+chiA-pos0            +2^41          UNCHANGED — does not vanish
+chiA-pos1            0
+chiA-pos2            +2^37
+chiB-pos0            +2^41          UNCHANGED
+chiB-pos1            +2^39
+chiB-pos2            +2^35
+D-pos0/pos1          +2^41          unchanged
+D-pos2               -2^41          sign flip
+```
+
+VERDICT: interference characters carry coefficients as large as the pure ones —
+the digit-bias orbit sum is genuinely a joint-object computation. There is no
+shortcut avoiding the chiA/chiB machinery; the joint rank law and sign-weighted
+analysis are load-bearing for the orbit assembly. All values remain signed
+powers of two — the radical-rank structure holds at measure level universally.
+Position-0-invariance (chiA/chiB/D-pos0 variations leave the coefficient
+unchanged) is itself structure to be explained — plausibly the bottom-digit
+invariance of the convolution pieces.
