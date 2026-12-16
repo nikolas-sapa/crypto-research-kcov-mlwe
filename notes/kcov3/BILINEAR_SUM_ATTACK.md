@@ -225,3 +225,21 @@ position 1 of the xor-multiplication product lx.ly: the sign law lives in the
 same digit algebra recursively. Exact fit, all 16 lambda values. The inner sum
 is now completely classified at L3: support, magnitude, and sign — every aspect
 finite F2 algebra inside the same power-series structure.
+
+## Reduction step 1 validated exactly; outer-sum execution recipe
+
+Machine-validated (2026-12-16): multiplication b -> sigma(a).b is F2-digit-linear
+in b (0/200 mismatches), invertible exactly when sigma(a) is a unit (image 64/64),
+degenerate for nonunits (image 16 at sigma=(2,0)) — kernel directions as predicted.
+
+Outer-sum execution recipe for continuation:
+1. extract M(a): columns = pmul(sx,sy,unit-vector digits) over the 2L digit unit
+   vectors — the exact digit matrix of multiplication;
+2. lambda(a) = M(a)^T . (chiA,chiB) with witness-width truncation applied;
+3. W(chi) = sum_a (-1)^{chiH.N(a)} S(chiD, lambda(a)) — the inner sum is fully
+   classified, so W is a stratified character sum over the digit-linear constraint
+   lambda(a) in box(top): count a satisfying the constraint with sign weights;
+4. stratify by valuation of sigma(a): nonunit degeneracy factorizes the constraint.
+The interference structure in A/B-involving characters is exactly the dependence
+of the constraint count on (chiA,chiB) through M(a) — no mystery remaining,
+only finite computation.
