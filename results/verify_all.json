@@ -69,6 +69,14 @@
     "scaled_norm_xor": {
       "artifact": "results/scaled_norm_xor.json",
       "all_pass": true
+    },
+    "polar_binary_form": {
+      "artifact": "results/polar_binary_form.json",
+      "all_pass": true
+    },
+    "invlim2_triple_invariance": {
+      "artifact": "results/invlim2_triple_invariance.json",
+      "all_pass": true
     }
   },
   "all_pass": true

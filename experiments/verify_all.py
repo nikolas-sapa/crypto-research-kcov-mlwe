@@ -28,6 +28,8 @@ ARTIFACTS = {
     "invlim2_xor5_norm_law": ("experiments/verify_invlim2_xor5_norm_law.py", "results/invlim2_xor5_norm_law.json"),
     "invlim2_fixeda_completion": ("experiments/verify_invlim2_fixeda_completion.py", "results/invlim2_fixeda_completion.json"),
     "scaled_norm_xor": ("experiments/verify_scaled_norm_xor.py", "results/scaled_norm_xor.json"),
+    "polar_binary_form": ("experiments/verify_polar_binary_form.py", "results/polar_binary_form.json"),
+    "invlim2_triple_invariance": ("experiments/verify_invlim2_triple_invariance.py", "results/invlim2_triple_invariance.json"),
 }
 
 

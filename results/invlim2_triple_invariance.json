@@ -1,0 +1,14 @@
+{
+  "experiment": "unit invariance of alpha N(u)+beta N(v)+N(u+v)",
+  "status": "exact finite evidence for an unproved lemma; not itself a theorem",
+  "rows": [
+    {
+      "precision": 4,
+      "unit_coefficient_pairs": 64,
+      "output": "L4 triple unit invariance total=64 bad=0",
+      "pass": true
+    }
+  ],
+  "negative_control": "if the law were vacuous, coefficient-pair variation would produce nonzero bad count; artifact compares full distributions exactly",
+  "all_pass": true
+}

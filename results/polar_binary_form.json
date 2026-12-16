@@ -1,0 +1,27 @@
+{
+  "experiment": "binary norm-polar Fourier law",
+  "method": "exhaustive integer character sums",
+  "theorem_law": "for nonzero character height h>=1, E chi_c(B(u,v))=2^-2h; for the unique nonzero height-zero character the coefficient is 1",
+  "rows": [
+    {
+      "precision": 2,
+      "characters": 3,
+      "failures": [],
+      "pass": true
+    },
+    {
+      "precision": 3,
+      "characters": 7,
+      "failures": [],
+      "pass": true
+    },
+    {
+      "precision": 4,
+      "characters": 15,
+      "failures": [],
+      "pass": true
+    }
+  ],
+  "missing_cross_term_negative_control_failures": 4,
+  "all_pass": true
+}
