@@ -88,7 +88,7 @@ predicts the next two (`s=7: 242790283/536870912`,
 | six-rung stationary law `rho_s` | theorem in manuscript | exact rational derivation, zero Monte Carlo |
 | affine-hull witness extraction | prototype-validated | partial parity functionals only, rank cap `n-2` is a proved ceiling |
 | exact full-precision asymptotic acceptance, `m=1` | proved | unit `4/7`, nonunit `3923/8680`, total `1269/2480`; relaxation limit remains `9/20` |
-| joint precision/sample inverse-limit floor | proved | `invlim(m) -> 9/20`; joint-path random acceptance limit `9/20`; exact `invlim(2)` open, conditional candidate `9088/19685` |
+| joint precision/sample inverse-limit floor | proved | `invlim(m) -> 9/20`; joint-path random acceptance limit `9/20`; exact `invlim(2)` open, conditional candidate `9088/19685`; unit proof frontier reduced to fixed-H identity |
 
 ## Theorem dependency map
 

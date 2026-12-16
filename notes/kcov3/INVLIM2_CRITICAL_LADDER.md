@@ -141,6 +141,21 @@ P(critical at L | unit H)
 
 Thus the unit half of the finite-automaton problem is reduced to proving valuation geometricity and the critical-bit deficit of the single completed scalar `W`. This is substantially smaller than analyzing the full witness set.
 
+
+The frontier has sharpened further. Exact enumeration through output precision 6 validates
+the stronger fixed-H identity
+
+```text
+law(W mod q^L | H=h) = law(X1+...+X5 mod q^L)
+```
+
+for every exact unit `h`, where the `X_i` are independent norm draws. Independently,
+Theorem X5 in `INVLIM2_XOR5_NORM_LAW.md` proves that this xor-five law has exactly the
+valuation mass and critical-bit deficit displayed above. Thus the unit half no longer
+requires separate geometricity and factor-16 recurrence proofs; it requires exactly the
+fixed-H distribution identity plus cylinder compatibility. Exact-y invariance and
+fixed-`(a1,a2)` two-variable equivalence are falsified shortcuts, not viable proof routes.
+
 ## 7. Proof lead: degenerate polar lifting
 
 The likely mechanism behind the ladder is high-digit lifting. At the transition from output precision `L` to `L+1`, a witness modulo the lower precision is perturbed in its two new high digits. The quadratic perturbation term is beyond precision, so the new output bit is an affine linear equation in those two digits. Consequently a lower witness lifts whenever the corresponding linear coefficient vector is nonzero. Critical obstructions can occur only when that polar-linear coefficient vector degenerates and the obstruction bit is one.
