@@ -1,0 +1,323 @@
+{
+  "experiment": "invlim(2) critical witness geometry exact audit",
+  "status": "exact finite mechanism validation; not yet a finite-automaton proof of the critical ladder",
+  "rows": [
+    {
+      "lower_L": 3,
+      "upper_L": 4,
+      "critical": "2582151518224384",
+      "lifting_rule_mismatch": "0",
+      "all_critical_witnesses_degenerate": true,
+      "no_critical_nondegenerate": true,
+      "no_critical_zero_obstruction": true,
+      "nonunit_odd_AB_critical_mass": "0",
+      "nonunit_critical_mass_requires_even_AB": true,
+      "witness_support_powers_of_two": true,
+      "witness_law_checks": [
+        {
+          "valuation": 0,
+          "expected_witness_count": 2,
+          "support_present": true
+        },
+        {
+          "valuation": 1,
+          "expected_witness_count": 4,
+          "support_present": true
+        },
+        {
+          "valuation": 2,
+          "expected_witness_count": 8,
+          "support_present": true
+        },
+        {
+          "valuation": 3,
+          "expected_witness_count": 16,
+          "support_present": true
+        }
+      ],
+      "critical_by_valuation": [
+        "2251250057871360",
+        "281337537757184",
+        "39548058861568",
+        "5007931867136",
+        "5007931867136",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "critical_valuation_ab_matrix": [
+        [
+          "984612662673408",
+          "281474976710656",
+          "703687441776640",
+          "281474976710656"
+        ],
+        [
+          "281337537757184",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "39548058861568",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "5007931867136",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "5007931867136",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "lower_L": 4,
+      "upper_L": 5,
+      "critical": "21127856998552961024",
+      "lifting_rule_mismatch": "0",
+      "all_critical_witnesses_degenerate": true,
+      "no_critical_nondegenerate": true,
+      "no_critical_zero_obstruction": true,
+      "nonunit_odd_AB_critical_mass": "0",
+      "nonunit_critical_mass_requires_even_AB": true,
+      "witness_support_powers_of_two": true,
+      "witness_law_checks": [
+        {
+          "valuation": 0,
+          "expected_witness_count": 4,
+          "support_present": true
+        },
+        {
+          "valuation": 1,
+          "expected_witness_count": 8,
+          "support_present": true
+        },
+        {
+          "valuation": 2,
+          "expected_witness_count": 16,
+          "support_present": true
+        },
+        {
+          "valuation": 3,
+          "expected_witness_count": 32,
+          "support_present": true
+        },
+        {
+          "valuation": 4,
+          "expected_witness_count": 64,
+          "support_present": true
+        }
+      ],
+      "critical_by_valuation": [
+        "18446462598732840960",
+        "2305772640469516288",
+        "324241580984631296",
+        "41090948553244672",
+        "5144614906363904",
+        "5144614906363904",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "critical_valuation_ab_matrix": [
+        [
+          "8070169057271218176",
+          "2305843009213693952",
+          "5764607523034234880",
+          "2305843009213693952"
+        ],
+        [
+          "2305772640469516288",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "324241580984631296",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "41090948553244672",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "5144614906363904",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "5144614906363904",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "pass": true
+    }
+  ],
+  "negative_control": {
+    "transition": [
+      2,
+      3
+    ],
+    "reason": "quadratic perturbation term q^(2(L-1))H N(e) remains inside precision L+1",
+    "lifting_rule_mismatch": "548682072064",
+    "fails_as_required": true
+  },
+  "all_pass": true
+}

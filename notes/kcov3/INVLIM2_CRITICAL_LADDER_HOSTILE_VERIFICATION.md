@@ -15,7 +15,7 @@ Date: 2026-12-16. Reviewer stance: assume the recurrence is numerology or an imp
 
 1. **Not a theorem.** Seven finite precisions cannot prove an inverse-limit statement.
 2. **Collapsed boundary strata.** At `L=v`, finite valuation `v` includes deeper valuations and zero collapsed at the boundary. The birth recurrence is therefore not yet a pure fixed-valuation statement. Any proof must handle this deliberately.
-3. **Local lifting is proved, global counting is not.** The polar high-digit expansion is now exact and machine-validated, including the low-precision quadratic boundary term. The coefficient sequence `1,9,73` is still not derived from finite-automaton mechanics.
+3. **Local lifting and witness geometry are exact, global counting is not.** The polar high-digit expansion is machine-validated, including the low-precision quadratic boundary term. Exact transition analysis additionally shows zero lifting-rule mismatches at `3->4` and `4->5`, all-critical-witness degeneracy, and exact even-`(A,B)` concentration for nonzero `v_q(H)`. The coefficient sequence `1,9,73` is still not derived from finite-automaton mechanics.
 4. **Acceptance correlation.** The result concerns acceptance probability, not merely the Gram-state distribution. Fourier mixing alone does not prove exact acceptance cancellation.
 5. **Threading is not a mathematical assumption.** Parallel witness enumeration partitions exact integer weights deterministically; no random ordering or floating-point arithmetic is used.
 6. **Prior conjecture retired.** The numerical pattern now points away from `9/20`. Continuing to call `9/20` the sharp `m=2` candidate would be inconsistent with the exact evidence.
@@ -23,3 +23,6 @@ Date: 2026-12-16. Reviewer stance: assume the recurrence is numerology or an imp
 ## Verdict
 
 The exact candidate `9088/19685` is unusually strong because it is derived from a simple recurrence validated across independent strata, not merely extrapolated from total acceptance. It is nevertheless a conditional candidate until the critical-ladder and collapsed-birth lemmas are proved.
+
+
+Additional artifact: `results/invlim2_critical_states.json` audits critical witness geometry at transitions 3->4 and 4->5. The linear rule is exact there, while the 2->3 boundary control fails as required because the quadratic perturbation term remains in precision.

@@ -129,6 +129,17 @@ For `L>=3` the final quadratic term vanishes. Thus the linear coefficient vector
 
 and critical obstructions require its degeneracy. The remaining ladder problem is therefore a finite-automaton count of degenerate polar witnesses, not a search for the lifting mechanism itself. The coefficient family `(8^v-1)/7` is a candidate count of valuation-dependent degeneracy patterns, but that count is not yet proved.
 
+Exact transition analysis in `results/invlim2_critical_states.json` strengthens this reduction:
+
+1. At transitions `3->4` and `4->5`, the polar lifting rule has zero mismatched weight.
+2. Every critical state has all lower witnesses degenerate with obstruction bit one.
+3. No critical state has a nondegenerate witness or a zero-obstruction witness.
+4. For every nonzero valuation `v_q(H)>=1`, critical mass is exactly concentrated in even `(A,B)`. This follows the constant-bit degeneracy mechanism: when `H` is divisible by `q`, the coefficients reduce modulo `q` to `(B_0,A_0)`.
+5. Critical witness counts are powers of two. For exact nonzero valuation `v`, the observed count at transition `L->L+1` is `2^(L+v-2)` through the audited range.
+6. Transition `2->3` correctly fails the linear-rule control because the quadratic perturbation term remains in precision.
+
+These are exact finite mechanism facts, but not yet the global automaton.
+
 ## 7. Hostile boundary
 
 - This is exact finite computation, not Monte Carlo.

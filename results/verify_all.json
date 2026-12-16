@@ -53,6 +53,10 @@
     "invlim2_polar_lifting": {
       "artifact": "results/invlim2_polar_lifting.json",
       "all_pass": true
+    },
+    "invlim2_critical_states": {
+      "artifact": "results/invlim2_critical_states.json",
+      "all_pass": true
     }
   },
   "all_pass": true

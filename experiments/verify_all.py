@@ -24,6 +24,7 @@ ARTIFACTS = {
     "invlim2_qcompressed": ("experiments/invlim2_qcompressed_verify.py", "results/invlim2_qcompressed.json"),
     "invlim2_critical_ladder": ("experiments/verify_invlim2_critical_ladder.py", "results/invlim2_critical_ladder.json"),
     "invlim2_polar_lifting": ("experiments/verify_invlim2_polar_lifting.py", "results/invlim2_polar_lifting.json"),
+    "invlim2_critical_states": ("experiments/verify_invlim2_critical_states.py", "results/invlim2_critical_states.json"),
 }
 
 
