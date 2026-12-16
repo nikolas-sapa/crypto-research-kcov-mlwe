@@ -250,6 +250,25 @@ critical cylinders plus the low-digit mass of the input distribution. Proving or
 refuting that uniformity theorem — with the proved signed Fourier spectrum as the
 tool — is now the single sharp remaining question for the nonunit ladder.
 
+## Exact marginal digit law of the input distribution
+
+Exact integer xor-convolution at precision 4 gives marginal bit masses
+`P(bit at position k = 1)` of the input distribution:
+
+```text
+H: 1/2, 3/8, 15/32, 63/128        deficit at position k: 2^-(2k+1)   (k>=1; k=0 exact 1/2)
+A: 3/8, 63/128, 1023/2048         deficit at position k: 2^-(4k+3)
+B: 15/32, 255/512, 4095/8192      deficit at position k: 2^-(4k+5)
+D: 1/2, 31/64, 1023/2048, 32767/65536   deficit 0 at k=0, then 2^-(5k+1)
+```
+
+Every marginal is exactly `1/2 - deficit(k)` with the deficit decaying geometrically
+in the digit position — the exact form of the digit-uniformity phenomenon, now with
+closed-form corrections. These are marginals, not joint independence; but the
+`2^(v+1)` enhancement-ratio conjecture and these marginals together point to a
+product-structure theorem for digit cylinders of the input distribution. This is
+evidence-grade, computed by exact convolution, not yet artifacted.
+
 ## What remains for the critical-ladder proof
 
 1. Prove the stripping bijection for all `L,v` (the algebra above is the core; the
