@@ -140,6 +140,14 @@ Exact transition analysis in `results/invlim2_critical_states.json` strengthens 
 
 These are exact finite mechanism facts, but not yet the global automaton.
 
+A further structural explanation of the witness-count law is valuation stripping. In a depth-`v` stratum, the first `v` output digits impose divisibility conditions on the constant term but do not constrain the witness digits. Thus only about `L-v` scalar output digits constrain the `2(L-1)` witness coordinates, leaving free dimension
+
+```text
+2(L-1) - (L-v) = L+v-2.
+```
+
+This exactly matches the observed critical witness count `2^(L+v-2)`. Making this dimension argument rigorous requires proving triangular/full-rank solvability of the stripped finite system and handling the extra high witness digits that appear after division by `q`. It is now part of the finite-automaton proof target.
+
 ## 7. Hostile boundary
 
 - This is exact finite computation, not Monte Carlo.
