@@ -265,3 +265,22 @@ interference-character coefficients are determined entirely inside each inc
 piece by the constraint-rank/sign machinery, and measure-level decrements are
 exactly twice piece-level decrements (plus the initial piece's contribution).
 This reduces the orbit assembly to single-piece analysis.
+
+## PIECE-LEVEL VARIATION TABLE (exact, inc piece, chiD-top, L4)
+
+Decrements from base 2^13 per block and position; measure-level decrements are
+exactly double these (two inc factors):
+
+```text
+block  pos0      pos1      pos2      pos3     decoded form
+H      vanish    -2^1      -2^2      -2^3     dec = p (linear)
+A      0         vanish    -2^2      —        irregular, internal zero
+B      0         -2^1      -2^3      —        dec = p(p+1)/2 (TRIANGULAR)
+D      0         0         signflip  (base)   flat then flip
+```
+
+Joint variations are consistent with position-0 invariance: adding a pos0 digit
+to any variation changes nothing. The triangular B-decrement plausibly reflects
+the cumulative convolution depth of witness position p in y1 = sx.by + sy.bx +
+q(sy.by) — the q-shift makes position p depend on digit pairs summing below p.
+This is the concrete decoding target for the piece-level interference law.
