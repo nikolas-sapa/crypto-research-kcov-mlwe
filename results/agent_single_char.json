@@ -1,0 +1,3649 @@
+{
+  "experiment": "single-character Walsh support mechanism for conditional digit marginals at precision 4 transition 3->4",
+  "date": "2026-12-16",
+  "scope": "exact finite precision-4 investigation; no general-precision or inverse-limit theorem claimed",
+  "inputs": {
+    "measure_cache": "work/dist4_measure.pkl",
+    "measure_sha256": "cb4988be82f8bda97f12059f38dde651eff4c40f21b4f687b605b3ea5b9b4256",
+    "source_notes": [
+      "notes/kcov3/AGENT_ATOM_ASSEMBLY.md",
+      "notes/kcov3/AGENT_ORBIT_ASSEMBLY.md"
+    ],
+    "measure_source": "experiments/verify_death_measure_exact.py"
+  },
+  "encoding": {
+    "packed_positions": {
+      "H": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "A": [
+        4,
+        5,
+        6
+      ],
+      "B": [
+        7,
+        8,
+        9
+      ],
+      "D": [
+        10,
+        11,
+        12,
+        13
+      ]
+    },
+    "cylinder_direction_positions": {
+      "h": 3,
+      "a": 6,
+      "b": 9,
+      "d": 13
+    },
+    "annihilator_free_positions": [
+      0,
+      1,
+      2,
+      4,
+      5,
+      7,
+      8,
+      10,
+      11,
+      12
+    ],
+    "annihilator_coordinate_order": [
+      "h0",
+      "h1",
+      "h2",
+      "a0",
+      "a1",
+      "b0",
+      "b1",
+      "d0",
+      "d1",
+      "d2"
+    ],
+    "digit_fwht_index_bits": {
+      "bit0": "d",
+      "bit1": "a",
+      "bit2": "b",
+      "bit3": "h"
+    },
+    "pairing_subcube_order": {
+      "bit0": "h0",
+      "bit1": "a0",
+      "bit2": "b0"
+    },
+    "walsh_convention": "W(chi)=sum_x (-1)^popcount(chi&x) mass[x], unnormalized"
+  },
+  "controls": {
+    "measure": {
+      "entries": 16384,
+      "nonzero_entries": 14336,
+      "total_mass": "72057594037927936",
+      "total_mass_factored": "2^56",
+      "independent_rebuild_mismatches": 0
+    },
+    "m5_single_character_support": {
+      "states_tested": 31,
+      "bad_states": 0,
+      "pass": true,
+      "nonzero_d_states": 8,
+      "rows": [
+        {
+          "v": 1,
+          "state": [
+            2,
+            0,
+            0,
+            0
+          ],
+          "cylinder_mass": "60473139527680",
+          "dead_mass": "0",
+          "death_positive": false,
+          "nonzero_nontrivial_coefficients": [
+            {
+              "index": 1,
+              "character": "d",
+              "coefficient": "-137438953472"
+            }
+          ],
+          "support_law": true
+        },
+        {
+          "v": 1,
+          "state": [
+            2,
+            0,
+            0,
+            2
+          ],
+          "cylinder_mass": "79164837199872",
+          "dead_mass": "0",
+          "death_positive": false,
+          "nonzero_nontrivial_coefficients": [],
+          "support_law": true
+        },
+        {
+          "v": 1,
+          "state": [
+            2,
+            0,
+            0,
+            4
+          ],
+          "cylinder_mass": "62672162783232",
+          "dead_mass": "31336081391616",
+          "death_positive": true,
+          "nonzero_nontrivial_coefficients": [],
+          "support_law": true
+        },
+        {
+          "v": 1,
+          "state": [
+            2,
+            0,
+            2,
+            0
+          ],
+          "cylinder_mass": "60473139527680",
+          "dead_mass": "30167850287104",
+          "death_positive": true,
+          "nonzero_nontrivial_coefficients": [
+            {
+              "index": 1,
+              "character": "d",
+              "coefficient": "137438953472"
+            }
+          ],
+          "support_law": true
+        },
+        {
+          "v": 1,
+          "state": [
+            2,
+            0,
+            2,
+            4
+          ],
+          "cylinder_mass": "62672162783232",
+          "dead_mass": "0",
+          "death_positive": false,
+          "nonzero_nontrivial_coefficients": [],
+          "support_law": true
+        },
+        {
+          "v": 1,
+          "state": [
+            2,
+            0,
+            2,
+            6
+          ],
+          "cylinder_mass": "79164837199872",
+          "dead_mass": "0",
+          "death_positive": false,
+          "nonzero_nontrivial_coefficients": [],
+          "support_law": true
+        },
+        {
+          "v": 1,
+          "state": [
+            2,
+            2,
+            0,
+            0
+          ],
+          "cylinder_mass": "62672162783232",
+          "dead_mass": "0",
+          "death_positive": false,
+          "nonzero_nontrivial_coefficients": [],
+          "support_law": true
+        },
+        {
+          "v": 1,
+          "state": [
+            2,
+            2,
+            0,
+            2
+          ],
+          "cylinder_mass": "79164837199872",
+          "dead_mass": "0",
+          "death_positive": false,
+          "nonzero_nontrivial_coefficients": [],
+          "support_law": true
+        },
+        {
+          "v": 1,
+          "state": [
+            2,
+            2,
+            0,
+            6
+          ],
+          "cylinder_mass": "79164837199872",
+          "dead_mass": "39582418599936",
+          "death_positive": true,
+          "nonzero_nontrivial_coefficients": [],
+          "support_law": true
+        },
+        {
+          "v": 1,
+          "state": [
+            2,
+            2,
+            2,
+            0
+          ],
+          "cylinder_mass": "62672162783232",
+          "dead_mass": "0",
+          "death_positive": false,
+          "nonzero_nontrivial_coefficients": [],
+          "support_law": true
+        },
+        {
+          "v": 1,
+          "state": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "cylinder_mass": "79164837199872",
+          "dead_mass": "0",
+          "death_positive": false,
+          "nonzero_nontrivial_coefficients": [],
+          "support_law": true
+        },
+        {
+          "v": 1,
+          "state": [
+            2,
+            2,
+            2,
+            6
+          ],
+          "cylinder_mass": "79164837199872",
+          "dead_mass": "39582418599936",
+          "death_positive": true,
+          "nonzero_nontrivial_coefficients": [],
+          "support_law": true
+        },
+        {
+          "v": 1,
+          "state": [
+            6,
+            0,
+            0,
+            0
+          ],
+          "cylinder_mass": "60473139527680",
+          "dead_mass": "0",
+          "death_positive": false,
+          "nonzero_nontrivial_coefficients": [
+            {
+              "index": 1,
+              "character": "d",
+              "coefficient": "-137438953472"
+            }
+          ],
+          "support_law": true
+        },
+        {
+          "v": 1,
+          "state": [
+            6,
+            0,
+            0,
+            4
+          ],
+          "cylinder_mass": "62672162783232",
+          "dead_mass": "31336081391616",
+          "death_positive": true,
+          "nonzero_nontrivial_coefficients": [],
+          "support_law": true
+        },
+        {
+          "v": 1,
+          "state": [
+            6,
+            0,
+            0,
+            6
+          ],
+          "cylinder_mass": "79164837199872",
+          "dead_mass": "0",
+          "death_positive": false,
+          "nonzero_nontrivial_coefficients": [],
+          "support_law": true
+        },
+        {
+          "v": 1,
+          "state": [
+            6,
+            0,
+            2,
+            0
+          ],
+          "cylinder_mass": "60473139527680",
+          "dead_mass": "30167850287104",
+          "death_positive": true,
+          "nonzero_nontrivial_coefficients": [
+            {
+              "index": 1,
+              "character": "d",
+              "coefficient": "137438953472"
+            }
+          ],
+          "support_law": true
+        },
+        {
+          "v": 1,
+          "state": [
+            6,
+            0,
+            2,
+            2
+          ],
+          "cylinder_mass": "79164837199872",
+          "dead_mass": "0",
+          "death_positive": false,
+          "nonzero_nontrivial_coefficients": [],
+          "support_law": true
+        },
+        {
+          "v": 1,
+          "state": [
+            6,
+            0,
+            2,
+            4
+          ],
+          "cylinder_mass": "62672162783232",
+          "dead_mass": "0",
+          "death_positive": false,
+          "nonzero_nontrivial_coefficients": [],
+          "support_law": true
+        },
+        {
+          "v": 1,
+          "state": [
+            6,
+            2,
+            0,
+            0
+          ],
+          "cylinder_mass": "62672162783232",
+          "dead_mass": "0",
+          "death_positive": false,
+          "nonzero_nontrivial_coefficients": [],
+          "support_law": true
+        },
+        {
+          "v": 1,
+          "state": [
+            6,
+            2,
+            0,
+            2
+          ],
+          "cylinder_mass": "79164837199872",
+          "dead_mass": "39582418599936",
+          "death_positive": true,
+          "nonzero_nontrivial_coefficients": [],
+          "support_law": true
+        },
+        {
+          "v": 1,
+          "state": [
+            6,
+            2,
+            0,
+            6
+          ],
+          "cylinder_mass": "79164837199872",
+          "dead_mass": "0",
+          "death_positive": false,
+          "nonzero_nontrivial_coefficients": [],
+          "support_law": true
+        },
+        {
+          "v": 1,
+          "state": [
+            6,
+            2,
+            2,
+            0
+          ],
+          "cylinder_mass": "62672162783232",
+          "dead_mass": "0",
+          "death_positive": false,
+          "nonzero_nontrivial_coefficients": [],
+          "support_law": true
+        },
+        {
+          "v": 1,
+          "state": [
+            6,
+            2,
+            2,
+            2
+          ],
+          "cylinder_mass": "79164837199872",
+          "dead_mass": "39582418599936",
+          "death_positive": true,
+          "nonzero_nontrivial_coefficients": [],
+          "support_law": true
+        },
+        {
+          "v": 1,
+          "state": [
+            6,
+            2,
+            2,
+            6
+          ],
+          "cylinder_mass": "79164837199872",
+          "dead_mass": "0",
+          "death_positive": false,
+          "nonzero_nontrivial_coefficients": [],
+          "support_law": true
+        },
+        {
+          "v": 2,
+          "state": [
+            4,
+            0,
+            0,
+            0
+          ],
+          "cylinder_mass": "80264348827648",
+          "dead_mass": "20031727468544",
+          "death_positive": true,
+          "nonzero_nontrivial_coefficients": [
+            {
+              "index": 1,
+              "character": "d",
+              "coefficient": "137438953472"
+            }
+          ],
+          "support_law": true
+        },
+        {
+          "v": 2,
+          "state": [
+            4,
+            0,
+            0,
+            4
+          ],
+          "cylinder_mass": "78065325572096",
+          "dead_mass": "19516331393024",
+          "death_positive": true,
+          "nonzero_nontrivial_coefficients": [],
+          "support_law": true
+        },
+        {
+          "v": 2,
+          "state": [
+            4,
+            0,
+            2,
+            0
+          ],
+          "cylinder_mass": "80264348827648",
+          "dead_mass": "0",
+          "death_positive": false,
+          "nonzero_nontrivial_coefficients": [
+            {
+              "index": 1,
+              "character": "d",
+              "coefficient": "-137438953472"
+            }
+          ],
+          "support_law": true
+        },
+        {
+          "v": 2,
+          "state": [
+            4,
+            2,
+            0,
+            0
+          ],
+          "cylinder_mass": "78065325572096",
+          "dead_mass": "0",
+          "death_positive": false,
+          "nonzero_nontrivial_coefficients": [],
+          "support_law": true
+        },
+        {
+          "v": 2,
+          "state": [
+            4,
+            2,
+            0,
+            4
+          ],
+          "cylinder_mass": "80264348827648",
+          "dead_mass": "0",
+          "death_positive": false,
+          "nonzero_nontrivial_coefficients": [
+            {
+              "index": 1,
+              "character": "d",
+              "coefficient": "137438953472"
+            }
+          ],
+          "support_law": true
+        },
+        {
+          "v": 2,
+          "state": [
+            4,
+            2,
+            2,
+            0
+          ],
+          "cylinder_mass": "78065325572096",
+          "dead_mass": "0",
+          "death_positive": false,
+          "nonzero_nontrivial_coefficients": [],
+          "support_law": true
+        },
+        {
+          "v": 2,
+          "state": [
+            4,
+            2,
+            2,
+            4
+          ],
+          "cylinder_mass": "80264348827648",
+          "dead_mass": "0",
+          "death_positive": false,
+          "nonzero_nontrivial_coefficients": [
+            {
+              "index": 1,
+              "character": "d",
+              "coefficient": "137438953472"
+            }
+          ],
+          "support_law": true
+        }
+      ]
+    },
+    "phased_orbit_inversion_over_m5_states": {
+      "character_rows_checked": 496,
+      "direct_inversion_exact_rows": 496,
+      "mixed_character_rows_checked": 434,
+      "mixed_raw_phased_orbit_sums_zero": 434,
+      "mixed_canonical_pair_residuals_zero": 434,
+      "pass": true
+    }
+  },
+  "increment_quadratic_model": {
+    "input_variables": 16,
+    "law": "nonzero iff the full affine-quadratic exponent vanishes on the polar radical; magnitude then 2^(16-rank/2)",
+    "characters_validated": 16384,
+    "magnitude_zero_mismatches": 0,
+    "bad_examples": [],
+    "rank_histogram": [
+      {
+        "rank": 0,
+        "characters": 4,
+        "nonzero": 1,
+        "zero": 3
+      },
+      {
+        "rank": 2,
+        "characters": 28,
+        "nonzero": 16,
+        "zero": 12
+      },
+      {
+        "rank": 4,
+        "characters": 224,
+        "nonzero": 128,
+        "zero": 96
+      },
+      {
+        "rank": 6,
+        "characters": 1792,
+        "nonzero": 1024,
+        "zero": 768
+      },
+      {
+        "rank": 8,
+        "characters": 2048,
+        "nonzero": 2048,
+        "zero": 0
+      },
+      {
+        "rank": 10,
+        "characters": 4096,
+        "nonzero": 4096,
+        "zero": 0
+      },
+      {
+        "rank": 12,
+        "characters": 8192,
+        "nonzero": 8192,
+        "zero": 0
+      }
+    ]
+  },
+  "pairing_law": {
+    "candidate_space_reason": "uniform phase neutrality on the scope H0=A0=B0=0 restricts pairing directions to span{h0,a0,b0}; an initial-factor sign flip forces h0 to be included",
+    "table": [
+      {
+        "index": 0,
+        "character": "0",
+        "bits_d_a_b_h": {
+          "d": 0,
+          "a": 0,
+          "b": 0,
+          "h": 0
+        },
+        "orbit_coefficients": 1024,
+        "nonzero_coefficients": 797,
+        "zero_coefficients": 227,
+        "unphased_orbit_sum": "82190693199511552",
+        "signed_exponent_histogram": {
+          "+42": 128,
+          "+44": 64,
+          "+45": 64,
+          "+46": 40,
+          "+47": 32,
+          "+48": 32,
+          "+49": 16,
+          "+50": 16,
+          "+51": 6,
+          "+52": 8,
+          "+54": 2,
+          "+56": 1,
+          "-42": 128,
+          "-44": 64,
+          "-45": 64,
+          "-46": 24,
+          "-47": 32,
+          "-48": 32,
+          "-49": 16,
+          "-50": 16,
+          "-51": 2,
+          "-52": 8,
+          "-54": 2
+        },
+        "inc_magnitude_constant_exponent": null,
+        "h0_only_obstruction": {
+          "magnitude_mismatch_unordered_pairs": 73,
+          "invariant": false
+        },
+        "flip_tests": [
+          {
+            "tau_mask_in_h0_a0_b0_order": 1,
+            "tau": [
+              "h0"
+            ],
+            "magnitude_mismatch_unordered_pairs": 73,
+            "pairs_tested": 512,
+            "invariant": false
+          },
+          {
+            "tau_mask_in_h0_a0_b0_order": 3,
+            "tau": [
+              "h0",
+              "a0"
+            ],
+            "magnitude_mismatch_unordered_pairs": 44,
+            "pairs_tested": 512,
+            "invariant": false
+          },
+          {
+            "tau_mask_in_h0_a0_b0_order": 5,
+            "tau": [
+              "h0",
+              "b0"
+            ],
+            "magnitude_mismatch_unordered_pairs": 80,
+            "pairs_tested": 512,
+            "invariant": false
+          },
+          {
+            "tau_mask_in_h0_a0_b0_order": 7,
+            "tau": [
+              "h0",
+              "a0",
+              "b0"
+            ],
+            "magnitude_mismatch_unordered_pairs": 80,
+            "pairs_tested": 512,
+            "invariant": false
+          }
+        ]
+      },
+      {
+        "index": 1,
+        "character": "d",
+        "bits_d_a_b_h": {
+          "d": 1,
+          "a": 0,
+          "b": 0,
+          "h": 0
+        },
+        "orbit_coefficients": 1024,
+        "nonzero_coefficients": 896,
+        "zero_coefficients": 128,
+        "unphased_orbit_sum": "140737488355328",
+        "signed_exponent_histogram": {
+          "+37": 256,
+          "+39": 128,
+          "+41": 96,
+          "-37": 256,
+          "-39": 128,
+          "-41": 32
+        },
+        "inc_magnitude_constant_exponent": null,
+        "h0_only_obstruction": {
+          "magnitude_mismatch_unordered_pairs": 128,
+          "invariant": false
+        },
+        "flip_tests": [
+          {
+            "tau_mask_in_h0_a0_b0_order": 1,
+            "tau": [
+              "h0"
+            ],
+            "magnitude_mismatch_unordered_pairs": 128,
+            "pairs_tested": 512,
+            "invariant": false
+          },
+          {
+            "tau_mask_in_h0_a0_b0_order": 3,
+            "tau": [
+              "h0",
+              "a0"
+            ],
+            "magnitude_mismatch_unordered_pairs": 128,
+            "pairs_tested": 512,
+            "invariant": false
+          },
+          {
+            "tau_mask_in_h0_a0_b0_order": 5,
+            "tau": [
+              "h0",
+              "b0"
+            ],
+            "magnitude_mismatch_unordered_pairs": 128,
+            "pairs_tested": 512,
+            "invariant": false
+          },
+          {
+            "tau_mask_in_h0_a0_b0_order": 7,
+            "tau": [
+              "h0",
+              "a0",
+              "b0"
+            ],
+            "magnitude_mismatch_unordered_pairs": 128,
+            "pairs_tested": 512,
+            "invariant": false
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "character": "a",
+        "bits_d_a_b_h": {
+          "d": 0,
+          "a": 1,
+          "b": 0,
+          "h": 0
+        },
+        "orbit_coefficients": 1024,
+        "nonzero_coefficients": 896,
+        "zero_coefficients": 128,
+        "unphased_orbit_sum": "0",
+        "signed_exponent_histogram": {
+          "+40": 256,
+          "+43": 128,
+          "+46": 64,
+          "-40": 256,
+          "-43": 128,
+          "-46": 64
+        },
+        "inc_magnitude_constant_exponent": 11,
+        "h0_only_obstruction": {
+          "magnitude_mismatch_unordered_pairs": 0,
+          "invariant": true
+        },
+        "flip_tests": [
+          {
+            "tau_mask_in_h0_a0_b0_order": 1,
+            "tau": [
+              "h0"
+            ],
+            "magnitude_mismatch_unordered_pairs": 0,
+            "pairs_tested": 512,
+            "invariant": true
+          },
+          {
+            "tau_mask_in_h0_a0_b0_order": 3,
+            "tau": [
+              "h0",
+              "a0"
+            ],
+            "magnitude_mismatch_unordered_pairs": 0,
+            "pairs_tested": 512,
+            "invariant": true
+          },
+          {
+            "tau_mask_in_h0_a0_b0_order": 5,
+            "tau": [
+              "h0",
+              "b0"
+            ],
+            "magnitude_mismatch_unordered_pairs": 0,
+            "pairs_tested": 512,
+            "invariant": true
+          },
+          {
+            "tau_mask_in_h0_a0_b0_order": 7,
+            "tau": [
+              "h0",
+              "a0",
+              "b0"
+            ],
+            "magnitude_mismatch_unordered_pairs": 0,
+            "pairs_tested": 512,
+            "invariant": true
+          }
+        ],
+        "canonical_pairing": {
+          "tau_mask_in_h0_a0_b0_order": 1,
+          "tau": [
+            "h0"
+          ],
+          "unordered_pairs": 512,
+          "exact_opposite_pairs": 512,
+          "both_zero_pairs": 64,
+          "both_nonzero_opposite_pairs": 448,
+          "one_zero_pairs": 0,
+          "magnitude_mismatch_pairs": 0
+        }
+      },
+      {
+        "index": 3,
+        "character": "d+a",
+        "bits_d_a_b_h": {
+          "d": 1,
+          "a": 1,
+          "b": 0,
+          "h": 0
+        },
+        "orbit_coefficients": 1024,
+        "nonzero_coefficients": 896,
+        "zero_coefficients": 128,
+        "unphased_orbit_sum": "0",
+        "signed_exponent_histogram": {
+          "+37": 256,
+          "+39": 128,
+          "+41": 64,
+          "-37": 256,
+          "-39": 128,
+          "-41": 64
+        },
+        "inc_magnitude_constant_exponent": null,
+        "h0_only_obstruction": {
+          "magnitude_mismatch_unordered_pairs": 128,
+          "invariant": false
+        },
+        "flip_tests": [
+          {
+            "tau_mask_in_h0_a0_b0_order": 1,
+            "tau": [
+              "h0"
+            ],
+            "magnitude_mismatch_unordered_pairs": 128,
+            "pairs_tested": 512,
+            "invariant": false
+          },
+          {
+            "tau_mask_in_h0_a0_b0_order": 3,
+            "tau": [
+              "h0",
+              "a0"
+            ],
+            "magnitude_mismatch_unordered_pairs": 128,
+            "pairs_tested": 512,
+            "invariant": false
+          },
+          {
+            "tau_mask_in_h0_a0_b0_order": 5,
+            "tau": [
+              "h0",
+              "b0"
+            ],
+            "magnitude_mismatch_unordered_pairs": 0,
+            "pairs_tested": 512,
+            "invariant": true
+          },
+          {
+            "tau_mask_in_h0_a0_b0_order": 7,
+            "tau": [
+              "h0",
+              "a0",
+              "b0"
+            ],
+            "magnitude_mismatch_unordered_pairs": 0,
+            "pairs_tested": 512,
+            "invariant": true
+          }
+        ],
+        "canonical_pairing": {
+          "tau_mask_in_h0_a0_b0_order": 5,
+          "tau": [
+            "h0",
+            "b0"
+          ],
+          "unordered_pairs": 512,
+          "exact_opposite_pairs": 512,
+          "both_zero_pairs": 64,
+          "both_nonzero_opposite_pairs": 448,
+          "one_zero_pairs": 0,
+          "magnitude_mismatch_pairs": 0
+        }
+      },
+      {
+        "index": 4,
+        "character": "b",
+        "bits_d_a_b_h": {
+          "d": 0,
+          "a": 0,
+          "b": 1,
+          "h": 0
+        },
+        "orbit_coefficients": 1024,
+        "nonzero_coefficients": 896,
+        "zero_coefficients": 128,
+        "unphased_orbit_sum": "0",
+        "signed_exponent_histogram": {
+          "+38": 256,
+          "+41": 128,
+          "+44": 64,
+          "-38": 256,
+          "-41": 128,
+          "-44": 64
+        },
+        "inc_magnitude_constant_exponent": 10,
+        "h0_only_obstruction": {
+          "magnitude_mismatch_unordered_pairs": 0,
+          "invariant": true
+        },
+        "flip_tests": [
+          {
+            "tau_mask_in_h0_a0_b0_order": 1,
+            "tau": [
+              "h0"
+            ],
+            "magnitude_mismatch_unordered_pairs": 0,
+            "pairs_tested": 512,
+            "invariant": true
+          },
+          {
+            "tau_mask_in_h0_a0_b0_order": 3,
+            "tau": [
+              "h0",
+              "a0"
+            ],
+            "magnitude_mismatch_unordered_pairs": 0,
+            "pairs_tested": 512,
+            "invariant": true
+          },
+          {
+            "tau_mask_in_h0_a0_b0_order": 5,
+            "tau": [
+              "h0",
+              "b0"
+            ],
+            "magnitude_mismatch_unordered_pairs": 0,
+            "pairs_tested": 512,
+            "invariant": true
+          },
+          {
+            "tau_mask_in_h0_a0_b0_order": 7,
+            "tau": [
+              "h0",
+              "a0",
+              "b0"
+            ],
+            "magnitude_mismatch_unordered_pairs": 0,
+            "pairs_tested": 512,
+            "invariant": true
+          }
+        ],
+        "canonical_pairing": {
+          "tau_mask_in_h0_a0_b0_order": 1,
+          "tau": [
+            "h0"
+          ],
+          "unordered_pairs": 512,
+          "exact_opposite_pairs": 512,
+          "both_zero_pairs": 64,
+          "both_nonzero_opposite_pairs": 448,
+          "one_zero_pairs": 0,
+          "magnitude_mismatch_pairs": 0
+        }
+      },
+      {
+        "index": 5,
+        "character": "d+b",
+        "bits_d_a_b_h": {
+          "d": 1,
+          "a": 0,
+          "b": 1,
+          "h": 0
+        },
+        "orbit_coefficients": 1024,
+        "nonzero_coefficients": 1024,
+        "zero_coefficients": 0,
+        "unphased_orbit_sum": "0",
+        "signed_exponent_histogram": {
+          "+35": 512,
+          "-35": 512
+        },
+        "inc_magnitude_constant_exponent": 10,
+        "h0_only_obstruction": {
+          "magnitude_mismatch_unordered_pairs": 0,
+          "invariant": true
+        },
+        "flip_tests": [
+          {
+            "tau_mask_in_h0_a0_b0_order": 1,
+            "tau": [
+              "h0"
+            ],
+            "magnitude_mismatch_unordered_pairs": 0,
+            "pairs_tested": 512,
+            "invariant": true
+          },
+          {
+            "tau_mask_in_h0_a0_b0_order": 3,
+            "tau": [
+              "h0",
+              "a0"
+            ],
+            "magnitude_mismatch_unordered_pairs": 0,
+            "pairs_tested": 512,
+            "invariant": true
+          },
+          {
+            "tau_mask_in_h0_a0_b0_order": 5,
+            "tau": [
+              "h0",
+              "b0"
+            ],
+            "magnitude_mismatch_unordered_pairs": 0,
+            "pairs_tested": 512,
+            "invariant": true
+          },
+          {
+            "tau_mask_in_h0_a0_b0_order": 7,
+            "tau": [
+              "h0",
+              "a0",
+              "b0"
+            ],
+            "magnitude_mismatch_unordered_pairs": 0,
+            "pairs_tested": 512,
+            "invariant": true
+          }
+        ],
+        "canonical_pairing": {
+          "tau_mask_in_h0_a0_b0_order": 1,
+          "tau": [
+            "h0"
+          ],
+          "unordered_pairs": 512,
+          "exact_opposite_pairs": 512,
+          "both_zero_pairs": 0,
+          "both_nonzero_opposite_pairs": 512,
+          "one_zero_pairs": 0,
+          "magnitude_mismatch_pairs": 0
+        }
+      },
+      {
+        "index": 6,
+        "character": "a+b",
+        "bits_d_a_b_h": {
+          "d": 0,
+          "a": 1,
+          "b": 1,
+          "h": 0
+        },
+        "orbit_coefficients": 1024,
+        "nonzero_coefficients": 896,
+        "zero_coefficients": 128,
+        "unphased_orbit_sum": "0",
+        "signed_exponent_histogram": {
+          "+38": 256,
+          "+41": 128,
+          "+44": 64,
+          "-38": 256,
+          "-41": 128,
+          "-44": 64
+        },
+        "inc_magnitude_constant_exponent": 10,
+        "h0_only_obstruction": {
+          "magnitude_mismatch_unordered_pairs": 0,
+          "invariant": true
+        },
+        "flip_tests": [
+          {
+            "tau_mask_in_h0_a0_b0_order": 1,
+            "tau": [
+              "h0"
+            ],
+            "magnitude_mismatch_unordered_pairs": 0,
+            "pairs_tested": 512,
+            "invariant": true
+          },
+          {
+            "tau_mask_in_h0_a0_b0_order": 3,
+            "tau": [
+              "h0",
+              "a0"
+            ],
+            "magnitude_mismatch_unordered_pairs": 0,
+            "pairs_tested": 512,
+            "invariant": true
+          },
+          {
+            "tau_mask_in_h0_a0_b0_order": 5,
+            "tau": [
+              "h0",
+              "b0"
+            ],
+            "magnitude_mismatch_unordered_pairs": 0,
+            "pairs_tested": 512,
+            "invariant": true
+          },
+          {
+            "tau_mask_in_h0_a0_b0_order": 7,
+            "tau": [
+              "h0",
+              "a0",
+              "b0"
+            ],
+            "magnitude_mismatch_unordered_pairs": 0,
+            "pairs_tested": 512,
+            "invariant": true
+          }
+        ],
+        "canonical_pairing": {
+          "tau_mask_in_h0_a0_b0_order": 1,
+          "tau": [
+            "h0"
+          ],
+          "unordered_pairs": 512,
+          "exact_opposite_pairs": 512,
+          "both_zero_pairs": 64,
+          "both_nonzero_opposite_pairs": 448,
+          "one_zero_pairs": 0,
+          "magnitude_mismatch_pairs": 0
+        }
+      },
+      {
+        "index": 7,
+        "character": "d+a+b",
+        "bits_d_a_b_h": {
+          "d": 1,
+          "a": 1,
+          "b": 1,
+          "h": 0
+        },
+        "orbit_coefficients": 1024,
+        "nonzero_coefficients": 1024,
+        "zero_coefficients": 0,
+        "unphased_orbit_sum": "0",
+        "signed_exponent_histogram": {
+          "+35": 512,
+          "-35": 512
+        },
+        "inc_magnitude_constant_exponent": 10,
+        "h0_only_obstruction": {
+          "magnitude_mismatch_unordered_pairs": 0,
+          "invariant": true
+        },
+        "flip_tests": [
+          {
+            "tau_mask_in_h0_a0_b0_order": 1,
+            "tau": [
+              "h0"
+            ],
+            "magnitude_mismatch_unordered_pairs": 0,
+            "pairs_tested": 512,
+            "invariant": true
+          },
+          {
+            "tau_mask_in_h0_a0_b0_order": 3,
+            "tau": [
+              "h0",
+              "a0"
+            ],
+            "magnitude_mismatch_unordered_pairs": 0,
+            "pairs_tested": 512,
+            "invariant": true
+          },
+          {
+            "tau_mask_in_h0_a0_b0_order": 5,
+            "tau": [
+              "h0",
+              "b0"
+            ],
+            "magnitude_mismatch_unordered_pairs": 0,
+            "pairs_tested": 512,
+            "invariant": true
+          },
+          {
+            "tau_mask_in_h0_a0_b0_order": 7,
+            "tau": [
+              "h0",
+              "a0",
+              "b0"
+            ],
+            "magnitude_mismatch_unordered_pairs": 0,
+            "pairs_tested": 512,
+            "invariant": true
+          }
+        ],
+        "canonical_pairing": {
+          "tau_mask_in_h0_a0_b0_order": 1,
+          "tau": [
+            "h0"
+          ],
+          "unordered_pairs": 512,
+          "exact_opposite_pairs": 512,
+          "both_zero_pairs": 0,
+          "both_nonzero_opposite_pairs": 512,
+          "one_zero_pairs": 0,
+          "magnitude_mismatch_pairs": 0
+        }
+      },
+      {
+        "index": 8,
+        "character": "h",
+        "bits_d_a_b_h": {
+          "d": 0,
+          "a": 0,
+          "b": 0,
+          "h": 1
+        },
+        "orbit_coefficients": 1024,
+        "nonzero_coefficients": 800,
+        "zero_coefficients": 224,
+        "unphased_orbit_sum": "0",
+        "signed_exponent_histogram": {
+          "+40": 256,
+          "+45": 64,
+          "+47": 32,
+          "+48": 32,
+          "+50": 16,
+          "-40": 256,
+          "-45": 64,
+          "-47": 32,
+          "-48": 32,
+          "-50": 16
+        },
+        "inc_magnitude_constant_exponent": null,
+        "h0_only_obstruction": {
+          "magnitude_mismatch_unordered_pairs": 0,
+          "invariant": true
+        },
+        "flip_tests": [
+          {
+            "tau_mask_in_h0_a0_b0_order": 1,
+            "tau": [
+              "h0"
+            ],
+            "magnitude_mismatch_unordered_pairs": 0,
+            "pairs_tested": 512,
+            "invariant": true
+          },
+          {
+            "tau_mask_in_h0_a0_b0_order": 3,
+            "tau": [
+              "h0",
+              "a0"
+            ],
+            "magnitude_mismatch_unordered_pairs": 0,
+            "pairs_tested": 512,
+            "invariant": true
+          },
+          {
+            "tau_mask_in_h0_a0_b0_order": 5,
+            "tau": [
+              "h0",
+              "b0"
+            ],
+            "magnitude_mismatch_unordered_pairs": 0,
+            "pairs_tested": 512,
+            "invariant": true
+          },
+          {
+            "tau_mask_in_h0_a0_b0_order": 7,
+            "tau": [
+              "h0",
+              "a0",
+              "b0"
+            ],
+            "magnitude_mismatch_unordered_pairs": 0,
+            "pairs_tested": 512,
+            "invariant": true
+          }
+        ],
+        "canonical_pairing": {
+          "tau_mask_in_h0_a0_b0_order": 1,
+          "tau": [
+            "h0"
+          ],
+          "unordered_pairs": 512,
+          "exact_opposite_pairs": 512,
+          "both_zero_pairs": 112,
+          "both_nonzero_opposite_pairs": 400,
+          "one_zero_pairs": 0,
+          "magnitude_mismatch_pairs": 0
+        }
+      },
+      {
+        "index": 9,
+        "character": "d+h",
+        "bits_d_a_b_h": {
+          "d": 1,
+          "a": 0,
+          "b": 0,
+          "h": 1
+        },
+        "orbit_coefficients": 1024,
+        "nonzero_coefficients": 1024,
+        "zero_coefficients": 0,
+        "unphased_orbit_sum": "0",
+        "signed_exponent_histogram": {
+          "+35": 512,
+          "-35": 512
+        },
+        "inc_magnitude_constant_exponent": 10,
+        "h0_only_obstruction": {
+          "magnitude_mismatch_unordered_pairs": 0,
+          "invariant": true
+        },
+        "flip_tests": [
+          {
+            "tau_mask_in_h0_a0_b0_order": 1,
+            "tau": [
+              "h0"
+            ],
+            "magnitude_mismatch_unordered_pairs": 0,
+            "pairs_tested": 512,
+            "invariant": true
+          },
+          {
+            "tau_mask_in_h0_a0_b0_order": 3,
+            "tau": [
+              "h0",
+              "a0"
+            ],
+            "magnitude_mismatch_unordered_pairs": 0,
+            "pairs_tested": 512,
+            "invariant": true
+          },
+          {
+            "tau_mask_in_h0_a0_b0_order": 5,
+            "tau": [
+              "h0",
+              "b0"
+            ],
+            "magnitude_mismatch_unordered_pairs": 0,
+            "pairs_tested": 512,
+            "invariant": true
+          },
+          {
+            "tau_mask_in_h0_a0_b0_order": 7,
+            "tau": [
+              "h0",
+              "a0",
+              "b0"
+            ],
+            "magnitude_mismatch_unordered_pairs": 0,
+            "pairs_tested": 512,
+            "invariant": true
+          }
+        ],
+        "canonical_pairing": {
+          "tau_mask_in_h0_a0_b0_order": 1,
+          "tau": [
+            "h0"
+          ],
+          "unordered_pairs": 512,
+          "exact_opposite_pairs": 512,
+          "both_zero_pairs": 0,
+          "both_nonzero_opposite_pairs": 512,
+          "one_zero_pairs": 0,
+          "magnitude_mismatch_pairs": 0
+        }
+      },
+      {
+        "index": 10,
+        "character": "a+h",
+        "bits_d_a_b_h": {
+          "d": 0,
+          "a": 1,
+          "b": 0,
+          "h": 1
+        },
+        "orbit_coefficients": 1024,
+        "nonzero_coefficients": 768,
+        "zero_coefficients": 256,
+        "unphased_orbit_sum": "0",
+        "signed_exponent_histogram": {
+          "+42": 128,
+          "+43": 128,
+          "+44": 64,
+          "+46": 64,
+          "-42": 128,
+          "-43": 128,
+          "-44": 64,
+          "-46": 64
+        },
+        "inc_magnitude_constant_exponent": null,
+        "h0_only_obstruction": {
+          "magnitude_mismatch_unordered_pairs": 0,
+          "invariant": true
+        },
+        "flip_tests": [
+          {
+            "tau_mask_in_h0_a0_b0_order": 1,
+            "tau": [
+              "h0"
+            ],
+            "magnitude_mismatch_unordered_pairs": 0,
+            "pairs_tested": 512,
+            "invariant": true
+          },
+          {
+            "tau_mask_in_h0_a0_b0_order": 3,
+            "tau": [
+              "h0",
+              "a0"
+            ],
+            "magnitude_mismatch_unordered_pairs": 0,
+            "pairs_tested": 512,
+            "invariant": true
+          },
+          {
+            "tau_mask_in_h0_a0_b0_order": 5,
+            "tau": [
+              "h0",
+              "b0"
+            ],
+            "magnitude_mismatch_unordered_pairs": 128,
+            "pairs_tested": 512,
+            "invariant": false
+          },
+          {
+            "tau_mask_in_h0_a0_b0_order": 7,
+            "tau": [
+              "h0",
+              "a0",
+              "b0"
+            ],
+            "magnitude_mismatch_unordered_pairs": 128,
+            "pairs_tested": 512,
+            "invariant": false
+          }
+        ],
+        "canonical_pairing": {
+          "tau_mask_in_h0_a0_b0_order": 1,
+          "tau": [
+            "h0"
+          ],
+          "unordered_pairs": 512,
+          "exact_opposite_pairs": 512,
+          "both_zero_pairs": 128,
+          "both_nonzero_opposite_pairs": 384,
+          "one_zero_pairs": 0,
+          "magnitude_mismatch_pairs": 0
+        }
+      },
+      {
+        "index": 11,
+        "character": "d+a+h",
+        "bits_d_a_b_h": {
+          "d": 1,
+          "a": 1,
+          "b": 0,
+          "h": 1
+        },
+        "orbit_coefficients": 1024,
+        "nonzero_coefficients": 1024,
+        "zero_coefficients": 0,
+        "unphased_orbit_sum": "0",
+        "signed_exponent_histogram": {
+          "+35": 512,
+          "-35": 512
+        },
+        "inc_magnitude_constant_exponent": 10,
+        "h0_only_obstruction": {
+          "magnitude_mismatch_unordered_pairs": 0,
+          "invariant": true
+        },
+        "flip_tests": [
+          {
+            "tau_mask_in_h0_a0_b0_order": 1,
+            "tau": [
+              "h0"
+            ],
+            "magnitude_mismatch_unordered_pairs": 0,
+            "pairs_tested": 512,
+            "invariant": true
+          },
+          {
+            "tau_mask_in_h0_a0_b0_order": 3,
+            "tau": [
+              "h0",
+              "a0"
+            ],
+            "magnitude_mismatch_unordered_pairs": 0,
+            "pairs_tested": 512,
+            "invariant": true
+          },
+          {
+            "tau_mask_in_h0_a0_b0_order": 5,
+            "tau": [
+              "h0",
+              "b0"
+            ],
+            "magnitude_mismatch_unordered_pairs": 0,
+            "pairs_tested": 512,
+            "invariant": true
+          },
+          {
+            "tau_mask_in_h0_a0_b0_order": 7,
+            "tau": [
+              "h0",
+              "a0",
+              "b0"
+            ],
+            "magnitude_mismatch_unordered_pairs": 0,
+            "pairs_tested": 512,
+            "invariant": true
+          }
+        ],
+        "canonical_pairing": {
+          "tau_mask_in_h0_a0_b0_order": 1,
+          "tau": [
+            "h0"
+          ],
+          "unordered_pairs": 512,
+          "exact_opposite_pairs": 512,
+          "both_zero_pairs": 0,
+          "both_nonzero_opposite_pairs": 512,
+          "one_zero_pairs": 0,
+          "magnitude_mismatch_pairs": 0
+        }
+      },
+      {
+        "index": 12,
+        "character": "b+h",
+        "bits_d_a_b_h": {
+          "d": 0,
+          "a": 0,
+          "b": 1,
+          "h": 1
+        },
+        "orbit_coefficients": 1024,
+        "nonzero_coefficients": 896,
+        "zero_coefficients": 128,
+        "unphased_orbit_sum": "0",
+        "signed_exponent_histogram": {
+          "+38": 256,
+          "+41": 128,
+          "+44": 64,
+          "-38": 256,
+          "-41": 128,
+          "-44": 64
+        },
+        "inc_magnitude_constant_exponent": 10,
+        "h0_only_obstruction": {
+          "magnitude_mismatch_unordered_pairs": 0,
+          "invariant": true
+        },
+        "flip_tests": [
+          {
+            "tau_mask_in_h0_a0_b0_order": 1,
+            "tau": [
+              "h0"
+            ],
+            "magnitude_mismatch_unordered_pairs": 0,
+            "pairs_tested": 512,
+            "invariant": true
+          },
+          {
+            "tau_mask_in_h0_a0_b0_order": 3,
+            "tau": [
+              "h0",
+              "a0"
+            ],
+            "magnitude_mismatch_unordered_pairs": 0,
+            "pairs_tested": 512,
+            "invariant": true
+          },
+          {
+            "tau_mask_in_h0_a0_b0_order": 5,
+            "tau": [
+              "h0",
+              "b0"
+            ],
+            "magnitude_mismatch_unordered_pairs": 0,
+            "pairs_tested": 512,
+            "invariant": true
+          },
+          {
+            "tau_mask_in_h0_a0_b0_order": 7,
+            "tau": [
+              "h0",
+              "a0",
+              "b0"
+            ],
+            "magnitude_mismatch_unordered_pairs": 0,
+            "pairs_tested": 512,
+            "invariant": true
+          }
+        ],
+        "canonical_pairing": {
+          "tau_mask_in_h0_a0_b0_order": 1,
+          "tau": [
+            "h0"
+          ],
+          "unordered_pairs": 512,
+          "exact_opposite_pairs": 512,
+          "both_zero_pairs": 64,
+          "both_nonzero_opposite_pairs": 448,
+          "one_zero_pairs": 0,
+          "magnitude_mismatch_pairs": 0
+        }
+      },
+      {
+        "index": 13,
+        "character": "d+b+h",
+        "bits_d_a_b_h": {
+          "d": 1,
+          "a": 0,
+          "b": 1,
+          "h": 1
+        },
+        "orbit_coefficients": 1024,
+        "nonzero_coefficients": 896,
+        "zero_coefficients": 128,
+        "unphased_orbit_sum": "0",
+        "signed_exponent_histogram": {
+          "+37": 256,
+          "+39": 128,
+          "+41": 64,
+          "-37": 256,
+          "-39": 128,
+          "-41": 64
+        },
+        "inc_magnitude_constant_exponent": null,
+        "h0_only_obstruction": {
+          "magnitude_mismatch_unordered_pairs": 128,
+          "invariant": false
+        },
+        "flip_tests": [
+          {
+            "tau_mask_in_h0_a0_b0_order": 1,
+            "tau": [
+              "h0"
+            ],
+            "magnitude_mismatch_unordered_pairs": 128,
+            "pairs_tested": 512,
+            "invariant": false
+          },
+          {
+            "tau_mask_in_h0_a0_b0_order": 3,
+            "tau": [
+              "h0",
+              "a0"
+            ],
+            "magnitude_mismatch_unordered_pairs": 0,
+            "pairs_tested": 512,
+            "invariant": true
+          },
+          {
+            "tau_mask_in_h0_a0_b0_order": 5,
+            "tau": [
+              "h0",
+              "b0"
+            ],
+            "magnitude_mismatch_unordered_pairs": 128,
+            "pairs_tested": 512,
+            "invariant": false
+          },
+          {
+            "tau_mask_in_h0_a0_b0_order": 7,
+            "tau": [
+              "h0",
+              "a0",
+              "b0"
+            ],
+            "magnitude_mismatch_unordered_pairs": 0,
+            "pairs_tested": 512,
+            "invariant": true
+          }
+        ],
+        "canonical_pairing": {
+          "tau_mask_in_h0_a0_b0_order": 3,
+          "tau": [
+            "h0",
+            "a0"
+          ],
+          "unordered_pairs": 512,
+          "exact_opposite_pairs": 512,
+          "both_zero_pairs": 64,
+          "both_nonzero_opposite_pairs": 448,
+          "one_zero_pairs": 0,
+          "magnitude_mismatch_pairs": 0
+        }
+      },
+      {
+        "index": 14,
+        "character": "a+b+h",
+        "bits_d_a_b_h": {
+          "d": 0,
+          "a": 1,
+          "b": 1,
+          "h": 1
+        },
+        "orbit_coefficients": 1024,
+        "nonzero_coefficients": 896,
+        "zero_coefficients": 128,
+        "unphased_orbit_sum": "0",
+        "signed_exponent_histogram": {
+          "+38": 256,
+          "+41": 128,
+          "+44": 64,
+          "-38": 256,
+          "-41": 128,
+          "-44": 64
+        },
+        "inc_magnitude_constant_exponent": 10,
+        "h0_only_obstruction": {
+          "magnitude_mismatch_unordered_pairs": 0,
+          "invariant": true
+        },
+        "flip_tests": [
+          {
+            "tau_mask_in_h0_a0_b0_order": 1,
+            "tau": [
+              "h0"
+            ],
+            "magnitude_mismatch_unordered_pairs": 0,
+            "pairs_tested": 512,
+            "invariant": true
+          },
+          {
+            "tau_mask_in_h0_a0_b0_order": 3,
+            "tau": [
+              "h0",
+              "a0"
+            ],
+            "magnitude_mismatch_unordered_pairs": 0,
+            "pairs_tested": 512,
+            "invariant": true
+          },
+          {
+            "tau_mask_in_h0_a0_b0_order": 5,
+            "tau": [
+              "h0",
+              "b0"
+            ],
+            "magnitude_mismatch_unordered_pairs": 0,
+            "pairs_tested": 512,
+            "invariant": true
+          },
+          {
+            "tau_mask_in_h0_a0_b0_order": 7,
+            "tau": [
+              "h0",
+              "a0",
+              "b0"
+            ],
+            "magnitude_mismatch_unordered_pairs": 0,
+            "pairs_tested": 512,
+            "invariant": true
+          }
+        ],
+        "canonical_pairing": {
+          "tau_mask_in_h0_a0_b0_order": 1,
+          "tau": [
+            "h0"
+          ],
+          "unordered_pairs": 512,
+          "exact_opposite_pairs": 512,
+          "both_zero_pairs": 64,
+          "both_nonzero_opposite_pairs": 448,
+          "one_zero_pairs": 0,
+          "magnitude_mismatch_pairs": 0
+        }
+      },
+      {
+        "index": 15,
+        "character": "d+a+b+h",
+        "bits_d_a_b_h": {
+          "d": 1,
+          "a": 1,
+          "b": 1,
+          "h": 1
+        },
+        "orbit_coefficients": 1024,
+        "nonzero_coefficients": 896,
+        "zero_coefficients": 128,
+        "unphased_orbit_sum": "0",
+        "signed_exponent_histogram": {
+          "+37": 256,
+          "+39": 128,
+          "+41": 64,
+          "-37": 256,
+          "-39": 128,
+          "-41": 64
+        },
+        "inc_magnitude_constant_exponent": null,
+        "h0_only_obstruction": {
+          "magnitude_mismatch_unordered_pairs": 128,
+          "invariant": false
+        },
+        "flip_tests": [
+          {
+            "tau_mask_in_h0_a0_b0_order": 1,
+            "tau": [
+              "h0"
+            ],
+            "magnitude_mismatch_unordered_pairs": 128,
+            "pairs_tested": 512,
+            "invariant": false
+          },
+          {
+            "tau_mask_in_h0_a0_b0_order": 3,
+            "tau": [
+              "h0",
+              "a0"
+            ],
+            "magnitude_mismatch_unordered_pairs": 0,
+            "pairs_tested": 512,
+            "invariant": true
+          },
+          {
+            "tau_mask_in_h0_a0_b0_order": 5,
+            "tau": [
+              "h0",
+              "b0"
+            ],
+            "magnitude_mismatch_unordered_pairs": 0,
+            "pairs_tested": 512,
+            "invariant": true
+          },
+          {
+            "tau_mask_in_h0_a0_b0_order": 7,
+            "tau": [
+              "h0",
+              "a0",
+              "b0"
+            ],
+            "magnitude_mismatch_unordered_pairs": 128,
+            "pairs_tested": 512,
+            "invariant": false
+          }
+        ],
+        "canonical_pairing": {
+          "tau_mask_in_h0_a0_b0_order": 3,
+          "tau": [
+            "h0",
+            "a0"
+          ],
+          "unordered_pairs": 512,
+          "exact_opposite_pairs": 512,
+          "both_zero_pairs": 64,
+          "both_nonzero_opposite_pairs": 448,
+          "one_zero_pairs": 0,
+          "magnitude_mismatch_pairs": 0
+        }
+      }
+    ],
+    "canonical_pairing_summary": [
+      {
+        "index": 2,
+        "character": "a",
+        "tau": [
+          "h0"
+        ],
+        "tau_mask_in_h0_a0_b0_order": 1,
+        "unordered_pairs": 512,
+        "exact_opposite_pairs": 512,
+        "both_zero_pairs": 64,
+        "both_nonzero_opposite_pairs": 448,
+        "one_zero_pairs": 0,
+        "magnitude_mismatch_pairs": 0
+      },
+      {
+        "index": 3,
+        "character": "d+a",
+        "tau": [
+          "h0",
+          "b0"
+        ],
+        "tau_mask_in_h0_a0_b0_order": 5,
+        "unordered_pairs": 512,
+        "exact_opposite_pairs": 512,
+        "both_zero_pairs": 64,
+        "both_nonzero_opposite_pairs": 448,
+        "one_zero_pairs": 0,
+        "magnitude_mismatch_pairs": 0
+      },
+      {
+        "index": 4,
+        "character": "b",
+        "tau": [
+          "h0"
+        ],
+        "tau_mask_in_h0_a0_b0_order": 1,
+        "unordered_pairs": 512,
+        "exact_opposite_pairs": 512,
+        "both_zero_pairs": 64,
+        "both_nonzero_opposite_pairs": 448,
+        "one_zero_pairs": 0,
+        "magnitude_mismatch_pairs": 0
+      },
+      {
+        "index": 5,
+        "character": "d+b",
+        "tau": [
+          "h0"
+        ],
+        "tau_mask_in_h0_a0_b0_order": 1,
+        "unordered_pairs": 512,
+        "exact_opposite_pairs": 512,
+        "both_zero_pairs": 0,
+        "both_nonzero_opposite_pairs": 512,
+        "one_zero_pairs": 0,
+        "magnitude_mismatch_pairs": 0
+      },
+      {
+        "index": 6,
+        "character": "a+b",
+        "tau": [
+          "h0"
+        ],
+        "tau_mask_in_h0_a0_b0_order": 1,
+        "unordered_pairs": 512,
+        "exact_opposite_pairs": 512,
+        "both_zero_pairs": 64,
+        "both_nonzero_opposite_pairs": 448,
+        "one_zero_pairs": 0,
+        "magnitude_mismatch_pairs": 0
+      },
+      {
+        "index": 7,
+        "character": "d+a+b",
+        "tau": [
+          "h0"
+        ],
+        "tau_mask_in_h0_a0_b0_order": 1,
+        "unordered_pairs": 512,
+        "exact_opposite_pairs": 512,
+        "both_zero_pairs": 0,
+        "both_nonzero_opposite_pairs": 512,
+        "one_zero_pairs": 0,
+        "magnitude_mismatch_pairs": 0
+      },
+      {
+        "index": 8,
+        "character": "h",
+        "tau": [
+          "h0"
+        ],
+        "tau_mask_in_h0_a0_b0_order": 1,
+        "unordered_pairs": 512,
+        "exact_opposite_pairs": 512,
+        "both_zero_pairs": 112,
+        "both_nonzero_opposite_pairs": 400,
+        "one_zero_pairs": 0,
+        "magnitude_mismatch_pairs": 0
+      },
+      {
+        "index": 9,
+        "character": "d+h",
+        "tau": [
+          "h0"
+        ],
+        "tau_mask_in_h0_a0_b0_order": 1,
+        "unordered_pairs": 512,
+        "exact_opposite_pairs": 512,
+        "both_zero_pairs": 0,
+        "both_nonzero_opposite_pairs": 512,
+        "one_zero_pairs": 0,
+        "magnitude_mismatch_pairs": 0
+      },
+      {
+        "index": 10,
+        "character": "a+h",
+        "tau": [
+          "h0"
+        ],
+        "tau_mask_in_h0_a0_b0_order": 1,
+        "unordered_pairs": 512,
+        "exact_opposite_pairs": 512,
+        "both_zero_pairs": 128,
+        "both_nonzero_opposite_pairs": 384,
+        "one_zero_pairs": 0,
+        "magnitude_mismatch_pairs": 0
+      },
+      {
+        "index": 11,
+        "character": "d+a+h",
+        "tau": [
+          "h0"
+        ],
+        "tau_mask_in_h0_a0_b0_order": 1,
+        "unordered_pairs": 512,
+        "exact_opposite_pairs": 512,
+        "both_zero_pairs": 0,
+        "both_nonzero_opposite_pairs": 512,
+        "one_zero_pairs": 0,
+        "magnitude_mismatch_pairs": 0
+      },
+      {
+        "index": 12,
+        "character": "b+h",
+        "tau": [
+          "h0"
+        ],
+        "tau_mask_in_h0_a0_b0_order": 1,
+        "unordered_pairs": 512,
+        "exact_opposite_pairs": 512,
+        "both_zero_pairs": 64,
+        "both_nonzero_opposite_pairs": 448,
+        "one_zero_pairs": 0,
+        "magnitude_mismatch_pairs": 0
+      },
+      {
+        "index": 13,
+        "character": "d+b+h",
+        "tau": [
+          "h0",
+          "a0"
+        ],
+        "tau_mask_in_h0_a0_b0_order": 3,
+        "unordered_pairs": 512,
+        "exact_opposite_pairs": 512,
+        "both_zero_pairs": 64,
+        "both_nonzero_opposite_pairs": 448,
+        "one_zero_pairs": 0,
+        "magnitude_mismatch_pairs": 0
+      },
+      {
+        "index": 14,
+        "character": "a+b+h",
+        "tau": [
+          "h0"
+        ],
+        "tau_mask_in_h0_a0_b0_order": 1,
+        "unordered_pairs": 512,
+        "exact_opposite_pairs": 512,
+        "both_zero_pairs": 64,
+        "both_nonzero_opposite_pairs": 448,
+        "one_zero_pairs": 0,
+        "magnitude_mismatch_pairs": 0
+      },
+      {
+        "index": 15,
+        "character": "d+a+b+h",
+        "tau": [
+          "h0",
+          "a0"
+        ],
+        "tau_mask_in_h0_a0_b0_order": 3,
+        "unordered_pairs": 512,
+        "exact_opposite_pairs": 512,
+        "both_zero_pairs": 64,
+        "both_nonzero_opposite_pairs": 448,
+        "one_zero_pairs": 0,
+        "magnitude_mismatch_pairs": 0
+      }
+    ],
+    "pure_d_obstruction": {
+      "h0_containing_candidate_flips": [
+        {
+          "tau_mask_in_h0_a0_b0_order": 1,
+          "tau": [
+            "h0"
+          ],
+          "magnitude_mismatch_unordered_pairs": 128,
+          "pairs_tested": 512,
+          "invariant": false
+        },
+        {
+          "tau_mask_in_h0_a0_b0_order": 3,
+          "tau": [
+            "h0",
+            "a0"
+          ],
+          "magnitude_mismatch_unordered_pairs": 128,
+          "pairs_tested": 512,
+          "invariant": false
+        },
+        {
+          "tau_mask_in_h0_a0_b0_order": 5,
+          "tau": [
+            "h0",
+            "b0"
+          ],
+          "magnitude_mismatch_unordered_pairs": 128,
+          "pairs_tested": 512,
+          "invariant": false
+        },
+        {
+          "tau_mask_in_h0_a0_b0_order": 7,
+          "tau": [
+            "h0",
+            "a0",
+            "b0"
+          ],
+          "magnitude_mismatch_unordered_pairs": 128,
+          "pairs_tested": 512,
+          "invariant": false
+        }
+      ],
+      "h0_pair_branch_provenance_counts": {
+        "secondary:h2=0,h1=0,b1=0,h0=a1": 64,
+        "backbone:h2=0,h1=1,b1=1,d2=h0": 64
+      },
+      "h0_pair_branch_examples": {
+        "secondary:h2=0,h1=0,b1=0,h0=a1": {
+          "eta_mask_without_h0": 0,
+          "coefficient_h0_0": "2199023255552",
+          "coefficient_h0_1": "0",
+          "eta_coordinates": {
+            "h0": 0,
+            "h1": 0,
+            "h2": 0,
+            "a0": 0,
+            "a1": 0,
+            "b0": 0,
+            "b1": 0,
+            "d0": 0,
+            "d1": 0,
+            "d2": 0
+          }
+        },
+        "backbone:h2=0,h1=1,b1=1,d2=h0": {
+          "eta_mask_without_h0": 66,
+          "coefficient_h0_0": "2199023255552",
+          "coefficient_h0_1": "0",
+          "eta_coordinates": {
+            "h0": 0,
+            "h1": 1,
+            "h2": 0,
+            "a0": 0,
+            "a1": 0,
+            "b0": 0,
+            "b1": 1,
+            "d0": 0,
+            "d1": 0,
+            "d2": 0
+          }
+        }
+      },
+      "interpretation": "64 backbone zero/nonzero h0 pairs plus 64 secondary zero/nonzero h0 pairs; no h0-containing low-bit flip is magnitude invariant"
+    },
+    "unphased_low_subcube_cancellation": [
+      {
+        "index": 0,
+        "character": "0",
+        "subcubes": 128,
+        "nonzero_sum_subcubes": 7,
+        "subcubes_touching_a_nonzero_coefficient": 110,
+        "exact_cancellation": false
+      },
+      {
+        "index": 1,
+        "character": "d",
+        "subcubes": 128,
+        "nonzero_sum_subcubes": 32,
+        "subcubes_touching_a_nonzero_coefficient": 128,
+        "exact_cancellation": false
+      },
+      {
+        "index": 2,
+        "character": "a",
+        "subcubes": 128,
+        "nonzero_sum_subcubes": 0,
+        "subcubes_touching_a_nonzero_coefficient": 112,
+        "exact_cancellation": true
+      },
+      {
+        "index": 3,
+        "character": "d+a",
+        "subcubes": 128,
+        "nonzero_sum_subcubes": 0,
+        "subcubes_touching_a_nonzero_coefficient": 128,
+        "exact_cancellation": true
+      },
+      {
+        "index": 4,
+        "character": "b",
+        "subcubes": 128,
+        "nonzero_sum_subcubes": 0,
+        "subcubes_touching_a_nonzero_coefficient": 112,
+        "exact_cancellation": true
+      },
+      {
+        "index": 5,
+        "character": "d+b",
+        "subcubes": 128,
+        "nonzero_sum_subcubes": 0,
+        "subcubes_touching_a_nonzero_coefficient": 128,
+        "exact_cancellation": true
+      },
+      {
+        "index": 6,
+        "character": "a+b",
+        "subcubes": 128,
+        "nonzero_sum_subcubes": 0,
+        "subcubes_touching_a_nonzero_coefficient": 112,
+        "exact_cancellation": true
+      },
+      {
+        "index": 7,
+        "character": "d+a+b",
+        "subcubes": 128,
+        "nonzero_sum_subcubes": 0,
+        "subcubes_touching_a_nonzero_coefficient": 128,
+        "exact_cancellation": true
+      },
+      {
+        "index": 8,
+        "character": "h",
+        "subcubes": 128,
+        "nonzero_sum_subcubes": 0,
+        "subcubes_touching_a_nonzero_coefficient": 100,
+        "exact_cancellation": true
+      },
+      {
+        "index": 9,
+        "character": "d+h",
+        "subcubes": 128,
+        "nonzero_sum_subcubes": 0,
+        "subcubes_touching_a_nonzero_coefficient": 128,
+        "exact_cancellation": true
+      },
+      {
+        "index": 10,
+        "character": "a+h",
+        "subcubes": 128,
+        "nonzero_sum_subcubes": 0,
+        "subcubes_touching_a_nonzero_coefficient": 112,
+        "exact_cancellation": true
+      },
+      {
+        "index": 11,
+        "character": "d+a+h",
+        "subcubes": 128,
+        "nonzero_sum_subcubes": 0,
+        "subcubes_touching_a_nonzero_coefficient": 128,
+        "exact_cancellation": true
+      },
+      {
+        "index": 12,
+        "character": "b+h",
+        "subcubes": 128,
+        "nonzero_sum_subcubes": 0,
+        "subcubes_touching_a_nonzero_coefficient": 112,
+        "exact_cancellation": true
+      },
+      {
+        "index": 13,
+        "character": "d+b+h",
+        "subcubes": 128,
+        "nonzero_sum_subcubes": 0,
+        "subcubes_touching_a_nonzero_coefficient": 128,
+        "exact_cancellation": true
+      },
+      {
+        "index": 14,
+        "character": "a+b+h",
+        "subcubes": 128,
+        "nonzero_sum_subcubes": 0,
+        "subcubes_touching_a_nonzero_coefficient": 112,
+        "exact_cancellation": true
+      },
+      {
+        "index": 15,
+        "character": "d+a+b+h",
+        "subcubes": 128,
+        "nonzero_sum_subcubes": 0,
+        "subcubes_touching_a_nonzero_coefficient": 128,
+        "exact_cancellation": true
+      }
+    ],
+    "initial_factor": {
+      "factorization": "W_measure(chi)=W_initial(chi)*W_inc(chi)^2 pointwise",
+      "initial_formula": "W_initial=(-1)^h0*Nhat(chi_D)^3; Nhat(0)=2^8, Nhat(r)=(-1)^(r_(top-1))*2^(8-top) for top>=1, Nhat(1)=0",
+      "precision4_magnitude_formula": "top D-character t>=1 gives |W_initial|=2^(24-3t); D character 0 gives 2^24; nonzero top-0 character gives 0",
+      "norm_spectrum_unnormalized": [
+        "256",
+        "0",
+        "128",
+        "-128",
+        "64",
+        "64",
+        "-64",
+        "-64",
+        "32",
+        "32",
+        "32",
+        "32",
+        "-32",
+        "-32",
+        "-32",
+        "-32"
+      ],
+      "initial_rule_mismatches": 0,
+      "measure_factorization_mismatches": 0,
+      "characters_tested": 16384
+    },
+    "x0_rowspace_mechanism": {
+      "meaning": "the h0 character digit is purely linear in the increment exponent, so it does not change the polar matrix; if input coordinate x0 is in the polar rowspace, flipping h0 is absorbed by a translation and cannot change zero status or magnitude",
+      "rows": [
+        {
+          "index": 0,
+          "x0_in_polar_rowspace_entries": 876,
+          "orbit_entries": 1024,
+          "x0_selective_obstruction_entries": 148
+        },
+        {
+          "index": 1,
+          "x0_in_polar_rowspace_entries": 768,
+          "orbit_entries": 1024,
+          "x0_selective_obstruction_entries": 256,
+          "affine_obstruction_condition": "h2=0 and h1=b1",
+          "affine_formula_mismatches_over_orbit": 0
+        },
+        {
+          "index": 2,
+          "x0_in_polar_rowspace_entries": 1024,
+          "orbit_entries": 1024,
+          "x0_selective_obstruction_entries": 0
+        },
+        {
+          "index": 3,
+          "x0_in_polar_rowspace_entries": 768,
+          "orbit_entries": 1024,
+          "x0_selective_obstruction_entries": 256,
+          "affine_obstruction_condition": "h2=1 and d2=h1",
+          "affine_formula_mismatches_over_orbit": 0
+        },
+        {
+          "index": 4,
+          "x0_in_polar_rowspace_entries": 1024,
+          "orbit_entries": 1024,
+          "x0_selective_obstruction_entries": 0
+        },
+        {
+          "index": 5,
+          "x0_in_polar_rowspace_entries": 1024,
+          "orbit_entries": 1024,
+          "x0_selective_obstruction_entries": 0
+        },
+        {
+          "index": 6,
+          "x0_in_polar_rowspace_entries": 1024,
+          "orbit_entries": 1024,
+          "x0_selective_obstruction_entries": 0
+        },
+        {
+          "index": 7,
+          "x0_in_polar_rowspace_entries": 1024,
+          "orbit_entries": 1024,
+          "x0_selective_obstruction_entries": 0
+        },
+        {
+          "index": 8,
+          "x0_in_polar_rowspace_entries": 1024,
+          "orbit_entries": 1024,
+          "x0_selective_obstruction_entries": 0
+        },
+        {
+          "index": 9,
+          "x0_in_polar_rowspace_entries": 1024,
+          "orbit_entries": 1024,
+          "x0_selective_obstruction_entries": 0
+        },
+        {
+          "index": 10,
+          "x0_in_polar_rowspace_entries": 1024,
+          "orbit_entries": 1024,
+          "x0_selective_obstruction_entries": 0
+        },
+        {
+          "index": 11,
+          "x0_in_polar_rowspace_entries": 1024,
+          "orbit_entries": 1024,
+          "x0_selective_obstruction_entries": 0
+        },
+        {
+          "index": 12,
+          "x0_in_polar_rowspace_entries": 1024,
+          "orbit_entries": 1024,
+          "x0_selective_obstruction_entries": 0
+        },
+        {
+          "index": 13,
+          "x0_in_polar_rowspace_entries": 768,
+          "orbit_entries": 1024,
+          "x0_selective_obstruction_entries": 256,
+          "affine_obstruction_condition": "d2=h2 and h1 xor h2 xor a1 xor b1 xor d1=0",
+          "affine_formula_mismatches_over_orbit": 0
+        },
+        {
+          "index": 14,
+          "x0_in_polar_rowspace_entries": 1024,
+          "orbit_entries": 1024,
+          "x0_selective_obstruction_entries": 0
+        },
+        {
+          "index": 15,
+          "x0_in_polar_rowspace_entries": 768,
+          "orbit_entries": 1024,
+          "x0_selective_obstruction_entries": 256,
+          "affine_obstruction_condition": "d2=h2 and h1 xor h2 xor a1 xor d1=0",
+          "affine_formula_mismatches_over_orbit": 0
+        }
+      ],
+      "validation": "rowspace counts computed from the same digitwise polar matrices that matched abs(W_inc) at all 16384 characters with zero mismatches"
+    }
+  },
+  "scope_theorem_exact_finite": {
+    "scope": "raw precision-3 centers with H0=A0=B0=0",
+    "centers_tested": 128,
+    "mixed_character_violations": 0,
+    "single_d_or_zero_support": 128,
+    "nonzero_d_centers": 16,
+    "nonzero_d_not_magnitude_2^37": 0,
+    "pass": true,
+    "nonzero_d_rows": [
+      {
+        "state": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "d_coefficient": "137438953472",
+        "fiber_active": true,
+        "qv_code": 3
+      },
+      {
+        "state": [
+          0,
+          0,
+          2,
+          0
+        ],
+        "d_coefficient": "-137438953472",
+        "fiber_active": true,
+        "qv_code": 3
+      },
+      {
+        "state": [
+          0,
+          2,
+          0,
+          4
+        ],
+        "d_coefficient": "137438953472",
+        "fiber_active": true,
+        "qv_code": 3
+      },
+      {
+        "state": [
+          0,
+          2,
+          2,
+          4
+        ],
+        "d_coefficient": "137438953472",
+        "fiber_active": true,
+        "qv_code": 3
+      },
+      {
+        "state": [
+          2,
+          0,
+          0,
+          0
+        ],
+        "d_coefficient": "-137438953472",
+        "fiber_active": true,
+        "qv_code": 1
+      },
+      {
+        "state": [
+          2,
+          0,
+          2,
+          0
+        ],
+        "d_coefficient": "137438953472",
+        "fiber_active": true,
+        "qv_code": 1
+      },
+      {
+        "state": [
+          2,
+          2,
+          0,
+          4
+        ],
+        "d_coefficient": "137438953472",
+        "fiber_active": false,
+        "qv_code": 1
+      },
+      {
+        "state": [
+          2,
+          2,
+          2,
+          4
+        ],
+        "d_coefficient": "137438953472",
+        "fiber_active": false,
+        "qv_code": 1
+      },
+      {
+        "state": [
+          4,
+          0,
+          0,
+          0
+        ],
+        "d_coefficient": "137438953472",
+        "fiber_active": true,
+        "qv_code": 2
+      },
+      {
+        "state": [
+          4,
+          0,
+          2,
+          0
+        ],
+        "d_coefficient": "-137438953472",
+        "fiber_active": true,
+        "qv_code": 2
+      },
+      {
+        "state": [
+          4,
+          2,
+          0,
+          4
+        ],
+        "d_coefficient": "137438953472",
+        "fiber_active": true,
+        "qv_code": 2
+      },
+      {
+        "state": [
+          4,
+          2,
+          2,
+          4
+        ],
+        "d_coefficient": "137438953472",
+        "fiber_active": true,
+        "qv_code": 2
+      },
+      {
+        "state": [
+          6,
+          0,
+          0,
+          0
+        ],
+        "d_coefficient": "-137438953472",
+        "fiber_active": true,
+        "qv_code": 1
+      },
+      {
+        "state": [
+          6,
+          0,
+          2,
+          0
+        ],
+        "d_coefficient": "137438953472",
+        "fiber_active": true,
+        "qv_code": 1
+      },
+      {
+        "state": [
+          6,
+          2,
+          0,
+          4
+        ],
+        "d_coefficient": "137438953472",
+        "fiber_active": false,
+        "qv_code": 1
+      },
+      {
+        "state": [
+          6,
+          2,
+          2,
+          4
+        ],
+        "d_coefficient": "137438953472",
+        "fiber_active": false,
+        "qv_code": 1
+      }
+    ]
+  },
+  "phased_orbit_samples": [
+    {
+      "label": "v1 deviating scope center; cross-paired mixed d+a",
+      "state": [
+        2,
+        0,
+        2,
+        0
+      ],
+      "center_low_bits_H0_A0_B0": [
+        0,
+        0,
+        0
+      ],
+      "index": 3,
+      "character": "d+a",
+      "raw_phased_orbit_sum": "0",
+      "direct_digit_moment": "0",
+      "direct_times_1024": "0",
+      "inversion_matches_direct": true,
+      "nonzero_phased_terms": 896,
+      "positive_phased_terms": 448,
+      "negative_phased_terms": 448,
+      "canonical_pairing_after_center_phase": {
+        "tau": [
+          "h0",
+          "b0"
+        ],
+        "unordered_pairs": 512,
+        "opposite_after_phase_pairs": 448,
+        "same_after_phase_pairs": 0,
+        "both_zero_pairs": 64,
+        "other_pairs": 0,
+        "pair_residual_sum": "0",
+        "example_nonzero_pair": {
+          "eta_mask_first": 0,
+          "coefficient_first": "137438953472",
+          "phase_first": 1,
+          "term_first": "137438953472",
+          "coefficient_partner": "-137438953472",
+          "phase_partner": 1,
+          "term_partner": "-137438953472",
+          "pair_sum": "0"
+        }
+      }
+    },
+    {
+      "label": "v1 deviating scope center; constant-rank mixed d+b",
+      "state": [
+        2,
+        0,
+        2,
+        0
+      ],
+      "center_low_bits_H0_A0_B0": [
+        0,
+        0,
+        0
+      ],
+      "index": 5,
+      "character": "d+b",
+      "raw_phased_orbit_sum": "0",
+      "direct_digit_moment": "0",
+      "direct_times_1024": "0",
+      "inversion_matches_direct": true,
+      "nonzero_phased_terms": 1024,
+      "positive_phased_terms": 512,
+      "negative_phased_terms": 512,
+      "canonical_pairing_after_center_phase": {
+        "tau": [
+          "h0"
+        ],
+        "unordered_pairs": 512,
+        "opposite_after_phase_pairs": 512,
+        "same_after_phase_pairs": 0,
+        "both_zero_pairs": 0,
+        "other_pairs": 0,
+        "pair_residual_sum": "0",
+        "example_nonzero_pair": {
+          "eta_mask_first": 0,
+          "coefficient_first": "34359738368",
+          "phase_first": 1,
+          "term_first": "34359738368",
+          "coefficient_partner": "-34359738368",
+          "phase_partner": 1,
+          "term_partner": "-34359738368",
+          "pair_sum": "0"
+        }
+      }
+    },
+    {
+      "label": "v1 deviating scope center; nonconstant h0-paired mixed a+h",
+      "state": [
+        2,
+        0,
+        2,
+        0
+      ],
+      "center_low_bits_H0_A0_B0": [
+        0,
+        0,
+        0
+      ],
+      "index": 10,
+      "character": "a+h",
+      "raw_phased_orbit_sum": "0",
+      "direct_digit_moment": "0",
+      "direct_times_1024": "0",
+      "inversion_matches_direct": true,
+      "nonzero_phased_terms": 768,
+      "positive_phased_terms": 384,
+      "negative_phased_terms": 384,
+      "canonical_pairing_after_center_phase": {
+        "tau": [
+          "h0"
+        ],
+        "unordered_pairs": 512,
+        "opposite_after_phase_pairs": 384,
+        "same_after_phase_pairs": 0,
+        "both_zero_pairs": 128,
+        "other_pairs": 0,
+        "pair_residual_sum": "0",
+        "example_nonzero_pair": {
+          "eta_mask_first": 0,
+          "coefficient_first": "70368744177664",
+          "phase_first": 1,
+          "term_first": "70368744177664",
+          "coefficient_partner": "-70368744177664",
+          "phase_partner": 1,
+          "term_partner": "-70368744177664",
+          "pair_sum": "0"
+        }
+      }
+    },
+    {
+      "label": "v1 deviating scope center; full mixed digit character",
+      "state": [
+        2,
+        0,
+        2,
+        0
+      ],
+      "center_low_bits_H0_A0_B0": [
+        0,
+        0,
+        0
+      ],
+      "index": 15,
+      "character": "d+a+b+h",
+      "raw_phased_orbit_sum": "0",
+      "direct_digit_moment": "0",
+      "direct_times_1024": "0",
+      "inversion_matches_direct": true,
+      "nonzero_phased_terms": 896,
+      "positive_phased_terms": 448,
+      "negative_phased_terms": 448,
+      "canonical_pairing_after_center_phase": {
+        "tau": [
+          "h0",
+          "a0"
+        ],
+        "unordered_pairs": 512,
+        "opposite_after_phase_pairs": 448,
+        "same_after_phase_pairs": 0,
+        "both_zero_pairs": 64,
+        "other_pairs": 0,
+        "pair_residual_sum": "0",
+        "example_nonzero_pair": {
+          "eta_mask_first": 0,
+          "coefficient_first": "2199023255552",
+          "phase_first": 1,
+          "term_first": "2199023255552",
+          "coefficient_partner": "-2199023255552",
+          "phase_partner": 1,
+          "term_partner": "-2199023255552",
+          "pair_sum": "0"
+        }
+      }
+    },
+    {
+      "label": "v2 deviating scope center; cross-paired mixed d+a",
+      "state": [
+        4,
+        0,
+        0,
+        0
+      ],
+      "center_low_bits_H0_A0_B0": [
+        0,
+        0,
+        0
+      ],
+      "index": 3,
+      "character": "d+a",
+      "raw_phased_orbit_sum": "0",
+      "direct_digit_moment": "0",
+      "direct_times_1024": "0",
+      "inversion_matches_direct": true,
+      "nonzero_phased_terms": 896,
+      "positive_phased_terms": 448,
+      "negative_phased_terms": 448,
+      "canonical_pairing_after_center_phase": {
+        "tau": [
+          "h0",
+          "b0"
+        ],
+        "unordered_pairs": 512,
+        "opposite_after_phase_pairs": 448,
+        "same_after_phase_pairs": 0,
+        "both_zero_pairs": 64,
+        "other_pairs": 0,
+        "pair_residual_sum": "0",
+        "example_nonzero_pair": {
+          "eta_mask_first": 0,
+          "coefficient_first": "137438953472",
+          "phase_first": 1,
+          "term_first": "137438953472",
+          "coefficient_partner": "-137438953472",
+          "phase_partner": 1,
+          "term_partner": "-137438953472",
+          "pair_sum": "0"
+        }
+      }
+    },
+    {
+      "label": "v1 death-positive clean scope center; mixed d+b",
+      "state": [
+        2,
+        2,
+        2,
+        6
+      ],
+      "center_low_bits_H0_A0_B0": [
+        0,
+        0,
+        0
+      ],
+      "index": 5,
+      "character": "d+b",
+      "raw_phased_orbit_sum": "0",
+      "direct_digit_moment": "0",
+      "direct_times_1024": "0",
+      "inversion_matches_direct": true,
+      "nonzero_phased_terms": 1024,
+      "positive_phased_terms": 512,
+      "negative_phased_terms": 512,
+      "canonical_pairing_after_center_phase": {
+        "tau": [
+          "h0"
+        ],
+        "unordered_pairs": 512,
+        "opposite_after_phase_pairs": 512,
+        "same_after_phase_pairs": 0,
+        "both_zero_pairs": 0,
+        "other_pairs": 0,
+        "pair_residual_sum": "0",
+        "example_nonzero_pair": {
+          "eta_mask_first": 0,
+          "coefficient_first": "34359738368",
+          "phase_first": 1,
+          "term_first": "34359738368",
+          "coefficient_partner": "-34359738368",
+          "phase_partner": 1,
+          "term_partner": "-34359738368",
+          "pair_sum": "0"
+        }
+      }
+    },
+    {
+      "label": "outside scope through B0; d+a reinforcement",
+      "state": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "center_low_bits_H0_A0_B0": [
+        0,
+        0,
+        1
+      ],
+      "index": 3,
+      "character": "d+a",
+      "raw_phased_orbit_sum": "140737488355328",
+      "direct_digit_moment": "137438953472",
+      "direct_times_1024": "140737488355328",
+      "inversion_matches_direct": true,
+      "nonzero_phased_terms": 896,
+      "positive_phased_terms": 480,
+      "negative_phased_terms": 416,
+      "canonical_pairing_after_center_phase": {
+        "tau": [
+          "h0",
+          "b0"
+        ],
+        "unordered_pairs": 512,
+        "opposite_after_phase_pairs": 0,
+        "same_after_phase_pairs": 448,
+        "both_zero_pairs": 64,
+        "other_pairs": 0,
+        "pair_residual_sum": "140737488355328",
+        "example_nonzero_pair": {
+          "eta_mask_first": 0,
+          "coefficient_first": "137438953472",
+          "phase_first": 1,
+          "term_first": "137438953472",
+          "coefficient_partner": "-137438953472",
+          "phase_partner": -1,
+          "term_partner": "137438953472",
+          "pair_sum": "274877906944"
+        }
+      }
+    },
+    {
+      "label": "outside scope through A0; d+b+h reinforcement",
+      "state": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "center_low_bits_H0_A0_B0": [
+        0,
+        1,
+        0
+      ],
+      "index": 13,
+      "character": "d+b+h",
+      "raw_phased_orbit_sum": "140737488355328",
+      "direct_digit_moment": "137438953472",
+      "direct_times_1024": "140737488355328",
+      "inversion_matches_direct": true,
+      "nonzero_phased_terms": 896,
+      "positive_phased_terms": 480,
+      "negative_phased_terms": 416,
+      "canonical_pairing_after_center_phase": {
+        "tau": [
+          "h0",
+          "a0"
+        ],
+        "unordered_pairs": 512,
+        "opposite_after_phase_pairs": 0,
+        "same_after_phase_pairs": 448,
+        "both_zero_pairs": 64,
+        "other_pairs": 0,
+        "pair_residual_sum": "140737488355328",
+        "example_nonzero_pair": {
+          "eta_mask_first": 0,
+          "coefficient_first": "2199023255552",
+          "phase_first": 1,
+          "term_first": "2199023255552",
+          "coefficient_partner": "-2199023255552",
+          "phase_partner": -1,
+          "term_partner": "2199023255552",
+          "pair_sum": "4398046511104"
+        }
+      }
+    },
+    {
+      "label": "maximally mixed odd-H counterexample; a character",
+      "state": [
+        1,
+        0,
+        0,
+        4
+      ],
+      "center_low_bits_H0_A0_B0": [
+        1,
+        0,
+        0
+      ],
+      "index": 2,
+      "character": "a",
+      "raw_phased_orbit_sum": "9007199254740992",
+      "direct_digit_moment": "8796093022208",
+      "direct_times_1024": "9007199254740992",
+      "inversion_matches_direct": true,
+      "nonzero_phased_terms": 896,
+      "positive_phased_terms": 512,
+      "negative_phased_terms": 384,
+      "canonical_pairing_after_center_phase": {
+        "tau": [
+          "h0"
+        ],
+        "unordered_pairs": 512,
+        "opposite_after_phase_pairs": 0,
+        "same_after_phase_pairs": 448,
+        "both_zero_pairs": 64,
+        "other_pairs": 0,
+        "pair_residual_sum": "9007199254740992",
+        "example_nonzero_pair": {
+          "eta_mask_first": 0,
+          "coefficient_first": "70368744177664",
+          "phase_first": 1,
+          "term_first": "70368744177664",
+          "coefficient_partner": "-70368744177664",
+          "phase_partner": -1,
+          "term_partner": "70368744177664",
+          "pair_sum": "140737488355328"
+        }
+      }
+    },
+    {
+      "label": "maximally mixed odd-H counterexample; d+b character",
+      "state": [
+        1,
+        0,
+        0,
+        4
+      ],
+      "center_low_bits_H0_A0_B0": [
+        1,
+        0,
+        0
+      ],
+      "index": 5,
+      "character": "d+b",
+      "raw_phased_orbit_sum": "35184372088832",
+      "direct_digit_moment": "34359738368",
+      "direct_times_1024": "35184372088832",
+      "inversion_matches_direct": true,
+      "nonzero_phased_terms": 1024,
+      "positive_phased_terms": 1024,
+      "negative_phased_terms": 0,
+      "canonical_pairing_after_center_phase": {
+        "tau": [
+          "h0"
+        ],
+        "unordered_pairs": 512,
+        "opposite_after_phase_pairs": 0,
+        "same_after_phase_pairs": 512,
+        "both_zero_pairs": 0,
+        "other_pairs": 0,
+        "pair_residual_sum": "35184372088832",
+        "example_nonzero_pair": {
+          "eta_mask_first": 0,
+          "coefficient_first": "34359738368",
+          "phase_first": 1,
+          "term_first": "34359738368",
+          "coefficient_partner": "-34359738368",
+          "phase_partner": -1,
+          "term_partner": "34359738368",
+          "pair_sum": "68719476736"
+        }
+      }
+    },
+    {
+      "label": "maximally mixed odd-H counterexample; d+b+h character",
+      "state": [
+        1,
+        0,
+        0,
+        4
+      ],
+      "center_low_bits_H0_A0_B0": [
+        1,
+        0,
+        0
+      ],
+      "index": 13,
+      "character": "d+b+h",
+      "raw_phased_orbit_sum": "492581209243648",
+      "direct_digit_moment": "481036337152",
+      "direct_times_1024": "492581209243648",
+      "inversion_matches_direct": true,
+      "nonzero_phased_terms": 896,
+      "positive_phased_terms": 896,
+      "negative_phased_terms": 0,
+      "canonical_pairing_after_center_phase": {
+        "tau": [
+          "h0",
+          "a0"
+        ],
+        "unordered_pairs": 512,
+        "opposite_after_phase_pairs": 0,
+        "same_after_phase_pairs": 448,
+        "both_zero_pairs": 64,
+        "other_pairs": 0,
+        "pair_residual_sum": "492581209243648",
+        "example_nonzero_pair": {
+          "eta_mask_first": 0,
+          "coefficient_first": "2199023255552",
+          "phase_first": 1,
+          "term_first": "2199023255552",
+          "coefficient_partner": "-2199023255552",
+          "phase_partner": -1,
+          "term_partner": "2199023255552",
+          "pair_sum": "4398046511104"
+        }
+      }
+    }
+  ],
+  "generality": {
+    "raw_census_by_low_center_bits": [
+      {
+        "H0_A0_B0": [
+          0,
+          0,
+          0
+        ],
+        "total": 128,
+        "mixed_character_violations": 0,
+        "single_d_or_zero_support": 128,
+        "nonzero_d_centers": 16,
+        "any_nontrivial_support": 16
+      },
+      {
+        "H0_A0_B0": [
+          0,
+          0,
+          1
+        ],
+        "total": 128,
+        "mixed_character_violations": 16,
+        "single_d_or_zero_support": 112,
+        "nonzero_d_centers": 0,
+        "any_nontrivial_support": 16
+      },
+      {
+        "H0_A0_B0": [
+          0,
+          1,
+          0
+        ],
+        "total": 128,
+        "mixed_character_violations": 16,
+        "single_d_or_zero_support": 112,
+        "nonzero_d_centers": 0,
+        "any_nontrivial_support": 16
+      },
+      {
+        "H0_A0_B0": [
+          0,
+          1,
+          1
+        ],
+        "total": 128,
+        "mixed_character_violations": 16,
+        "single_d_or_zero_support": 112,
+        "nonzero_d_centers": 0,
+        "any_nontrivial_support": 16
+      },
+      {
+        "H0_A0_B0": [
+          1,
+          0,
+          0
+        ],
+        "total": 128,
+        "mixed_character_violations": 46,
+        "single_d_or_zero_support": 82,
+        "nonzero_d_centers": 4,
+        "any_nontrivial_support": 48
+      },
+      {
+        "H0_A0_B0": [
+          1,
+          0,
+          1
+        ],
+        "total": 128,
+        "mixed_character_violations": 16,
+        "single_d_or_zero_support": 112,
+        "nonzero_d_centers": 0,
+        "any_nontrivial_support": 16
+      },
+      {
+        "H0_A0_B0": [
+          1,
+          1,
+          0
+        ],
+        "total": 128,
+        "mixed_character_violations": 0,
+        "single_d_or_zero_support": 128,
+        "nonzero_d_centers": 0,
+        "any_nontrivial_support": 0
+      },
+      {
+        "H0_A0_B0": [
+          1,
+          1,
+          1
+        ],
+        "total": 128,
+        "mixed_character_violations": 0,
+        "single_d_or_zero_support": 128,
+        "nonzero_d_centers": 0,
+        "any_nontrivial_support": 0
+      }
+    ],
+    "fiber_active_even_A_B_by_qv_code": [
+      {
+        "qv_code": 0,
+        "H_values": [
+          1,
+          3,
+          5,
+          7
+        ],
+        "total": 80,
+        "mixed_character_violations": 30,
+        "single_d_or_zero_support": 50
+      },
+      {
+        "qv_code": 1,
+        "H_values": [
+          2,
+          6
+        ],
+        "total": 24,
+        "mixed_character_violations": 0,
+        "single_d_or_zero_support": 24
+      },
+      {
+        "qv_code": 2,
+        "H_values": [
+          4
+        ],
+        "total": 7,
+        "mixed_character_violations": 0,
+        "single_d_or_zero_support": 7
+      },
+      {
+        "qv_code": 3,
+        "H_values": [
+          0
+        ],
+        "total": 7,
+        "mixed_character_violations": 0,
+        "single_d_or_zero_support": 7
+      }
+    ],
+    "mortality_scope_m5": {
+      "v1": {
+        "states": 24,
+        "death_positive": 8,
+        "support_pass": 24
+      },
+      "v2": {
+        "states": 7,
+        "death_positive": 2,
+        "support_pass": 7
+      },
+      "zero_death_states": 21,
+      "zero_death_support_pass": 21
+    },
+    "nonchain_fiber_active_even_A_B_not_v1_v2": {
+      "total": 87,
+      "mixed_character_violations": 30,
+      "single_d_or_zero_support": 57,
+      "note": "all 30 violations here have odd H (H0=1); the 57 remaining states have zero or pure-d support"
+    },
+    "raw_even_A_B_outside_v1_v2_including_inactive": {
+      "total": 160,
+      "mixed_character_violations": 46,
+      "single_d_or_zero_support": 114
+    },
+    "counterexample_spectra": [
+      {
+        "state": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "fiber_active_precision3": true,
+        "even_A_B": true,
+        "qv_code": 0,
+        "center_low_bits_H0_A0_B0": [
+          1,
+          0,
+          0
+        ],
+        "nonzero_nontrivial_coefficients": [
+          {
+            "index": 2,
+            "character": "a",
+            "coefficient": "8796093022208"
+          },
+          {
+            "index": 4,
+            "character": "b",
+            "coefficient": "2199023255552"
+          },
+          {
+            "index": 6,
+            "character": "a+b",
+            "coefficient": "2199023255552"
+          },
+          {
+            "index": 8,
+            "character": "h",
+            "coefficient": "52776558133248"
+          },
+          {
+            "index": 10,
+            "character": "a+h",
+            "coefficient": "8796093022208"
+          },
+          {
+            "index": 12,
+            "character": "b+h",
+            "coefficient": "2199023255552"
+          },
+          {
+            "index": 14,
+            "character": "a+b+h",
+            "coefficient": "2199023255552"
+          }
+        ],
+        "mixed_character_violation": true
+      },
+      {
+        "state": [
+          1,
+          0,
+          0,
+          4
+        ],
+        "fiber_active_precision3": true,
+        "even_A_B": true,
+        "qv_code": 0,
+        "center_low_bits_H0_A0_B0": [
+          1,
+          0,
+          0
+        ],
+        "nonzero_nontrivial_coefficients": [
+          {
+            "index": 1,
+            "character": "d",
+            "coefficient": "481036337152"
+          },
+          {
+            "index": 2,
+            "character": "a",
+            "coefficient": "8796093022208"
+          },
+          {
+            "index": 3,
+            "character": "d+a",
+            "coefficient": "481036337152"
+          },
+          {
+            "index": 4,
+            "character": "b",
+            "coefficient": "2199023255552"
+          },
+          {
+            "index": 5,
+            "character": "d+b",
+            "coefficient": "34359738368"
+          },
+          {
+            "index": 6,
+            "character": "a+b",
+            "coefficient": "2199023255552"
+          },
+          {
+            "index": 7,
+            "character": "d+a+b",
+            "coefficient": "34359738368"
+          },
+          {
+            "index": 8,
+            "character": "h",
+            "coefficient": "52776558133248"
+          },
+          {
+            "index": 9,
+            "character": "d+h",
+            "coefficient": "34359738368"
+          },
+          {
+            "index": 10,
+            "character": "a+h",
+            "coefficient": "8796093022208"
+          },
+          {
+            "index": 11,
+            "character": "d+a+h",
+            "coefficient": "34359738368"
+          },
+          {
+            "index": 12,
+            "character": "b+h",
+            "coefficient": "2199023255552"
+          },
+          {
+            "index": 13,
+            "character": "d+b+h",
+            "coefficient": "481036337152"
+          },
+          {
+            "index": 14,
+            "character": "a+b+h",
+            "coefficient": "2199023255552"
+          },
+          {
+            "index": 15,
+            "character": "d+a+b+h",
+            "coefficient": "481036337152"
+          }
+        ],
+        "mixed_character_violation": true
+      },
+      {
+        "state": [
+          3,
+          0,
+          0,
+          0
+        ],
+        "fiber_active_precision3": true,
+        "even_A_B": true,
+        "qv_code": 0,
+        "center_low_bits_H0_A0_B0": [
+          1,
+          0,
+          0
+        ],
+        "nonzero_nontrivial_coefficients": [
+          {
+            "index": 3,
+            "character": "d+a",
+            "coefficient": "137438953472"
+          }
+        ],
+        "mixed_character_violation": true
+      },
+      {
+        "state": [
+          5,
+          0,
+          0,
+          0
+        ],
+        "fiber_active_precision3": true,
+        "even_A_B": true,
+        "qv_code": 0,
+        "center_low_bits_H0_A0_B0": [
+          1,
+          0,
+          0
+        ],
+        "nonzero_nontrivial_coefficients": [
+          {
+            "index": 8,
+            "character": "h",
+            "coefficient": "8796093022208"
+          },
+          {
+            "index": 10,
+            "character": "a+h",
+            "coefficient": "1099511627776"
+          },
+          {
+            "index": 13,
+            "character": "d+b+h",
+            "coefficient": "343597383680"
+          },
+          {
+            "index": 15,
+            "character": "d+a+b+h",
+            "coefficient": "343597383680"
+          }
+        ],
+        "mixed_character_violation": true
+      },
+      {
+        "state": [
+          0,
+          0,
+          1,
+          2
+        ],
+        "fiber_active_precision3": true,
+        "even_A_B": false,
+        "qv_code": 3,
+        "center_low_bits_H0_A0_B0": [
+          0,
+          0,
+          1
+        ],
+        "nonzero_nontrivial_coefficients": [
+          {
+            "index": 3,
+            "character": "d+a",
+            "coefficient": "137438953472"
+          }
+        ],
+        "mixed_character_violation": true
+      },
+      {
+        "state": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "fiber_active_precision3": false,
+        "even_A_B": false,
+        "qv_code": 3,
+        "center_low_bits_H0_A0_B0": [
+          0,
+          1,
+          0
+        ],
+        "nonzero_nontrivial_coefficients": [
+          {
+            "index": 13,
+            "character": "d+b+h",
+            "coefficient": "137438953472"
+          }
+        ],
+        "mixed_character_violation": true
+      },
+      {
+        "state": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "fiber_active_precision3": false,
+        "even_A_B": false,
+        "qv_code": 3,
+        "center_low_bits_H0_A0_B0": [
+          0,
+          1,
+          1
+        ],
+        "nonzero_nontrivial_coefficients": [
+          {
+            "index": 15,
+            "character": "d+a+b+h",
+            "coefficient": "137438953472"
+          }
+        ],
+        "mixed_character_violation": true
+      },
+      {
+        "state": [
+          2,
+          2,
+          0,
+          4
+        ],
+        "fiber_active_precision3": false,
+        "even_A_B": true,
+        "qv_code": 1,
+        "center_low_bits_H0_A0_B0": [
+          0,
+          0,
+          0
+        ],
+        "nonzero_nontrivial_coefficients": [
+          {
+            "index": 1,
+            "character": "d",
+            "coefficient": "137438953472"
+          }
+        ],
+        "mixed_character_violation": false
+      }
+    ]
+  },
+  "precision_4_specific_finite_facts": [
+    "the increment polar-rank/radical calculation is exact algebra in general form, but its evaluated pairing/invariance table here is a finite precision-4 certificate",
+    "constant increment magnitudes for mixed indices {2,4,5,6,7,9,11,12,14}, h0 invariance for {8,10}, and cross repairs for {3,13,15} are precision-4 finite facts",
+    "the pure-d backbone/secondary h0 obstruction branches and coefficient magnitude 2^37 are precision-4 finite facts",
+    "fiber activity, death positivity, and the v1/v2 census are finite transition 3->4 facts"
+  ],
+  "verdict": {
+    "m5_control_reproduced": true,
+    "mixed_characters_vanish_in_scope": true,
+    "hypothesis": "confirmed in refined form: h0-anchored low-subcube pairing kills every mixed digit character; three exceptional mixed characters require cross h0+a0 or h0+b0 pairings",
+    "single_character_support_chain_specific": false,
+    "sufficient_raw_scope": "H0=A0=B0=0",
+    "outside_scope_failure": true,
+    "all_pass": true
+  }
+}
