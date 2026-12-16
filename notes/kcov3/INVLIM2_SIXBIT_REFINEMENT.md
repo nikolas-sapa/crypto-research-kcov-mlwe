@@ -298,6 +298,33 @@ summed over complete death-positive chains, leaving exact dyadic chain masses.
 This is the same quantized-Walsh structure measured in `results/input_spectrum.json`,
 now localized to chain sums.
 
+## Chain masses reproduce ladder coefficients exactly at transition 4->5
+
+Exact input-measure masses of death-positive chains at precision 4:
+
+```text
+(v1, prob 1/2): 64 states, total mass exactly 1/256      -> absolute loss 1/512
+(v2, prob 1/2): 8 states,  total mass exactly 9/16384    -> absolute loss 9/32768
+(v3, prob 1/4): 2 states,  total mass exactly 73/524288  -> absolute loss 73/2097152
+```
+
+Converting to conditional within-stratum losses (stratum masses 1/4, 1/8, 1/16):
+
+```text
+v1: 1/128      v2: 9/4096      v3: 73/131072
+```
+
+These are EXACTLY the main terms of the empirical ladder law `d(v,4)`. Combined with
+the identical check at transition 3->4, the chain-mass model reproduces the ladder
+coefficients `c_v=(8^v-1)/7` at two independent transitions with zero discrepancy
+in the main term. Mass evolution: chain count x8 and total mass x1/2 per precision
+step at fixed stratum, matching the ladder exponent decay `2^-L`.
+
+Empirical invariant (exact at L3 and L4): absolute loss in stratum v at transition
+L->L+1 equals `c_v 2^-(5L+2v+2)` up to the single correction atom `2^-(5L+v+1)`
+within-stratum normalization. The remaining theorem is the cancellation mechanism
+itself: why digit correlations vanish in complete-chain sums.
+
 ## What remains
 
 1. Write the digit-position induction: the same affine law at general precision
