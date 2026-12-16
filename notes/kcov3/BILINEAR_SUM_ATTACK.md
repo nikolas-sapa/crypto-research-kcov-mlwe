@@ -243,3 +243,16 @@ Outer-sum execution recipe for continuation:
 The interference structure in A/B-involving characters is exactly the dependence
 of the constraint count on (chiA,chiB) through M(a) — no mystery remaining,
 only finite computation.
+
+## COMPOSITION VALIDATED END-TO-END (exact, all 1024 characters at L3)
+
+W(chi) computed two independent ways agree EXACTLY — zero mismatches:
+1. direct enumeration of the inc piece distribution + FWHT;
+2. outer-sum composition sum_a (-1)^{chiH.N(a)} S(chiD, M(a)^T(chiA,chiB))
+   with digit matrices extracted columnwise and full-linear-character inner sums.
+
+All 960 interference characters (chiA/chiB nonzero) match exactly — the
+interference structure IS the composition structure, machine-confirmed. The piece
+spectrum is therefore reduced completely to: inner-sum classification (done,
+artifacted) + outer character sum over a with digit-linear constraints. The outer
+sum is the only remaining object in the piece-spectrum classification.
