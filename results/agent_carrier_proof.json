@@ -1,0 +1,185 @@
+{
+  "experiment": "zero-mode carrier proof and general-precision cylinder valuation law",
+  "date": "2026-12-16",
+  "status": "exact finite algebra at L4-L7; general-precision law precisely formulated but not fully proved",
+  "scope": {
+    "transition": "precision L-1 to L zero-mode high-digit cylinders",
+    "parent_center_widths": {
+      "H": "L-1",
+      "D": "L-1",
+      "A": "L-2 embedded in width L-1",
+      "B": "L-2 embedded in width L-1"
+    },
+    "even_scope": "h0=a0=b0=0; d0 unrestricted",
+    "varied_high_digits": ["H_(L-1)", "A_(L-2)", "B_(L-2)", "D_(L-1)"]
+  },
+  "valuation_law": {
+    "statement": "E=(1+H)D+N(A,B) in R_w=F2[q]/(q^w), w=L-1, N(A,B)=A^2+qAB+qB^2; r=v_q(E) capped at w when E=0; sigma=(-1)^h1; c_k=sigma for k<r, c_r=-sigma when r<=w-1, c_k=0 for k>r; R=1+sum_(k=1)^(w-1)c_k/8^k",
+    "closed_form": "R = 1 + sigma sum_(k=1)^min(r,w-1) 8^-k - 2 sigma 8^-r I[1<=r<=w-1]",
+    "digitwise_compatibility": "E_n = d_n xor XOR_(i+j=n) h_i d_j xor N_n(A,B)",
+    "norm_digits": {
+      "even": "N_(2s)=a_s xor XOR_(i+j=2s-1)a_i b_j",
+      "odd": "N_(2s+1)=b_s xor XOR_(i+j=2s)a_i b_j"
+    },
+    "first_expanded_digits": {
+      "E0": "d0",
+      "E1": "d1 in the even/activated scope",
+      "E2": "d2 xor a1",
+      "E3": "d3 xor b1 xor a1*b1 xor a1*h1",
+      "E4": "d4 xor a2 xor h1*d3 xor h2*a1 xor a1*b2 xor a2*b1",
+      "E5": "d5 xor b2 xor h1*d4 xor h2*d3 xor h3*a1 xor a1*b3 xor a2*b2 xor a3*b1"
+    },
+    "proof_status": "conjectural at general L; zero finite mismatches at L4-L7"
+  },
+  "enumeration_harness": {
+    "adapted_from": "/Users/nikolassapalidis/scratch/agent_width_anchor/inc_width.cpp",
+    "scratch_harnesses": [
+      "/Users/nikolassapalidis/scratch/agent_carrier_proof/carrier_width.cpp",
+      "/Users/nikolassapalidis/scratch/agent_carrier_proof/carrier_orbit_width.cpp"
+    ],
+    "method": "exact C++ construction of initial xor-convolved inc xor-convolved inc in frequency space; __int128 measure coefficients; compact annihilator FWHT for orbit checks",
+    "controls": {
+      "l4_cache_comparison": {
+        "entries": 16384,
+        "mismatches": 0,
+        "cache": "work/dist4_measure.pkl"
+      },
+      "measure_coefficients_power_of_two_or_zero": {
+        "L4": true,
+        "L5": true,
+        "L6": true
+      },
+      "inverse_fwht_integrality_failures": 0,
+      "negative_mass_entries": 0
+    },
+    "enumeration_sizes": {
+      "L4": {"keyspace": 16384, "inc_states": 65536, "total_mass": "2^56", "even_rows": 128},
+      "L5": {"keyspace": 262144, "inc_states": 1048576, "total_mass": "2^70", "even_rows": 2048},
+      "L6": {"keyspace": 4194304, "inc_states": 16777216, "total_mass": "2^84", "even_rows": 32768},
+      "L7": {"keyspace": 67108864, "inc_states": 268435456, "total_mass": "2^98", "even_orbit_rows": 524288}
+    }
+  },
+  "naive_l5_prediction_failure": {
+    "description": "absolute-position copy of the L4 two-term law to L5",
+    "mismatches": 256,
+    "rows": 2048,
+    "exact_failure_table": [
+      {"actual": "439/512", "naive": "55/64", "delta": "-1/512", "rows": 64},
+      {"actual": "441/512", "naive": "55/64", "delta": "+1/512", "rows": 64},
+      {"actual": "583/512", "naive": "73/64", "delta": "-1/512", "rows": 64},
+      {"actual": "585/512", "naive": "73/64", "delta": "+1/512", "rows": 64}
+    ],
+    "conclusion": "width-dependent correction is exactly a third carrier of magnitude 8^-3"
+  },
+  "finite_validation": [
+    {"L": 4, "rows": 128, "observable_depth": 2, "valuation_law_mismatches": 0, "orbit_full_mismatches": 0, "chid_top_stratum_mismatches": 0},
+    {"L": 5, "rows": 2048, "observable_depth": 3, "valuation_law_mismatches": 0, "orbit_full_mismatches": 0, "chid_top_stratum_mismatches": 0},
+    {"L": 6, "rows": 32768, "observable_depth": 4, "valuation_law_mismatches": 0, "orbit_full_mismatches": 0, "chid_top_stratum_mismatches": 0},
+    {"L": 7, "rows": 524288, "observable_depth": 5, "valuation_law_mismatches": 0, "construction": "exact zero-mode orbit-frequency rows; no independent inverse mass table materialized"}
+  ],
+  "valuation_histograms": {
+    "L4": {"0": 64, "1": 32, "2": 16, "3_or_zero_residual": 16},
+    "L5": {"0": 1024, "1": 512, "2": 256, "3": 128, "4_or_zero_residual": 128},
+    "L6": {"0": 16384, "1": 8192, "2": 4096, "3": 2048, "4": 1024, "5_or_zero_residual": 1024},
+    "L7": {"0": 262144, "1": 131072, "2": 65536, "3": 32768, "4": 16384, "5": 8192, "6_or_zero_residual": 8192}
+  },
+  "l7_coefficient_tuple_histogram": {
+    "(0,0,0,0,0)": 262144,
+    "(1,0,0,0,0)": 65536,
+    "(-1,0,0,0,0)": 65536,
+    "(1,-1,0,0,0)": 32768,
+    "(-1,1,0,0,0)": 32768,
+    "(1,1,-1,0,0)": 16384,
+    "(-1,-1,1,0,0)": 16384,
+    "(1,1,1,-1,0)": 8192,
+    "(-1,-1,-1,1,0)": 8192,
+    "(1,1,1,1,-1)": 4096,
+    "(-1,-1,-1,-1,1)": 4096,
+    "(1,1,1,1,1)": 4096,
+    "(-1,-1,-1,-1,-1)": 4096
+  },
+  "chid_height_stratification": {
+    "definition": "Z_k(c)=sum_(chi in U-perp, top(chiD)=k)(-1)^(chi.c)W(chi)",
+    "law": "Z_k(c)/W(0)=c_k/8^k for 1<=k<=L-2",
+    "height_zero_and_chid_zero_remainder": "zero centerwise in tested even scope",
+    "validation": {
+      "L4": "full annihilator FWHT, all rows and depths exact",
+      "L5": "full annihilator FWHT, all rows and depths exact",
+      "L6": "full annihilator FWHT, all rows and depths exact",
+      "L7": "exact orbit-frequency construction, all even rows exact coefficientwise"
+    }
+  },
+  "primary_positive_backbone": {
+    "character_constraints": {
+      "H": "chi_h1=1; chi_hj=0 for j>=2",
+      "D": "chi_dk=1; chi_d(k-1)=chi_h0; chi_dj=0 for j>k",
+      "witness_odd_depth": "k=2m-1: chi_a,m=0, chi_b,(m-1)=1, no higher witness support",
+      "witness_even_depth": "k=2m: chi_a,m=1, chi_b,m=0, no higher witness support",
+      "free_digits": "lower unconstrained witness digits plus paired h0/d(k-1) digit"
+    },
+    "multiplicity": "2^(2k)",
+    "measure_coefficient": "+2^(14L-5k)",
+    "piece_exponents": {
+      "initial": "6L-3k, proved from norm-cube height law; sign positive by chi_d(k-1)=chi_h0",
+      "inc": "4L-k, exact machine-checked finite maximum/backbone exponent at L4-L6; general proof open",
+      "measure": "(6L-3k)+2(4L-k)=14L-5k"
+    },
+    "aggregate_magnitude": "2^(2k)*2^(14L-5k)=2^(14L-3k)=W(0)/8^k",
+    "rank_shells": {
+      "1": {"selector": "a1=0,b0=1", "interlaced_rank": 2},
+      "2": {"selector": "a1=1,b1=0", "interlaced_rank": 3},
+      "3": {"selector": "a2=0,b1=1", "interlaced_rank": 4},
+      "4": {"selector": "a2=1,b2=0", "interlaced_rank": 5},
+      "5": {"selector": "a3=0,b2=1", "interlaced_rank": 6, "status": "predicted next shell; not directly spectrum-checked in this artifact"}
+    },
+    "finite_exactness": "depths 1 and 2 reproduce the full carrier term at all tested centers; depth k>=3 is incomplete on secondary branches",
+    "counterexample": {
+      "L": 5,
+      "depth": 3,
+      "center": [0, 2, 0, 4],
+      "expected_contribution": "+2^61",
+      "primary_backbone_contribution": "0",
+      "interpretation": "secondary carrier characters are essential; primary-backbone-only proof is false"
+    }
+  },
+  "hostile_review": {
+    "wrong_residual_control": {
+      "mutation": "replace (1+H)D by HD, omitting the unit channel",
+      "mismatches": {"L4": "112/128", "L5": "1856/2048", "L6": "29952/32768"}
+    },
+    "naive_absolute_position_law": "fails 256/2048 at L5 exactly as tabled",
+    "sign_run_falsification": "only 13 sign-run/zero tuple patterns occur at L7; no alternating or nonrun pattern",
+    "power_of_two_control": "all L4-L6 measure Walsh coefficients are signed powers of two or zero",
+    "independent_l4_cache": "all 16384 entries match exactly",
+    "negative_knowledge": [
+      "primary positive backbone is insufficient alone at depth k>=3",
+      "absolute-position width-independent digit laws are false",
+      "height-zero and chiD-zero orbit characters cancel centerwise in the even scope",
+      "the result does not yet extend outside the all-even scope"
+    ]
+  },
+  "proof_ledger": {
+    "proved_or_theorem_grade_inputs": [
+      "measure pointwise factorization W_measure=W_initial*W_inc^2",
+      "annihilator/coset Fourier inversion for the cylinder direction",
+      "initial norm-cube height law W_initial=(-1)^(chi_h0 xor chiD_(k-1))2^(6L-3k)",
+      "inner inverse-Hankel sign/magnitude machinery",
+      "interlaced witness constraint rank r=2t+b and shifted norm staircase"
+    ],
+    "machine_checked_finite_exact": [
+      "valuation ratio law at L4-L7",
+      "chiD exact-height decomposition at L4-L7",
+      "backbone exponent and multiplicity arithmetic at L4-L6",
+      "wrong-law and naive-law negative controls"
+    ],
+    "open": [
+      "general-L symbolic proof of |W_inc|=2^(4L-k) on carrier backbones",
+      "general proof of the zero/positive backbone support rule",
+      "identification and cancellation proof for secondary carrier families at depth k>=3",
+      "symbolic derivation that annihilator orthogonality is digitwise vanishing/valuation of (1+H)D+N(A,B)",
+      "extension outside the all-even parent scope",
+      "regeneration transport and inverse-limit correction consequences"
+    ]
+  },
+  "bottom_line": "The cylinder mass ratio is controlled by the q-adic valuation of (1+H)D+N(A,B); exact finite evidence is exhaustive at L4-L7, while the general inc/backbone-to-valuation proof remains open."
+}
