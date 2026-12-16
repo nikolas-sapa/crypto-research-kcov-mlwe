@@ -430,6 +430,27 @@ unit-scale witness equation. Regenerating parents at stratum v have H = q^v.u
 with u in {1,3} at tested precisions, plus constraints on (A,B,D) — they are the
 birth-like states of their stratum, regenerated every precision.
 
+## Regenerating states are strip-preimages of a unit-stratum class
+
+Classification of all 24 accepted v1 states at L3 by stripped image at L2:
+each (H-unit, A/2, B/2) fiber of the strip contains exactly 4 D/2 values with
+the rigid trichotomy
+
+```text
+exactly ONE D/2 value -> REGEN parent (8 regenerating lifts at next precision)
+others                  -> dead / death-positive / unaccepted, one each pattern
+```
+
+Regenerating parent count at (v=1,L=3) = 2 H-units x 4 (A/2,B/2) pairs = 8,
+matching the census exactly. The regeneration class is therefore the pullback
+under stripping of a digit-defined class in the PROVED unit stratum: the entire
+nonunit death combinatorics is the strip-preimage of unit-stratum base classes.
+The x8 growth of death-positive counts per precision is now rooted in the strip
+fiber combinatorics of digit constraints (digits added per precision step),
+and the c_v = (8^v-1)/7 ladder coefficients count iterated strip fiber branches
+from the boundary birth class down to the unit base. This is the mechanism the
+counting theorem must formalize; all finite pieces are machine-validated.
+
 ## What remains
 
 1. Write the digit-position induction: the same affine law at general precision
