@@ -230,3 +230,18 @@ at L4 are A-pos0 {0: 5/8, 1: 3/8}, B-pos0 {0: 17/32, 1: 15/32}, D-pos0 and
 H-pos0 exactly uniform. The invariance instead means the chiD-top-weighted mass
 inside the A0=1 (resp. B0=1, D0=1) half is exactly zero — a cancellation
 structure within the weighted measure, not a support fact. Open finite algebra.
+
+## SYSTEMATIC VARIATION TABLE (exact, L4) — decrements from base 2^41
+
+```text
+block  pos0      pos1      pos2      pos3
+H      vanish    -2^2      -2^4      -2^6      (arithmetic: dec 2p)
+A      0         vanish    -2^4      —
+B      0         -2^2      -2^6      —         (dec 0,2,6 — superlinear)
+D      0         0         signflip  (base)
+```
+
+Every entry a signed power of two or zero. The per-block decrement laws differ
+in kind (H linear, B superlinear, A with internal vanishing, D flat-then-flip) —
+the joint law is multiplicative structure across convolution pieces, not a
+single rank. Exact finite data for the orbit-assembly phase; decoding open.
