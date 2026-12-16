@@ -65,6 +65,10 @@
     "invlim2_fixeda_completion": {
       "artifact": "results/invlim2_fixeda_completion.json",
       "all_pass": true
+    },
+    "scaled_norm_xor": {
+      "artifact": "results/scaled_norm_xor.json",
+      "all_pass": true
     }
   },
   "all_pass": true

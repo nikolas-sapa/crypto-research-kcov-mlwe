@@ -27,6 +27,7 @@ ARTIFACTS = {
     "invlim2_critical_states": ("experiments/verify_invlim2_critical_states.py", "results/invlim2_critical_states.json"),
     "invlim2_xor5_norm_law": ("experiments/verify_invlim2_xor5_norm_law.py", "results/invlim2_xor5_norm_law.json"),
     "invlim2_fixeda_completion": ("experiments/verify_invlim2_fixeda_completion.py", "results/invlim2_fixeda_completion.json"),
+    "scaled_norm_xor": ("experiments/verify_scaled_norm_xor.py", "results/scaled_norm_xor.json"),
 }
 
 

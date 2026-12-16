@@ -1,0 +1,502 @@
+{
+  "experiment": "unit-scaled xor norm convolution laws",
+  "method": "exact integer convolution of truncated norm distributions; scaled distributions obtained by exact unit permutation",
+  "theorem_laws": [
+    "xor-two norm distribution is invariant under multiplication by every fixed unit",
+    "if units a,b have ab in 1+q^2O then aX+bY has the unscaled xor-two law",
+    "if five unit scales have product in 1+q^2O then the scaled xor-five law equals the unscaled xor-five law"
+  ],
+  "rows": [
+    {
+      "precision": 3,
+      "unit_count": 4,
+      "xor2_unit_multiplication_failures": [],
+      "xor2_unit_multiplication_pass": true,
+      "pair_cases": 16,
+      "pair_normclass_failures": [],
+      "pair_nonnorm_control_mismatches": 8,
+      "pair_nonnorm_control_equalities": 0,
+      "pair_law_pass": true,
+      "xor5_probe_cases": 1024,
+      "xor5_probe_examples": [
+        {
+          "scales": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "product": 1,
+          "norm_unit_product": true,
+          "equal": true
+        },
+        {
+          "scales": [
+            1,
+            1,
+            1,
+            1,
+            3
+          ],
+          "product": 3,
+          "norm_unit_product": false,
+          "equal": false
+        },
+        {
+          "scales": [
+            1,
+            1,
+            1,
+            1,
+            5
+          ],
+          "product": 5,
+          "norm_unit_product": true,
+          "equal": true
+        },
+        {
+          "scales": [
+            1,
+            1,
+            1,
+            1,
+            7
+          ],
+          "product": 7,
+          "norm_unit_product": false,
+          "equal": false
+        },
+        {
+          "scales": [
+            1,
+            1,
+            1,
+            3,
+            1
+          ],
+          "product": 3,
+          "norm_unit_product": false,
+          "equal": false
+        },
+        {
+          "scales": [
+            1,
+            1,
+            1,
+            3,
+            3
+          ],
+          "product": 5,
+          "norm_unit_product": true,
+          "equal": true
+        },
+        {
+          "scales": [
+            1,
+            1,
+            1,
+            3,
+            5
+          ],
+          "product": 7,
+          "norm_unit_product": false,
+          "equal": false
+        },
+        {
+          "scales": [
+            1,
+            1,
+            1,
+            3,
+            7
+          ],
+          "product": 1,
+          "norm_unit_product": true,
+          "equal": true
+        },
+        {
+          "scales": [
+            1,
+            1,
+            1,
+            5,
+            1
+          ],
+          "product": 5,
+          "norm_unit_product": true,
+          "equal": true
+        },
+        {
+          "scales": [
+            1,
+            1,
+            1,
+            5,
+            3
+          ],
+          "product": 7,
+          "norm_unit_product": false,
+          "equal": false
+        },
+        {
+          "scales": [
+            1,
+            1,
+            1,
+            5,
+            5
+          ],
+          "product": 1,
+          "norm_unit_product": true,
+          "equal": true
+        },
+        {
+          "scales": [
+            1,
+            1,
+            1,
+            5,
+            7
+          ],
+          "product": 3,
+          "norm_unit_product": false,
+          "equal": false
+        }
+      ],
+      "xor5_normclass_failures": [],
+      "xor5_nonnorm_control_mismatches": 512,
+      "xor5_nonnorm_control_equalities": 0,
+      "xor5_law_pass": true,
+      "pass": true
+    },
+    {
+      "precision": 4,
+      "unit_count": 8,
+      "xor2_unit_multiplication_failures": [],
+      "xor2_unit_multiplication_pass": true,
+      "pair_cases": 64,
+      "pair_normclass_failures": [],
+      "pair_nonnorm_control_mismatches": 32,
+      "pair_nonnorm_control_equalities": 0,
+      "pair_law_pass": true,
+      "xor5_probe_cases": 1024,
+      "xor5_probe_examples": [
+        {
+          "scales": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "product": 1,
+          "norm_unit_product": true,
+          "equal": true
+        },
+        {
+          "scales": [
+            1,
+            1,
+            1,
+            1,
+            3
+          ],
+          "product": 3,
+          "norm_unit_product": false,
+          "equal": false
+        },
+        {
+          "scales": [
+            1,
+            1,
+            1,
+            1,
+            5
+          ],
+          "product": 5,
+          "norm_unit_product": true,
+          "equal": true
+        },
+        {
+          "scales": [
+            1,
+            1,
+            1,
+            1,
+            7
+          ],
+          "product": 7,
+          "norm_unit_product": false,
+          "equal": false
+        },
+        {
+          "scales": [
+            1,
+            1,
+            1,
+            3,
+            1
+          ],
+          "product": 3,
+          "norm_unit_product": false,
+          "equal": false
+        },
+        {
+          "scales": [
+            1,
+            1,
+            1,
+            3,
+            3
+          ],
+          "product": 5,
+          "norm_unit_product": true,
+          "equal": true
+        },
+        {
+          "scales": [
+            1,
+            1,
+            1,
+            3,
+            5
+          ],
+          "product": 15,
+          "norm_unit_product": false,
+          "equal": false
+        },
+        {
+          "scales": [
+            1,
+            1,
+            1,
+            3,
+            7
+          ],
+          "product": 9,
+          "norm_unit_product": true,
+          "equal": true
+        },
+        {
+          "scales": [
+            1,
+            1,
+            1,
+            5,
+            1
+          ],
+          "product": 5,
+          "norm_unit_product": true,
+          "equal": true
+        },
+        {
+          "scales": [
+            1,
+            1,
+            1,
+            5,
+            3
+          ],
+          "product": 15,
+          "norm_unit_product": false,
+          "equal": false
+        },
+        {
+          "scales": [
+            1,
+            1,
+            1,
+            5,
+            5
+          ],
+          "product": 1,
+          "norm_unit_product": true,
+          "equal": true
+        },
+        {
+          "scales": [
+            1,
+            1,
+            1,
+            5,
+            7
+          ],
+          "product": 11,
+          "norm_unit_product": false,
+          "equal": false
+        }
+      ],
+      "xor5_normclass_failures": [],
+      "xor5_nonnorm_control_mismatches": 512,
+      "xor5_nonnorm_control_equalities": 0,
+      "xor5_law_pass": true,
+      "pass": true
+    },
+    {
+      "precision": 5,
+      "unit_count": 16,
+      "xor2_unit_multiplication_failures": [],
+      "xor2_unit_multiplication_pass": true,
+      "pair_cases": 256,
+      "pair_normclass_failures": [],
+      "pair_nonnorm_control_mismatches": 128,
+      "pair_nonnorm_control_equalities": 0,
+      "pair_law_pass": true,
+      "xor5_probe_cases": 1024,
+      "xor5_probe_examples": [
+        {
+          "scales": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "product": 1,
+          "norm_unit_product": true,
+          "equal": true
+        },
+        {
+          "scales": [
+            1,
+            1,
+            1,
+            1,
+            3
+          ],
+          "product": 3,
+          "norm_unit_product": false,
+          "equal": false
+        },
+        {
+          "scales": [
+            1,
+            1,
+            1,
+            1,
+            5
+          ],
+          "product": 5,
+          "norm_unit_product": true,
+          "equal": true
+        },
+        {
+          "scales": [
+            1,
+            1,
+            1,
+            1,
+            7
+          ],
+          "product": 7,
+          "norm_unit_product": false,
+          "equal": false
+        },
+        {
+          "scales": [
+            1,
+            1,
+            1,
+            3,
+            1
+          ],
+          "product": 3,
+          "norm_unit_product": false,
+          "equal": false
+        },
+        {
+          "scales": [
+            1,
+            1,
+            1,
+            3,
+            3
+          ],
+          "product": 5,
+          "norm_unit_product": true,
+          "equal": true
+        },
+        {
+          "scales": [
+            1,
+            1,
+            1,
+            3,
+            5
+          ],
+          "product": 15,
+          "norm_unit_product": false,
+          "equal": false
+        },
+        {
+          "scales": [
+            1,
+            1,
+            1,
+            3,
+            7
+          ],
+          "product": 9,
+          "norm_unit_product": true,
+          "equal": true
+        },
+        {
+          "scales": [
+            1,
+            1,
+            1,
+            5,
+            1
+          ],
+          "product": 5,
+          "norm_unit_product": true,
+          "equal": true
+        },
+        {
+          "scales": [
+            1,
+            1,
+            1,
+            5,
+            3
+          ],
+          "product": 15,
+          "norm_unit_product": false,
+          "equal": false
+        },
+        {
+          "scales": [
+            1,
+            1,
+            1,
+            5,
+            5
+          ],
+          "product": 17,
+          "norm_unit_product": true,
+          "equal": true
+        },
+        {
+          "scales": [
+            1,
+            1,
+            1,
+            5,
+            7
+          ],
+          "product": 27,
+          "norm_unit_product": false,
+          "equal": false
+        }
+      ],
+      "xor5_normclass_failures": [],
+      "xor5_nonnorm_control_mismatches": 512,
+      "xor5_nonnorm_control_equalities": 0,
+      "xor5_law_pass": true,
+      "pass": true
+    }
+  ],
+  "negative_control_meaning": "products outside the norm-unit class must mismatch the unscaled law; mismatch counts are positive in every audited precision",
+  "all_pass": true
+}
