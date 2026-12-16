@@ -1,0 +1,101 @@
+# Attack plan: bilinear exponential sums for Lemmas L2/L3
+
+Date: 2026-12-16. Branch: `research/kcov-iv-invariance-20261216`.
+Status: attack plan, not a proof. The reduction steps below are exact algebra;
+the proof obligations they create are enumerated honestly.
+
+## The target
+
+Piece-spectrum coefficients of the `inc` convolution piece:
+
+```text
+W(chi) = sum_{a,b} (-1)^{ chiH.N(a) + chiD.N(b) + chiA.y0 + chiB.y1 }
+```
+
+with `y = sigma(a) b` (scrambling multiplication in the xor-digit algebra),
+`a,b` independent uniform digit vectors. Everything in Lemmas L2/L3 — chain-mass
+enhancement, correction atom, digit bias — reduces to closed forms for `W`
+through the machine-verified chain: pointwise products, orbit sums, single-character
+support, alignment.
+
+## Reduction step 1: inner sum is a norm-with-linear-term character sum
+
+For fixed `a`, multiplication `b -> sigma(a) b` is an F2-linear digit transformation
+(it is convolution against a fixed digit vector — triangular and invertible when
+`sigma(a)` is a unit). Hence
+
+```text
+W(chi) = sum_a (-1)^{chiH.N(a)} . S(chiD, lambda(a))
+S(chiD, lambda) = sum_b (-1)^{ chiD.N(b) + lambda.b },   lambda(a) = M(a)^T (chiA,chiB)
+```
+
+where `M(a)` is the digit-matrix of multiplication by `sigma(a)`. The inner sum `S`
+is a **norm character with an additive linear digit character** — a first-order
+deformation of the proved scalar norm spectrum (NORM_FOURIER_SPECTRUM.md).
+
+## Reduction step 2: triangular digit linear algebra
+
+In the xor algebra, the k-th digit of `N(b)` depends only on digits of `b` at
+positions `<= k` (triangularity — the same property behind the six-bit refinement
+law and the scalar spectrum proof). The exponent `chiD.N(b) + lambda.b` is an
+F2-linear combination of such triangular digit forms. Therefore `S` is a Walsh
+coefficient of a distribution defined by finitely many triangular digit
+recurrences, and the scalar-proof machinery applies in deformed form:
+
+- valuation stratification of `b`: within stratum `v(b)=j`, high digits of `b`
+  are jointly uniform (analogue of Theorem U — already proved for the norm digits);
+- conditional digit-flipping kills every stratum where the exponent's leading
+  triangular form has a free uniform digit;
+- boundary strata cancel or survive in finite combinations.
+
+Proof obligation P1: carry out the stratified cancellation for `S` with the
+linear term present. The linear term only ADDS digit positions to the exponent,
+so the cancellation analysis is a finite extension of the scalar case — but it
+must be written, including the interaction digits where `N(b)`'s quadratic part
+and `lambda.b` overlap.
+
+## Reduction step 3: outer sum over `a` — the unit/nonunit split
+
+`lambda(a)` depends on `a` only through the digit matrix `M(a)`. When `sigma(a)`
+is a nonunit, multiplication degenerates (kernel directions appear) and `S`
+factorizes over the kernel digits. Proof obligation P2: classify `W` by the
+valuation of `sigma(a)` and sum the stratified geometric series — the same
+valuation-series technique as the ladder summation.
+
+## Cross-precision evidence (exact, machine-computed 2026-12-16)
+
+Top-digit single-block coefficients of the `inc` spectrum scale rigidly:
+
+```text
+         L2    L3     per-precision factor
+H-top:   2^7   2^10    x8
+D-top:   2^7   2^10    x8
+A-top:   2^7   2^9     x4
+B-top:   2^6   2^8     x4
+```
+
+against total mass scaling x16 per precision — relative biases decay geometrically,
+consistent with the height-progression laws. This is the scaling a triangular
+induction must reproduce.
+
+## Why this is the right finite core
+
+Every object in sight is a finite triangular digit recurrence: no analytic
+estimates, no equidistribution heuristics. The scalar norm spectrum fell to
+exactly such a finite cancellation; the bilinear case is its first-order
+deformation plus one stratified outer sum. If P1/P2 close, then in order:
+piece spectra closed forms -> measure coefficients -> orbit sums -> digit biases
+-> correction atom AND chain-mass enhancement -> L2/L3 proved -> the conditional
+proof becomes a theorem modulo L1/L4.
+
+## Honest risk assessment
+
+- The witness blocks `y0,y1` at width `L-1` truncate one digit of the product —
+  boundary bookkeeping at the top position must be handled exactly (the
+  width-reduction gap in Lemma S is the same phenomenon).
+- The interference structure (A/B-involving characters, 332/912 max-law failures)
+  is precisely where `lambda(a)` is nonzero in both blocks — P1 must cover it,
+  not just the single-block cases.
+- General-L: the stratification is uniform in L so induction is plausible, but
+  the width-truncation interaction has been the source of every refuted naive
+  law so far. Treat with hostility.
