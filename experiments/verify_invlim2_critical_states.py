@@ -2,6 +2,7 @@
 import json
 import subprocess
 import sys
+from fractions import Fraction
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -52,6 +53,24 @@ def main():
             "critical_by_valuation": x["critical_by_valuation"],
             "critical_valuation_ab_matrix": matrix,
         }
+        uw = int(x["unit_weight"])
+        unit_checks = []
+        completion_pass = int(x["unit_completion_mismatch"]) == 0
+        for v in range(0, lowL):
+            aa, bb = map(int, x["unit_W_valuation_criticalbit"][v])
+            val_ok = Fraction(aa + bb, uw) == Fraction(1, 2 ** (v + 1))
+            deficit = Fraction(1, 2) - Fraction(bb, aa + bb)
+            deficit_ok = deficit == Fraction(1, 2 ** (4 * v + 5))
+            unit_checks.append({"valuation": v, "geometric_valuation": val_ok, "critical_bit_deficit": str(deficit), "deficit_formula": deficit_ok})
+        crit_entries = []
+        for v, rr in enumerate(x["unit_critical_W_valuation_criticalbit"]):
+            for cb in range(2):
+                if int(rr[cb]):
+                    crit_entries.append((v, cb))
+        critical_concentrated = crit_entries == [(lowL - 1, 1)]
+        row["unit_completion_exact"] = completion_pass
+        row["unit_W_distribution_checks"] = unit_checks
+        row["unit_critical_concentrated_at_boundary"] = critical_concentrated
         row["pass"] = (
             int(x["lifting_rule_mismatch"]) == 0
             and row["all_critical_witnesses_degenerate"]
@@ -60,6 +79,9 @@ def main():
             and row["nonunit_critical_mass_requires_even_AB"]
             and support_powers
             and all(c["support_present"] for c in witness_law_checks)
+            and completion_pass
+            and critical_concentrated
+            and all(c["geometric_valuation"] and c["deficit_formula"] for c in unit_checks)
         )
         rows.append(row)
     boundary = run(2)

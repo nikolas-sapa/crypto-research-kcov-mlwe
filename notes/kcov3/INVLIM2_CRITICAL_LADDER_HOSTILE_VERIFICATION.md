@@ -26,3 +26,6 @@ The exact candidate `9088/19685` is unusually strong because it is derived from 
 
 
 Additional artifact: `results/invlim2_critical_states.json` audits critical witness geometry at transitions 3->4 and 4->5. The linear rule is exact there, while the 2->3 boundary control fails as required because the quadratic perturbation term remains in precision.
+
+
+Unit-stratum update: exact finite audits now support a stronger reduction. Completion mismatch is zero, unit critical mass is concentrated exactly at `v_q(W)=L-1` with critical bit one, and the finite bit deficits obey `2^-(4v+5)` through the audited range. These remain finite distribution evidence, not yet a proof of the two `W` lemmas.

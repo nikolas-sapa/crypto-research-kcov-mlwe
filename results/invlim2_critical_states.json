@@ -151,6 +151,28 @@
           "0"
         ]
       ],
+      "unit_completion_exact": true,
+      "unit_W_distribution_checks": [
+        {
+          "valuation": 0,
+          "geometric_valuation": true,
+          "critical_bit_deficit": "1/32",
+          "deficit_formula": true
+        },
+        {
+          "valuation": 1,
+          "geometric_valuation": true,
+          "critical_bit_deficit": "1/512",
+          "deficit_formula": true
+        },
+        {
+          "valuation": 2,
+          "geometric_valuation": true,
+          "critical_bit_deficit": "1/8192",
+          "deficit_formula": true
+        }
+      ],
+      "unit_critical_concentrated_at_boundary": true,
       "pass": true
     },
     {
@@ -307,6 +329,34 @@
           "0"
         ]
       ],
+      "unit_completion_exact": true,
+      "unit_W_distribution_checks": [
+        {
+          "valuation": 0,
+          "geometric_valuation": true,
+          "critical_bit_deficit": "1/32",
+          "deficit_formula": true
+        },
+        {
+          "valuation": 1,
+          "geometric_valuation": true,
+          "critical_bit_deficit": "1/512",
+          "deficit_formula": true
+        },
+        {
+          "valuation": 2,
+          "geometric_valuation": true,
+          "critical_bit_deficit": "1/8192",
+          "deficit_formula": true
+        },
+        {
+          "valuation": 3,
+          "geometric_valuation": true,
+          "critical_bit_deficit": "1/131072",
+          "deficit_formula": true
+        }
+      ],
+      "unit_critical_concentrated_at_boundary": true,
       "pass": true
     }
   ],

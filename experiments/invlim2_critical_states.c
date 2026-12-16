@@ -39,6 +39,12 @@ static unsigned qval(unsigned x,unsigned L){
     if(!x)return L;
     return (unsigned)__builtin_ctz(x);
 }
+static int norm_member(unsigned x,unsigned P){
+    if(!x)return 1;
+    unsigned j=(unsigned)__builtin_ctz(x);
+    if(j>=P-1)return 1;
+    return ((x>>(j+1))&1)==0;
+}
 static void print_u128(u128 x,char*out){
     char tmp[64];int pos=0;
     if(!x){out[0]='0';out[1]=0;return;}
@@ -105,6 +111,7 @@ int main(int argc,char**argv){
     u128 crit_val[16]={0},crit_witnesses[128]={0},crit_patterns[16]={0};
     u128 crit_ab[4]={0},lower_ab[4]={0},crit_val_ab[16][4]={0},lower_val_ab[16][4]={0};
     u128 all_deg_weight=0,nondeg_weight=0,obs0_weight=0;
+    u128 unit_weight=0,unit_completion_mismatch=0,unit_w_val[16][2]={0},unit_crit_w_val[16][2]={0};
     for(size_t st=0;st<size;st++){
         if(initial[st]<=0)continue;
         u128 w=(u128)initial[st];total+=w;
@@ -112,6 +119,16 @@ int main(int argc,char**argv){
         int up=solve_state(H,A,B,D,L);
         unsigned Hl=H&lowmask,Al=A&lowwmask,Bl=B&lowwmask,Dl=D&lowmask;
         int low=solve_state(Hl,Al,Bl,Dl,lowL);
+        unsigned ny=pnorm(A,B,L);
+        unsigned W=qmul(H,D,L)^ny;
+        if(H&1){
+            unit_weight+=w;
+            int nm=norm_member(W,L);
+            if(nm!=up)unit_completion_mismatch+=w;
+            unsigned wv=qval(W,L);
+            unsigned cb=(wv+1<L)?((W>>(wv+1))&1):0;
+            if(wv<16)unit_w_val[wv][cb]+=w;
+        }
         if(up)upperacc+=w;
         if(!low)continue;
         loweracc+=w;
@@ -141,6 +158,7 @@ int main(int argc,char**argv){
         if(!up){
             critical+=w;
             unsigned hv=qval(H,L);if(hv<16)crit_val[hv]+=w;
+            if(H&1){unsigned wv=qval(W,L);unsigned cb=(wv+1<L)?((W>>(wv+1))&1):0;if(wv<16)unit_crit_w_val[wv][cb]+=w;}
             if(witnesses<128)crit_witnesses[witnesses]+=w;
             if(patternbits<16)crit_patterns[patternbits]+=w;
             crit_ab[abpar]+=w;
@@ -184,6 +202,12 @@ int main(int argc,char**argv){
     for(int i=0;i<4;i++){printf("\"");print_u128(crit_ab[i],s);printf("%s",s);printf("\"");if(i<3)printf(",");}
     printf("],\"lower_by_ab_parity\":[");
     for(int i=0;i<4;i++){printf("\"");print_u128(lower_ab[i],s);printf("%s",s);printf("\"");if(i<3)printf(",");}
+    printf("],\"unit_weight\":\"");print_u128(unit_weight,s);printf("%s",s);
+    printf("\",\"unit_completion_mismatch\":\"");print_u128(unit_completion_mismatch,s);printf("%s",s);
+    printf("\",\"unit_W_valuation_criticalbit\":[");
+    for(int v=0;v<16;v++){printf("%s[",v?",":"");for(int j=0;j<2;j++){printf("\"");print_u128(unit_w_val[v][j],s);printf("%s",s);printf("\"");if(j<1)printf(",");}printf("]");}
+    printf("],\"unit_critical_W_valuation_criticalbit\":[");
+    for(int v=0;v<16;v++){printf("%s[",v?",":"");for(int j=0;j<2;j++){printf("\"");print_u128(unit_crit_w_val[v][j],s);printf("%s",s);printf("\"");if(j<1)printf(",");}printf("]");}
     printf("]}\n");
     return 0;
 }

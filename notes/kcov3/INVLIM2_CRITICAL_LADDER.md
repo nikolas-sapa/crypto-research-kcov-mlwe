@@ -105,7 +105,43 @@ To upgrade the candidate to a theorem, prove all of the following with inverse-l
 
 The first two are the hard finite-automaton/quadratic-lifting part. The last two look routine but must be written explicitly.
 
-## 6. Proof lead: degenerate polar lifting
+## 6. Unit stratum reduction to completed-norm boundary statistics
+
+The completion identity gives a stronger reduction in the unit stratum. Since `H` is invertible,
+
+```text
+accept  <=>  W := H D + N(y) in N(A).
+```
+
+This is not heuristic. The exact compressed-state audit reports zero unit-completion mismatch at transitions `3->4` and `4->5`.
+
+At a transition `L -> L+1`, all unit critical mass observed exactly satisfies
+
+```text
+v_q(W)=L-1     and     [q^L]W=1.
+```
+
+Moreover the exact finite audit supports two rigid distribution laws for the unit-H stratum:
+
+```text
+P(v_q(W)=v) = 2^-(v+1),
+
+P([q^(v+1)]W=1 | v_q(W)=v)
+  = 1/2 - 2^-(4v+5).
+```
+
+If these laws are proved with cylinder compatibility, the unit critical ladder follows immediately:
+
+```text
+P(critical at L | unit H)
+  = 2^-L [1/2 - 2^-(4(L-1)+5)]
+  = 2^-(L+1) - 2^-(5L+1)
+  = (2^(4L)-1)/2^(5L+1).
+```
+
+Thus the unit half of the finite-automaton problem is reduced to proving valuation geometricity and the critical-bit deficit of the single completed scalar `W`. This is substantially smaller than analyzing the full witness set.
+
+## 7. Proof lead: degenerate polar lifting
 
 The likely mechanism behind the ladder is high-digit lifting. At the transition from output precision `L` to `L+1`, a witness modulo the lower precision is perturbed in its two new high digits. The quadratic perturbation term is beyond precision, so the new output bit is an affine linear equation in those two digits. Consequently a lower witness lifts whenever the corresponding linear coefficient vector is nonzero. Critical obstructions can occur only when that polar-linear coefficient vector degenerates and the obstruction bit is one.
 
@@ -148,7 +184,7 @@ A further structural explanation of the witness-count law is valuation stripping
 
 This exactly matches the observed critical witness count `2^(L+v-2)`. Making this dimension argument rigorous requires proving triangular/full-rank solvability of the stripped finite system and handling the extra high witness digits that appear after division by `q`. It is now part of the finite-automaton proof target.
 
-## 7. Hostile boundary
+## 8. Hostile boundary
 
 - This is exact finite computation, not Monte Carlo.
 - The recurrence is validated only through q-length 7; no universal proof is claimed yet.
