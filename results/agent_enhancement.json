@@ -1,0 +1,1641 @@
+{
+  "experiment": "chain-mass enhancement mechanism exact finite investigation",
+  "date": "2026-12-16",
+  "status": "exact precision-4 finite algebra; mechanism decode and missing-link isolation only, not a general-L proof of Lemma L2",
+  "input": {
+    "cache": "work/dist4_measure.pkl",
+    "sha256": "cb4988be82f8bda97f12059f38dde651eff4c40f21b4f687b605b3ea5b9b4256",
+    "entries": 16384,
+    "total_mass_integer": "72057594037927936",
+    "total_mass_signed_power": "+2^56",
+    "packing": "H packed bits 0..3; A bits 4..6; B bits 7..9; D bits 10..13; xor-digit arithmetic"
+  },
+  "conventions": {
+    "unnormalized_full_walsh": "W(chi)=sum_x (-1)^popcount(chi&x) mass[x]",
+    "digit_marginal_index_order": "bit0=dd (new D bit3/packed13), bit1=a (new A bit2/packed6), bit2=b (new B bit2/packed9), bit3=h (new H bit3/packed3)",
+    "character_coordinate_names": "h0,h1,h2=H positions 0,1,2; a0,a1=A positions 0,1; b0,b1=B positions 0,1; d0,d1,d2=D positions 0,1,2"
+  },
+  "controls": {
+    "total_mass_2^56": true,
+    "dead_mass_transition_3_to_4": {
+      "1": {
+        "dead_mass_integer": "281337537757184",
+        "dead_mass_fraction": "2047/524288",
+        "target_fraction": "2047/524288",
+        "pass": true,
+        "death_positive_parent_count": 8,
+        "chain_cylinder_mass_fraction": "1/128"
+      },
+      "2": {
+        "dead_mass_integer": "39548058861568",
+        "dead_mass_fraction": "1151/2097152",
+        "target_fraction": "1151/2097152",
+        "pass": true,
+        "death_positive_parent_count": 2,
+        "chain_cylinder_mass_fraction": "9/4096"
+      }
+    },
+    "birth_pair_asymmetry": {
+      "states": [
+        {
+          "state": [
+            4,
+            0,
+            0,
+            0
+          ],
+          "cylinder_mass_integer": "80264348827648",
+          "cylinder_mass_fraction": "73/65536",
+          "dead_mass_integer": "20031727468544",
+          "dead_mass_fraction": "583/2097152",
+          "ratio_to_uniform_cylinder": "73/64"
+        },
+        {
+          "state": [
+            4,
+            0,
+            0,
+            4
+          ],
+          "cylinder_mass_integer": "78065325572096",
+          "cylinder_mass_fraction": "71/65536",
+          "dead_mass_integer": "19516331393024",
+          "dead_mass_fraction": "71/262144",
+          "ratio_to_uniform_cylinder": "71/64"
+        }
+      ],
+      "cylinder_ratio_sum_in_units_of_1_over_64": "73+71=144",
+      "uniform_prediction_in_same_units": "128",
+      "pair_ratio_to_uniform": "9/8",
+      "pass": true
+    },
+    "all_pass": true
+  },
+  "birth_pair_digit_marginals": {
+    "unnormalized_fwht16": true,
+    "rows": [
+      {
+        "state": [
+          4,
+          0,
+          0,
+          0
+        ],
+        "mass_vector_index_order_dd_a_b_h": [
+          "5025111736320",
+          "5007931867136",
+          "5025111736320",
+          "5007931867136",
+          "5025111736320",
+          "5007931867136",
+          "5025111736320",
+          "5007931867136",
+          "5025111736320",
+          "5007931867136",
+          "5025111736320",
+          "5007931867136",
+          "5025111736320",
+          "5007931867136",
+          "5025111736320",
+          "5007931867136"
+        ],
+        "fwht_coefficients_index_order_dd_a_b_h": [
+          "80264348827648",
+          "137438953472",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "nonzero_coefficients": [
+          {
+            "index": 0,
+            "integer": "80264348827648",
+            "signed_power": "80264348827648"
+          },
+          {
+            "index": 1,
+            "integer": "137438953472",
+            "signed_power": "+2^37"
+          }
+        ],
+        "zero_mode_ratio_to_uniform_cylinder": "73/64",
+        "dd_mode_coefficient": "137438953472"
+      },
+      {
+        "state": [
+          4,
+          0,
+          0,
+          4
+        ],
+        "mass_vector_index_order_dd_a_b_h": [
+          "4879082848256",
+          "4879082848256",
+          "4879082848256",
+          "4879082848256",
+          "4879082848256",
+          "4879082848256",
+          "4879082848256",
+          "4879082848256",
+          "4879082848256",
+          "4879082848256",
+          "4879082848256",
+          "4879082848256",
+          "4879082848256",
+          "4879082848256",
+          "4879082848256",
+          "4879082848256"
+        ],
+        "fwht_coefficients_index_order_dd_a_b_h": [
+          "78065325572096",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "nonzero_coefficients": [
+          {
+            "index": 0,
+            "integer": "78065325572096",
+            "signed_power": "78065325572096"
+          }
+        ],
+        "zero_mode_ratio_to_uniform_cylinder": "71/64",
+        "dd_mode_coefficient": "0"
+      }
+    ],
+    "decoded_point_ratios": {
+      "D0_parent_children": "all eight dd=0 children have ratio 585/512 to uniform point mass; all eight dd=1 children have ratio 583/512",
+      "D4_parent_children": "all sixteen children have ratio 71/64 to uniform point mass",
+      "inversion_check": "(73*2^40 +- 2^37)/16 divided by uniform point 2^42 gives 73/64 +- 1/512 = 585/512 or 583/512"
+    }
+  },
+  "fixed_precision_chain_masses": {
+    "method": "exact deathinfo census at precision 4 restricted to nonzero even H and even A/B death-positive chains",
+    "rows": [
+      {
+        "valuation": 1,
+        "count": 64,
+        "death_probabilities": [
+          "1/2"
+        ],
+        "mass_integer": "281474976710656",
+        "mass_fraction": "1/256",
+        "uniform_count_fraction": "1/256",
+        "ratio_to_uniform_count": "1",
+        "c_v": 1,
+        "c_v_over_8^(v-1)": "1",
+        "pass": true,
+        "point_mass_ratio_histogram": {
+          "439/512": 8,
+          "441/512": 8,
+          "57/64": 16,
+          "9/8": 32
+        }
+      },
+      {
+        "valuation": 2,
+        "count": 8,
+        "death_probabilities": [
+          "1/2"
+        ],
+        "mass_integer": "39582418599936",
+        "mass_fraction": "9/16384",
+        "uniform_count_fraction": "1/2048",
+        "ratio_to_uniform_count": "9/8",
+        "c_v": 9,
+        "c_v_over_8^(v-1)": "9/8",
+        "pass": true,
+        "point_mass_ratio_histogram": {
+          "583/512": 2,
+          "585/512": 2,
+          "71/64": 4
+        }
+      },
+      {
+        "valuation": 3,
+        "count": 2,
+        "death_probabilities": [
+          "1/4"
+        ],
+        "mass_integer": "10033043603456",
+        "mass_fraction": "73/524288",
+        "uniform_count_fraction": "1/8192",
+        "ratio_to_uniform_count": "73/64",
+        "c_v": 73,
+        "c_v_over_8^(v-1)": "73/64",
+        "pass": true,
+        "point_mass_ratio_histogram": {
+          "583/512": 1,
+          "585/512": 1
+        }
+      }
+    ],
+    "sum_decomposition": {
+      "r1": "1 = 1",
+      "r2": "9/8 = 1 + 1/8",
+      "r3": "73/64 = 1 + 1/8 + 1/64",
+      "increment_v2_minus_v1": "1/8",
+      "increment_v3_minus_v2": "1/64",
+      "finite_match": "r_v=sum_{j=0}^{v-1} 8^-j exactly for v=1,2,3 in this measure",
+      "multiplicative_increment_v2_over_v1": "9/8",
+      "multiplicative_increment_v3_over_v2": "73/72",
+      "interpretation": "multiplicative increments are nonconstant and not themselves powers of 1/8, while additive increments are exactly 1/8 and 1/64; this favors the c_v partial-sum/strip-cancellation structure"
+    },
+    "product_negative_control": {
+      "constant_factor_prediction_for_r3": "(9/8)^2 = 81/64",
+      "actual_r3": "73/64",
+      "prediction_minus_actual": "1/8",
+      "verdict": "constant per-precision multiplicative cascade is exactly refuted; variable-product factorizations are underdetermined at one precision"
+    }
+  },
+  "automaton_mass_flow": {
+    "lift_index_bit_order": "(dd,a,b,h) as in digit_marginal_index_order",
+    "exact_parent_rows": [
+      {
+        "role": "v3_boundary_injection_parent",
+        "parent_state": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "parent_cylinder_mass_integer": "80264348827648",
+        "parent_cylinder_mass_fraction": "73/65536",
+        "parent_cylinder_ratio_to_uniform": "73/64",
+        "nonzero_digit_marginal_characters": [
+          {
+            "index": 1,
+            "integer": "137438953472",
+            "signed_power": "+2^37"
+          }
+        ],
+        "selected_lift_indices_index_order_dd_a_b_h": [
+          8,
+          9
+        ],
+        "selector_density": "1/8",
+        "selected_dd0_count": 1,
+        "selected_dd1_count": 1,
+        "selected_mass_integer": "10033043603456",
+        "selected_mass_fraction": "73/524288",
+        "selected_mass_ratio_to_uniform_selected_count": "73/64",
+        "ratio_preserved_exactly": true,
+        "affine_constraints": [
+          {
+            "bits_tuple_dd_a_b_h": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "constant": 0,
+            "equation": "a = 0"
+          },
+          {
+            "bits_tuple_dd_a_b_h": [
+              0,
+              0,
+              1,
+              0
+            ],
+            "constant": 0,
+            "equation": "b = 0"
+          },
+          {
+            "bits_tuple_dd_a_b_h": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "constant": 1,
+            "equation": "h = 1"
+          }
+        ]
+      },
+      {
+        "role": "v1_regenerating_zero_parent",
+        "parent_state": [
+          2,
+          0,
+          0,
+          0
+        ],
+        "parent_cylinder_mass_integer": "60473139527680",
+        "parent_cylinder_mass_fraction": "55/65536",
+        "parent_cylinder_ratio_to_uniform": "55/64",
+        "nonzero_digit_marginal_characters": [
+          {
+            "index": 1,
+            "integer": "-137438953472",
+            "signed_power": "-2^37"
+          }
+        ],
+        "selected_lift_indices_index_order_dd_a_b_h": [
+          1,
+          2,
+          5,
+          6,
+          9,
+          10,
+          13,
+          14
+        ],
+        "selector_density": "1/2",
+        "selected_dd0_count": 4,
+        "selected_dd1_count": 4,
+        "selected_mass_integer": "30236569763840",
+        "selected_mass_fraction": "55/131072",
+        "selected_mass_ratio_to_uniform_selected_count": "55/64",
+        "ratio_preserved_exactly": true,
+        "affine_constraints": [
+          {
+            "bits_tuple_dd_a_b_h": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "constant": 1,
+            "equation": "dd xor a = 1"
+          }
+        ]
+      },
+      {
+        "role": "v1_regenerating_zero_parent",
+        "parent_state": [
+          2,
+          0,
+          2,
+          4
+        ],
+        "parent_cylinder_mass_integer": "62672162783232",
+        "parent_cylinder_mass_fraction": "57/65536",
+        "parent_cylinder_ratio_to_uniform": "57/64",
+        "nonzero_digit_marginal_characters": [],
+        "selected_lift_indices_index_order_dd_a_b_h": [
+          1,
+          3,
+          5,
+          7,
+          9,
+          11,
+          13,
+          15
+        ],
+        "selector_density": "1/2",
+        "selected_dd0_count": 0,
+        "selected_dd1_count": 8,
+        "selected_mass_integer": "31336081391616",
+        "selected_mass_fraction": "57/131072",
+        "selected_mass_ratio_to_uniform_selected_count": "57/64",
+        "ratio_preserved_exactly": true,
+        "affine_constraints": [
+          {
+            "bits_tuple_dd_a_b_h": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "constant": 1,
+            "equation": "dd = 1"
+          }
+        ]
+      },
+      {
+        "role": "v1_regenerating_zero_parent",
+        "parent_state": [
+          2,
+          2,
+          0,
+          2
+        ],
+        "parent_cylinder_mass_integer": "79164837199872",
+        "parent_cylinder_mass_fraction": "9/8192",
+        "parent_cylinder_ratio_to_uniform": "9/8",
+        "nonzero_digit_marginal_characters": [],
+        "selected_lift_indices_index_order_dd_a_b_h": [
+          1,
+          2,
+          4,
+          7,
+          8,
+          11,
+          13,
+          14
+        ],
+        "selector_density": "1/2",
+        "selected_dd0_count": 4,
+        "selected_dd1_count": 4,
+        "selected_mass_integer": "39582418599936",
+        "selected_mass_fraction": "9/16384",
+        "selected_mass_ratio_to_uniform_selected_count": "9/8",
+        "ratio_preserved_exactly": true,
+        "affine_constraints": [
+          {
+            "bits_tuple_dd_a_b_h": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "constant": 1,
+            "equation": "dd xor a xor b xor h = 1"
+          }
+        ]
+      },
+      {
+        "role": "v1_regenerating_zero_parent",
+        "parent_state": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "parent_cylinder_mass_integer": "79164837199872",
+        "parent_cylinder_mass_fraction": "9/8192",
+        "parent_cylinder_ratio_to_uniform": "9/8",
+        "nonzero_digit_marginal_characters": [],
+        "selected_lift_indices_index_order_dd_a_b_h": [
+          1,
+          3,
+          4,
+          6,
+          8,
+          10,
+          13,
+          15
+        ],
+        "selector_density": "1/2",
+        "selected_dd0_count": 4,
+        "selected_dd1_count": 4,
+        "selected_mass_integer": "39582418599936",
+        "selected_mass_fraction": "9/16384",
+        "selected_mass_ratio_to_uniform_selected_count": "9/8",
+        "ratio_preserved_exactly": true,
+        "affine_constraints": [
+          {
+            "bits_tuple_dd_a_b_h": [
+              1,
+              0,
+              1,
+              1
+            ],
+            "constant": 1,
+            "equation": "dd xor b xor h = 1"
+          }
+        ]
+      },
+      {
+        "role": "v2_birth_vertical_parent",
+        "parent_state": [
+          4,
+          0,
+          0,
+          0
+        ],
+        "parent_cylinder_mass_integer": "80264348827648",
+        "parent_cylinder_mass_fraction": "73/65536",
+        "parent_cylinder_ratio_to_uniform": "73/64",
+        "nonzero_digit_marginal_characters": [
+          {
+            "index": 1,
+            "integer": "137438953472",
+            "signed_power": "+2^37"
+          }
+        ],
+        "selected_lift_indices_index_order_dd_a_b_h": [
+          1,
+          4,
+          9,
+          12
+        ],
+        "selector_density": "1/4",
+        "selected_dd0_count": 2,
+        "selected_dd1_count": 2,
+        "selected_mass_integer": "20066087206912",
+        "selected_mass_fraction": "73/262144",
+        "selected_mass_ratio_to_uniform_selected_count": "73/64",
+        "ratio_preserved_exactly": true,
+        "affine_constraints": [
+          {
+            "bits_tuple_dd_a_b_h": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "constant": 0,
+            "equation": "a = 0"
+          },
+          {
+            "bits_tuple_dd_a_b_h": [
+              1,
+              0,
+              0,
+              1
+            ],
+            "constant": 1,
+            "equation": "dd xor h = 1"
+          }
+        ]
+      },
+      {
+        "role": "v2_birth_vertical_parent",
+        "parent_state": [
+          4,
+          0,
+          0,
+          4
+        ],
+        "parent_cylinder_mass_integer": "78065325572096",
+        "parent_cylinder_mass_fraction": "71/65536",
+        "parent_cylinder_ratio_to_uniform": "71/64",
+        "nonzero_digit_marginal_characters": [],
+        "selected_lift_indices_index_order_dd_a_b_h": [
+          3,
+          7,
+          10,
+          14
+        ],
+        "selector_density": "1/4",
+        "selected_dd0_count": 2,
+        "selected_dd1_count": 2,
+        "selected_mass_integer": "19516331393024",
+        "selected_mass_fraction": "71/262144",
+        "selected_mass_ratio_to_uniform_selected_count": "71/64",
+        "ratio_preserved_exactly": true,
+        "affine_constraints": [
+          {
+            "bits_tuple_dd_a_b_h": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "constant": 1,
+            "equation": "a = 1"
+          },
+          {
+            "bits_tuple_dd_a_b_h": [
+              1,
+              0,
+              0,
+              1
+            ],
+            "constant": 1,
+            "equation": "dd xor h = 1"
+          }
+        ]
+      },
+      {
+        "role": "v1_regenerating_zero_parent",
+        "parent_state": [
+          6,
+          0,
+          0,
+          0
+        ],
+        "parent_cylinder_mass_integer": "60473139527680",
+        "parent_cylinder_mass_fraction": "55/65536",
+        "parent_cylinder_ratio_to_uniform": "55/64",
+        "nonzero_digit_marginal_characters": [
+          {
+            "index": 1,
+            "integer": "-137438953472",
+            "signed_power": "-2^37"
+          }
+        ],
+        "selected_lift_indices_index_order_dd_a_b_h": [
+          1,
+          2,
+          5,
+          6,
+          9,
+          10,
+          13,
+          14
+        ],
+        "selector_density": "1/2",
+        "selected_dd0_count": 4,
+        "selected_dd1_count": 4,
+        "selected_mass_integer": "30236569763840",
+        "selected_mass_fraction": "55/131072",
+        "selected_mass_ratio_to_uniform_selected_count": "55/64",
+        "ratio_preserved_exactly": true,
+        "affine_constraints": [
+          {
+            "bits_tuple_dd_a_b_h": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "constant": 1,
+            "equation": "dd xor a = 1"
+          }
+        ]
+      },
+      {
+        "role": "v1_regenerating_zero_parent",
+        "parent_state": [
+          6,
+          0,
+          2,
+          4
+        ],
+        "parent_cylinder_mass_integer": "62672162783232",
+        "parent_cylinder_mass_fraction": "57/65536",
+        "parent_cylinder_ratio_to_uniform": "57/64",
+        "nonzero_digit_marginal_characters": [],
+        "selected_lift_indices_index_order_dd_a_b_h": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10,
+          12,
+          14
+        ],
+        "selector_density": "1/2",
+        "selected_dd0_count": 8,
+        "selected_dd1_count": 0,
+        "selected_mass_integer": "31336081391616",
+        "selected_mass_fraction": "57/131072",
+        "selected_mass_ratio_to_uniform_selected_count": "57/64",
+        "ratio_preserved_exactly": true,
+        "affine_constraints": [
+          {
+            "bits_tuple_dd_a_b_h": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "constant": 0,
+            "equation": "dd = 0"
+          }
+        ]
+      },
+      {
+        "role": "v1_regenerating_zero_parent",
+        "parent_state": [
+          6,
+          2,
+          0,
+          6
+        ],
+        "parent_cylinder_mass_integer": "79164837199872",
+        "parent_cylinder_mass_fraction": "9/8192",
+        "parent_cylinder_ratio_to_uniform": "9/8",
+        "nonzero_digit_marginal_characters": [],
+        "selected_lift_indices_index_order_dd_a_b_h": [
+          0,
+          3,
+          5,
+          6,
+          9,
+          10,
+          12,
+          15
+        ],
+        "selector_density": "1/2",
+        "selected_dd0_count": 4,
+        "selected_dd1_count": 4,
+        "selected_mass_integer": "39582418599936",
+        "selected_mass_fraction": "9/16384",
+        "selected_mass_ratio_to_uniform_selected_count": "9/8",
+        "ratio_preserved_exactly": true,
+        "affine_constraints": [
+          {
+            "bits_tuple_dd_a_b_h": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "constant": 0,
+            "equation": "dd xor a xor b xor h = 0"
+          }
+        ]
+      },
+      {
+        "role": "v1_regenerating_zero_parent",
+        "parent_state": [
+          6,
+          2,
+          2,
+          6
+        ],
+        "parent_cylinder_mass_integer": "79164837199872",
+        "parent_cylinder_mass_fraction": "9/8192",
+        "parent_cylinder_ratio_to_uniform": "9/8",
+        "nonzero_digit_marginal_characters": [],
+        "selected_lift_indices_index_order_dd_a_b_h": [
+          0,
+          2,
+          5,
+          7,
+          9,
+          11,
+          12,
+          14
+        ],
+        "selector_density": "1/2",
+        "selected_dd0_count": 4,
+        "selected_dd1_count": 4,
+        "selected_mass_integer": "39582418599936",
+        "selected_mass_fraction": "9/16384",
+        "selected_mass_ratio_to_uniform_selected_count": "9/8",
+        "ratio_preserved_exactly": true,
+        "affine_constraints": [
+          {
+            "bits_tuple_dd_a_b_h": [
+              1,
+              0,
+              1,
+              1
+            ],
+            "constant": 0,
+            "equation": "dd xor b xor h = 0"
+          }
+        ]
+      }
+    ],
+    "ratio_preservation_all_rows": true,
+    "v1_ratio_sum": "2*(55/64)+2*(57/64)+4*(9/8)=8, mean over 8 parents = 1",
+    "v2_ratio_sum": "(73/64)+(71/64)=9/4, mean over 2 parents = 9/8",
+    "boundary_injection": "H=0 parent cylinder ratio 73/64; selected h=1,a=b=0 pair has one dd=0 and one dd=1 child and preserves ratio 73/64",
+    "selector_neutrality": "every selected affine lift coset either balances dd exactly or belongs to a parent whose dd marginal coefficient is zero; hence the automaton transport step preserves each parent cylinder mass ratio exactly"
+  },
+  "orbit_decomposition": {
+    "cylinder_geometry": {
+      "varying_packed_bits": {
+        "H3": 3,
+        "A2": 6,
+        "B2": 9,
+        "D3": 13
+      },
+      "direction_subspace_size": 16,
+      "free_annihilator_positions": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        7,
+        8,
+        10,
+        11,
+        12
+      ],
+      "annihilator_size": 1024,
+      "normalization_divisor": 1024,
+      "center_D0": {
+        "state": [
+          4,
+          0,
+          0,
+          0
+        ],
+        "packed_center_integer": 4,
+        "phase_law": "(-1)^h2"
+      },
+      "center_D4": {
+        "state": [
+          4,
+          0,
+          0,
+          4
+        ],
+        "packed_center_integer": 4100,
+        "phase_law": "(-1)^(h2 xor d2)"
+      }
+    },
+    "piece_factorization": {
+      "law": "W_measure(chi)=W_initial(chi)*W_inc(chi)^2",
+      "mismatches_all_16384_characters": 0
+    },
+    "mass_enhancement_orbit_base_character_zero": {
+      "raw_phased_total_orbit_including_uniform": {
+        "D0": "82190693199511552",
+        "D4": "79938893385826304"
+      },
+      "uniform_zero_character_contribution_per_center": "72057594037927936",
+      "raw_enhancement_orbit_sums": {
+        "D0": "10133099161583616",
+        "D0_factored": "9*2^50",
+        "D4": "7881299347898368",
+        "D4_factored": "7*2^50",
+        "pair_sum": "18014398509481984",
+        "pair_sum_power": "+2^54",
+        "pair_difference_D0_minus_D4": "2251799813685248",
+        "pair_difference_power": "+2^51"
+      },
+      "exact_ratio_decomposition": {
+        "D0": "1 + 1/8 + 1/64 = 73/64",
+        "D4": "1 + 1/8 - 1/64 = 71/64",
+        "pair_mean": "1 + 1/8 = 9/8"
+      },
+      "nonzero_fixed_ab_d2_H_D_aggregates": [
+        {
+          "a_low2_mask": 0,
+          "b_low2_mask": 1,
+          "d2": 0,
+          "a0": 0,
+          "a1": 0,
+          "b0": 1,
+          "b1": 0,
+          "H_D_aggregate_D0_enhancement_integer": "4503599627370496",
+          "H_D_aggregate_D0_signed_power": "+2^52",
+          "H_D_aggregate_D4_enhancement_integer": "4503599627370496",
+          "H_D_aggregate_D4_signed_power": "+2^52"
+        },
+        {
+          "a_low2_mask": 1,
+          "b_low2_mask": 1,
+          "d2": 0,
+          "a0": 1,
+          "a1": 0,
+          "b0": 1,
+          "b1": 0,
+          "H_D_aggregate_D0_enhancement_integer": "4503599627370496",
+          "H_D_aggregate_D0_signed_power": "+2^52",
+          "H_D_aggregate_D4_enhancement_integer": "4503599627370496",
+          "H_D_aggregate_D4_signed_power": "+2^52"
+        },
+        {
+          "a_low2_mask": 2,
+          "b_low2_mask": 0,
+          "d2": 1,
+          "a0": 0,
+          "a1": 1,
+          "b0": 0,
+          "b1": 0,
+          "H_D_aggregate_D0_enhancement_integer": "281474976710656",
+          "H_D_aggregate_D0_signed_power": "+2^48",
+          "H_D_aggregate_D4_enhancement_integer": "-281474976710656",
+          "H_D_aggregate_D4_signed_power": "-2^48"
+        },
+        {
+          "a_low2_mask": 2,
+          "b_low2_mask": 1,
+          "d2": 1,
+          "a0": 0,
+          "a1": 1,
+          "b0": 1,
+          "b1": 0,
+          "H_D_aggregate_D0_enhancement_integer": "281474976710656",
+          "H_D_aggregate_D0_signed_power": "+2^48",
+          "H_D_aggregate_D4_enhancement_integer": "-281474976710656",
+          "H_D_aggregate_D4_signed_power": "-2^48"
+        },
+        {
+          "a_low2_mask": 3,
+          "b_low2_mask": 0,
+          "d2": 1,
+          "a0": 1,
+          "a1": 1,
+          "b0": 0,
+          "b1": 0,
+          "H_D_aggregate_D0_enhancement_integer": "281474976710656",
+          "H_D_aggregate_D0_signed_power": "+2^48",
+          "H_D_aggregate_D4_enhancement_integer": "-281474976710656",
+          "H_D_aggregate_D4_signed_power": "-2^48"
+        },
+        {
+          "a_low2_mask": 3,
+          "b_low2_mask": 1,
+          "d2": 1,
+          "a0": 1,
+          "a1": 1,
+          "b0": 1,
+          "b1": 0,
+          "H_D_aggregate_D0_enhancement_integer": "281474976710656",
+          "H_D_aggregate_D0_signed_power": "+2^48",
+          "H_D_aggregate_D4_enhancement_integer": "-281474976710656",
+          "H_D_aggregate_D4_signed_power": "-2^48"
+        }
+      ],
+      "shared_carrier": {
+        "selection_after_H_D_aggregation": {
+          "a1": 0,
+          "b0": 1,
+          "b1": 0,
+          "d2": 0,
+          "a0": "free"
+        },
+        "leaf_count_a0": 2,
+        "per_leaf_raw_enhancement_each_center": "+2^52",
+        "per_center_raw_shared_total": "+2^53",
+        "normalized_per_cylinder_integer": "8796093022208",
+        "ratio_contribution_per_cylinder": "+1/8",
+        "restricted_coefficient_rule": {
+          "sector": "a1=0,b0=1,b1=0,d2=0,h1=1,h2=0; a0 free",
+          "rows_validated": 64,
+          "mismatches": 0,
+          "rule": [
+            "if d1=0 and d0=0: W=(-1)^h0 2^52",
+            "if d1=1 and h0=d0: W=+2^51",
+            "otherwise in this sector: W=0"
+          ],
+          "factor_rows": [
+            {
+              "condition": "d0=0,d1=0",
+              "init": "(-1)^h0 2^24",
+              "inc": "+2^14",
+              "measure": "(-1)^h0 2^52",
+              "fate": "cancels in h0 pair"
+            },
+            {
+              "condition": "d1=1,h0=d0",
+              "init": "+2^21",
+              "inc": "+-2^15",
+              "measure": "+2^51",
+              "fate": "positive backbone"
+            }
+          ]
+        }
+      },
+      "asymmetry_carrier": {
+        "selection_after_H_D_aggregation": {
+          "a1": 1,
+          "b1": 0,
+          "d2": 1,
+          "a0": "free",
+          "b0": "free"
+        },
+        "leaf_count_a0_b0": 4,
+        "per_leaf_raw_enhancement_D0": "+2^48",
+        "per_leaf_raw_enhancement_D4": "-2^48",
+        "per_center_raw_asymmetry_D0": "+2^50",
+        "per_center_raw_asymmetry_D4": "-2^50",
+        "normalized_per_cylinder_integer": "1099511627776",
+        "ratio_contribution_per_cylinder": "+-1/64",
+        "restricted_coefficient_rule": {
+          "sector": "a1=1,b1=0,d2=1,h1=1,h2=0; a0,b0 free",
+          "rows_validated": 128,
+          "mismatches": 0,
+          "rule": "W=+2^46 iff d1=h0, otherwise W=0 in this sector",
+          "factor_rows": [
+            {
+              "condition": "d1=h0",
+              "init": "+2^18",
+              "inc": "+-2^14",
+              "measure": "+2^46",
+              "fate": "positive backbone"
+            },
+            {
+              "condition": "d1!=h0",
+              "measure": "0",
+              "fate": "zero-conditioned out"
+            }
+          ]
+        }
+      },
+      "pure_H_D_net_enhancement": "0",
+      "interference_required": true
+    },
+    "dd_digit_bias_orbit_base_character_packed13": {
+      "raw_orbit_sums": {
+        "unphased": "140737488355328",
+        "unphased_signed_power": "+2^47",
+        "D0_phased": "140737488355328",
+        "D0_signed_power": "+2^47",
+        "D4_phased": "0",
+        "D4_signed_power": "0"
+      },
+      "normalized_digit_marginal_coefficients": {
+        "D0": "137438953472",
+        "D0_signed_power": "+2^37",
+        "D4": "0",
+        "D4_signed_power": "0"
+      },
+      "subtype_decomposition_unphased": {
+        "A_and_B": {
+          "sum_integer": "105553116266496",
+          "sum_signed_power": "105553116266496",
+          "count": 576,
+          "nonzero_count": 504
+        },
+        "A_only": {
+          "sum_integer": "0",
+          "sum_signed_power": "0",
+          "count": 192,
+          "nonzero_count": 168
+        },
+        "B_only": {
+          "sum_integer": "35184372088832",
+          "sum_signed_power": "+2^45",
+          "count": 192,
+          "nonzero_count": 168
+        },
+        "D_only": {
+          "sum_integer": "0",
+          "sum_signed_power": "0",
+          "count": 8,
+          "nonzero_count": 8
+        },
+        "H_and_D": {
+          "sum_integer": "0",
+          "sum_signed_power": "0",
+          "count": 56,
+          "nonzero_count": 48
+        }
+      },
+      "subtype_decomposition_D4_phased": {
+        "A_and_B": {
+          "sum_integer": "-17592186044416",
+          "sum_signed_power": "-2^44",
+          "count": 576,
+          "nonzero_count": 504
+        },
+        "A_only": {
+          "sum_integer": "-17592186044416",
+          "sum_signed_power": "-2^44",
+          "count": 192,
+          "nonzero_count": 168
+        },
+        "B_only": {
+          "sum_integer": "17592186044416",
+          "sum_signed_power": "+2^44",
+          "count": 192,
+          "nonzero_count": 168
+        },
+        "D_only": {
+          "sum_integer": "17592186044416",
+          "sum_signed_power": "+2^44",
+          "count": 8,
+          "nonzero_count": 8
+        },
+        "H_and_D": {
+          "sum_integer": "0",
+          "sum_signed_power": "0",
+          "count": 56,
+          "nonzero_count": 48
+        }
+      },
+      "fixed_ab_nonzero_aggregates_unphased": [
+        {
+          "a_low2_mask": 0,
+          "b_low2_mask": 2,
+          "aggregate_integer": "17592186044416",
+          "signed_power": "+2^44"
+        },
+        {
+          "a_low2_mask": 0,
+          "b_low2_mask": 3,
+          "aggregate_integer": "17592186044416",
+          "signed_power": "+2^44"
+        },
+        {
+          "a_low2_mask": 1,
+          "b_low2_mask": 2,
+          "aggregate_integer": "17592186044416",
+          "signed_power": "+2^44"
+        },
+        {
+          "a_low2_mask": 1,
+          "b_low2_mask": 3,
+          "aggregate_integer": "17592186044416",
+          "signed_power": "+2^44"
+        },
+        {
+          "a_low2_mask": 2,
+          "b_low2_mask": 2,
+          "aggregate_integer": "17592186044416",
+          "signed_power": "+2^44"
+        },
+        {
+          "a_low2_mask": 2,
+          "b_low2_mask": 3,
+          "aggregate_integer": "17592186044416",
+          "signed_power": "+2^44"
+        },
+        {
+          "a_low2_mask": 3,
+          "b_low2_mask": 2,
+          "aggregate_integer": "17592186044416",
+          "signed_power": "+2^44"
+        },
+        {
+          "a_low2_mask": 3,
+          "b_low2_mask": 3,
+          "aggregate_integer": "17592186044416",
+          "signed_power": "+2^44"
+        }
+      ],
+      "fixed_ab_nonzero_aggregates_D4_phased": [
+        {
+          "a_low2_mask": 0,
+          "b_low2_mask": 0,
+          "aggregate_integer": "17592186044416",
+          "signed_power": "+2^44"
+        },
+        {
+          "a_low2_mask": 0,
+          "b_low2_mask": 1,
+          "aggregate_integer": "17592186044416",
+          "signed_power": "+2^44"
+        },
+        {
+          "a_low2_mask": 1,
+          "b_low2_mask": 0,
+          "aggregate_integer": "17592186044416",
+          "signed_power": "+2^44"
+        },
+        {
+          "a_low2_mask": 1,
+          "b_low2_mask": 1,
+          "aggregate_integer": "17592186044416",
+          "signed_power": "+2^44"
+        },
+        {
+          "a_low2_mask": 2,
+          "b_low2_mask": 0,
+          "aggregate_integer": "-17592186044416",
+          "signed_power": "-2^44"
+        },
+        {
+          "a_low2_mask": 2,
+          "b_low2_mask": 1,
+          "aggregate_integer": "-17592186044416",
+          "signed_power": "-2^44"
+        },
+        {
+          "a_low2_mask": 3,
+          "b_low2_mask": 0,
+          "aggregate_integer": "-17592186044416",
+          "signed_power": "-2^44"
+        },
+        {
+          "a_low2_mask": 3,
+          "b_low2_mask": 1,
+          "aggregate_integer": "-17592186044416",
+          "signed_power": "-2^44"
+        }
+      ],
+      "effective_backbone": {
+        "conditions": "b1=1,h1=1,h2=0,d2=h0; h0,d0,d1,a0,a1,b0 unconstrained",
+        "character_count": 64,
+        "coefficient_each": "+2^41 before center phase",
+        "D0_backbone_sum": "140737488355328",
+        "D0_signed_power": "+2^47",
+        "D4_backbone_sum": "0",
+        "D4_sign_split": "32 coefficients +2^41 and 32 coefficients -2^41",
+        "phase_explanation": "D0 phase is +1 on all backbone characters because h2=0; D4 adds (-1)^d2, and d2=h0 splits the backbone exactly in half"
+      }
+    }
+  },
+  "enhancement_cascade_algebra": {
+    "E": "1/8",
+    "delta": "1/64",
+    "exact_finite_identities": {
+      "v3_boundary_mean": "73/64 = 1+E+delta",
+      "v3_branch_half_difference": "1/512 = E^3 (exact finite observation)",
+      "v2_birth_D0": "73/64 = 1+E+delta",
+      "v2_birth_D4": "71/64 = 1+E-delta",
+      "v2_chain_mean": "9/8 = 1+E",
+      "v1_negative_D0like": "55/64 = 1-E-delta",
+      "v1_negative_D4like": "57/64 = 1-E+delta",
+      "v1_positive_mean_class": "9/8 = 1+E",
+      "v1_weighted_cancellation": "2*(-E-delta)+2*(-E+delta)+4*(+E)=0"
+    },
+    "mechanistic_interpretation": "the automaton transport steps measured here preserve parent ratios by spectral neutrality; chain enhancement is an arithmetic/cancellation cascade, not multiplication of independent mass factors"
+  },
+  "negative_knowledge": [
+    "Constant per-precision product propagation is refuted exactly: (9/8)^2=81/64, but measured r3=73/64.",
+    "The mass-enhancement orbit (base character 0) and the dd digit-bias orbit (base character packed bit13) are distinct; mixing them misidentifies the carrier. The shared mass enhancement aggregates through b0-sector characters, while the established dd-bias backbone requires b1=1.",
+    "Pure H/D characters contribute net zero to birth-pair mass enhancement; interference characters carry the entire value.",
+    "Equal-dd counting alone is not the universal selector law: some v1 regenerating cosets are dd-constant, but exactly those parents have zero dd digit-marginal coefficient. The correct finite statement is spectral orthogonality/neutrality, not literal dd balance.",
+    "Numerical orbit-sum uniqueness is false in general; the annihilator positions here are fixed by the cylinder direction bits, not by merely matching a sum.",
+    "The r_v partial geometric sum and branch pattern r_v \u00b1 8^-v are exact precision-4 observations, not yet a proved general-precision law."
+  ],
+  "missing_links": [
+    "General-L spectral theorem for the two mass-carrier sectors: at precision 4 the restricted coefficient rules are exact, but they are finite validations rather than proved convolution-piece consequences.",
+    "General regeneration orthogonality theorem: prove that every automaton-selected affine lift coset annihilates all biased digit-marginal characters of its parent cylinder.",
+    "Multiplicity/sign recursion: prove why the parent ratio classes occur with the exact signed weights that remove one geometric term per stripping/valuation descent.",
+    "Boundary injection rule: prove generally why the new birth class follows the plus branch (at precision 4, ratio 1+1/8+1/64) rather than the paired average.",
+    "The regeneration direction law itself is not closed: results/regeneration_law.json records failure of the valuation-position direction hypothesis at v1/L4."
+  ],
+  "all_controls_pass": true,
+  "even_scope_cylinder_ratio_law": {
+    "status": "exact precision-4 finite law in the validated all-even parent scope",
+    "scope": "H in {0,2,4,6}; A,B in {0,2}; D in 0..7 at the precision-3 base of a transition cylinder",
+    "rows_validated": 128,
+    "mismatches": 0,
+    "independent_digits": "h1,a1,d0,d1,d2 only; h0,h2,a0,b0,b1 are irrelevant in this scope",
+    "formula": "R = 1 + I[d0=0] (-1)^(h1 xor d1)/8 + I[d0=0,d1=0] (-1)^(h1 xor a1 xor d2)/64",
+    "formula_terms": [
+      {
+        "name": "shared_E_term",
+        "active_condition": "d0=0",
+        "value": "(-1)^(h1 xor d1)/8",
+        "orbit_origin": "b0 shared-enhancement backbone; character h1 and d1 are occupied, and the h0/d0 matched pair survives only when center d0=0"
+      },
+      {
+        "name": "asymmetry_delta_term",
+        "active_condition": "d0=0 and d1=0",
+        "value": "(-1)^(h1 xor a1 xor d2)/64",
+        "orbit_origin": "a1/d2 asymmetry backbone; free d0 character cancels when center d0=1, and the matched h0-character/d1-character pair cancels when center d1=1"
+      }
+    ],
+    "reduced_truth_table": [
+      {
+        "h1": 0,
+        "a1": 0,
+        "d0": 0,
+        "d1": 0,
+        "d2": 0,
+        "ratios": [
+          "73/64"
+        ],
+        "unique": true
+      },
+      {
+        "h1": 0,
+        "a1": 0,
+        "d0": 0,
+        "d1": 0,
+        "d2": 1,
+        "ratios": [
+          "71/64"
+        ],
+        "unique": true
+      },
+      {
+        "h1": 0,
+        "a1": 0,
+        "d0": 0,
+        "d1": 1,
+        "d2": 0,
+        "ratios": [
+          "7/8"
+        ],
+        "unique": true
+      },
+      {
+        "h1": 0,
+        "a1": 0,
+        "d0": 0,
+        "d1": 1,
+        "d2": 1,
+        "ratios": [
+          "7/8"
+        ],
+        "unique": true
+      },
+      {
+        "h1": 0,
+        "a1": 0,
+        "d0": 1,
+        "d1": 0,
+        "d2": 0,
+        "ratios": [
+          "1"
+        ],
+        "unique": true
+      },
+      {
+        "h1": 0,
+        "a1": 0,
+        "d0": 1,
+        "d1": 0,
+        "d2": 1,
+        "ratios": [
+          "1"
+        ],
+        "unique": true
+      },
+      {
+        "h1": 0,
+        "a1": 0,
+        "d0": 1,
+        "d1": 1,
+        "d2": 0,
+        "ratios": [
+          "1"
+        ],
+        "unique": true
+      },
+      {
+        "h1": 0,
+        "a1": 0,
+        "d0": 1,
+        "d1": 1,
+        "d2": 1,
+        "ratios": [
+          "1"
+        ],
+        "unique": true
+      },
+      {
+        "h1": 0,
+        "a1": 1,
+        "d0": 0,
+        "d1": 0,
+        "d2": 0,
+        "ratios": [
+          "71/64"
+        ],
+        "unique": true
+      },
+      {
+        "h1": 0,
+        "a1": 1,
+        "d0": 0,
+        "d1": 0,
+        "d2": 1,
+        "ratios": [
+          "73/64"
+        ],
+        "unique": true
+      },
+      {
+        "h1": 0,
+        "a1": 1,
+        "d0": 0,
+        "d1": 1,
+        "d2": 0,
+        "ratios": [
+          "7/8"
+        ],
+        "unique": true
+      },
+      {
+        "h1": 0,
+        "a1": 1,
+        "d0": 0,
+        "d1": 1,
+        "d2": 1,
+        "ratios": [
+          "7/8"
+        ],
+        "unique": true
+      },
+      {
+        "h1": 0,
+        "a1": 1,
+        "d0": 1,
+        "d1": 0,
+        "d2": 0,
+        "ratios": [
+          "1"
+        ],
+        "unique": true
+      },
+      {
+        "h1": 0,
+        "a1": 1,
+        "d0": 1,
+        "d1": 0,
+        "d2": 1,
+        "ratios": [
+          "1"
+        ],
+        "unique": true
+      },
+      {
+        "h1": 0,
+        "a1": 1,
+        "d0": 1,
+        "d1": 1,
+        "d2": 0,
+        "ratios": [
+          "1"
+        ],
+        "unique": true
+      },
+      {
+        "h1": 0,
+        "a1": 1,
+        "d0": 1,
+        "d1": 1,
+        "d2": 1,
+        "ratios": [
+          "1"
+        ],
+        "unique": true
+      },
+      {
+        "h1": 1,
+        "a1": 0,
+        "d0": 0,
+        "d1": 0,
+        "d2": 0,
+        "ratios": [
+          "55/64"
+        ],
+        "unique": true
+      },
+      {
+        "h1": 1,
+        "a1": 0,
+        "d0": 0,
+        "d1": 0,
+        "d2": 1,
+        "ratios": [
+          "57/64"
+        ],
+        "unique": true
+      },
+      {
+        "h1": 1,
+        "a1": 0,
+        "d0": 0,
+        "d1": 1,
+        "d2": 0,
+        "ratios": [
+          "9/8"
+        ],
+        "unique": true
+      },
+      {
+        "h1": 1,
+        "a1": 0,
+        "d0": 0,
+        "d1": 1,
+        "d2": 1,
+        "ratios": [
+          "9/8"
+        ],
+        "unique": true
+      },
+      {
+        "h1": 1,
+        "a1": 0,
+        "d0": 1,
+        "d1": 0,
+        "d2": 0,
+        "ratios": [
+          "1"
+        ],
+        "unique": true
+      },
+      {
+        "h1": 1,
+        "a1": 0,
+        "d0": 1,
+        "d1": 0,
+        "d2": 1,
+        "ratios": [
+          "1"
+        ],
+        "unique": true
+      },
+      {
+        "h1": 1,
+        "a1": 0,
+        "d0": 1,
+        "d1": 1,
+        "d2": 0,
+        "ratios": [
+          "1"
+        ],
+        "unique": true
+      },
+      {
+        "h1": 1,
+        "a1": 0,
+        "d0": 1,
+        "d1": 1,
+        "d2": 1,
+        "ratios": [
+          "1"
+        ],
+        "unique": true
+      },
+      {
+        "h1": 1,
+        "a1": 1,
+        "d0": 0,
+        "d1": 0,
+        "d2": 0,
+        "ratios": [
+          "57/64"
+        ],
+        "unique": true
+      },
+      {
+        "h1": 1,
+        "a1": 1,
+        "d0": 0,
+        "d1": 0,
+        "d2": 1,
+        "ratios": [
+          "55/64"
+        ],
+        "unique": true
+      },
+      {
+        "h1": 1,
+        "a1": 1,
+        "d0": 0,
+        "d1": 1,
+        "d2": 0,
+        "ratios": [
+          "9/8"
+        ],
+        "unique": true
+      },
+      {
+        "h1": 1,
+        "a1": 1,
+        "d0": 0,
+        "d1": 1,
+        "d2": 1,
+        "ratios": [
+          "9/8"
+        ],
+        "unique": true
+      },
+      {
+        "h1": 1,
+        "a1": 1,
+        "d0": 1,
+        "d1": 0,
+        "d2": 0,
+        "ratios": [
+          "1"
+        ],
+        "unique": true
+      },
+      {
+        "h1": 1,
+        "a1": 1,
+        "d0": 1,
+        "d1": 0,
+        "d2": 1,
+        "ratios": [
+          "1"
+        ],
+        "unique": true
+      },
+      {
+        "h1": 1,
+        "a1": 1,
+        "d0": 1,
+        "d1": 1,
+        "d2": 0,
+        "ratios": [
+          "1"
+        ],
+        "unique": true
+      },
+      {
+        "h1": 1,
+        "a1": 1,
+        "d0": 1,
+        "d1": 1,
+        "d2": 1,
+        "ratios": [
+          "1"
+        ],
+        "unique": true
+      }
+    ],
+    "birth_substitution": "h1=0,a1=0,d0=d1=0 gives R=1+1/8+(-1)^d2/64, hence 73/64 at d2=0 and 71/64 at d2=1",
+    "v1_parent_substitution": "h1=1 gives R=1-1/8-(-1)^(a1 xor d2)/64 for D divisible by 4, and R=1+1/8 for d1=1; this is exactly the 55/64,57/64,9/8 parent-class split",
+    "backbone_residual_validation": {
+      "test": "for each of the 128 even-scope centers, compare the full phased enhancement orbit sum with the sum of only the two filtered positive backbone families",
+      "centers_tested": 128,
+      "residual_mismatches": 0,
+      "shared_positive_backbone": {
+        "character_count": 4,
+        "coefficient_each": "+2^51",
+        "zero_center_raw_sum": "+2^53"
+      },
+      "asymmetry_positive_backbone": {
+        "character_count": 16,
+        "coefficient_each": "+2^46",
+        "zero_center_raw_sum": "+2^50"
+      },
+      "conclusion": "all other orbit coefficients cancel exactly after center phases in the validated even scope"
+    }
+  }
+}
