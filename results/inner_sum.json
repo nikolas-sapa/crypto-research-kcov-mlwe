@@ -1,0 +1,28 @@
+{
+  "experiment": "inner exponential sum classification",
+  "law": "S nonzero iff lambda vanishes on positions >= top (top>=1 characters); |S| = 2^(2L-top); pos0 purely linear exact-cancellation",
+  "L3_exhaustive": {
+    "precision": 3,
+    "characters_tested": 128,
+    "C1_support_bad": 0,
+    "C2_magnitude_bad": 0,
+    "C3_linear_bad": 0,
+    "C4_rank_bad": 0,
+    "pass": true
+  },
+  "L4_sampled": {
+    "precision": 4,
+    "characters_tested": 64,
+    "C1_support_bad": 0,
+    "C2_magnitude_bad": 0,
+    "C3_linear_bad": 0,
+    "C4_rank_bad": 0,
+    "pass": true
+  },
+  "negative_control_wrong_law": {
+    "wrong_law_predictions_matching": 4,
+    "nonzero_tested": 6,
+    "fails_as_required": true
+  },
+  "all_pass": true
+}

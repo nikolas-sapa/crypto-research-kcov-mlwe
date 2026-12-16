@@ -198,3 +198,22 @@ quadratic reach.
 This completes the empirical classification of the inner sum up to the sign
 pattern. The sign is the remaining finite detail; everything else in P1 is now
 a matter of writing the proof in the same shape as the evidence.
+
+## REFINEMENT artifacted in results/inner_sum.json: pure-pos0 exception
+
+The exhaustive audit caught two edge cases: the box-support law as originally
+stated fails for characters supported only at position 0 — because position 0 is
+purely linear, those characters follow exact linear cancellation instead
+(nonzero exactly at the cancelling lambda=(bx0-shift), not in a box around 0).
+The corrected law, now machine-validated exhaustively at L3 and on a 64-character
+sample at L4 with an effective wrong-law control:
+
+```text
+characters with quadratic reach (top >= 1): nonzero iff lambda vanishes on
+   positions >= top; |S| = 2^(2L-top); support box 4^top centered at 0
+   regardless of whether position 0 is also in supp(chiD) — the pairing
+   absorbs the pos0 linear digit exactly
+pure-pos0 characters: exact linear cancellation law
+```
+
+Artifact checks C1-C4 all pass; wrong-lowest-position control fails as required.
