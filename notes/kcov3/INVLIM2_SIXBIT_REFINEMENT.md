@@ -368,6 +368,30 @@ counting problem is therefore precisely the regeneration law: which of the
 16 vertical lifts (new digits h,a,b,d) of non-death-positive states become
 death-positive, and why the count multiplies by 8 per precision.
 
+## Regeneration law: affine hyperplane of digit lifts
+
+Exact regeneration census (v1 at L3->L4, v2 at L4->L5):
+
+```text
+accepted v1 states at L3: 24
+  death-positive parents:    8  -> ZERO regenerating lifts (never vertical-inherited)
+  zero-parent nonregenerating: 8 -> 0 lifts
+  zero-parent regenerating:    8 -> exactly 8 of 16 lifts each
+  total death-positive at L4: 8 x 8 = 64  [exact match]
+v2 at L4: same pattern — 8 regenerating parents x 8 lifts
+```
+
+Structure of the regenerating lift sets: exact affine cosets of 3-dimensional
+F2-subspaces of the digit space (h,a,b,d) — xor-closure verified. Equivalently:
+death-positivity regenerates precisely on ONE affine linear constraint in the
+four lift digits, the constraint coefficients varying with the parent state
+(4 distinct direction subspaces observed across the 8 parents).
+
+The counting recursion is now finite and explicit: death-positive count at
+(v,L+1) = 8 x (number of regenerating zero-parents at (v,L)), and the x8
+growth of death-positive counts reduces to the x8 growth of regenerating
+parents — itself a fiber/digit constraint count one level down.
+
 ## What remains
 
 1. Write the digit-position induction: the same affine law at general precision
