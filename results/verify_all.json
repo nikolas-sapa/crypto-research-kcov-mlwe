@@ -126,6 +126,10 @@
       "artifact": "results/death_measure_exact.json",
       "all_pass": true
     },
+    "agent_artifacts": {
+      "artifact": "results/agent_artifacts_index.json",
+      "all_pass": true
+    },
     "inner_sum": {
       "artifact": "results/inner_sum.json",
       "all_pass": true

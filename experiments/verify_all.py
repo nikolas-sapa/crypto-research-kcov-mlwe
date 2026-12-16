@@ -42,6 +42,7 @@ ARTIFACTS = {
     "death_rank": ("experiments/verify_death_rank.py", "results/death_rank.json"),
     "regeneration_law": ("experiments/verify_regeneration_law.py", "results/regeneration_law.json"),
     "death_measure_exact": ("experiments/verify_death_measure_exact.py", "results/death_measure_exact.json"),
+    "agent_artifacts": ("experiments/verify_agent_artifacts.py", "results/agent_artifacts_index.json"),
     "inner_sum": ("experiments/verify_inner_sum.py", "results/inner_sum.json"),
     "inner_sum_l4": ("experiments/verify_inner_sum_l4.py", "results/inner_sum_l4_exhaustive.json"),
     "rank_law": ("experiments/verify_rank_law.py", "results/rank_law.json"),

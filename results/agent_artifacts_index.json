@@ -1,0 +1,239 @@
+{
+  "all_pass": true,
+  "artifacts": {
+    "agent_atom_assembly.json": {
+      "parse_ok": true,
+      "pass_flags": {
+        "all_controls_pass": true
+      },
+      "flags_ok": true,
+      "top_level_keys": [
+        "alignment",
+        "all_controls_pass",
+        "atom_assembly",
+        "chain_census",
+        "controls",
+        "date",
+        "derived_digit_bias_law",
+        "experiment",
+        "inputs",
+        "missing_links",
+        "negative_knowledge",
+        "scope"
+      ]
+    },
+    "agent_carrier_proof.json": {
+      "parse_ok": true,
+      "pass_flags": {},
+      "flags_ok": true,
+      "top_level_keys": [
+        "bottom_line",
+        "chid_height_stratification",
+        "date",
+        "enumeration_harness",
+        "experiment",
+        "finite_validation",
+        "hostile_review",
+        "l7_coefficient_tuple_histogram",
+        "naive_l5_prediction_failure",
+        "primary_positive_backbone",
+        "proof_ledger",
+        "scope"
+      ]
+    },
+    "agent_corr.json": {
+      "parse_ok": true,
+      "pass_flags": {},
+      "flags_ok": true,
+      "top_level_keys": [
+        "date",
+        "experiment",
+        "inverse_recurrence",
+        "leading_digit_law",
+        "main_result",
+        "negative_knowledge",
+        "open_implications",
+        "ring_definitions",
+        "status",
+        "tables",
+        "validation"
+      ]
+    },
+    "agent_enhancement.json": {
+      "parse_ok": true,
+      "pass_flags": {
+        "all_controls_pass": true
+      },
+      "flags_ok": true,
+      "top_level_keys": [
+        "all_controls_pass",
+        "automaton_mass_flow",
+        "birth_pair_digit_marginals",
+        "controls",
+        "conventions",
+        "date",
+        "enhancement_cascade_algebra",
+        "even_scope_cylinder_ratio_law",
+        "experiment",
+        "fixed_precision_chain_masses",
+        "input",
+        "missing_links"
+      ]
+    },
+    "agent_fiber.json": {
+      "parse_ok": true,
+      "pass_flags": {
+        "all_pass": true
+      },
+      "flags_ok": true,
+      "top_level_keys": [
+        "all_pass",
+        "boundary",
+        "date",
+        "definitions",
+        "experiment",
+        "machine_validation",
+        "negative_knowledge",
+        "proved_laws",
+        "remaining_gaps",
+        "scope",
+        "validity_range"
+      ]
+    },
+    "agent_orbit.json": {
+      "parse_ok": true,
+      "pass_flags": {},
+      "flags_ok": true,
+      "top_level_keys": [
+        "bit_layout",
+        "controls",
+        "correct_orbit",
+        "effective_backbone",
+        "experiment",
+        "input",
+        "mass_domain_independent_control",
+        "method",
+        "negative_results",
+        "piecewise_reconstruction",
+        "scope",
+        "structural_identification"
+      ]
+    },
+    "agent_regen.json": {
+      "parse_ok": true,
+      "pass_flags": {
+        "all_exact_checks_pass": true
+      },
+      "flags_ok": true,
+      "top_level_keys": [
+        "all_exact_checks_pass",
+        "automaton_mass_transport_exact_rows",
+        "boundary_injection",
+        "controls",
+        "date",
+        "direction_closure",
+        "experiment",
+        "geometric_deletion_recursion",
+        "input",
+        "negative_knowledge",
+        "spectral_orthogonality",
+        "status"
+      ]
+    },
+    "agent_sign_law.json": {
+      "parse_ok": true,
+      "pass_flags": {},
+      "flags_ok": true,
+      "top_level_keys": [
+        "L3_inverse_hankel_expansions",
+        "L3_tables",
+        "controls",
+        "created_utc",
+        "definitions",
+        "experiment",
+        "general_inverse_hankel_law",
+        "hostile_validation",
+        "single_product_digit_audit"
+      ]
+    },
+    "agent_sign_weighted.json": {
+      "parse_ok": true,
+      "pass_flags": {},
+      "flags_ok": true,
+      "top_level_keys": [
+        "control",
+        "cross_precision_validation",
+        "date",
+        "decoded_law",
+        "definitions",
+        "experiment",
+        "hypothesis_verdicts",
+        "l3_exhaustive",
+        "l4_examples",
+        "negative_knowledge",
+        "pnorm_anf_audit",
+        "source_files_read"
+      ]
+    },
+    "agent_single_char.json": {
+      "parse_ok": true,
+      "pass_flags": {},
+      "flags_ok": true,
+      "top_level_keys": [
+        "controls",
+        "date",
+        "encoding",
+        "experiment",
+        "generality",
+        "increment_quadratic_model",
+        "inputs",
+        "pairing_law",
+        "phased_orbit_samples",
+        "precision_4_specific_finite_facts",
+        "scope",
+        "scope_theorem_exact_finite"
+      ]
+    },
+    "agent_weighted_count.json": {
+      "parse_ok": true,
+      "pass_flags": {
+        "all_exact_checks_pass": true
+      },
+      "flags_ok": true,
+      "top_level_keys": [
+        "all_exact_checks_pass",
+        "artifact",
+        "birth_residual_valuation_rows",
+        "birth_valuation_algebra",
+        "closure_bookkeeping",
+        "coset_checks",
+        "definitions",
+        "forward_consistency",
+        "generated_at",
+        "input",
+        "negative_knowledge",
+        "per_state_masses"
+      ]
+    },
+    "agent_width_anchor.json": {
+      "parse_ok": true,
+      "pass_flags": {},
+      "flags_ok": true,
+      "top_level_keys": [
+        "artifact",
+        "computation_notes",
+        "control_reproduction",
+        "definitions",
+        "exact_tables",
+        "generated_at",
+        "joint_two_digit_variations_L5",
+        "mechanism_evidence",
+        "negative_results",
+        "single_block_mask_dominance_direct_enumeration",
+        "top_anchored_decrements_by_d",
+        "vanishing_positions"
+      ]
+    }
+  },
+  "mode": "shallow-agent-artifact-consistency"
+}
