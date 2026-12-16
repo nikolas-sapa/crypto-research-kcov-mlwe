@@ -289,3 +289,25 @@ within each component over the full width L. chiD=2: nonzero lambda exactly
 The width-truncated support law observed earlier was the shadow of this uniform
 law. The outer-sum constraint is therefore exactly digit-linear with no hidden
 width bookkeeping at this level.
+
+## PIECE SPECTRUM MECHANIZED: constraint counting exact including interference
+
+chiD=0 layer (exact, L3): W = 64 x #{a : lambda(a)=0} — verified with zero
+mismatches on single-block and mixed interference characters:
+
+```text
+(chiA,chiB)  constraint-count  W
+(1,0)        32                2048
+(2,0)        8                 512
+(0,1)        16                1024
+(0,2)        4                 256
+(1,1) mixed  16                1024   — interference = exact constraint counting
+```
+
+The A/B decrement laws and their interference are the rank stratification of the
+digit-linear constraint system lambda(a)=0 — same finite algebra everywhere.
+Combined with: inner-sum complete classification, composition validation (1024/1024),
+H/D factorization, uniform support law — every layer of the piece spectrum is now
+machine-mechanized exact at L3. What remains for a theorem: write the proofs in
+the shape of the evidence, extend to general L by triangular induction, handle
+width-truncation at the boundary with care.
