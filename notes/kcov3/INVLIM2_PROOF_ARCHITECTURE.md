@@ -135,6 +135,23 @@ NEGATIVE:
 - full multi-block classification remains open. This is the precise obstruction
   to computing chain-mass enhancements by Fourier inversion.
 
+
+## Algebraic reading of the interference structure
+
+The inc Walsh coefficient is the exponential sum over uniform independent (a,b):
+
+```text
+W(chi) = sum_{a,b} (-1)^{ chiH.N(a) + chiD.N(b) + chiA.y0(a,b) + chiB.y1(a,b) }
+```
+
+H=N(a) and D=N(b) depend on single inputs — their joint characters factor, which
+is exactly why H+D decrements add. The A,B blocks y0,y1 are bilinear in (a,b)
+through the scrambling multiplication — hence interference exactly there. The
+classification problem is therefore a QUADRATIC/BILINEAR exponential sum in the
+xor-digit algebra, the same family as the proved norm spectrum but in coupled
+variables. This is the correct algebraic framing for the T2 piece classification;
+enumeration alone will not close it.
+
 ## Boundary bookkeeping still open
 - H=0 deep boundary excluded throughout; must be bounded separately (measure zero
   or absorbed into v>=L strata).
