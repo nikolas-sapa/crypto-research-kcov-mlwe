@@ -222,6 +222,31 @@ series `(8^v-1)/7 = 1+8+...+8^(v-1)` is the telescoping of stripped contribution
 The measure weighting redistributes this raw counting into the exact conditional
 losses; making that redistribution exact is the remaining weighting theorem.
 
+## Theorem-grade finite law: death-rank classification (artifact `results/death_rank.json`)
+
+For mortal states (`H` even nonunit, `A0=B0=0`), the uniform-digit death probability
+is exactly computable by `F2` linear algebra. Form the system over witnesses `z`:
+
+```text
+w . u(z) = obs(z) ^ 1,   u(z) = (1, z1[0], z0[0], n0(z)),   w = (d,a,b,h) in F2^4
+```
+
+Then:
+
+```text
+death probability = 2^(dim-4)   if the system is consistent (dim = solution dimension)
+                  = 0           if inconsistent
+```
+
+Validated with zero mismatches across all mortal states at precisions 3 and 4
+(479 states at precision 4). Histogram: 405 inconsistent (death 0), 72 rank-1
+consistent (death 1/2), 2 rank-2 consistent (death 1/4). Negative control
+(constant term dropped from `u`) fails on 19 states as required.
+
+This reduces the main-term ladder coefficient to a counting problem over
+consistency classes of witness-fiber vector systems — finite linear algebra
+on affine rectangular tail spaces.
+
 ## What remains
 
 1. Write the digit-position induction: the same affine law at general precision

@@ -39,6 +39,7 @@ ARTIFACTS = {
     "critical_stripping": ("experiments/verify_critical_stripping.py", "results/critical_stripping.json"),
     "sixbit_refinement": ("experiments/verify_sixbit_refinement.py", "results/sixbit_refinement.json"),
     "input_spectrum": ("experiments/verify_input_spectrum.py", "results/input_spectrum.json"),
+    "death_rank": ("experiments/verify_death_rank.py", "results/death_rank.json"),
 }
 
 

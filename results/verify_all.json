@@ -113,6 +113,10 @@
     "input_spectrum": {
       "artifact": "results/input_spectrum.json",
       "all_pass": true
+    },
+    "death_rank": {
+      "artifact": "results/death_rank.json",
+      "all_pass": true
     }
   },
   "all_pass": true

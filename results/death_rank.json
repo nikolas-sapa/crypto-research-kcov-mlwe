@@ -1,0 +1,42 @@
+{
+  "experiment": "death-rank law for mortal states",
+  "method": "exact F2 rank/consistency computation of the affine obstruction system vs brute-force enumeration of digit patterns",
+  "law": "death probability equals 2^(dim-4) when the obstruction system w.u(z)=obs(z)^1 is consistent, else 0",
+  "rows": [
+    {
+      "precision": 3,
+      "mortal_states": 31,
+      "rank_law_mismatches": 0,
+      "consistency_histogram": {
+        "(False, None)": 21,
+        "(True, 3)": 8,
+        "(True, 2)": 2
+      },
+      "pass": true
+    },
+    {
+      "precision": 4,
+      "mortal_states": 479,
+      "rank_law_mismatches": 0,
+      "consistency_histogram": {
+        "(False, None)": 405,
+        "(True, 3)": 72,
+        "(True, 2)": 2
+      },
+      "pass": true
+    }
+  ],
+  "dropped_constant_negative_control": {
+    "precision": 4,
+    "mortal_states": 479,
+    "rank_law_mismatches": 19,
+    "consistency_histogram": {
+      "(False, None)": 420,
+      "(True, 3)": 54,
+      "(True, 4)": 4,
+      "(True, 2)": 1
+    },
+    "pass": true
+  },
+  "all_pass": true
+}
