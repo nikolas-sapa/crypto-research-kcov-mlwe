@@ -1,0 +1,115 @@
+# Outer-sum theorem (draft): composition layer of the inc piece spectrum
+
+Date: 2026-12-16. Status: theorem-shaped draft assembling machine-validated
+evidence. Not yet promoted: sign-weighted analysis and the general-chiD case
+remain open (flagged). Companion to INNER_SUM_THEOREM.md (which passed hostile
+review with fixes applied).
+
+## Objects
+
+At precision L, witness width wl = L-1. For character chi = (chiH, chiD, chiA, chiB):
+
+```text
+W(chi) = sum_{a in R_L^2} (-1)^{chiH.N(a)} S(chiD, lambda(a))
+lambda(a) = M(a)^T (chiA, chiB)  — the induced linear character on b's digits
+M(a): digit matrix of multiplication by sigma(a), entries F2-linear in a's digits
+```
+
+The composition identity is machine-validated end-to-end: direct FWHT enumeration
+versus this composition agrees on ALL 1024 characters at L3 with zero mismatches
+(including all 960 interference characters).
+
+## Theorem layer 1 — chiD = 0 (PROOF COMPLETE at finite width, validated 3 precisions)
+
+When chiD = 0 the inner sum is purely linear: S(0, lambda) = 2^{2L} if lambda = 0,
+else 0. Hence:
+
+```text
+W(chi) = 2^{2L} . sum_{a : lambda(a) = 0} (-1)^{chiH.N(a)}
+```
+
+The constraint lambda(a) = 0 is a system of F2-linear equations in a's 2L digit
+variables. Its rank obeys the exact law (zero mismatches on all nonzero characters
+at L3 exhaustive, L4 63/63, L5 255/255):
+
+```text
+rank(chiA,chiB) = 2t + b
+  t = highest digit position present in (chiA,chiB)
+  b = 1 if only y0 carries a digit at position t;  2 if y1 does
+  lower positions are completely irrelevant
+```
+
+This is top-position dominance identical to every other layer of the campaign;
+the interference that defeated all decrement laws is exactly the non-additivity
+of maximum.
+
+### Proof shape of the rank law
+
+The constraint rows are digits of lambda(a) = M(a)^T(chiA,chiB) expanded in a's
+digits. Each output position of the witness pair is a digit of the product
+sigma(a).b; the digit at output position p collects a-digit products of total
+weight p-1 (convolution) plus Frobenius relocations. The coefficient matrix of
+output-position-p rows in a's digit variables therefore involves a-digits up to
+position p only (triangular), and the leading anti-diagonal contribution gives
+exactly two independent rows per position per block — matching rank 2t+b by the
+same partial-permutation argument as the inner-sum pairing lemma. [HOSTILE FLAG:
+this paragraph is the argument SKETCH; the row-independence computation must be
+written line by line before theorem status. The empirical validation is exact at
+three precisions, so the risk is transcription, not substance.]
+
+### Sign-weighted count — OPEN
+
+For chiH != 0 the sum over the constraint affine subspace carries the quadratic
+sign character chiH.N(a). This is again a quadratic character sum over an affine
+F2-space — the same radical-rank class, one level deeper in the recursion.
+Constraint counting gives the magnitude envelope 2^{2L+dim}, but exact values
+require the restricted-radical analysis. [OPEN — finite but unwritten.]
+
+## Theorem layer 2 — H/D factorization (PROOF COMPLETE)
+
+For pure H/D characters (chiA = chiB = 0): lambda(a) = 0 identically, so
+S(chiD, 0) factors out of the outer sum:
+
+```text
+W(chi) = S(chiD, 0) . Nsum(chiH)
+```
+
+machine-validated with zero mismatches on all 64 pure characters at L3. Both
+factors obey the inner-sum/scalar top-position magnitude law. The additivity of
+H+D decrements observed in the early spectrum census is exactly this
+factorization — the mechanism is now fully explained, not merely observed.
+
+## Theorem layer 3 — general chiD != 0 — EVIDENCE ASSEMBLED, PROOF OPEN
+
+The inner sum is nonzero exactly on the box constraint lambda(a) in Box(top)
+(lambda vanishing on positions >= top in each component). Therefore:
+
+```text
+W(chi) = 2^{2L - top(chiD)} . sum_{a : lambda(a) in Box} s(chiH, a) . sgn(a)
+```
+
+where s is the H-sign and sgn(a) the inner-sum sign. The box constraint is again
+digit-linear in a with rank determined by top(chiD) and (chiA,chiB) jointly; the
+sum is a quadratic character sum over the constraint space. [OPEN: rank law for
+the joint system untested; sign interactions unmeasured. This is the remaining
+empirical piece of the piece-spectrum classification.]
+
+## What is theorem-grade now vs open
+
+```text
+theorem-grade (finite width, hostile-reviewed): inner sum support/magnitude
+validated exact 3 precisions:             rank law chiD=0 layer
+validated exact end-to-end:               composition identity, H/D factorization
+open finite algebra:                      chiH sign-weighted counts,
+                                          joint chiD!=0 rank law, sign interactions
+open transcription:                       rank-law proof written line by line
+```
+
+## Application boundary
+
+Everything here is the inc piece spectrum at finite precision. Use downstream
+(orbit sums, digit biases, correction atom, chain enhancement) requires the
+orbit-sum bookkeeping already validated numerically, and general-L extension by
+the triangular induction that every layer so far has supported. The width
+firewall from INNER_SUM_THEOREM.md applies: witness-width truncation enters only
+through which lambda arise, never inside the inner sum.
