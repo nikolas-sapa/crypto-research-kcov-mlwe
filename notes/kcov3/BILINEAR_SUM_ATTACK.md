@@ -311,3 +311,37 @@ H/D factorization, uniform support law — every layer of the piece spectrum is 
 machine-mechanized exact at L3. What remains for a theorem: write the proofs in
 the shape of the evidence, extend to general L by triangular induction, handle
 width-truncation at the boundary with care.
+
+## Constraint-rank table (exact, chiD=0 layer at L3) — interference is rank interaction
+
+Rank of the digit-linear system lambda(a)=0 over a's six digit variables:
+
+```text
+chiA\chiB   0    1    2    3
+0           -    2    4    4
+1           1    2    4    4
+2           3    3    4    4
+3           3    3    4    4
+```
+
+Constraint count = 2^(6-rank); W = 64 x count — matches every measured value
+exactly (spot-verified exhaustively in the chiD=0 layer). Single-block ranks
+are position-progressive (chiA pos0 -> 1, pos1 -> 3; chiB pos0 -> 2, pos1 -> 4)
+but joint characters are NON-additive — (1,1) has rank 2, not 3 — the rank
+interaction IS the interference, exactly quantified. Decoding the rank law in
+closed form is finite F2 matrix algebra on the multiplication digit-matrices.
+
+## RANK LAW DECODED EXACTLY (zero mismatches, all 15 nonzero characters)
+
+```text
+rank(chiA,chiB) = 2t + b
+  t = highest digit position present in (chiA,chiB)
+  b = 1 if only y0 has a digit at position t,  2 if y1 does
+  lower positions are completely irrelevant
+```
+
+Single-digit ranks form the position-dominant ordering y0-p0(1) < y1-p0(2) <
+y0-p1(3) < y1-p1(4), and joint characters take the MAXIMUM — the same
+top-position dominance as every other layer of the campaign. The interference
+is exactly the non-additivity of max. At general width the same form is
+expected: rank = 2t + b with t the top position — to be machine-checked at L4.
