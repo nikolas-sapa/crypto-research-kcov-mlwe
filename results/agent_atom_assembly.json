@@ -1,0 +1,3161 @@
+{
+  "experiment": "correction atom assembly at precision 4 transition 3->4",
+  "date": "2026-12-16",
+  "scope": "exact finite precision-4 chain; no general-precision or inverse-limit claim",
+  "inputs": {
+    "measure_cache": "work/dist4_measure.pkl",
+    "measure_sha256": "cb4988be82f8bda97f12059f38dde651eff4c40f21b4f687b605b3ea5b9b4256",
+    "source_notes": [
+      "notes/kcov3/AGENT_ORBIT_ASSEMBLY.md",
+      "notes/kcov3/AGENT_SIGN_WEIGHTED.md",
+      "notes/kcov3/AGENT_SIGN_LAW.md"
+    ],
+    "fiber_source": "experiments/verify_death_measure_exact.py",
+    "cross_validated_companion": "notes/kcov3/AGENT_ENHANCEMENT.md (concurrent zero-mode analysis; independently rechecked, not edited)"
+  },
+  "controls": {
+    "measure": {
+      "entries": 16384,
+      "nonzero_entries": 14336,
+      "total_mass": "72057594037927936",
+      "total_mass_factored": "2^56",
+      "minimum": "0",
+      "maximum": "25701084299264",
+      "independent_rebuild_mismatches": 0,
+      "pass": true
+    },
+    "orbit": {
+      "direction_positions": [
+        3,
+        6,
+        9,
+        13
+      ],
+      "free_annihilator_positions": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        7,
+        8,
+        10,
+        11,
+        12
+      ],
+      "characters": 1024,
+      "piecewise_rule_mismatches": 0,
+      "piecewise_rule_bad_examples": [],
+      "sum": "140737488355328",
+      "sum_factored": "2^47",
+      "nonzero_coefficients": 896,
+      "backbone_constraints": "b1=1,h1=1,h2=0,d2=h0",
+      "backbone_size": 64,
+      "backbone_coefficients_unique": [
+        "2199023255552"
+      ],
+      "pass": true
+    },
+    "single_character_support": {
+      "states_tested": 31,
+      "bad_states": 0,
+      "pass": true,
+      "nonzero_rows": [
+        {
+          "v": 1,
+          "state": [
+            2,
+            0,
+            0,
+            0
+          ],
+          "nonzero_nontrivial_coefficients": [
+            [
+              1,
+              "-137438953472"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "v": 1,
+          "state": [
+            2,
+            0,
+            2,
+            0
+          ],
+          "nonzero_nontrivial_coefficients": [
+            [
+              1,
+              "137438953472"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "v": 1,
+          "state": [
+            6,
+            0,
+            0,
+            0
+          ],
+          "nonzero_nontrivial_coefficients": [
+            [
+              1,
+              "-137438953472"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "v": 1,
+          "state": [
+            6,
+            0,
+            2,
+            0
+          ],
+          "nonzero_nontrivial_coefficients": [
+            [
+              1,
+              "137438953472"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "v": 2,
+          "state": [
+            4,
+            0,
+            0,
+            0
+          ],
+          "nonzero_nontrivial_coefficients": [
+            [
+              1,
+              "137438953472"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "v": 2,
+          "state": [
+            4,
+            0,
+            2,
+            0
+          ],
+          "nonzero_nontrivial_coefficients": [
+            [
+              1,
+              "-137438953472"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "v": 2,
+          "state": [
+            4,
+            2,
+            0,
+            4
+          ],
+          "nonzero_nontrivial_coefficients": [
+            [
+              1,
+              "137438953472"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "v": 2,
+          "state": [
+            4,
+            2,
+            2,
+            4
+          ],
+          "nonzero_nontrivial_coefficients": [
+            [
+              1,
+              "137438953472"
+            ]
+          ],
+          "pass": true
+        }
+      ]
+    },
+    "deviating_states": [
+      {
+        "state": [
+          2,
+          0,
+          2,
+          0
+        ],
+        "precision3_fiber": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "cylinder_mass": "60473139527680",
+        "cylinder_mass_factored": "55*2^40 = 440*2^37",
+        "signed_digit_coefficient": "137438953472",
+        "digit0_mass": "30305289240576",
+        "digit0_factored": "441*2^36",
+        "digit1_mass": "30167850287104",
+        "digit1_factored": "439*2^36",
+        "dead_mass": "30167850287104",
+        "death_probability": "439/880",
+        "death_deviation_from_half": "-1/880",
+        "per_pattern_digit0_mass": "3788161155072",
+        "per_pattern_digit1_mass": "3770981285888",
+        "per_pattern_conditional": [
+          "441/7040",
+          "439/7040"
+        ]
+      },
+      {
+        "state": [
+          6,
+          0,
+          2,
+          0
+        ],
+        "precision3_fiber": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "cylinder_mass": "60473139527680",
+        "cylinder_mass_factored": "55*2^40 = 440*2^37",
+        "signed_digit_coefficient": "137438953472",
+        "digit0_mass": "30305289240576",
+        "digit0_factored": "441*2^36",
+        "digit1_mass": "30167850287104",
+        "digit1_factored": "439*2^36",
+        "dead_mass": "30167850287104",
+        "death_probability": "439/880",
+        "death_deviation_from_half": "-1/880",
+        "per_pattern_digit0_mass": "3788161155072",
+        "per_pattern_digit1_mass": "3770981285888",
+        "per_pattern_conditional": [
+          "441/7040",
+          "439/7040"
+        ]
+      }
+    ],
+    "trivial_orbit_normalizer_control": [
+      {
+        "state": [
+          2,
+          0,
+          2,
+          0
+        ],
+        "raw_phased_sum": "61924494876344320",
+        "factored": "55*2^50",
+        "equals_2p10_times_cylinder_mass": true
+      },
+      {
+        "state": [
+          6,
+          0,
+          2,
+          0
+        ],
+        "raw_phased_sum": "61924494876344320",
+        "factored": "55*2^50",
+        "equals_2p10_times_cylinder_mass": true
+      }
+    ],
+    "zero_mode_mass_normalizer_crosscheck": {
+      "status": "finite precision-4 link closed by cross-validated zero-mode interference law",
+      "ratio_law": "R=1+I[d0=0](-1)^(h1 xor d1)/8+I[d0=0,d1=0](-1)^(h1 xor a1 xor d2)/64",
+      "scope": "H in {0,2,4,6}; A,B in {0,2}; D in 0..7",
+      "ratio_law_rows_tested": 128,
+      "ratio_law_mismatches": 0,
+      "uniform_cylinder_mass": "2^46",
+      "backbone_residual": {
+        "centers_tested": 128,
+        "residual_mismatches": 0,
+        "shared_family": {
+          "character_count": 4,
+          "coefficient_each": "2251799813685248"
+        },
+        "asymmetry_family": {
+          "character_count": 16,
+          "coefficient_each": "70368744177664"
+        }
+      },
+      "target_substitution": {
+        "states": [
+          [
+            2,
+            0,
+            2,
+            0
+          ],
+          [
+            6,
+            0,
+            2,
+            0
+          ]
+        ],
+        "bits": "h1=1,a1=0,d0=d1=d2=0",
+        "ratio": "55/64",
+        "cylinder_mass": "55*2^40 = 440*2^37",
+        "full_phased_zero_orbit": "55*2^50",
+        "nontrivial_enhancement_orbit_after_subtracting_uniform": "-9*2^50"
+      },
+      "pass": true
+    }
+  },
+  "derived_digit_bias_law": {
+    "moment_definition": "S(c)=sum_{u in U} (-1)^(e13.u) mass(c+u)=M(d=0)-M(d=1)",
+    "inversion_identity": "S(c)=2^-10 sum_{eta in U-perp} (-1)^(eta.c) W(e13+eta)",
+    "hidden_coordinate_zero_condition": "A0=B0=D0=D1=0",
+    "closed_form_when_hidden_coordinates_zero": [
+      "2^36 (-1)^H2 1[H0=1,H1=0,A1=0,B1=0,D2=1]",
+      "+ 2^36 (-1)^H1 1[H0=1,A1=0,D2=1]",
+      "+ 2^36 (-1)^B1 1[H0=1,A1=0,D2=1]",
+      "+ 2^37 1[A1 xor H0=1,D2=1]",
+      "+ 2^37 (-1)^(H1 xor B1) 1[A1=0,D2=H0]"
+    ],
+    "validation": {
+      "base_positions_tested": 1024,
+      "mismatches": 0,
+      "bad_examples": [],
+      "pass": true
+    },
+    "raw_nonzero_rows": [
+      {
+        "state": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "coefficient": "137438953472",
+        "parent_fiber_length": 16
+      },
+      {
+        "state": [
+          0,
+          0,
+          2,
+          0
+        ],
+        "coefficient": "-137438953472",
+        "parent_fiber_length": 8
+      },
+      {
+        "state": [
+          0,
+          2,
+          0,
+          4
+        ],
+        "coefficient": "137438953472",
+        "parent_fiber_length": 8
+      },
+      {
+        "state": [
+          0,
+          2,
+          2,
+          4
+        ],
+        "coefficient": "137438953472",
+        "parent_fiber_length": 8
+      },
+      {
+        "state": [
+          1,
+          0,
+          0,
+          4
+        ],
+        "coefficient": "481036337152",
+        "parent_fiber_length": 2
+      },
+      {
+        "state": [
+          2,
+          0,
+          0,
+          0
+        ],
+        "coefficient": "-137438953472",
+        "parent_fiber_length": 4
+      },
+      {
+        "state": [
+          2,
+          0,
+          2,
+          0
+        ],
+        "coefficient": "137438953472",
+        "parent_fiber_length": 4
+      },
+      {
+        "state": [
+          2,
+          2,
+          0,
+          4
+        ],
+        "coefficient": "137438953472",
+        "parent_fiber_length": 0
+      },
+      {
+        "state": [
+          2,
+          2,
+          2,
+          4
+        ],
+        "coefficient": "137438953472",
+        "parent_fiber_length": 0
+      },
+      {
+        "state": [
+          3,
+          0,
+          2,
+          4
+        ],
+        "coefficient": "137438953472",
+        "parent_fiber_length": 2
+      },
+      {
+        "state": [
+          4,
+          0,
+          0,
+          0
+        ],
+        "coefficient": "137438953472",
+        "parent_fiber_length": 8
+      },
+      {
+        "state": [
+          4,
+          0,
+          2,
+          0
+        ],
+        "coefficient": "-137438953472",
+        "parent_fiber_length": 16
+      },
+      {
+        "state": [
+          4,
+          2,
+          0,
+          4
+        ],
+        "coefficient": "137438953472",
+        "parent_fiber_length": 8
+      },
+      {
+        "state": [
+          4,
+          2,
+          2,
+          4
+        ],
+        "coefficient": "137438953472",
+        "parent_fiber_length": 8
+      },
+      {
+        "state": [
+          5,
+          0,
+          0,
+          4
+        ],
+        "coefficient": "343597383680",
+        "parent_fiber_length": 2
+      },
+      {
+        "state": [
+          6,
+          0,
+          0,
+          0
+        ],
+        "coefficient": "-137438953472",
+        "parent_fiber_length": 4
+      },
+      {
+        "state": [
+          6,
+          0,
+          2,
+          0
+        ],
+        "coefficient": "137438953472",
+        "parent_fiber_length": 4
+      },
+      {
+        "state": [
+          6,
+          2,
+          0,
+          4
+        ],
+        "coefficient": "137438953472",
+        "parent_fiber_length": 0
+      },
+      {
+        "state": [
+          6,
+          2,
+          2,
+          4
+        ],
+        "coefficient": "137438953472",
+        "parent_fiber_length": 0
+      },
+      {
+        "state": [
+          7,
+          0,
+          2,
+          4
+        ],
+        "coefficient": "137438953472",
+        "parent_fiber_length": 2
+      }
+    ],
+    "v1_raw_law": {
+      "strip_condition": "H0=0,H1=1",
+      "backbone_class": "A=0,D=0,B even => -(-1)^(B/2) 2^37",
+      "secondary_class": "A=2,D=4,B even => +2^37",
+      "otherwise": "0",
+      "h_independence": "independent of H2, hence of H within v1"
+    },
+    "fiber_active_refinement": {
+      "secondary_class_parent_fiber_lengths": [
+        0
+      ],
+      "measured_active_rule": "nonzero requires A=0,D=0; sign -(-1)^(B/2); independent of H",
+      "comparison": "exact on fiber-active v1 states; raw-cylinder statement requires the additional inactive (A,D)=(2,4) class"
+    },
+    "backbone_only_projection": {
+      "general_formula": "2^37 (-1)^(H1 xor B1) 1[A1=0,D2=H0], after hidden condition A0=B0=D0=D1=0",
+      "v1_projection": "A=0,D=0,B even => -(-1)^(B/2) 2^37; all other v1 positions => 0",
+      "comparison": "exactly the measured active-state rule; full orbit adds the fiber-inactive raw (A,D)=(2,4) survivor"
+    }
+  },
+  "alignment": {
+    "target_states": [
+      {
+        "state": [
+          2,
+          0,
+          2,
+          0
+        ],
+        "parent_fiber": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "identity": "F4(x,y)=q^3 d = 8d for every parent-fiber lift",
+        "cases_tested": 256,
+        "bad_cases": 0,
+        "bad_examples": [],
+        "fiber_length_histogram_by_d": {
+          "0": {
+            "16": 8
+          },
+          "1": {
+            "0": 8
+          }
+        },
+        "death_boundary": "d=1"
+      },
+      {
+        "state": [
+          6,
+          0,
+          2,
+          0
+        ],
+        "parent_fiber": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "identity": "F4(x,y)=q^3 d = 8d for every parent-fiber lift",
+        "cases_tested": 256,
+        "bad_cases": 0,
+        "bad_examples": [],
+        "fiber_length_histogram_by_d": {
+          "0": {
+            "16": 8
+          },
+          "1": {
+            "0": 8
+          }
+        },
+        "death_boundary": "d=1"
+      }
+    ],
+    "b0_immortality": {
+      "states": [
+        [
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          6,
+          0,
+          0,
+          0
+        ]
+      ],
+      "symbolic_congruence": "F=q^3(d xor alpha) on parent-fiber lifts",
+      "consequence": "for every new d choose parent witness alpha=d, so every child survives",
+      "exact_digit_coefficients": {
+        "2,0,0,0": "-137438953472",
+        "6,0,0,0": "-137438953472"
+      },
+      "exhaustive_congruence_validation": {
+        "cases_per_H": 256,
+        "states_H": [
+          2,
+          6
+        ],
+        "bad_cases": 0
+      }
+    }
+  },
+  "chain_census": {
+    "rows": [
+      {
+        "state": [
+          2,
+          0,
+          0,
+          4
+        ],
+        "cylinder_mass": "62672162783232",
+        "cylinder_mass_over_2p37": 456,
+        "signed_digit_coefficient": "0",
+        "signed_digit_coefficient_over_2p37": 0,
+        "digit0_mass": "31336081391616",
+        "digit1_mass": "31336081391616",
+        "dead_mass": "31336081391616",
+        "death_probability": "1/2",
+        "death_deviation_from_half": "0",
+        "boundary_normal_habd": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "boundary_rhs": 1,
+        "death_digit_count": 8,
+        "child_rows": [
+          {
+            "digits_habd": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "state4": [
+              2,
+              0,
+              0,
+              4
+            ],
+            "mass": "3917010173952",
+            "fiber_length": 16,
+            "alive": true
+          },
+          {
+            "digits_habd": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "state4": [
+              2,
+              0,
+              0,
+              12
+            ],
+            "mass": "3917010173952",
+            "fiber_length": 0,
+            "alive": false
+          },
+          {
+            "digits_habd": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "state4": [
+              2,
+              4,
+              0,
+              4
+            ],
+            "mass": "3917010173952",
+            "fiber_length": 0,
+            "alive": false
+          },
+          {
+            "digits_habd": [
+              0,
+              1,
+              0,
+              1
+            ],
+            "state4": [
+              2,
+              4,
+              0,
+              12
+            ],
+            "mass": "3917010173952",
+            "fiber_length": 16,
+            "alive": true
+          },
+          {
+            "digits_habd": [
+              0,
+              0,
+              1,
+              0
+            ],
+            "state4": [
+              2,
+              0,
+              4,
+              4
+            ],
+            "mass": "3917010173952",
+            "fiber_length": 16,
+            "alive": true
+          },
+          {
+            "digits_habd": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "state4": [
+              2,
+              0,
+              4,
+              12
+            ],
+            "mass": "3917010173952",
+            "fiber_length": 0,
+            "alive": false
+          },
+          {
+            "digits_habd": [
+              0,
+              1,
+              1,
+              0
+            ],
+            "state4": [
+              2,
+              4,
+              4,
+              4
+            ],
+            "mass": "3917010173952",
+            "fiber_length": 0,
+            "alive": false
+          },
+          {
+            "digits_habd": [
+              0,
+              1,
+              1,
+              1
+            ],
+            "state4": [
+              2,
+              4,
+              4,
+              12
+            ],
+            "mass": "3917010173952",
+            "fiber_length": 16,
+            "alive": true
+          },
+          {
+            "digits_habd": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "state4": [
+              10,
+              0,
+              0,
+              4
+            ],
+            "mass": "3917010173952",
+            "fiber_length": 16,
+            "alive": true
+          },
+          {
+            "digits_habd": [
+              1,
+              0,
+              0,
+              1
+            ],
+            "state4": [
+              10,
+              0,
+              0,
+              12
+            ],
+            "mass": "3917010173952",
+            "fiber_length": 0,
+            "alive": false
+          },
+          {
+            "digits_habd": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "state4": [
+              10,
+              4,
+              0,
+              4
+            ],
+            "mass": "3917010173952",
+            "fiber_length": 0,
+            "alive": false
+          },
+          {
+            "digits_habd": [
+              1,
+              1,
+              0,
+              1
+            ],
+            "state4": [
+              10,
+              4,
+              0,
+              12
+            ],
+            "mass": "3917010173952",
+            "fiber_length": 16,
+            "alive": true
+          },
+          {
+            "digits_habd": [
+              1,
+              0,
+              1,
+              0
+            ],
+            "state4": [
+              10,
+              0,
+              4,
+              4
+            ],
+            "mass": "3917010173952",
+            "fiber_length": 16,
+            "alive": true
+          },
+          {
+            "digits_habd": [
+              1,
+              0,
+              1,
+              1
+            ],
+            "state4": [
+              10,
+              0,
+              4,
+              12
+            ],
+            "mass": "3917010173952",
+            "fiber_length": 0,
+            "alive": false
+          },
+          {
+            "digits_habd": [
+              1,
+              1,
+              1,
+              0
+            ],
+            "state4": [
+              10,
+              4,
+              4,
+              4
+            ],
+            "mass": "3917010173952",
+            "fiber_length": 0,
+            "alive": false
+          },
+          {
+            "digits_habd": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "state4": [
+              10,
+              4,
+              4,
+              12
+            ],
+            "mass": "3917010173952",
+            "fiber_length": 16,
+            "alive": true
+          }
+        ]
+      },
+      {
+        "state": [
+          2,
+          0,
+          2,
+          0
+        ],
+        "cylinder_mass": "60473139527680",
+        "cylinder_mass_over_2p37": 440,
+        "signed_digit_coefficient": "137438953472",
+        "signed_digit_coefficient_over_2p37": 1,
+        "digit0_mass": "30305289240576",
+        "digit1_mass": "30167850287104",
+        "dead_mass": "30167850287104",
+        "death_probability": "439/880",
+        "death_deviation_from_half": "-1/880",
+        "boundary_normal_habd": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "boundary_rhs": 1,
+        "death_digit_count": 8,
+        "child_rows": [
+          {
+            "digits_habd": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "state4": [
+              2,
+              0,
+              2,
+              0
+            ],
+            "mass": "3788161155072",
+            "fiber_length": 16,
+            "alive": true
+          },
+          {
+            "digits_habd": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "state4": [
+              2,
+              0,
+              2,
+              8
+            ],
+            "mass": "3770981285888",
+            "fiber_length": 0,
+            "alive": false
+          },
+          {
+            "digits_habd": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "state4": [
+              2,
+              4,
+              2,
+              0
+            ],
+            "mass": "3788161155072",
+            "fiber_length": 16,
+            "alive": true
+          },
+          {
+            "digits_habd": [
+              0,
+              1,
+              0,
+              1
+            ],
+            "state4": [
+              2,
+              4,
+              2,
+              8
+            ],
+            "mass": "3770981285888",
+            "fiber_length": 0,
+            "alive": false
+          },
+          {
+            "digits_habd": [
+              0,
+              0,
+              1,
+              0
+            ],
+            "state4": [
+              2,
+              0,
+              6,
+              0
+            ],
+            "mass": "3788161155072",
+            "fiber_length": 16,
+            "alive": true
+          },
+          {
+            "digits_habd": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "state4": [
+              2,
+              0,
+              6,
+              8
+            ],
+            "mass": "3770981285888",
+            "fiber_length": 0,
+            "alive": false
+          },
+          {
+            "digits_habd": [
+              0,
+              1,
+              1,
+              0
+            ],
+            "state4": [
+              2,
+              4,
+              6,
+              0
+            ],
+            "mass": "3788161155072",
+            "fiber_length": 16,
+            "alive": true
+          },
+          {
+            "digits_habd": [
+              0,
+              1,
+              1,
+              1
+            ],
+            "state4": [
+              2,
+              4,
+              6,
+              8
+            ],
+            "mass": "3770981285888",
+            "fiber_length": 0,
+            "alive": false
+          },
+          {
+            "digits_habd": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "state4": [
+              10,
+              0,
+              2,
+              0
+            ],
+            "mass": "3788161155072",
+            "fiber_length": 16,
+            "alive": true
+          },
+          {
+            "digits_habd": [
+              1,
+              0,
+              0,
+              1
+            ],
+            "state4": [
+              10,
+              0,
+              2,
+              8
+            ],
+            "mass": "3770981285888",
+            "fiber_length": 0,
+            "alive": false
+          },
+          {
+            "digits_habd": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "state4": [
+              10,
+              4,
+              2,
+              0
+            ],
+            "mass": "3788161155072",
+            "fiber_length": 16,
+            "alive": true
+          },
+          {
+            "digits_habd": [
+              1,
+              1,
+              0,
+              1
+            ],
+            "state4": [
+              10,
+              4,
+              2,
+              8
+            ],
+            "mass": "3770981285888",
+            "fiber_length": 0,
+            "alive": false
+          },
+          {
+            "digits_habd": [
+              1,
+              0,
+              1,
+              0
+            ],
+            "state4": [
+              10,
+              0,
+              6,
+              0
+            ],
+            "mass": "3788161155072",
+            "fiber_length": 16,
+            "alive": true
+          },
+          {
+            "digits_habd": [
+              1,
+              0,
+              1,
+              1
+            ],
+            "state4": [
+              10,
+              0,
+              6,
+              8
+            ],
+            "mass": "3770981285888",
+            "fiber_length": 0,
+            "alive": false
+          },
+          {
+            "digits_habd": [
+              1,
+              1,
+              1,
+              0
+            ],
+            "state4": [
+              10,
+              4,
+              6,
+              0
+            ],
+            "mass": "3788161155072",
+            "fiber_length": 16,
+            "alive": true
+          },
+          {
+            "digits_habd": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "state4": [
+              10,
+              4,
+              6,
+              8
+            ],
+            "mass": "3770981285888",
+            "fiber_length": 0,
+            "alive": false
+          }
+        ]
+      },
+      {
+        "state": [
+          2,
+          2,
+          0,
+          6
+        ],
+        "cylinder_mass": "79164837199872",
+        "cylinder_mass_over_2p37": 576,
+        "signed_digit_coefficient": "0",
+        "signed_digit_coefficient_over_2p37": 0,
+        "digit0_mass": "39582418599936",
+        "digit1_mass": "39582418599936",
+        "dead_mass": "39582418599936",
+        "death_probability": "1/2",
+        "death_deviation_from_half": "0",
+        "boundary_normal_habd": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "boundary_rhs": 1,
+        "death_digit_count": 8,
+        "child_rows": [
+          {
+            "digits_habd": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "state4": [
+              2,
+              2,
+              0,
+              6
+            ],
+            "mass": "4947802324992",
+            "fiber_length": 16,
+            "alive": true
+          },
+          {
+            "digits_habd": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "state4": [
+              2,
+              2,
+              0,
+              14
+            ],
+            "mass": "4947802324992",
+            "fiber_length": 0,
+            "alive": false
+          },
+          {
+            "digits_habd": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "state4": [
+              2,
+              6,
+              0,
+              6
+            ],
+            "mass": "4947802324992",
+            "fiber_length": 0,
+            "alive": false
+          },
+          {
+            "digits_habd": [
+              0,
+              1,
+              0,
+              1
+            ],
+            "state4": [
+              2,
+              6,
+              0,
+              14
+            ],
+            "mass": "4947802324992",
+            "fiber_length": 16,
+            "alive": true
+          },
+          {
+            "digits_habd": [
+              0,
+              0,
+              1,
+              0
+            ],
+            "state4": [
+              2,
+              2,
+              4,
+              6
+            ],
+            "mass": "4947802324992",
+            "fiber_length": 0,
+            "alive": false
+          },
+          {
+            "digits_habd": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "state4": [
+              2,
+              2,
+              4,
+              14
+            ],
+            "mass": "4947802324992",
+            "fiber_length": 16,
+            "alive": true
+          },
+          {
+            "digits_habd": [
+              0,
+              1,
+              1,
+              0
+            ],
+            "state4": [
+              2,
+              6,
+              4,
+              6
+            ],
+            "mass": "4947802324992",
+            "fiber_length": 16,
+            "alive": true
+          },
+          {
+            "digits_habd": [
+              0,
+              1,
+              1,
+              1
+            ],
+            "state4": [
+              2,
+              6,
+              4,
+              14
+            ],
+            "mass": "4947802324992",
+            "fiber_length": 0,
+            "alive": false
+          },
+          {
+            "digits_habd": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "state4": [
+              10,
+              2,
+              0,
+              6
+            ],
+            "mass": "4947802324992",
+            "fiber_length": 0,
+            "alive": false
+          },
+          {
+            "digits_habd": [
+              1,
+              0,
+              0,
+              1
+            ],
+            "state4": [
+              10,
+              2,
+              0,
+              14
+            ],
+            "mass": "4947802324992",
+            "fiber_length": 16,
+            "alive": true
+          },
+          {
+            "digits_habd": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "state4": [
+              10,
+              6,
+              0,
+              6
+            ],
+            "mass": "4947802324992",
+            "fiber_length": 16,
+            "alive": true
+          },
+          {
+            "digits_habd": [
+              1,
+              1,
+              0,
+              1
+            ],
+            "state4": [
+              10,
+              6,
+              0,
+              14
+            ],
+            "mass": "4947802324992",
+            "fiber_length": 0,
+            "alive": false
+          },
+          {
+            "digits_habd": [
+              1,
+              0,
+              1,
+              0
+            ],
+            "state4": [
+              10,
+              2,
+              4,
+              6
+            ],
+            "mass": "4947802324992",
+            "fiber_length": 16,
+            "alive": true
+          },
+          {
+            "digits_habd": [
+              1,
+              0,
+              1,
+              1
+            ],
+            "state4": [
+              10,
+              2,
+              4,
+              14
+            ],
+            "mass": "4947802324992",
+            "fiber_length": 0,
+            "alive": false
+          },
+          {
+            "digits_habd": [
+              1,
+              1,
+              1,
+              0
+            ],
+            "state4": [
+              10,
+              6,
+              4,
+              6
+            ],
+            "mass": "4947802324992",
+            "fiber_length": 0,
+            "alive": false
+          },
+          {
+            "digits_habd": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "state4": [
+              10,
+              6,
+              4,
+              14
+            ],
+            "mass": "4947802324992",
+            "fiber_length": 16,
+            "alive": true
+          }
+        ]
+      },
+      {
+        "state": [
+          2,
+          2,
+          2,
+          6
+        ],
+        "cylinder_mass": "79164837199872",
+        "cylinder_mass_over_2p37": 576,
+        "signed_digit_coefficient": "0",
+        "signed_digit_coefficient_over_2p37": 0,
+        "digit0_mass": "39582418599936",
+        "digit1_mass": "39582418599936",
+        "dead_mass": "39582418599936",
+        "death_probability": "1/2",
+        "death_deviation_from_half": "0",
+        "boundary_normal_habd": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "boundary_rhs": 1,
+        "death_digit_count": 8,
+        "child_rows": [
+          {
+            "digits_habd": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "state4": [
+              2,
+              2,
+              2,
+              6
+            ],
+            "mass": "4947802324992",
+            "fiber_length": 16,
+            "alive": true
+          },
+          {
+            "digits_habd": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "state4": [
+              2,
+              2,
+              2,
+              14
+            ],
+            "mass": "4947802324992",
+            "fiber_length": 0,
+            "alive": false
+          },
+          {
+            "digits_habd": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "state4": [
+              2,
+              6,
+              2,
+              6
+            ],
+            "mass": "4947802324992",
+            "fiber_length": 16,
+            "alive": true
+          },
+          {
+            "digits_habd": [
+              0,
+              1,
+              0,
+              1
+            ],
+            "state4": [
+              2,
+              6,
+              2,
+              14
+            ],
+            "mass": "4947802324992",
+            "fiber_length": 0,
+            "alive": false
+          },
+          {
+            "digits_habd": [
+              0,
+              0,
+              1,
+              0
+            ],
+            "state4": [
+              2,
+              2,
+              6,
+              6
+            ],
+            "mass": "4947802324992",
+            "fiber_length": 0,
+            "alive": false
+          },
+          {
+            "digits_habd": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "state4": [
+              2,
+              2,
+              6,
+              14
+            ],
+            "mass": "4947802324992",
+            "fiber_length": 16,
+            "alive": true
+          },
+          {
+            "digits_habd": [
+              0,
+              1,
+              1,
+              0
+            ],
+            "state4": [
+              2,
+              6,
+              6,
+              6
+            ],
+            "mass": "4947802324992",
+            "fiber_length": 0,
+            "alive": false
+          },
+          {
+            "digits_habd": [
+              0,
+              1,
+              1,
+              1
+            ],
+            "state4": [
+              2,
+              6,
+              6,
+              14
+            ],
+            "mass": "4947802324992",
+            "fiber_length": 16,
+            "alive": true
+          },
+          {
+            "digits_habd": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "state4": [
+              10,
+              2,
+              2,
+              6
+            ],
+            "mass": "4947802324992",
+            "fiber_length": 0,
+            "alive": false
+          },
+          {
+            "digits_habd": [
+              1,
+              0,
+              0,
+              1
+            ],
+            "state4": [
+              10,
+              2,
+              2,
+              14
+            ],
+            "mass": "4947802324992",
+            "fiber_length": 16,
+            "alive": true
+          },
+          {
+            "digits_habd": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "state4": [
+              10,
+              6,
+              2,
+              6
+            ],
+            "mass": "4947802324992",
+            "fiber_length": 0,
+            "alive": false
+          },
+          {
+            "digits_habd": [
+              1,
+              1,
+              0,
+              1
+            ],
+            "state4": [
+              10,
+              6,
+              2,
+              14
+            ],
+            "mass": "4947802324992",
+            "fiber_length": 16,
+            "alive": true
+          },
+          {
+            "digits_habd": [
+              1,
+              0,
+              1,
+              0
+            ],
+            "state4": [
+              10,
+              2,
+              6,
+              6
+            ],
+            "mass": "4947802324992",
+            "fiber_length": 16,
+            "alive": true
+          },
+          {
+            "digits_habd": [
+              1,
+              0,
+              1,
+              1
+            ],
+            "state4": [
+              10,
+              2,
+              6,
+              14
+            ],
+            "mass": "4947802324992",
+            "fiber_length": 0,
+            "alive": false
+          },
+          {
+            "digits_habd": [
+              1,
+              1,
+              1,
+              0
+            ],
+            "state4": [
+              10,
+              6,
+              6,
+              6
+            ],
+            "mass": "4947802324992",
+            "fiber_length": 16,
+            "alive": true
+          },
+          {
+            "digits_habd": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "state4": [
+              10,
+              6,
+              6,
+              14
+            ],
+            "mass": "4947802324992",
+            "fiber_length": 0,
+            "alive": false
+          }
+        ]
+      },
+      {
+        "state": [
+          6,
+          0,
+          0,
+          4
+        ],
+        "cylinder_mass": "62672162783232",
+        "cylinder_mass_over_2p37": 456,
+        "signed_digit_coefficient": "0",
+        "signed_digit_coefficient_over_2p37": 0,
+        "digit0_mass": "31336081391616",
+        "digit1_mass": "31336081391616",
+        "dead_mass": "31336081391616",
+        "death_probability": "1/2",
+        "death_deviation_from_half": "0",
+        "boundary_normal_habd": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "boundary_rhs": 0,
+        "death_digit_count": 8,
+        "child_rows": [
+          {
+            "digits_habd": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "state4": [
+              6,
+              0,
+              0,
+              4
+            ],
+            "mass": "3917010173952",
+            "fiber_length": 0,
+            "alive": false
+          },
+          {
+            "digits_habd": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "state4": [
+              6,
+              0,
+              0,
+              12
+            ],
+            "mass": "3917010173952",
+            "fiber_length": 16,
+            "alive": true
+          },
+          {
+            "digits_habd": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "state4": [
+              6,
+              4,
+              0,
+              4
+            ],
+            "mass": "3917010173952",
+            "fiber_length": 16,
+            "alive": true
+          },
+          {
+            "digits_habd": [
+              0,
+              1,
+              0,
+              1
+            ],
+            "state4": [
+              6,
+              4,
+              0,
+              12
+            ],
+            "mass": "3917010173952",
+            "fiber_length": 0,
+            "alive": false
+          },
+          {
+            "digits_habd": [
+              0,
+              0,
+              1,
+              0
+            ],
+            "state4": [
+              6,
+              0,
+              4,
+              4
+            ],
+            "mass": "3917010173952",
+            "fiber_length": 0,
+            "alive": false
+          },
+          {
+            "digits_habd": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "state4": [
+              6,
+              0,
+              4,
+              12
+            ],
+            "mass": "3917010173952",
+            "fiber_length": 16,
+            "alive": true
+          },
+          {
+            "digits_habd": [
+              0,
+              1,
+              1,
+              0
+            ],
+            "state4": [
+              6,
+              4,
+              4,
+              4
+            ],
+            "mass": "3917010173952",
+            "fiber_length": 16,
+            "alive": true
+          },
+          {
+            "digits_habd": [
+              0,
+              1,
+              1,
+              1
+            ],
+            "state4": [
+              6,
+              4,
+              4,
+              12
+            ],
+            "mass": "3917010173952",
+            "fiber_length": 0,
+            "alive": false
+          },
+          {
+            "digits_habd": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "state4": [
+              14,
+              0,
+              0,
+              4
+            ],
+            "mass": "3917010173952",
+            "fiber_length": 0,
+            "alive": false
+          },
+          {
+            "digits_habd": [
+              1,
+              0,
+              0,
+              1
+            ],
+            "state4": [
+              14,
+              0,
+              0,
+              12
+            ],
+            "mass": "3917010173952",
+            "fiber_length": 16,
+            "alive": true
+          },
+          {
+            "digits_habd": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "state4": [
+              14,
+              4,
+              0,
+              4
+            ],
+            "mass": "3917010173952",
+            "fiber_length": 16,
+            "alive": true
+          },
+          {
+            "digits_habd": [
+              1,
+              1,
+              0,
+              1
+            ],
+            "state4": [
+              14,
+              4,
+              0,
+              12
+            ],
+            "mass": "3917010173952",
+            "fiber_length": 0,
+            "alive": false
+          },
+          {
+            "digits_habd": [
+              1,
+              0,
+              1,
+              0
+            ],
+            "state4": [
+              14,
+              0,
+              4,
+              4
+            ],
+            "mass": "3917010173952",
+            "fiber_length": 0,
+            "alive": false
+          },
+          {
+            "digits_habd": [
+              1,
+              0,
+              1,
+              1
+            ],
+            "state4": [
+              14,
+              0,
+              4,
+              12
+            ],
+            "mass": "3917010173952",
+            "fiber_length": 16,
+            "alive": true
+          },
+          {
+            "digits_habd": [
+              1,
+              1,
+              1,
+              0
+            ],
+            "state4": [
+              14,
+              4,
+              4,
+              4
+            ],
+            "mass": "3917010173952",
+            "fiber_length": 16,
+            "alive": true
+          },
+          {
+            "digits_habd": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "state4": [
+              14,
+              4,
+              4,
+              12
+            ],
+            "mass": "3917010173952",
+            "fiber_length": 0,
+            "alive": false
+          }
+        ]
+      },
+      {
+        "state": [
+          6,
+          0,
+          2,
+          0
+        ],
+        "cylinder_mass": "60473139527680",
+        "cylinder_mass_over_2p37": 440,
+        "signed_digit_coefficient": "137438953472",
+        "signed_digit_coefficient_over_2p37": 1,
+        "digit0_mass": "30305289240576",
+        "digit1_mass": "30167850287104",
+        "dead_mass": "30167850287104",
+        "death_probability": "439/880",
+        "death_deviation_from_half": "-1/880",
+        "boundary_normal_habd": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "boundary_rhs": 1,
+        "death_digit_count": 8,
+        "child_rows": [
+          {
+            "digits_habd": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "state4": [
+              6,
+              0,
+              2,
+              0
+            ],
+            "mass": "3788161155072",
+            "fiber_length": 16,
+            "alive": true
+          },
+          {
+            "digits_habd": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "state4": [
+              6,
+              0,
+              2,
+              8
+            ],
+            "mass": "3770981285888",
+            "fiber_length": 0,
+            "alive": false
+          },
+          {
+            "digits_habd": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "state4": [
+              6,
+              4,
+              2,
+              0
+            ],
+            "mass": "3788161155072",
+            "fiber_length": 16,
+            "alive": true
+          },
+          {
+            "digits_habd": [
+              0,
+              1,
+              0,
+              1
+            ],
+            "state4": [
+              6,
+              4,
+              2,
+              8
+            ],
+            "mass": "3770981285888",
+            "fiber_length": 0,
+            "alive": false
+          },
+          {
+            "digits_habd": [
+              0,
+              0,
+              1,
+              0
+            ],
+            "state4": [
+              6,
+              0,
+              6,
+              0
+            ],
+            "mass": "3788161155072",
+            "fiber_length": 16,
+            "alive": true
+          },
+          {
+            "digits_habd": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "state4": [
+              6,
+              0,
+              6,
+              8
+            ],
+            "mass": "3770981285888",
+            "fiber_length": 0,
+            "alive": false
+          },
+          {
+            "digits_habd": [
+              0,
+              1,
+              1,
+              0
+            ],
+            "state4": [
+              6,
+              4,
+              6,
+              0
+            ],
+            "mass": "3788161155072",
+            "fiber_length": 16,
+            "alive": true
+          },
+          {
+            "digits_habd": [
+              0,
+              1,
+              1,
+              1
+            ],
+            "state4": [
+              6,
+              4,
+              6,
+              8
+            ],
+            "mass": "3770981285888",
+            "fiber_length": 0,
+            "alive": false
+          },
+          {
+            "digits_habd": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "state4": [
+              14,
+              0,
+              2,
+              0
+            ],
+            "mass": "3788161155072",
+            "fiber_length": 16,
+            "alive": true
+          },
+          {
+            "digits_habd": [
+              1,
+              0,
+              0,
+              1
+            ],
+            "state4": [
+              14,
+              0,
+              2,
+              8
+            ],
+            "mass": "3770981285888",
+            "fiber_length": 0,
+            "alive": false
+          },
+          {
+            "digits_habd": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "state4": [
+              14,
+              4,
+              2,
+              0
+            ],
+            "mass": "3788161155072",
+            "fiber_length": 16,
+            "alive": true
+          },
+          {
+            "digits_habd": [
+              1,
+              1,
+              0,
+              1
+            ],
+            "state4": [
+              14,
+              4,
+              2,
+              8
+            ],
+            "mass": "3770981285888",
+            "fiber_length": 0,
+            "alive": false
+          },
+          {
+            "digits_habd": [
+              1,
+              0,
+              1,
+              0
+            ],
+            "state4": [
+              14,
+              0,
+              6,
+              0
+            ],
+            "mass": "3788161155072",
+            "fiber_length": 16,
+            "alive": true
+          },
+          {
+            "digits_habd": [
+              1,
+              0,
+              1,
+              1
+            ],
+            "state4": [
+              14,
+              0,
+              6,
+              8
+            ],
+            "mass": "3770981285888",
+            "fiber_length": 0,
+            "alive": false
+          },
+          {
+            "digits_habd": [
+              1,
+              1,
+              1,
+              0
+            ],
+            "state4": [
+              14,
+              4,
+              6,
+              0
+            ],
+            "mass": "3788161155072",
+            "fiber_length": 16,
+            "alive": true
+          },
+          {
+            "digits_habd": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "state4": [
+              14,
+              4,
+              6,
+              8
+            ],
+            "mass": "3770981285888",
+            "fiber_length": 0,
+            "alive": false
+          }
+        ]
+      },
+      {
+        "state": [
+          6,
+          2,
+          0,
+          2
+        ],
+        "cylinder_mass": "79164837199872",
+        "cylinder_mass_over_2p37": 576,
+        "signed_digit_coefficient": "0",
+        "signed_digit_coefficient_over_2p37": 0,
+        "digit0_mass": "39582418599936",
+        "digit1_mass": "39582418599936",
+        "dead_mass": "39582418599936",
+        "death_probability": "1/2",
+        "death_deviation_from_half": "0",
+        "boundary_normal_habd": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "boundary_rhs": 1,
+        "death_digit_count": 8,
+        "child_rows": [
+          {
+            "digits_habd": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "state4": [
+              6,
+              2,
+              0,
+              2
+            ],
+            "mass": "4947802324992",
+            "fiber_length": 16,
+            "alive": true
+          },
+          {
+            "digits_habd": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "state4": [
+              6,
+              2,
+              0,
+              10
+            ],
+            "mass": "4947802324992",
+            "fiber_length": 0,
+            "alive": false
+          },
+          {
+            "digits_habd": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "state4": [
+              6,
+              6,
+              0,
+              2
+            ],
+            "mass": "4947802324992",
+            "fiber_length": 0,
+            "alive": false
+          },
+          {
+            "digits_habd": [
+              0,
+              1,
+              0,
+              1
+            ],
+            "state4": [
+              6,
+              6,
+              0,
+              10
+            ],
+            "mass": "4947802324992",
+            "fiber_length": 16,
+            "alive": true
+          },
+          {
+            "digits_habd": [
+              0,
+              0,
+              1,
+              0
+            ],
+            "state4": [
+              6,
+              2,
+              4,
+              2
+            ],
+            "mass": "4947802324992",
+            "fiber_length": 0,
+            "alive": false
+          },
+          {
+            "digits_habd": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "state4": [
+              6,
+              2,
+              4,
+              10
+            ],
+            "mass": "4947802324992",
+            "fiber_length": 16,
+            "alive": true
+          },
+          {
+            "digits_habd": [
+              0,
+              1,
+              1,
+              0
+            ],
+            "state4": [
+              6,
+              6,
+              4,
+              2
+            ],
+            "mass": "4947802324992",
+            "fiber_length": 16,
+            "alive": true
+          },
+          {
+            "digits_habd": [
+              0,
+              1,
+              1,
+              1
+            ],
+            "state4": [
+              6,
+              6,
+              4,
+              10
+            ],
+            "mass": "4947802324992",
+            "fiber_length": 0,
+            "alive": false
+          },
+          {
+            "digits_habd": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "state4": [
+              14,
+              2,
+              0,
+              2
+            ],
+            "mass": "4947802324992",
+            "fiber_length": 0,
+            "alive": false
+          },
+          {
+            "digits_habd": [
+              1,
+              0,
+              0,
+              1
+            ],
+            "state4": [
+              14,
+              2,
+              0,
+              10
+            ],
+            "mass": "4947802324992",
+            "fiber_length": 16,
+            "alive": true
+          },
+          {
+            "digits_habd": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "state4": [
+              14,
+              6,
+              0,
+              2
+            ],
+            "mass": "4947802324992",
+            "fiber_length": 16,
+            "alive": true
+          },
+          {
+            "digits_habd": [
+              1,
+              1,
+              0,
+              1
+            ],
+            "state4": [
+              14,
+              6,
+              0,
+              10
+            ],
+            "mass": "4947802324992",
+            "fiber_length": 0,
+            "alive": false
+          },
+          {
+            "digits_habd": [
+              1,
+              0,
+              1,
+              0
+            ],
+            "state4": [
+              14,
+              2,
+              4,
+              2
+            ],
+            "mass": "4947802324992",
+            "fiber_length": 16,
+            "alive": true
+          },
+          {
+            "digits_habd": [
+              1,
+              0,
+              1,
+              1
+            ],
+            "state4": [
+              14,
+              2,
+              4,
+              10
+            ],
+            "mass": "4947802324992",
+            "fiber_length": 0,
+            "alive": false
+          },
+          {
+            "digits_habd": [
+              1,
+              1,
+              1,
+              0
+            ],
+            "state4": [
+              14,
+              6,
+              4,
+              2
+            ],
+            "mass": "4947802324992",
+            "fiber_length": 0,
+            "alive": false
+          },
+          {
+            "digits_habd": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "state4": [
+              14,
+              6,
+              4,
+              10
+            ],
+            "mass": "4947802324992",
+            "fiber_length": 16,
+            "alive": true
+          }
+        ]
+      },
+      {
+        "state": [
+          6,
+          2,
+          2,
+          2
+        ],
+        "cylinder_mass": "79164837199872",
+        "cylinder_mass_over_2p37": 576,
+        "signed_digit_coefficient": "0",
+        "signed_digit_coefficient_over_2p37": 0,
+        "digit0_mass": "39582418599936",
+        "digit1_mass": "39582418599936",
+        "dead_mass": "39582418599936",
+        "death_probability": "1/2",
+        "death_deviation_from_half": "0",
+        "boundary_normal_habd": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "boundary_rhs": 1,
+        "death_digit_count": 8,
+        "child_rows": [
+          {
+            "digits_habd": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "state4": [
+              6,
+              2,
+              2,
+              2
+            ],
+            "mass": "4947802324992",
+            "fiber_length": 16,
+            "alive": true
+          },
+          {
+            "digits_habd": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "state4": [
+              6,
+              2,
+              2,
+              10
+            ],
+            "mass": "4947802324992",
+            "fiber_length": 0,
+            "alive": false
+          },
+          {
+            "digits_habd": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "state4": [
+              6,
+              6,
+              2,
+              2
+            ],
+            "mass": "4947802324992",
+            "fiber_length": 16,
+            "alive": true
+          },
+          {
+            "digits_habd": [
+              0,
+              1,
+              0,
+              1
+            ],
+            "state4": [
+              6,
+              6,
+              2,
+              10
+            ],
+            "mass": "4947802324992",
+            "fiber_length": 0,
+            "alive": false
+          },
+          {
+            "digits_habd": [
+              0,
+              0,
+              1,
+              0
+            ],
+            "state4": [
+              6,
+              2,
+              6,
+              2
+            ],
+            "mass": "4947802324992",
+            "fiber_length": 0,
+            "alive": false
+          },
+          {
+            "digits_habd": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "state4": [
+              6,
+              2,
+              6,
+              10
+            ],
+            "mass": "4947802324992",
+            "fiber_length": 16,
+            "alive": true
+          },
+          {
+            "digits_habd": [
+              0,
+              1,
+              1,
+              0
+            ],
+            "state4": [
+              6,
+              6,
+              6,
+              2
+            ],
+            "mass": "4947802324992",
+            "fiber_length": 0,
+            "alive": false
+          },
+          {
+            "digits_habd": [
+              0,
+              1,
+              1,
+              1
+            ],
+            "state4": [
+              6,
+              6,
+              6,
+              10
+            ],
+            "mass": "4947802324992",
+            "fiber_length": 16,
+            "alive": true
+          },
+          {
+            "digits_habd": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "state4": [
+              14,
+              2,
+              2,
+              2
+            ],
+            "mass": "4947802324992",
+            "fiber_length": 0,
+            "alive": false
+          },
+          {
+            "digits_habd": [
+              1,
+              0,
+              0,
+              1
+            ],
+            "state4": [
+              14,
+              2,
+              2,
+              10
+            ],
+            "mass": "4947802324992",
+            "fiber_length": 16,
+            "alive": true
+          },
+          {
+            "digits_habd": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "state4": [
+              14,
+              6,
+              2,
+              2
+            ],
+            "mass": "4947802324992",
+            "fiber_length": 0,
+            "alive": false
+          },
+          {
+            "digits_habd": [
+              1,
+              1,
+              0,
+              1
+            ],
+            "state4": [
+              14,
+              6,
+              2,
+              10
+            ],
+            "mass": "4947802324992",
+            "fiber_length": 16,
+            "alive": true
+          },
+          {
+            "digits_habd": [
+              1,
+              0,
+              1,
+              0
+            ],
+            "state4": [
+              14,
+              2,
+              6,
+              2
+            ],
+            "mass": "4947802324992",
+            "fiber_length": 16,
+            "alive": true
+          },
+          {
+            "digits_habd": [
+              1,
+              0,
+              1,
+              1
+            ],
+            "state4": [
+              14,
+              2,
+              6,
+              10
+            ],
+            "mass": "4947802324992",
+            "fiber_length": 0,
+            "alive": false
+          },
+          {
+            "digits_habd": [
+              1,
+              1,
+              1,
+              0
+            ],
+            "state4": [
+              14,
+              6,
+              6,
+              2
+            ],
+            "mass": "4947802324992",
+            "fiber_length": 16,
+            "alive": true
+          },
+          {
+            "digits_habd": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "state4": [
+              14,
+              6,
+              6,
+              10
+            ],
+            "mass": "4947802324992",
+            "fiber_length": 0,
+            "alive": false
+          }
+        ]
+      }
+    ],
+    "chain_states": 8,
+    "cylinder_mass_total": "562949953421312",
+    "cylinder_mass_total_factored": "4096*2^37 = 2^49",
+    "uniform_dead_mass": "281474976710656",
+    "uniform_dead_mass_factored": "2048*2^37 = 2^48",
+    "exact_dead_mass": "281337537757184",
+    "exact_dead_mass_factored": "2047*2^37",
+    "absolute_mass_deviation": "-137438953472",
+    "absolute_fraction_deviation": "-1/524288",
+    "conditional_stratum_deviation_times_4": "-1/131072",
+    "compressed_enumerator_fraction": "2047/524288",
+    "hyperplane_mass_law": "for death boundary n.z=r, side masses are (T+Z_n)/2 and (T-Z_n)/2 up to interchange; Z_n=0 implies exact half mass"
+  },
+  "atom_assembly": {
+    "per_deviating_cylinder": {
+      "S": "2^37",
+      "death_mass": "M1=(T-S)/2",
+      "uniform_prediction": "T/2",
+      "signed_mass_correction": "-S/2 = -2^36",
+      "mass_correction_integer": "-68719476736",
+      "probabilistic_death_deviation": "-1/880 (using exact finite T=440*2^37)"
+    },
+    "two_cylinders": {
+      "mass_correction_integer": "-137438953472",
+      "absolute_fraction": "-1/524288 = -2^-19",
+      "conditional_fraction": "-1/131072 = -2^-17",
+      "expected_formula": "-2^-(5L+v+1) at L=3,v=1"
+    },
+    "normalizer_independence": "T cancels in M1-T/2=-S/2, so atom magnitude does not require solving the trivial-character mass orbit",
+    "probabilistic_normalizer": {
+      "status": "finite precision-4 closed",
+      "ratio": "55/64",
+      "T": "440*2^37",
+      "death_probability": "439/880",
+      "deviation": "-1/880",
+      "note": "atom magnitude remains independent of T because M1-T/2=-S/2"
+    }
+  },
+  "missing_links": [
+    {
+      "name": "general-precision zero-mode carrier theorem",
+      "precise_quantity": "prove the two zero-mode interference carrier families and their phase cancellation at general (v,L)",
+      "consequence": "finite precision-4 denominator is closed: R=55/64 gives T=55*2^40 and 439/880; general-precision mass normalization remains open",
+      "finite_precision_status": "closed at transition 3->4: ratio law 128/128 and backbone residual 128/128 independently revalidated"
+    },
+    {
+      "name": "single-character support derivation",
+      "precise_quantity": "mixed digit-character orbit coefficients vanish for every even fiber-active cylinder",
+      "consequence": "currently used as exact finite validated law (31/31 states), not derived symbolically here"
+    },
+    {
+      "name": "complete symbolic alignment classification",
+      "precise_quantity": "closed-form death-boundary normals for all state classes, especially mixed normals a+d, h+a+b+d, h+b+d",
+      "consequence": "target alignment and B=0 immortality proved; remaining classification is finite exact fiber/rank certificate"
+    },
+    {
+      "name": "general-precision induction",
+      "precise_quantity": "extend coefficient rules, support law, fiber alignment, and orbit bookkeeping from transition 3->4 to general (v,L)",
+      "consequence": "required for inverse-limit correction family"
+    }
+  ],
+  "negative_knowledge": [
+    "The phased cylinder law is not determined by the unphased backbone alone; a non-backbone branch survives at raw (A,D)=(2,4).",
+    "The raw (A,D)=(2,4) v1 class has empty precision-3 parent fibers and is outside the mortality population.",
+    "The target cylinder mass normalizer is 55*2^40, not a pure power of two.",
+    "No general-precision or inverse-limit claim follows from this finite assembly alone."
+  ],
+  "all_controls_pass": true
+}
