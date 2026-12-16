@@ -325,6 +325,30 @@ L->L+1 equals `c_v 2^-(5L+2v+2)` up to the single correction atom `2^-(5L+v+1)`
 within-stratum normalization. The remaining theorem is the cancellation mechanism
 itself: why digit correlations vanish in complete-chain sums.
 
+## CORRECTION: chains live on the stripping diagonal, not fixed strata
+
+Forward-propagation test at L5 refuted the naive fixed-stratum chain picture:
+
+```text
+v1 death-positive states at L4 (64): ZERO death-positive lifts at L5
+v2 death-positive states at L4 (8):  ZERO death-positive lifts at L5
+v3 birth chain at L4 (2):            exactly 4 death-positive lifts each
+                                     -> 8 states at (v3,L5) prob 1/2
+birth candidates at (v4,L5): confirmed, prob 1/4, exactly H=16,A=B=0,D in {0,16}
+```
+
+Corrected interpretation: stripping reduces valuation, so a death-positive state
+at (v,L) strips to (v-1,L-1), descending the diagonal of constant `L-v` toward
+the unit stratum. Birth at the boundary (L-1,L) propagates DOWN this diagonal;
+the earlier "same-probability stripping, including onto unit states" observation
+is exactly this diagonal flow. Death-positive states at fixed (v,L) are generated
+by lifting across the diagonal, not by lifting within the stratum. The x8 count
+growth at fixed stratum (8 -> 64 for v1) is therefore NOT simple chain branching;
+its correct explanation is open and is now the explicit target of the counting
+theorem. What survives intact: the death-rank law, the birth-class closed form,
+the exact chain masses, and the ladder main-term reproduction — all mass/count
+statements at fixed precision, which do not depend on the propagation direction.
+
 ## What remains
 
 1. Write the digit-position induction: the same affine law at general precision
