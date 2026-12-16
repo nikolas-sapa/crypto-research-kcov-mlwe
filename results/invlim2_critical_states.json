@@ -358,6 +358,201 @@
       ],
       "unit_critical_concentrated_at_boundary": true,
       "pass": true
+    },
+    {
+      "lower_L": 5,
+      "upper_L": 6,
+      "critical": "173050679729297557553152",
+      "lifting_rule_mismatch": "0",
+      "all_critical_witnesses_degenerate": true,
+      "no_critical_nondegenerate": true,
+      "no_critical_zero_obstruction": true,
+      "nonunit_odd_AB_critical_mass": "0",
+      "nonunit_critical_mass_requires_even_AB": true,
+      "witness_support_powers_of_two": true,
+      "witness_law_checks": [
+        {
+          "valuation": 0,
+          "expected_witness_count": 8,
+          "support_present": true
+        },
+        {
+          "valuation": 1,
+          "expected_witness_count": 16,
+          "support_present": true
+        },
+        {
+          "valuation": 2,
+          "expected_witness_count": 32,
+          "support_present": true
+        },
+        {
+          "valuation": 3,
+          "expected_witness_count": 64,
+          "support_present": true
+        },
+        {
+          "valuation": 4,
+          "expected_witness_count": 128,
+          "support_present": true
+        },
+        {
+          "valuation": 5,
+          "expected_witness_count": 256,
+          "support_present": true
+        }
+      ],
+      "critical_by_valuation": [
+        "151115583336640570982400",
+        "18889429902681561890816",
+        "2656322139414920691712",
+        "336650827545385631744",
+        "42153129562234421248",
+        "5270196726441967616",
+        "5270196726441967616",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "critical_valuation_ab_matrix": [
+        [
+          "66112986644986957135872",
+          "18889465931478580854784",
+          "47223664828696452136960",
+          "18889465931478580854784"
+        ],
+        [
+          "18889429902681561890816",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "2656322139414920691712",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "336650827545385631744",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "42153129562234421248",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "5270196726441967616",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "5270196726441967616",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "unit_completion_exact": true,
+      "unit_W_distribution_checks": [
+        {
+          "valuation": 0,
+          "geometric_valuation": true,
+          "critical_bit_deficit": "1/32",
+          "deficit_formula": true
+        },
+        {
+          "valuation": 1,
+          "geometric_valuation": true,
+          "critical_bit_deficit": "1/512",
+          "deficit_formula": true
+        },
+        {
+          "valuation": 2,
+          "geometric_valuation": true,
+          "critical_bit_deficit": "1/8192",
+          "deficit_formula": true
+        },
+        {
+          "valuation": 3,
+          "geometric_valuation": true,
+          "critical_bit_deficit": "1/131072",
+          "deficit_formula": true
+        },
+        {
+          "valuation": 4,
+          "geometric_valuation": true,
+          "critical_bit_deficit": "1/2097152",
+          "deficit_formula": true
+        }
+      ],
+      "unit_critical_concentrated_at_boundary": true,
+      "pass": true
     }
   ],
   "negative_control": {

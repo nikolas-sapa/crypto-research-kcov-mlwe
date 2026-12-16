@@ -23,7 +23,7 @@ def main():
     BIN.parent.mkdir(exist_ok=True)
     subprocess.run(["gcc", "-O3", "-w", "-o", str(BIN), str(SRC)], check=True)
     rows = []
-    for lowL in (3, 4):
+    for lowL in (3, 4, 5):
         x = run(lowL)
         critical = int(x["critical"])
         matrix = x["critical_valuation_ab_matrix"]
