@@ -275,3 +275,20 @@ quantized value determined by the piece spectra; (c) the zero/sign pattern per
 state class. Item (a) is a statement about the input measure restricted to
 cyinders — equivalently about the vanishing of all mixed digit characters,
 which should factor through the xor-convolution piece structure.
+
+## Digit-bias zero/sign pattern — partial classification (exact observations, v1/v2 at L3)
+
+Nonzero chi_d coefficients occur only at specific states:
+
+```text
+v1: nonzero only when A=0 AND D=0; sign independent of H:
+    B=0 -> -2^37, B=2 -> +2^37    (sign = -(-1)^(B[1]) with B/2 the digit)
+v2: nonzero positions correlated with D=2A (width-2 digits):
+    (A=0,D=0): B=0 -> +, B=2 -> -;  (A=2,D=4): + for both B
+    zeros elsewhere
+```
+
+The v2 pattern is plausibly the strip-pullback of a unit-scale bias rule through
+the canonical-witness constraint D=H.N(A,B) modulo low-bit corrections — consistent
+with the v2 nonzero positions sitting exactly on the corrected-norm-graph base
+class. Decoding the unit-scale rule is the remaining finite classification for L3.
