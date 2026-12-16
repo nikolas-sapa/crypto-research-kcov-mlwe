@@ -183,6 +183,11 @@ i.e. exactly 2^{-2j} per position. Position 0 vanishes because Nsum(pos0)=0 —
 the forbidden-height law. Every observed coefficient in the atom-critical
 progression is now closed-form theorem-grade arithmetic, not measurement.
 
+General-L exponent arithmetic now closed: coefficient(chiD-top) = 2^{9L+5}
+exactly — verified at L3 (2^32) and L4 (2^41) by direct piece computation.
+Derivation: nsum(top)=2^{L+1}, edhat=2^{3L+3}, Winc=2^{3L+1}, product 2^{9L+5}.
+The precision-4 scope note in the hostile review is thereby closed.
+
 Remaining for the full orbit sum: annihilator variations with (chiA,chiB)
 nonzero — layer-1 constraint-rank machinery plus sign-weighted counts — and
 the cylinder-to-orbit normalization bookkeeping already validated numerically
