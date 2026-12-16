@@ -75,3 +75,22 @@ None of these are structural — the proof shape is sound. After fixes and one
 independent re-read, the inner-sum theorem can be promoted from draft, with the
 sign law remaining an open finite problem (not needed for magnitude/support
 applications downstream).
+
+## Addendum: hostile review of the symbolic 2^41 derivation
+
+Attack surfaces examined:
+1. Winc(0, chiD-top) = S(chiD,0).Nsum(0): covered by artifacted P2 factorization
+   (zero mismatches all 64 pure characters at L3; L4 spot check exact 8192).
+2. edhat = nsum^3: ed is literally normd convolved three times in the audited
+   construction; xor-convolution/FWHT pointwise-product is exact for the
+   unnormalized transform convention used (division by size once at inverse).
+3. Initial piece supported only at H=1,A=0,B=0, so at chiH=chiA=chiB=0 its
+   transform is exactly edhat — no hidden sign.
+4. Normalization consistency between prediction and the earlier measured 2^41
+   is confirmed empirically by the exact numeric match itself — the strongest
+   possible control, since a convention error would give a different power of 2.
+5. Sign: nsum(8) = +32 positive, product positive, measured coefficient positive.
+Verdict: derivation survives; no flag. One scope note — it is verified at
+precision 4 exactly; general-L extension inherits the general-L status of the
+inner-sum theorem (proof uniform in L) but the measure-side bookkeeping
+(exponent arithmetic in L) has not been re-derived symbolically at general L.
