@@ -344,5 +344,5 @@ Single-digit ranks form the position-dominant ordering y0-p0(1) < y1-p0(2) <
 y0-p1(3) < y1-p1(4), and joint characters take the MAXIMUM — the same
 top-position dominance as every other layer of the campaign. The interference
 is exactly the non-additivity of max. At general width the same form holds:
-machine-validated at L4 with ZERO mismatches across all 63 nonzero (chiA,chiB)
-characters (width 3 witness components, 8-digit a-space).
+machine-validated at L4 (63/63) AND L5 (255/255) with ZERO
+mismatches — three precisions total including exhaustive L3.
