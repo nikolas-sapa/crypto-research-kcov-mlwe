@@ -392,6 +392,27 @@ The counting recursion is now finite and explicit: death-positive count at
 growth of death-positive counts reduces to the x8 growth of regenerating
 parents — itself a fiber/digit constraint count one level down.
 
+## Regeneration constraint direction law (exact at v1/L3)
+
+All 8 regenerating parents share fiber invariants: fibersize 4, distinct-u count 1,
+obs-sum 2 of 4 (half-obstructed, hence inconsistent/death-zero themselves).
+Constraint direction w = (wh,wa,wb,wd) on lift digits (h,a,b,d) depends only on
+the second digits alpha=A[1], beta=B[1] of the parent:
+
+```text
+w = (alpha, 1^beta, alpha, 1)
+
+verified exactly:
+ (A,B)=(0,0): (0,1,0,1)   (A,B)=(0,2): (0,0,0,1)
+ (A,B)=(2,0): (1,1,1,1)   (A,B)=(2,2): (1,0,1,1)
+```
+
+The affine constant depends on H unit part and D (bookkeeping open). H-independence
+of direction: states (2,A,B,D) and (6,A,B,D) share directions. Death-positivity
+at precision L+1 is therefore a single explicit linear condition on the new digits
+whose coefficients are parent digits — the automaton is now closed-form in both
+directions: stripping backward, linear regeneration forward.
+
 ## What remains
 
 1. Write the digit-position induction: the same affine law at general precision
