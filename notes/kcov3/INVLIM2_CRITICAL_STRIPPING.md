@@ -122,6 +122,75 @@ The remaining mathematical content of the ladder is entirely in (a) proving the
 recurrence for all widths and (b) lifting it from uniform residue counts to the
 weighted Gram-state measure.
 
+## Formal proof of the strip lemma
+
+Setup. Work in the scalar truncated q-adic ring. At precision `L` the witness
+equation is
+
+```text
+F_L(z) = D + H N(z) + q(A z1 + B z0)  in  O/q^L,
+```
+
+with scalar coefficients `H,D` truncated mod `q^L`, `A,B` truncated mod `q^(L-1)`,
+and witness `z=(z0,z1)` of width `L-1` (q-digits `0..L-2` per component). Width
+`L-1` is exact: in characteristic two squaring is additive, so witness digit at
+position `i` first affects the output at position `min(2i+v_q(H), i+1)` — never
+below position `i+1` — hence digits at positions `>= L` are invisible mod `q^L`,
+and digit `L-1` cannot occur since width is `L-1`; conversely digit `L-2` does
+affect output position `L-1` in general (8000/8000 randomized exact tests: zero
+low-digit invisibility violations, top digit moves in roughly half the cases).
+
+**Lemma S (exact stripping).** Let `L >= 3` and suppose `H,A,B,D` are all divisible
+by `q`, writing `H=qU`, `D=qD'`, `A=qA'`, `B=qB'`. Then:
+
+1. `F_L(z) = q G(z)` exactly, where
+   `G(z) = D' + U N(z) + q(A' z1 + B' z0)`;
+2. `F_L(z) = 0 (mod q^L)` if and only if `G(z) = 0 (mod q^(L-1))` — exact division,
+   no inversion;
+3. `G(z) mod q^(L-1)` depends only on `z' = z mod q^(L-2)`: the digits at position
+   `L-2` first affect output position `L-1`, invisible mod `q^(L-1)`;
+4. therefore the precision-`L` fiber is exactly the free lift of the stripped fiber:
+   every stripped witness has precisely four lifts (the two position-`L-2` digits
+   free), `fiber_L = { z : z mod q^(L-2) in fiber'_(L-1) }`, and affine fiber
+   dimension grows by exactly two per precision step — explaining the floor/ceil
+   rectangular tail law `dim = L+v-2`;
+5. the obstruction bit at output position `L` of `F` (the lift test to precision
+   `L+1`) is bit `L-1` of `G`, the stripped system's own obstruction bit, so the
+   digit-extension degeneracy test is exactly preserved: critical states map to
+   critical states.
+
+Proof of each part: (1) distribute the factor `q` using `q·q(A z1+B z0)` with
+`A=qA'`, `B=qB'` giving `q^2(A'z1+B'z0) = q·[q(A'z1+B'z0)]`; (2) multiplication by
+`q` shifts digits, so `qG = 0 mod q^L` iff `G = 0 mod q^(L-1)`; (3) the digit-position
+bound above; (4) immediate from (2),(3); (5) the same digit shift.
+
+**Lemma E (evenness of nonunit critical states).** Suppose `v_q(H) >= 1` and the
+state is critical at precision `L` (accepted, no witness lift survives the
+digit-extension test). Then:
+
+1. since `H` is even, `H z0, H z1` are even, so the compensation coefficients of
+   the lift test are `c0 = B0`, `c1 = A0` — constant bits independent of the witness;
+2. if `(c0,c1) != (0,0)`, the free lift digits `(e0,e1)` range over all four values
+   and `(c0 e1) ^ (c1 e0)` attains both 0 and 1, so every obstruction bit is
+   cancelable — contradicting criticality. Hence `A0 = B0 = 0`;
+3. acceptance then forces `D` even: in `F_L(z) = 0 mod q^L`, every term except `D`
+   is even, so `D` must be even for the constant digit to vanish;
+4. hence every nonunit critical state is all-even and Lemma S applies.
+
+Iterating, `critical(L,v)` maps exactly onto `critical(L-v,0)` — the unit stratum —
+for `L-v >= 3` within the validated range, with fibers and obstruction bits in
+bijection. The characterization `critical <=> (A0=B0=0 and obs(z)=1 for all z)` is
+the contrapositive form of steps 1-2 plus the definition of the lift test.
+
+**Remaining gaps in this chain.** (i) The digit-extension lift test itself — the
+four-value `(e0,e1)` enumeration — is the finite model of one-step lifting; making
+it a formal definition requires the witness-width bookkeeping at precision `L+1`,
+which is routine but unwritten. (ii) The base-case junction: at precision `L-v` the
+stripped system is unit-valued, and its criticality must be re-expressed through the
+norm-image obstruction of the proved unit theorem; the width-1/2 boundary states
+must be matched explicitly. (iii) The entire weighting problem — the lemmas above
+are pointwise, hence measure-free.
+
 ## Weighted-recursion probes (exact data, mixed verdict)
 
 Two exact probes on the weighting problem:
