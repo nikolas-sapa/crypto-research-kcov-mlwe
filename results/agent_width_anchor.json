@@ -1,0 +1,232 @@
+{
+  "artifact": "agent_width_anchor",
+  "generated_at": "2026-12-16",
+  "definitions": {
+    "witness_width": "wl = L - 1",
+    "top_distance": "d = (wl - 1) - pos",
+    "decrement": "base_exponent - log2(abs(coefficient)) for nonzero coefficients",
+    "vanishing_decrement_encoding": null,
+    "base_exponent_formula": "3L + 1"
+  },
+  "control_reproduction": {
+    "L4": {
+      "passed": true,
+      "base": 8192,
+      "H": [0, 4096, 2048, 1024],
+      "A": [8192, 0, 2048],
+      "B": [8192, 4096, 1024],
+      "matches_campaign_table": true
+    },
+    "L5": {
+      "passed": true,
+      "base": 65536,
+      "H": [0, 32768, 16384, 8192, 4096],
+      "A": [65536, 65536, 32768, 8192],
+      "B": [65536, 0, 16384, 4096],
+      "matches_existing_inc_piece_variations_l5_json": true
+    }
+  },
+  "exact_tables": {
+    "3": {
+      "witness_width": 2,
+      "states": 4096,
+      "distinct_keys": 58,
+      "base": 1024,
+      "base_exponent": 10,
+      "coefficients": {
+        "H": [0, 512, 256],
+        "A": [1024, 512],
+        "B": [0, 256],
+        "D_low_variations": [1024, -1024]
+      },
+      "decrements": {
+        "H": [null, 1, 2],
+        "A": [0, 1],
+        "B": [null, 2]
+      }
+    },
+    "4": {
+      "witness_width": 3,
+      "states": 65536,
+      "distinct_keys": 442,
+      "base": 8192,
+      "base_exponent": 13,
+      "coefficients": {
+        "H": [0, 4096, 2048, 1024],
+        "A": [8192, 0, 2048],
+        "B": [8192, 4096, 1024],
+        "D_low_variations": [8192, 8192, -8192]
+      },
+      "decrements": {
+        "H": [null, 1, 2, 3],
+        "A": [0, null, 2],
+        "B": [0, 1, 3]
+      }
+    },
+    "5": {
+      "witness_width": 4,
+      "states": 1048576,
+      "distinct_keys": 3514,
+      "base": 65536,
+      "base_exponent": 16,
+      "coefficients": {
+        "H": [0, 32768, 16384, 8192, 4096],
+        "A": [65536, 65536, 32768, 8192],
+        "B": [65536, 0, 16384, 4096],
+        "D_low_variations": [65536, 65536, 65536, -65536]
+      },
+      "decrements": {
+        "H": [null, 1, 2, 3, 4],
+        "A": [0, 0, 1, 3],
+        "B": [0, null, 2, 4]
+      }
+    },
+    "6": {
+      "witness_width": 5,
+      "states": 16777216,
+      "distinct_keys": 28090,
+      "base": 524288,
+      "base_exponent": 19,
+      "coefficients": {
+        "H": [0, 262144, 131072, 65536, 32768, 16384],
+        "A": [524288, 524288, 0, 131072, 32768],
+        "B": [524288, 524288, 262144, 65536, 16384],
+        "D_low_variations": [524288, 524288, 524288, 524288, -524288]
+      },
+      "decrements": {
+        "H": [null, 1, 2, 3, 4, 5],
+        "A": [0, 0, null, 2, 4],
+        "B": [0, 0, 1, 3, 5]
+      }
+    },
+    "7": {
+      "witness_width": 6,
+      "states": 268435456,
+      "distinct_keys": 224698,
+      "base": 4194304,
+      "base_exponent": 22,
+      "coefficients": {
+        "H": [0, 2097152, 1048576, 524288, 262144, 131072, 65536],
+        "A": [4194304, 4194304, 4194304, 2097152, 524288, 131072],
+        "B": [4194304, 4194304, 0, 1048576, 262144, 65536],
+        "D_low_variations": [4194304, 4194304, 4194304, 4194304, 4194304, -4194304]
+      },
+      "decrements": {
+        "H": [null, 1, 2, 3, 4, 5, 6],
+        "A": [0, 0, 0, 1, 3, 5],
+        "B": [0, 0, null, 2, 4, 6]
+      }
+    }
+  },
+  "top_anchored_decrements_by_d": {
+    "A": {
+      "3": [1, 0],
+      "4": [2, null, 0],
+      "5": [3, 1, 0, 0],
+      "6": [4, 2, null, 0, 0],
+      "7": [5, 3, 1, 0, 0, 0]
+    },
+    "B": {
+      "3": [2, null],
+      "4": [3, 1, 0],
+      "5": [4, 2, null, 0],
+      "6": [5, 3, 1, 0, 0],
+      "7": [6, 4, 2, null, 0, 0]
+    }
+  },
+  "width_anchor_law": {
+    "strict_width_invariant_law_in_absolute_indexing": false,
+    "strict_width_independent_law_in_top_anchored_indexing": false,
+    "width_parametric_top_anchored_law": true,
+    "validated_exactly_by_direct_enumeration": "L3 through L7",
+    "raw_score": {
+      "B": "wl - 2d",
+      "A": "wl - 2d - 1"
+    },
+    "outcome_rule": {
+      "raw_score_positive": "coefficient is positive and decrement equals raw_score",
+      "raw_score_zero": "coefficient vanishes",
+      "raw_score_negative": "coefficient equals positive base"
+    },
+    "equivalent_absolute_position_half_ranks": {
+      "B": "max(0, 2p - wl + 2)",
+      "A": "max(0, 2p - wl + 1)"
+    },
+    "all_observed_rows_match": true
+  },
+  "vanishing_positions": {
+    "observed_absolute_positions": {
+      "3": {"A": [], "B": [0]},
+      "4": {"A": [1], "B": []},
+      "5": {"A": [], "B": [1]},
+      "6": {"A": [2], "B": []},
+      "7": {"A": [], "B": [2]}
+    },
+    "parity_rule": {
+      "A": "for even L, vanishes at p=(L-2)/2; no single-digit A zero for odd L",
+      "B": "for odd L, vanishes at p=(L-3)/2; no single-digit B zero for even L"
+    },
+    "matches_all_direct_widths_L3_through_L7": true
+  },
+  "joint_two_digit_variations_L5": {
+    "base": 65536,
+    "A": [
+      {"positions": [0, 1], "coefficient": 65536, "highest_position": 1, "highest_single_coefficient": 65536, "equals_highest_single": true},
+      {"positions": [0, 2], "coefficient": 32768, "highest_position": 2, "highest_single_coefficient": 32768, "equals_highest_single": true},
+      {"positions": [0, 3], "coefficient": 8192, "highest_position": 3, "highest_single_coefficient": 8192, "equals_highest_single": true},
+      {"positions": [1, 2], "coefficient": 32768, "highest_position": 2, "highest_single_coefficient": 32768, "equals_highest_single": true},
+      {"positions": [1, 3], "coefficient": 8192, "highest_position": 3, "highest_single_coefficient": 8192, "equals_highest_single": true},
+      {"positions": [2, 3], "coefficient": 8192, "highest_position": 3, "highest_single_coefficient": 8192, "equals_highest_single": true}
+    ],
+    "B": [
+      {"positions": [0, 1], "coefficient": 0, "highest_position": 1, "highest_single_coefficient": 0, "equals_highest_single": true},
+      {"positions": [0, 2], "coefficient": 16384, "highest_position": 2, "highest_single_coefficient": 16384, "equals_highest_single": true},
+      {"positions": [0, 3], "coefficient": 4096, "highest_position": 3, "highest_single_coefficient": 4096, "equals_highest_single": true},
+      {"positions": [1, 2], "coefficient": 16384, "highest_position": 2, "highest_single_coefficient": 16384, "equals_highest_single": true},
+      {"positions": [1, 3], "coefficient": 4096, "highest_position": 3, "highest_single_coefficient": 4096, "equals_highest_single": true},
+      {"positions": [2, 3], "coefficient": 4096, "highest_position": 3, "highest_single_coefficient": 4096, "equals_highest_single": true}
+    ],
+    "highest_digit_dominance_all_single_block_masks_L5": true
+  },
+  "single_block_mask_dominance_direct_enumeration": {
+    "range": "L3 through L7",
+    "block_mask_entries_checked": 248,
+    "nonzero_masks_checked": 238,
+    "mismatches": 0,
+    "rule": "mask 0 gives base; every nonzero single-block mask equals the singleton coefficient at its highest set position"
+  },
+  "mechanism_evidence": {
+    "inner_top_sign_formula": {
+      "quadratic_part": "sum over i+j=L-2 of lambda_x[i] lambda_y[j]",
+      "linear_correction": "lambda_x[floor((L-2)/2)] for even L; lambda_y[floor((L-2)/2)] for odd L",
+      "magnitude_on_support": "2^(L+1)",
+      "direct_supported_lambda_validation": [
+        {"L": 3, "supported_lambda_pairs": 16, "mismatches": 0},
+        {"L": 4, "supported_lambda_pairs": 64, "mismatches": 0},
+        {"L": 5, "supported_lambda_pairs": 256, "mismatches": 0},
+        {"L": 6, "supported_lambda_pairs": 1024, "mismatches": 0}
+      ]
+    },
+    "composition_reduction": {
+      "all_single_block_masks_match_direct_enumeration": "L3 through L7, zero mismatches in 248 automated mask checks",
+      "polar_half_rank_law_used_by_reduction": {
+        "B": "max(0, 2p - wl + 2)",
+        "A": "max(0, 2p - wl + 1)"
+      },
+      "symbolic_rank_probe_matches_law": "L3 through L12",
+      "symbolic_probe_caveat": "L8 through L12 are algebraic linear-algebra probes, not direct state enumeration"
+    }
+  },
+  "negative_results": [
+    "Absolute-position decrement laws are not width invariant.",
+    "Even after top anchoring, a strictly width-independent numerical decrement law is false: at d=0 the B decrement is wl and the A decrement is wl-1.",
+    "The invariant object is therefore width-parametric and top anchored, not width independent.",
+    "Lower digits in a two-digit single-block variation at L5 neither add independent decrements nor rescue a zero; the highest digit alone determines the coefficient."
+  ],
+  "computation_notes": [
+    "L3-L5 were enumerated independently in Python with numpy vectorization; the L3 distribution matched a naive tuple-key enumeration exactly.",
+    "L3-L7 were enumerated independently by an optimized exact C++ harness in scratch; checksum equaled the state count at every width.",
+    "L6 and L7 values are exact direct enumeration results, not extrapolations, but they were not computed in pure Python.",
+    "No git commit was made."
+  ]
+}
