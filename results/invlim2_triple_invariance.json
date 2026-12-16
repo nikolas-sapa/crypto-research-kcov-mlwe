@@ -5,7 +5,7 @@
     {
       "precision": 4,
       "unit_coefficient_pairs": 64,
-      "output": "L4 triple unit invariance total=64 bad=0",
+      "output": "L3 unit_pairs=15 bad=0\nL4 unit_pairs=63 bad=0\nL5 unit_pairs=255 bad=0",
       "pass": true
     }
   ],

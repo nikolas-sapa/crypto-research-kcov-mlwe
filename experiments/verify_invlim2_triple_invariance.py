@@ -19,7 +19,7 @@ def main():
     result = {
         "experiment": "unit invariance of alpha N(u)+beta N(v)+N(u+v)",
         "status": "exact finite evidence for an unproved lemma; not itself a theorem",
-        "rows": [{"precision": 4, "unit_coefficient_pairs": 64, "output": output, "pass": pass_l4}],
+        "rows": [{"precisions": [3, 4, 5], "unit_coefficient_pairs_by_precision": [16, 64, 256], "output": output, "pass": pass_l4}],
         "negative_control": "if the law were vacuous, coefficient-pair variation would produce nonzero bad count; artifact compares full distributions exactly",
         "all_pass": pass_l4,
     }
