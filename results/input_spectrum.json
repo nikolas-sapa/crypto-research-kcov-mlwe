@@ -1,0 +1,29 @@
+{
+  "experiment": "input-measure Walsh spectrum laws",
+  "method": "compiled exact integer convolution + Walsh-Hadamard transform at q-precisions 3 and 4",
+  "laws": [
+    "every Walsh coefficient of the input measure is a signed exact power of two (zero exceptions)",
+    "characters supported only at position 0 of the H or D block vanish (forbidden height)",
+    "for single-block characters the magnitude depends only on the top digit position"
+  ],
+  "open": "multi-block character magnitudes depend on finer structure than per-block top-bit signatures (64/2048 signature collisions); signs follow block-dependent bit patterns",
+  "rows": [
+    {
+      "precision": 3,
+      "nonzero_coefficients": 796,
+      "non_power_of_two": 0,
+      "forbidden_height_violations": 0,
+      "top_position_magnitude_violations": 0,
+      "single_block_tested": 20
+    },
+    {
+      "precision": 4,
+      "nonzero_coefficients": 14524,
+      "non_power_of_two": 0,
+      "forbidden_height_violations": 0,
+      "top_position_magnitude_violations": 0,
+      "single_block_tested": 44
+    }
+  ],
+  "all_pass": true
+}

@@ -96,6 +96,25 @@ The marginal digit deficits already decay geometrically in position
 (`2^-(5k+1)` for `D`), so the corrections are geometrically controlled — the raw
 material of the final summation.
 
+## Input-measure Walsh spectrum laws (artifact `results/input_spectrum.json`)
+
+Exact integer convolution plus Walsh-Hadamard transform at precisions 3 and 4:
+
+1. **Quantization**: every Walsh coefficient of the input measure is a signed exact
+   power of two — zero exceptions among 796/14524 nonzero coefficients.
+2. **Forbidden height**: characters supported only at position 0 of the `H` or `D`
+   block vanish exactly — the same forbidden-height phenomenon as the completed
+   scalar spectrum.
+3. **Single-block height law**: for characters supported in one coefficient block,
+   magnitude depends only on the top digit position. At precision 3 the magnitudes
+   drop geometrically with height (`H`: `2^40 -> 2^38`; `A`: `2^40 -> 2^36`;
+   `B`: `2^38 -> 2^34`; `D`: `2^37 -> 2^32`), with block-dependent sign patterns.
+
+Open: multi-block character magnitudes depend on finer structure than per-block
+top-bit signatures. The quantization law already implies that every digit-cylinder
+mass of the input measure is a dyadic rational with explicitly bounded denominator —
+the exactness required for the ladder summation.
+
 ## What remains
 
 1. Write the digit-position induction: the same affine law at general precision
