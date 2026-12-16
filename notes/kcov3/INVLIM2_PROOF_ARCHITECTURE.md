@@ -114,6 +114,27 @@ histogram rigidly dyadic. The remaining classification: magnitude as a function
 of character block/height structure within pieces — same program as the proved
 scalar spectrum, now in the joint witness variables.
 
+
+## inc piece spectrum: partial classification with exact positive and negative knowledge
+
+Exact at precision 3 (913 nonzero coefficients, all signed powers of two):
+
+POSITIVE:
+- single-block magnitude laws exact, arithmetic progressions in top height:
+  H: dec=h (h>=1, h0 forbidden)   A: dec=2h+1   B: dec=2h+2   D: dec=h (h0 forbidden)
+- magnitude depends only on block top heights, not lower digits (126/129 signatures
+  consistent; 3 inconsistencies unclassified);
+- H+D joint characters: decrements ADD exactly (samples: H1+D1 -> 2, H1+D2 -> 3,
+  H2+D2 -> 4);
+- 111 vanishing characters in 24 signature classes, including pos0-of-H/D rules.
+
+NEGATIVE:
+- naive max-of-decrements law fails for 332/912 nonzero characters;
+- A/B-involving multi-block characters show interference (decrement smaller than
+  any single-block prediction) — unclassified;
+- full multi-block classification remains open. This is the precise obstruction
+  to computing chain-mass enhancements by Fourier inversion.
+
 ## Boundary bookkeeping still open
 - H=0 deep boundary excluded throughout; must be bounded separately (measure zero
   or absorbed into v>=L strata).
