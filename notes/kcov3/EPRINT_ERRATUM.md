@@ -65,9 +65,18 @@ cleanly with tectonic.
 
 ## Note on subsequent results (added 2026-12-15, post-merge)
 
-Since this erratum was prepared, the follow-up line completed: the fixed-sample inverse
-limit is solved unconditionally (`a_infty = 9/20`, `r_infty = 143/280`; Theorem U exact
-norm-digit uniformity proved). These results go beyond the ePrint version and are
-published on the repository main branch with release tag `kcov-iii-inverse-limit-20261215`.
+Since this erratum was prepared, the follow-up line completed with corrected constants:
+the fixed-sample inverse limit is proved as unit `4/7`, nonunit `3923/8680`, total
+`1269/2480` (Theorem U exact norm-digit uniformity proved; hostile review falsified the
+first proof route, the repaired proof corrected the constants). Release tag
+`kcov-iv-inverse-limit-complete-20261216`.
 They are follow-up-paper material, not part of this erratum, but the revision cover note
 may mention their availability if the editor timeline permits.
+
+## Submission record (2026-12-16)
+
+Erratum revision submitted to ePrint via the author revision interface on 2026-12-16.
+Corrected PDF: 26 pages, SHA-256 `ee94c91184546f263d2be14e37e23ddf63882a8753ddef35fcfc8b0f2b745d`,
+built from `paper/main.tex` (correction at line 796). Change note pasted verbatim from the
+summary above. Awaiting posting; verify the live PDF carries `(1+a_0)b_0` once the new
+revision date appears, then close this item.
