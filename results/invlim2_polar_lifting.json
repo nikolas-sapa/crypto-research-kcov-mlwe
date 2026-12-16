@@ -1,0 +1,39 @@
+{
+  "experiment": "invlim(2) polar high-digit lifting lemma finite validation",
+  "lemma": "B_N(z,e)=q(x_z e1+e0 z1); perturbing z by q^(L-1)e changes the residual by q^L[H(xe1+e0z1)+(Ae1+e0B)] + q^(2(L-1))H N(e) modulo q^(L+1); for L>=3 the quadratic term vanishes",
+  "consequence": "a lower witness lifts across the next output bit whenever its linear coefficient vector (H z1+B, H x+A) is nonzero; critical obstruction requires degeneracy of that vector",
+  "rows": [
+    {
+      "output_precision": 3,
+      "lower_witness_precision": 1,
+      "checks": 1024,
+      "failures": [],
+      "pass": true,
+      "linear_regime": false
+    },
+    {
+      "output_precision": 4,
+      "lower_witness_precision": 2,
+      "checks": 32768,
+      "failures": [],
+      "pass": true,
+      "linear_regime": true
+    },
+    {
+      "output_precision": 5,
+      "lower_witness_precision": 3,
+      "checks": 1048576,
+      "failures": [],
+      "pass": true,
+      "linear_regime": true
+    }
+  ],
+  "negative_control": {
+    "mutation": "flip the predicted bracket bit",
+    "checks": 1024,
+    "fails_as_required": true,
+    "failure_count_capped": 5
+  },
+  "scope": "local exact algebra lemma only; does not yet prove the valuation-critical ladder or invlim(2)",
+  "all_pass": true
+}

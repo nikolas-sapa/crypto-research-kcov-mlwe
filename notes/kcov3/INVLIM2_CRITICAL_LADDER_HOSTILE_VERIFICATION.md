@@ -15,7 +15,7 @@ Date: 2026-12-16. Reviewer stance: assume the recurrence is numerology or an imp
 
 1. **Not a theorem.** Seven finite precisions cannot prove an inverse-limit statement.
 2. **Collapsed boundary strata.** At `L=v`, finite valuation `v` includes deeper valuations and zero collapsed at the boundary. The birth recurrence is therefore not yet a pure fixed-valuation statement. Any proof must handle this deliberately.
-3. **No local lifting proof yet.** The coefficient sequence `1,9,73` is empirically exact but not yet derived from polar-rank or finite-automaton mechanics.
+3. **Local lifting is proved, global counting is not.** The polar high-digit expansion is now exact and machine-validated, including the low-precision quadratic boundary term. The coefficient sequence `1,9,73` is still not derived from finite-automaton mechanics.
 4. **Acceptance correlation.** The result concerns acceptance probability, not merely the Gram-state distribution. Fourier mixing alone does not prove exact acceptance cancellation.
 5. **Threading is not a mathematical assumption.** Parallel witness enumeration partitions exact integer weights deterministically; no random ordering or floating-point arithmetic is used.
 6. **Prior conjecture retired.** The numerical pattern now points away from `9/20`. Continuing to call `9/20` the sharp `m=2` candidate would be inconsistent with the exact evidence.

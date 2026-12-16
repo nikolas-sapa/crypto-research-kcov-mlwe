@@ -109,7 +109,25 @@ The first two are the hard finite-automaton/quadratic-lifting part. The last two
 
 The likely mechanism behind the ladder is high-digit lifting. At the transition from output precision `L` to `L+1`, a witness modulo the lower precision is perturbed in its two new high digits. The quadratic perturbation term is beyond precision, so the new output bit is an affine linear equation in those two digits. Consequently a lower witness lifts whenever the corresponding linear coefficient vector is nonzero. Critical obstructions can occur only when that polar-linear coefficient vector degenerates and the obstruction bit is one.
 
-This makes the critical-ladder lemma a finite-automaton problem about degenerate polar witnesses. The coefficient family `(8^v-1)/7` is therefore a candidate count of valuation-dependent degeneracy patterns. This mechanism is plausible and structurally explains the `2^-L` leading decay, but it has not yet been proved or machine-reduced to a finite transition system.
+This is now a proved local algebra lemma, validated in `results/invlim2_polar_lifting.json`. In q-pair coordinates,
+
+```text
+B_N(z,e)=q(x_z e1+e0 z1).
+```
+
+Perturbing a witness by `q^(L-1)e` changes the residual by
+
+```text
+q^L[H(xe1+e0z1)+(Ae1+e0B)] + q^(2(L-1))H N(e)  (mod q^(L+1)).
+```
+
+For `L>=3` the final quadratic term vanishes. Thus the linear coefficient vector is exactly
+
+```text
+(H z1+B, H x+A),
+```
+
+and critical obstructions require its degeneracy. The remaining ladder problem is therefore a finite-automaton count of degenerate polar witnesses, not a search for the lifting mechanism itself. The coefficient family `(8^v-1)/7` is a candidate count of valuation-dependent degeneracy patterns, but that count is not yet proved.
 
 ## 7. Hostile boundary
 
