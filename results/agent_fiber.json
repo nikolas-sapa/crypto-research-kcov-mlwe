@@ -1,0 +1,169 @@
+{
+  "experiment": "agent fiber reduction and strip invariance for invlim2 Lemmas S/E",
+  "date": "2026-12-16",
+  "scope": "stateless witness fibers; no weighted transition or inverse-limit claim",
+  "definitions": {
+    "q": 2,
+    "residual": "F_L(S;x,y)=D + H*N_L(x,y) + q*(A*y+B*x) in carryless F2 polynomial arithmetic mod q^L",
+    "norm_ANF": "N_n = v_n xor XOR_{i+j=2n-1, i<j} v_i*v_j, with v_{2i}=x_i and v_{2i+1}=y_i",
+    "fiber": "W_L(S)={z in R_{L-1}^2 : F_L(S;z)=0}",
+    "literal_lift": "extend x,y by digits at position L-1 and test output bit L",
+    "model_lift": "O + C_x e_x + C_y e_y = 0, where C_x=H0*y0+B0 and C_y=H0*x0+A0 for K>=3"
+  },
+  "proved_laws": {
+    "equation_division": {
+      "statement": "If S=qT then F_M(S;z)=q*G_M(T;z) exactly, hence F_M=0 mod q^M iff G_M=0 mod q^(M-1)",
+      "status": "proved, all precisions"
+    },
+    "fiber_reduction": {
+      "statement": "For L>=3 and S=qT, W_L(S) = {z' + q^(L-2)e : z' in W_{L-1}(T), e in F2^2}; reduction is four-to-one",
+      "status": "proved by ANF index bound"
+    },
+    "literal_strip_invariance": {
+      "statement": "For L>=3 and S=qT, Critical_L^literal(S) iff Critical_{L-1}^literal(T)",
+      "status": "proved"
+    },
+    "implemented_model_strip_invariance": {
+      "statement": "For L>=4 and S=qT, Critical_L^model(S) iff Critical_{L-1}^model(T)",
+      "status": "proved via Lemma D; stripped target K>=3"
+    },
+    "evenness": {
+      "statement": "For L>=3, every nonunit critical state has H,A,B,D all even; hence Crit_v(L) is in bijection with Crit_{v-1}(L-1)",
+      "status": "proved for literal semantics L>=3 and model semantics L>=4"
+    },
+    "lift_linearization": {
+      "statement": "For K>=3, O_K(z^e)=O_K(z)+(H0*y0+B0)e_x+(H0*x0+A0)e_y",
+      "status": "proved by norm ANF"
+    },
+    "K2_correction": {
+      "statement": "At K=2, the x-extension coefficient gains H0: C_x=H0*(1+y0)+B0",
+      "status": "proved and exhaustively validated at L=3->K=2"
+    }
+  },
+  "machine_validation": {
+    "method": "fresh exhaustive audit over all all-even source states, all source witness patterns, and all reductions/extensions; exact carryless arithmetic",
+    "rows": [
+      {
+        "precision_pair": [3, 2],
+        "all_even_states": 64,
+        "accepted_source_states": 38,
+        "witness_cells_tested": 1024,
+        "shift_failures": 0,
+        "fiber_failures": 0,
+        "direct_obstruction_failures": 0,
+        "naive_model_obstruction_failures": 256,
+        "states_with_naive_model_failures": 32,
+        "corrected_K2_model_failures": 0,
+        "source_literal_critical_states": 1,
+        "target_literal_critical_states": 1,
+        "critical_mismatches_literal": 0
+      },
+      {
+        "precision_pair": [4, 3],
+        "all_even_states": 1024,
+        "accepted_source_states": 534,
+        "witness_cells_tested": 65536,
+        "shift_failures": 0,
+        "fiber_failures": 0,
+        "direct_obstruction_failures": 0,
+        "naive_model_obstruction_failures": 0,
+        "states_with_naive_model_failures": 0,
+        "corrected_K2_model_failures": 0,
+        "source_literal_critical_states": 21,
+        "target_literal_critical_states": 21,
+        "critical_mismatches_literal": 0
+      },
+      {
+        "precision_pair": [5, 4],
+        "all_even_states": 16384,
+        "accepted_source_states": 7958,
+        "witness_cells_tested": 4194304,
+        "shift_failures": 0,
+        "fiber_failures": 0,
+        "direct_obstruction_failures": 0,
+        "naive_model_obstruction_failures": 0,
+        "states_with_naive_model_failures": 0,
+        "corrected_K2_model_failures": 0,
+        "source_literal_critical_states": 229,
+        "target_literal_critical_states": 229,
+        "critical_mismatches_literal": 0
+      }
+    ],
+    "known_critical_counts": {
+      "L3_by_valuation": {"v0": 20, "v1": 1},
+      "L4_by_valuation": {"v0": 208, "v1": 20, "v2": 1},
+      "L5_by_valuation": {"v0": 1856, "v1": 208, "v2": 20, "v3": 1},
+      "recursion": "count(v,L)=count(v-1,L-1); nonunit_critical_count(L)=total_critical_count(L-1)"
+    }
+  },
+  "boundary": {
+    "source_L2_target_K1": {
+      "all_even_states": 4,
+      "accepted_source_states": 3,
+      "shift_failures": 0,
+      "fiber_law_bad_states": 2,
+      "fiber_law_bad_cells": 4,
+      "examples": [
+        {
+          "state": [2, 0, 0, 0],
+          "stripped": [1, 0, 0, 0],
+          "source_fiber": [[0, 0], [0, 1]],
+          "target_fiber": [[0, 0]],
+          "failure": "accepted target base has only two of four lifts"
+        },
+        {
+          "state": [2, 0, 0, 2],
+          "stripped": [1, 0, 0, 1],
+          "source_fiber": [[1, 0], [1, 1]],
+          "target_fiber": [],
+          "failure": "source has witnesses over an empty target fiber"
+        }
+      ],
+      "reason": "N_0=x_0 makes acceptance depend on the removed bottom witness digit; N_1=y0+x0*y0 is nonlinear in the two free extension digits"
+    },
+    "source_L3_target_K2": {
+      "naive_model_failures": 256,
+      "states_with_naive_model_failures": 32,
+      "corrected_model_failures": 0,
+      "critical_status_discrepancies_old_model": [
+        {
+          "state": [6, 0, 0, 4],
+          "stripped": [3, 0, 0, 2],
+          "source_critical": true,
+          "target_old_model_critical": false,
+          "target_literal_critical": true
+        },
+        {
+          "state": [6, 0, 2, 4],
+          "stripped": [3, 0, 1, 2],
+          "source_critical": false,
+          "target_old_model_critical": true,
+          "target_literal_critical": false
+        }
+      ],
+      "reason": "old model omits the exceptional U0*e_x term from the linear ANF term v_2=x_1"
+    }
+  },
+  "validity_range": {
+    "equation_division": "all precisions",
+    "fourfold_fiber_reduction": "source L>=3, stripped target K>=2",
+    "literal_criticality_strip": "source L>=3",
+    "implemented_coefficient_test": "target precision K>=3 unless K=2 correction U0*e_x is added",
+    "model_criticality_strip": "source L>=4, stripped target K>=3",
+    "invalid_boundary": "source L=2, stripped target K=1"
+  },
+  "remaining_gaps": [
+    "weighted input-measure transition loss is not covered",
+    "coefficient-digit rescue/automaton death is outside the stateless criticality theorem",
+    "unit base-case junction to the norm-image criterion still requires explicit treatment",
+    "K=1 is structurally degenerate and has no fourfold fiber law",
+    "old K=2 coefficient shortcut must not be cited as the literal four-extension test"
+  ],
+  "negative_knowledge": [
+    "equation division alone does not prove fiber reduction; the top-digit invisibility index bound is essential",
+    "at K=2 the omitted +H0*x_{K-1} term creates 256 predicate mismatches at L3->K2 but no literal strip failure",
+    "at K=1 the obstruction contains e_x*e_y and fibers need not be products",
+    "critical-state counting is measure-free and cannot be used directly as death mass"
+  ],
+  "all_pass": true
+}
