@@ -461,6 +461,31 @@ still matches the census exactly. The correct counting recursion must be
 formulated on the strip TREE (v,L) -> (v-1,L-1) -> ... -> (0,L-v), not fiberwise
 at one level. See INVLIM2_PROOF_ARCHITECTURE.md for the assembled plan.
 
+## REGEN classes strip bijectively onto a fixed unit base class
+
+Exact comparison: the strip-1 images of the 8 REGEN states at v2/L4 are EXACTLY
+the 8 REGEN states at v1/L3 (elementwise, zero exceptions), and their strip-2
+images are a fixed 8-element unit base class at L2:
+
+```text
+unit 1: (a,b,D/2) in {(0,0,0),(0,1,2),(1,0,1),(1,1,1)}
+unit 3: (a,b,D/2) in {(0,0,0),(0,1,2),(1,0,3),(1,1,3)}
+```
+
+Consequences:
+- the regeneration/eligibility recursion is not a branching tree but an EXACT
+  BIJECTION chain: REGEN(v,L) <-> REGEN(v-1,L-1) <-> ... <-> unit base class;
+- all nonunit death combinatorics at every stratum is the iterated strip-pullback
+  of ONE fixed finite unit class — the recursion bottoming out in the PROVED
+  unit stratum;
+- counting death-positive states reduces to counting lifts within strip fibers
+  of this base class per precision, which is digit combinatorics;
+- the earlier assumption of x8 count growth per precision needs revision:
+  with REGEN bijective-constant along the diagonal, death-positive counts at
+  fixed stratum may SATURATE rather than grow — the 8->64 growth L3->L4 is a
+  small-precision boundary effect. Direct count validation at L5 required
+  (flagged as the decisive next measurement).
+
 ## What remains
 
 1. Write the digit-position induction: the same affine law at general precision
