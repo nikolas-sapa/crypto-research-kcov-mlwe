@@ -90,7 +90,11 @@ W(chi) = 2^{2L - top(chiD)} . sum_{a : lambda(a) in Box} s(chiH, a) . sgn(a)
 
 where s is the H-sign and sgn(a) the inner-sum sign. The box constraint is again
 digit-linear in a with rank determined by top(chiD) and (chiA,chiB) jointly; the
-sum is a quadratic character sum over the constraint space. [PARTIAL: joint box-constraint ranks measured at L3. Consistency check passed:
+sum is a quadratic character sum over the constraint space. [PARTIAL: joint box-constraint ranks measured at L3; top=1 law decoded
+exactly (all 16 characters, zero mismatches): rank = 2 if any position-1 digit
+present in (chiA,chiB); else 1 if chiB position-0 present; else 0. The asymmetry
+(chiA-pos0 contributes nothing at top=1) reflects the y1-side sy.bx term in the
+pair algebra. General-top closed form not yet written. Remainder of partial status: Consistency check passed:
 at top=2 with witness width 2 the box is vacuous (no positions >= 2 exist) and
 measured rank is exactly 0 for all characters, meaning every a contributes as
 the framework demands. At top=1 ranks range 0-2 depending on the interaction

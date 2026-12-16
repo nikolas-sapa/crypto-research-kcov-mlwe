@@ -1,0 +1,21 @@
+{
+ "experiment": "composition",
+ "all_pass": true,
+ "checks": {
+  "P1_composition_exact": {
+   "pass": true,
+   "mismatches": 0,
+   "characters": 1024
+  },
+  "P2_hd_factorization": {
+   "pass": true,
+   "mismatches": 0,
+   "characters": 64
+  },
+  "control_naive_lambda_must_fail": {
+   "pass": true,
+   "naive_matches": 120,
+   "interference_characters": 960
+  }
+ }
+}

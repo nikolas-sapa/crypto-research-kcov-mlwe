@@ -45,6 +45,7 @@ ARTIFACTS = {
     "inner_sum": ("experiments/verify_inner_sum.py", "results/inner_sum.json"),
     "inner_sum_l4": ("experiments/verify_inner_sum_l4.py", "results/inner_sum_l4_exhaustive.json"),
     "rank_law": ("experiments/verify_rank_law.py", "results/rank_law.json"),
+    "composition": ("experiments/verify_composition.py", "results/composition.json"),
 }
 
 
