@@ -1,0 +1,2823 @@
+{
+  "experiment": "agent_sign_law",
+  "created_utc": "2026-12-16T05:51:26.542626+00:00",
+  "definitions": {
+    "sign_convention": "sign bit f=0 for S>0 and f=1 for S<0, so S=(-1)^f |S|",
+    "table_convention": "rows are lx=0,1,... ascending; within each row columns are ly=0,1,... ascending; sign rows use +/-/0",
+    "q_digit": "q<n> is digit n of the full carryless product of lx and ly; equivalently bit n of qmul(lx,ly,W) for any width W>n"
+  },
+  "controls": {
+    "chiD4_L3_prompt_law": {
+      "expression": "q1 ^ ly0 using qmul(lx,ly,2)",
+      "nonzero_lambdas": 16,
+      "mismatches": 0,
+      "mismatch_points": [],
+      "pass": true
+    },
+    "chiD2_prompt_table": {
+      "position0_rows_lx0_lx1": [
+        "++",
+        "-+"
+      ],
+      "full_rows": [
+        "++00",
+        "-+00",
+        "0000",
+        "0000"
+      ],
+      "expression": "q0 ^ lx0",
+      "nonzero_lambdas": 4,
+      "mismatches": 0,
+      "pass": true
+    },
+    "chiD6_prompt_table": {
+      "expected_rows": [
+        "-++-",
+        "-+-+",
+        "++++",
+        "++--"
+      ],
+      "observed_rows": [
+        "-++-",
+        "-+-+",
+        "++++",
+        "++--"
+      ],
+      "pass": true
+    }
+  },
+  "L3_tables": {
+    "1": {
+      "top": 0,
+      "support_count": 1,
+      "magnitude": 64,
+      "sign_rows": [
+        "0000",
+        "+000",
+        "0000",
+        "0000"
+      ],
+      "value_rows": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          64,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "nonzero": [
+        {
+          "lx": 1,
+          "ly": 0,
+          "sum": 64,
+          "sign_bit": 0
+        }
+      ]
+    },
+    "2": {
+      "top": 1,
+      "support_count": 4,
+      "magnitude": 32,
+      "sign_rows": [
+        "++00",
+        "-+00",
+        "0000",
+        "0000"
+      ],
+      "value_rows": [
+        [
+          32,
+          32,
+          0,
+          0
+        ],
+        [
+          -32,
+          32,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "nonzero": [
+        {
+          "lx": 0,
+          "ly": 0,
+          "sum": 32,
+          "sign_bit": 0
+        },
+        {
+          "lx": 0,
+          "ly": 1,
+          "sum": 32,
+          "sign_bit": 0
+        },
+        {
+          "lx": 1,
+          "ly": 0,
+          "sum": -32,
+          "sign_bit": 1
+        },
+        {
+          "lx": 1,
+          "ly": 1,
+          "sum": 32,
+          "sign_bit": 0
+        }
+      ]
+    },
+    "3": {
+      "top": 1,
+      "support_count": 4,
+      "magnitude": 32,
+      "sign_rows": [
+        "-+00",
+        "++00",
+        "0000",
+        "0000"
+      ],
+      "value_rows": [
+        [
+          -32,
+          32,
+          0,
+          0
+        ],
+        [
+          32,
+          32,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "nonzero": [
+        {
+          "lx": 0,
+          "ly": 0,
+          "sum": -32,
+          "sign_bit": 1
+        },
+        {
+          "lx": 0,
+          "ly": 1,
+          "sum": 32,
+          "sign_bit": 0
+        },
+        {
+          "lx": 1,
+          "ly": 0,
+          "sum": 32,
+          "sign_bit": 0
+        },
+        {
+          "lx": 1,
+          "ly": 1,
+          "sum": 32,
+          "sign_bit": 0
+        }
+      ]
+    },
+    "4": {
+      "top": 2,
+      "support_count": 16,
+      "magnitude": 16,
+      "sign_rows": [
+        "+-+-",
+        "+--+",
+        "++++",
+        "++--"
+      ],
+      "value_rows": [
+        [
+          16,
+          -16,
+          16,
+          -16
+        ],
+        [
+          16,
+          -16,
+          -16,
+          16
+        ],
+        [
+          16,
+          16,
+          16,
+          16
+        ],
+        [
+          16,
+          16,
+          -16,
+          -16
+        ]
+      ],
+      "nonzero": [
+        {
+          "lx": 0,
+          "ly": 0,
+          "sum": 16,
+          "sign_bit": 0
+        },
+        {
+          "lx": 0,
+          "ly": 1,
+          "sum": -16,
+          "sign_bit": 1
+        },
+        {
+          "lx": 0,
+          "ly": 2,
+          "sum": 16,
+          "sign_bit": 0
+        },
+        {
+          "lx": 0,
+          "ly": 3,
+          "sum": -16,
+          "sign_bit": 1
+        },
+        {
+          "lx": 1,
+          "ly": 0,
+          "sum": 16,
+          "sign_bit": 0
+        },
+        {
+          "lx": 1,
+          "ly": 1,
+          "sum": -16,
+          "sign_bit": 1
+        },
+        {
+          "lx": 1,
+          "ly": 2,
+          "sum": -16,
+          "sign_bit": 1
+        },
+        {
+          "lx": 1,
+          "ly": 3,
+          "sum": 16,
+          "sign_bit": 0
+        },
+        {
+          "lx": 2,
+          "ly": 0,
+          "sum": 16,
+          "sign_bit": 0
+        },
+        {
+          "lx": 2,
+          "ly": 1,
+          "sum": 16,
+          "sign_bit": 0
+        },
+        {
+          "lx": 2,
+          "ly": 2,
+          "sum": 16,
+          "sign_bit": 0
+        },
+        {
+          "lx": 2,
+          "ly": 3,
+          "sum": 16,
+          "sign_bit": 0
+        },
+        {
+          "lx": 3,
+          "ly": 0,
+          "sum": 16,
+          "sign_bit": 0
+        },
+        {
+          "lx": 3,
+          "ly": 1,
+          "sum": 16,
+          "sign_bit": 0
+        },
+        {
+          "lx": 3,
+          "ly": 2,
+          "sum": -16,
+          "sign_bit": 1
+        },
+        {
+          "lx": 3,
+          "ly": 3,
+          "sum": -16,
+          "sign_bit": 1
+        }
+      ]
+    },
+    "5": {
+      "top": 2,
+      "support_count": 16,
+      "magnitude": 16,
+      "sign_rows": [
+        "+--+",
+        "+-+-",
+        "++--",
+        "++++"
+      ],
+      "value_rows": [
+        [
+          16,
+          -16,
+          -16,
+          16
+        ],
+        [
+          16,
+          -16,
+          16,
+          -16
+        ],
+        [
+          16,
+          16,
+          -16,
+          -16
+        ],
+        [
+          16,
+          16,
+          16,
+          16
+        ]
+      ],
+      "nonzero": [
+        {
+          "lx": 0,
+          "ly": 0,
+          "sum": 16,
+          "sign_bit": 0
+        },
+        {
+          "lx": 0,
+          "ly": 1,
+          "sum": -16,
+          "sign_bit": 1
+        },
+        {
+          "lx": 0,
+          "ly": 2,
+          "sum": -16,
+          "sign_bit": 1
+        },
+        {
+          "lx": 0,
+          "ly": 3,
+          "sum": 16,
+          "sign_bit": 0
+        },
+        {
+          "lx": 1,
+          "ly": 0,
+          "sum": 16,
+          "sign_bit": 0
+        },
+        {
+          "lx": 1,
+          "ly": 1,
+          "sum": -16,
+          "sign_bit": 1
+        },
+        {
+          "lx": 1,
+          "ly": 2,
+          "sum": 16,
+          "sign_bit": 0
+        },
+        {
+          "lx": 1,
+          "ly": 3,
+          "sum": -16,
+          "sign_bit": 1
+        },
+        {
+          "lx": 2,
+          "ly": 0,
+          "sum": 16,
+          "sign_bit": 0
+        },
+        {
+          "lx": 2,
+          "ly": 1,
+          "sum": 16,
+          "sign_bit": 0
+        },
+        {
+          "lx": 2,
+          "ly": 2,
+          "sum": -16,
+          "sign_bit": 1
+        },
+        {
+          "lx": 2,
+          "ly": 3,
+          "sum": -16,
+          "sign_bit": 1
+        },
+        {
+          "lx": 3,
+          "ly": 0,
+          "sum": 16,
+          "sign_bit": 0
+        },
+        {
+          "lx": 3,
+          "ly": 1,
+          "sum": 16,
+          "sign_bit": 0
+        },
+        {
+          "lx": 3,
+          "ly": 2,
+          "sum": 16,
+          "sign_bit": 0
+        },
+        {
+          "lx": 3,
+          "ly": 3,
+          "sum": 16,
+          "sign_bit": 0
+        }
+      ]
+    },
+    "6": {
+      "top": 2,
+      "support_count": 16,
+      "magnitude": 16,
+      "sign_rows": [
+        "-++-",
+        "-+-+",
+        "++++",
+        "++--"
+      ],
+      "value_rows": [
+        [
+          -16,
+          16,
+          16,
+          -16
+        ],
+        [
+          -16,
+          16,
+          -16,
+          16
+        ],
+        [
+          16,
+          16,
+          16,
+          16
+        ],
+        [
+          16,
+          16,
+          -16,
+          -16
+        ]
+      ],
+      "nonzero": [
+        {
+          "lx": 0,
+          "ly": 0,
+          "sum": -16,
+          "sign_bit": 1
+        },
+        {
+          "lx": 0,
+          "ly": 1,
+          "sum": 16,
+          "sign_bit": 0
+        },
+        {
+          "lx": 0,
+          "ly": 2,
+          "sum": 16,
+          "sign_bit": 0
+        },
+        {
+          "lx": 0,
+          "ly": 3,
+          "sum": -16,
+          "sign_bit": 1
+        },
+        {
+          "lx": 1,
+          "ly": 0,
+          "sum": -16,
+          "sign_bit": 1
+        },
+        {
+          "lx": 1,
+          "ly": 1,
+          "sum": 16,
+          "sign_bit": 0
+        },
+        {
+          "lx": 1,
+          "ly": 2,
+          "sum": -16,
+          "sign_bit": 1
+        },
+        {
+          "lx": 1,
+          "ly": 3,
+          "sum": 16,
+          "sign_bit": 0
+        },
+        {
+          "lx": 2,
+          "ly": 0,
+          "sum": 16,
+          "sign_bit": 0
+        },
+        {
+          "lx": 2,
+          "ly": 1,
+          "sum": 16,
+          "sign_bit": 0
+        },
+        {
+          "lx": 2,
+          "ly": 2,
+          "sum": 16,
+          "sign_bit": 0
+        },
+        {
+          "lx": 2,
+          "ly": 3,
+          "sum": 16,
+          "sign_bit": 0
+        },
+        {
+          "lx": 3,
+          "ly": 0,
+          "sum": 16,
+          "sign_bit": 0
+        },
+        {
+          "lx": 3,
+          "ly": 1,
+          "sum": 16,
+          "sign_bit": 0
+        },
+        {
+          "lx": 3,
+          "ly": 2,
+          "sum": -16,
+          "sign_bit": 1
+        },
+        {
+          "lx": 3,
+          "ly": 3,
+          "sum": -16,
+          "sign_bit": 1
+        }
+      ]
+    },
+    "7": {
+      "top": 2,
+      "support_count": 16,
+      "magnitude": 16,
+      "sign_rows": [
+        "-+-+",
+        "-++-",
+        "++--",
+        "++++"
+      ],
+      "value_rows": [
+        [
+          -16,
+          16,
+          -16,
+          16
+        ],
+        [
+          -16,
+          16,
+          16,
+          -16
+        ],
+        [
+          16,
+          16,
+          -16,
+          -16
+        ],
+        [
+          16,
+          16,
+          16,
+          16
+        ]
+      ],
+      "nonzero": [
+        {
+          "lx": 0,
+          "ly": 0,
+          "sum": -16,
+          "sign_bit": 1
+        },
+        {
+          "lx": 0,
+          "ly": 1,
+          "sum": 16,
+          "sign_bit": 0
+        },
+        {
+          "lx": 0,
+          "ly": 2,
+          "sum": -16,
+          "sign_bit": 1
+        },
+        {
+          "lx": 0,
+          "ly": 3,
+          "sum": 16,
+          "sign_bit": 0
+        },
+        {
+          "lx": 1,
+          "ly": 0,
+          "sum": -16,
+          "sign_bit": 1
+        },
+        {
+          "lx": 1,
+          "ly": 1,
+          "sum": 16,
+          "sign_bit": 0
+        },
+        {
+          "lx": 1,
+          "ly": 2,
+          "sum": 16,
+          "sign_bit": 0
+        },
+        {
+          "lx": 1,
+          "ly": 3,
+          "sum": -16,
+          "sign_bit": 1
+        },
+        {
+          "lx": 2,
+          "ly": 0,
+          "sum": 16,
+          "sign_bit": 0
+        },
+        {
+          "lx": 2,
+          "ly": 1,
+          "sum": 16,
+          "sign_bit": 0
+        },
+        {
+          "lx": 2,
+          "ly": 2,
+          "sum": -16,
+          "sign_bit": 1
+        },
+        {
+          "lx": 2,
+          "ly": 3,
+          "sum": -16,
+          "sign_bit": 1
+        },
+        {
+          "lx": 3,
+          "ly": 0,
+          "sum": 16,
+          "sign_bit": 0
+        },
+        {
+          "lx": 3,
+          "ly": 1,
+          "sum": 16,
+          "sign_bit": 0
+        },
+        {
+          "lx": 3,
+          "ly": 2,
+          "sum": 16,
+          "sign_bit": 0
+        },
+        {
+          "lx": 3,
+          "ly": 3,
+          "sum": 16,
+          "sign_bit": 0
+        }
+      ]
+    }
+  },
+  "L3_inverse_hankel_expansions": {
+    "1": {
+      "top": 0,
+      "special_linear_case": "nonzero only at lx=1, ly=0; sign positive",
+      "q_digits": [],
+      "linear_lx": [],
+      "linear_ly": [],
+      "constant": 0,
+      "expression": "0 at the single cancelling lambda"
+    },
+    "2": {
+      "top": 1,
+      "reversal_coefficients_c": [
+        1
+      ],
+      "inverse_series_coefficients_r": [
+        1
+      ],
+      "alpha_even_digits": [
+        0
+      ],
+      "beta_odd_digits": [
+        1
+      ],
+      "B_matrix_rows": [
+        [
+          1
+        ]
+      ],
+      "q_digits": [
+        0
+      ],
+      "linear_lx_coefficients": [
+        1
+      ],
+      "linear_ly_coefficients": [
+        0
+      ],
+      "constant": 0,
+      "expression": "q0 ^ lx0"
+    },
+    "3": {
+      "top": 1,
+      "reversal_coefficients_c": [
+        1
+      ],
+      "inverse_series_coefficients_r": [
+        1
+      ],
+      "alpha_even_digits": [
+        1
+      ],
+      "beta_odd_digits": [
+        1
+      ],
+      "B_matrix_rows": [
+        [
+          1
+        ]
+      ],
+      "q_digits": [
+        0
+      ],
+      "linear_lx_coefficients": [
+        1
+      ],
+      "linear_ly_coefficients": [
+        1
+      ],
+      "constant": 1,
+      "expression": "q0 ^ lx0 ^ ly0 ^ 1"
+    },
+    "4": {
+      "top": 2,
+      "reversal_coefficients_c": [
+        1,
+        0
+      ],
+      "inverse_series_coefficients_r": [
+        1,
+        0
+      ],
+      "alpha_even_digits": [
+        0,
+        1
+      ],
+      "beta_odd_digits": [
+        0,
+        0
+      ],
+      "B_matrix_rows": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "q_digits": [
+        1
+      ],
+      "linear_lx_coefficients": [
+        0,
+        0
+      ],
+      "linear_ly_coefficients": [
+        1,
+        0
+      ],
+      "constant": 0,
+      "expression": "q1 ^ ly0"
+    },
+    "5": {
+      "top": 2,
+      "reversal_coefficients_c": [
+        1,
+        0
+      ],
+      "inverse_series_coefficients_r": [
+        1,
+        0
+      ],
+      "alpha_even_digits": [
+        1,
+        1
+      ],
+      "beta_odd_digits": [
+        0,
+        0
+      ],
+      "B_matrix_rows": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "q_digits": [
+        1
+      ],
+      "linear_lx_coefficients": [
+        0,
+        0
+      ],
+      "linear_ly_coefficients": [
+        1,
+        1
+      ],
+      "constant": 0,
+      "expression": "q1 ^ ly0 ^ ly1"
+    },
+    "6": {
+      "top": 2,
+      "reversal_coefficients_c": [
+        1,
+        1
+      ],
+      "inverse_series_coefficients_r": [
+        1,
+        1
+      ],
+      "alpha_even_digits": [
+        0,
+        1
+      ],
+      "beta_odd_digits": [
+        1,
+        0
+      ],
+      "B_matrix_rows": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "q_digits": [
+        1,
+        2
+      ],
+      "linear_lx_coefficients": [
+        0,
+        1
+      ],
+      "linear_ly_coefficients": [
+        1,
+        1
+      ],
+      "constant": 1,
+      "expression": "q1 ^ q2 ^ lx1 ^ ly0 ^ ly1 ^ 1"
+    },
+    "7": {
+      "top": 2,
+      "reversal_coefficients_c": [
+        1,
+        1
+      ],
+      "inverse_series_coefficients_r": [
+        1,
+        1
+      ],
+      "alpha_even_digits": [
+        1,
+        1
+      ],
+      "beta_odd_digits": [
+        1,
+        0
+      ],
+      "B_matrix_rows": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "q_digits": [
+        1,
+        2
+      ],
+      "linear_lx_coefficients": [
+        0,
+        1
+      ],
+      "linear_ly_coefficients": [
+        1,
+        0
+      ],
+      "constant": 1,
+      "expression": "q1 ^ q2 ^ lx1 ^ ly0 ^ 1"
+    }
+  },
+  "single_product_digit_audit": {
+    "scope": "exact fit test on nonzero lambda only; linear masks are bits [lx0,lx1,ly0,ly1]; unsupported bits are identically zero and therefore create equivalent redundant fits for top<2 characters",
+    "variants": {
+      "strict_truncated_width2": {
+        "1": {
+          "support_count": 1,
+          "candidates_tested": 32,
+          "best_mismatches": 0,
+          "exact_fit_count": 16,
+          "exact_fits": [
+            {
+              "product_digit": 0,
+              "linear_mask": 0,
+              "linear_expression": "0",
+              "constant": 0
+            },
+            {
+              "product_digit": 0,
+              "linear_mask": 2,
+              "linear_expression": "lx1",
+              "constant": 0
+            },
+            {
+              "product_digit": 0,
+              "linear_mask": 4,
+              "linear_expression": "ly0",
+              "constant": 0
+            },
+            {
+              "product_digit": 0,
+              "linear_mask": 6,
+              "linear_expression": "lx1^ly0",
+              "constant": 0
+            },
+            {
+              "product_digit": 0,
+              "linear_mask": 8,
+              "linear_expression": "ly1",
+              "constant": 0
+            },
+            {
+              "product_digit": 0,
+              "linear_mask": 10,
+              "linear_expression": "lx1^ly1",
+              "constant": 0
+            },
+            {
+              "product_digit": 0,
+              "linear_mask": 12,
+              "linear_expression": "ly0^ly1",
+              "constant": 0
+            },
+            {
+              "product_digit": 0,
+              "linear_mask": 14,
+              "linear_expression": "lx1^ly0^ly1",
+              "constant": 0
+            },
+            {
+              "product_digit": 1,
+              "linear_mask": 0,
+              "linear_expression": "0",
+              "constant": 0
+            },
+            {
+              "product_digit": 1,
+              "linear_mask": 2,
+              "linear_expression": "lx1",
+              "constant": 0
+            },
+            {
+              "product_digit": 1,
+              "linear_mask": 4,
+              "linear_expression": "ly0",
+              "constant": 0
+            },
+            {
+              "product_digit": 1,
+              "linear_mask": 6,
+              "linear_expression": "lx1^ly0",
+              "constant": 0
+            },
+            {
+              "product_digit": 1,
+              "linear_mask": 8,
+              "linear_expression": "ly1",
+              "constant": 0
+            },
+            {
+              "product_digit": 1,
+              "linear_mask": 10,
+              "linear_expression": "lx1^ly1",
+              "constant": 0
+            },
+            {
+              "product_digit": 1,
+              "linear_mask": 12,
+              "linear_expression": "ly0^ly1",
+              "constant": 0
+            },
+            {
+              "product_digit": 1,
+              "linear_mask": 14,
+              "linear_expression": "lx1^ly0^ly1",
+              "constant": 0
+            }
+          ]
+        },
+        "2": {
+          "support_count": 4,
+          "candidates_tested": 32,
+          "best_mismatches": 0,
+          "exact_fit_count": 4,
+          "exact_fits": [
+            {
+              "product_digit": 0,
+              "linear_mask": 1,
+              "linear_expression": "lx0",
+              "constant": 0
+            },
+            {
+              "product_digit": 0,
+              "linear_mask": 3,
+              "linear_expression": "lx0^lx1",
+              "constant": 0
+            },
+            {
+              "product_digit": 0,
+              "linear_mask": 9,
+              "linear_expression": "lx0^ly1",
+              "constant": 0
+            },
+            {
+              "product_digit": 0,
+              "linear_mask": 11,
+              "linear_expression": "lx0^lx1^ly1",
+              "constant": 0
+            }
+          ]
+        },
+        "3": {
+          "support_count": 4,
+          "candidates_tested": 32,
+          "best_mismatches": 1,
+          "exact_fit_count": 0,
+          "exact_fits": []
+        },
+        "4": {
+          "support_count": 16,
+          "candidates_tested": 32,
+          "best_mismatches": 0,
+          "exact_fit_count": 1,
+          "exact_fits": [
+            {
+              "product_digit": 1,
+              "linear_mask": 4,
+              "linear_expression": "ly0",
+              "constant": 0
+            }
+          ]
+        },
+        "5": {
+          "support_count": 16,
+          "candidates_tested": 32,
+          "best_mismatches": 0,
+          "exact_fit_count": 1,
+          "exact_fits": [
+            {
+              "product_digit": 1,
+              "linear_mask": 12,
+              "linear_expression": "ly0^ly1",
+              "constant": 0
+            }
+          ]
+        },
+        "6": {
+          "support_count": 16,
+          "candidates_tested": 32,
+          "best_mismatches": 4,
+          "exact_fit_count": 0,
+          "exact_fits": []
+        },
+        "7": {
+          "support_count": 16,
+          "candidates_tested": 32,
+          "best_mismatches": 4,
+          "exact_fit_count": 0,
+          "exact_fits": []
+        }
+      },
+      "affine_truncated_width2": {
+        "1": {
+          "support_count": 1,
+          "candidates_tested": 64,
+          "best_mismatches": 0,
+          "exact_fit_count": 32,
+          "exact_fits": [
+            {
+              "product_digit": 0,
+              "linear_mask": 0,
+              "linear_expression": "0",
+              "constant": 0
+            },
+            {
+              "product_digit": 0,
+              "linear_mask": 1,
+              "linear_expression": "lx0",
+              "constant": 1
+            },
+            {
+              "product_digit": 0,
+              "linear_mask": 2,
+              "linear_expression": "lx1",
+              "constant": 0
+            },
+            {
+              "product_digit": 0,
+              "linear_mask": 3,
+              "linear_expression": "lx0^lx1",
+              "constant": 1
+            },
+            {
+              "product_digit": 0,
+              "linear_mask": 4,
+              "linear_expression": "ly0",
+              "constant": 0
+            },
+            {
+              "product_digit": 0,
+              "linear_mask": 5,
+              "linear_expression": "lx0^ly0",
+              "constant": 1
+            },
+            {
+              "product_digit": 0,
+              "linear_mask": 6,
+              "linear_expression": "lx1^ly0",
+              "constant": 0
+            },
+            {
+              "product_digit": 0,
+              "linear_mask": 7,
+              "linear_expression": "lx0^lx1^ly0",
+              "constant": 1
+            },
+            {
+              "product_digit": 0,
+              "linear_mask": 8,
+              "linear_expression": "ly1",
+              "constant": 0
+            },
+            {
+              "product_digit": 0,
+              "linear_mask": 9,
+              "linear_expression": "lx0^ly1",
+              "constant": 1
+            },
+            {
+              "product_digit": 0,
+              "linear_mask": 10,
+              "linear_expression": "lx1^ly1",
+              "constant": 0
+            },
+            {
+              "product_digit": 0,
+              "linear_mask": 11,
+              "linear_expression": "lx0^lx1^ly1",
+              "constant": 1
+            },
+            {
+              "product_digit": 0,
+              "linear_mask": 12,
+              "linear_expression": "ly0^ly1",
+              "constant": 0
+            },
+            {
+              "product_digit": 0,
+              "linear_mask": 13,
+              "linear_expression": "lx0^ly0^ly1",
+              "constant": 1
+            },
+            {
+              "product_digit": 0,
+              "linear_mask": 14,
+              "linear_expression": "lx1^ly0^ly1",
+              "constant": 0
+            },
+            {
+              "product_digit": 0,
+              "linear_mask": 15,
+              "linear_expression": "lx0^lx1^ly0^ly1",
+              "constant": 1
+            },
+            {
+              "product_digit": 1,
+              "linear_mask": 0,
+              "linear_expression": "0",
+              "constant": 0
+            },
+            {
+              "product_digit": 1,
+              "linear_mask": 1,
+              "linear_expression": "lx0",
+              "constant": 1
+            },
+            {
+              "product_digit": 1,
+              "linear_mask": 2,
+              "linear_expression": "lx1",
+              "constant": 0
+            },
+            {
+              "product_digit": 1,
+              "linear_mask": 3,
+              "linear_expression": "lx0^lx1",
+              "constant": 1
+            },
+            {
+              "product_digit": 1,
+              "linear_mask": 4,
+              "linear_expression": "ly0",
+              "constant": 0
+            },
+            {
+              "product_digit": 1,
+              "linear_mask": 5,
+              "linear_expression": "lx0^ly0",
+              "constant": 1
+            },
+            {
+              "product_digit": 1,
+              "linear_mask": 6,
+              "linear_expression": "lx1^ly0",
+              "constant": 0
+            },
+            {
+              "product_digit": 1,
+              "linear_mask": 7,
+              "linear_expression": "lx0^lx1^ly0",
+              "constant": 1
+            },
+            {
+              "product_digit": 1,
+              "linear_mask": 8,
+              "linear_expression": "ly1",
+              "constant": 0
+            },
+            {
+              "product_digit": 1,
+              "linear_mask": 9,
+              "linear_expression": "lx0^ly1",
+              "constant": 1
+            },
+            {
+              "product_digit": 1,
+              "linear_mask": 10,
+              "linear_expression": "lx1^ly1",
+              "constant": 0
+            },
+            {
+              "product_digit": 1,
+              "linear_mask": 11,
+              "linear_expression": "lx0^lx1^ly1",
+              "constant": 1
+            },
+            {
+              "product_digit": 1,
+              "linear_mask": 12,
+              "linear_expression": "ly0^ly1",
+              "constant": 0
+            },
+            {
+              "product_digit": 1,
+              "linear_mask": 13,
+              "linear_expression": "lx0^ly0^ly1",
+              "constant": 1
+            },
+            {
+              "product_digit": 1,
+              "linear_mask": 14,
+              "linear_expression": "lx1^ly0^ly1",
+              "constant": 0
+            },
+            {
+              "product_digit": 1,
+              "linear_mask": 15,
+              "linear_expression": "lx0^lx1^ly0^ly1",
+              "constant": 1
+            }
+          ]
+        },
+        "2": {
+          "support_count": 4,
+          "candidates_tested": 64,
+          "best_mismatches": 0,
+          "exact_fit_count": 4,
+          "exact_fits": [
+            {
+              "product_digit": 0,
+              "linear_mask": 1,
+              "linear_expression": "lx0",
+              "constant": 0
+            },
+            {
+              "product_digit": 0,
+              "linear_mask": 3,
+              "linear_expression": "lx0^lx1",
+              "constant": 0
+            },
+            {
+              "product_digit": 0,
+              "linear_mask": 9,
+              "linear_expression": "lx0^ly1",
+              "constant": 0
+            },
+            {
+              "product_digit": 0,
+              "linear_mask": 11,
+              "linear_expression": "lx0^lx1^ly1",
+              "constant": 0
+            }
+          ]
+        },
+        "3": {
+          "support_count": 4,
+          "candidates_tested": 64,
+          "best_mismatches": 0,
+          "exact_fit_count": 4,
+          "exact_fits": [
+            {
+              "product_digit": 0,
+              "linear_mask": 5,
+              "linear_expression": "lx0^ly0",
+              "constant": 1
+            },
+            {
+              "product_digit": 0,
+              "linear_mask": 7,
+              "linear_expression": "lx0^lx1^ly0",
+              "constant": 1
+            },
+            {
+              "product_digit": 0,
+              "linear_mask": 13,
+              "linear_expression": "lx0^ly0^ly1",
+              "constant": 1
+            },
+            {
+              "product_digit": 0,
+              "linear_mask": 15,
+              "linear_expression": "lx0^lx1^ly0^ly1",
+              "constant": 1
+            }
+          ]
+        },
+        "4": {
+          "support_count": 16,
+          "candidates_tested": 64,
+          "best_mismatches": 0,
+          "exact_fit_count": 1,
+          "exact_fits": [
+            {
+              "product_digit": 1,
+              "linear_mask": 4,
+              "linear_expression": "ly0",
+              "constant": 0
+            }
+          ]
+        },
+        "5": {
+          "support_count": 16,
+          "candidates_tested": 64,
+          "best_mismatches": 0,
+          "exact_fit_count": 1,
+          "exact_fits": [
+            {
+              "product_digit": 1,
+              "linear_mask": 12,
+              "linear_expression": "ly0^ly1",
+              "constant": 0
+            }
+          ]
+        },
+        "6": {
+          "support_count": 16,
+          "candidates_tested": 64,
+          "best_mismatches": 4,
+          "exact_fit_count": 0,
+          "exact_fits": []
+        },
+        "7": {
+          "support_count": 16,
+          "candidates_tested": 64,
+          "best_mismatches": 4,
+          "exact_fit_count": 0,
+          "exact_fits": []
+        }
+      },
+      "strict_full_width3": {
+        "1": {
+          "support_count": 1,
+          "candidates_tested": 48,
+          "best_mismatches": 0,
+          "exact_fit_count": 24,
+          "exact_fits": [
+            {
+              "product_digit": 0,
+              "linear_mask": 0,
+              "linear_expression": "0",
+              "constant": 0
+            },
+            {
+              "product_digit": 0,
+              "linear_mask": 2,
+              "linear_expression": "lx1",
+              "constant": 0
+            },
+            {
+              "product_digit": 0,
+              "linear_mask": 4,
+              "linear_expression": "ly0",
+              "constant": 0
+            },
+            {
+              "product_digit": 0,
+              "linear_mask": 6,
+              "linear_expression": "lx1^ly0",
+              "constant": 0
+            },
+            {
+              "product_digit": 0,
+              "linear_mask": 8,
+              "linear_expression": "ly1",
+              "constant": 0
+            },
+            {
+              "product_digit": 0,
+              "linear_mask": 10,
+              "linear_expression": "lx1^ly1",
+              "constant": 0
+            },
+            {
+              "product_digit": 0,
+              "linear_mask": 12,
+              "linear_expression": "ly0^ly1",
+              "constant": 0
+            },
+            {
+              "product_digit": 0,
+              "linear_mask": 14,
+              "linear_expression": "lx1^ly0^ly1",
+              "constant": 0
+            },
+            {
+              "product_digit": 1,
+              "linear_mask": 0,
+              "linear_expression": "0",
+              "constant": 0
+            },
+            {
+              "product_digit": 1,
+              "linear_mask": 2,
+              "linear_expression": "lx1",
+              "constant": 0
+            },
+            {
+              "product_digit": 1,
+              "linear_mask": 4,
+              "linear_expression": "ly0",
+              "constant": 0
+            },
+            {
+              "product_digit": 1,
+              "linear_mask": 6,
+              "linear_expression": "lx1^ly0",
+              "constant": 0
+            },
+            {
+              "product_digit": 1,
+              "linear_mask": 8,
+              "linear_expression": "ly1",
+              "constant": 0
+            },
+            {
+              "product_digit": 1,
+              "linear_mask": 10,
+              "linear_expression": "lx1^ly1",
+              "constant": 0
+            },
+            {
+              "product_digit": 1,
+              "linear_mask": 12,
+              "linear_expression": "ly0^ly1",
+              "constant": 0
+            },
+            {
+              "product_digit": 1,
+              "linear_mask": 14,
+              "linear_expression": "lx1^ly0^ly1",
+              "constant": 0
+            },
+            {
+              "product_digit": 2,
+              "linear_mask": 0,
+              "linear_expression": "0",
+              "constant": 0
+            },
+            {
+              "product_digit": 2,
+              "linear_mask": 2,
+              "linear_expression": "lx1",
+              "constant": 0
+            },
+            {
+              "product_digit": 2,
+              "linear_mask": 4,
+              "linear_expression": "ly0",
+              "constant": 0
+            },
+            {
+              "product_digit": 2,
+              "linear_mask": 6,
+              "linear_expression": "lx1^ly0",
+              "constant": 0
+            },
+            {
+              "product_digit": 2,
+              "linear_mask": 8,
+              "linear_expression": "ly1",
+              "constant": 0
+            },
+            {
+              "product_digit": 2,
+              "linear_mask": 10,
+              "linear_expression": "lx1^ly1",
+              "constant": 0
+            },
+            {
+              "product_digit": 2,
+              "linear_mask": 12,
+              "linear_expression": "ly0^ly1",
+              "constant": 0
+            },
+            {
+              "product_digit": 2,
+              "linear_mask": 14,
+              "linear_expression": "lx1^ly0^ly1",
+              "constant": 0
+            }
+          ]
+        },
+        "2": {
+          "support_count": 4,
+          "candidates_tested": 48,
+          "best_mismatches": 0,
+          "exact_fit_count": 4,
+          "exact_fits": [
+            {
+              "product_digit": 0,
+              "linear_mask": 1,
+              "linear_expression": "lx0",
+              "constant": 0
+            },
+            {
+              "product_digit": 0,
+              "linear_mask": 3,
+              "linear_expression": "lx0^lx1",
+              "constant": 0
+            },
+            {
+              "product_digit": 0,
+              "linear_mask": 9,
+              "linear_expression": "lx0^ly1",
+              "constant": 0
+            },
+            {
+              "product_digit": 0,
+              "linear_mask": 11,
+              "linear_expression": "lx0^lx1^ly1",
+              "constant": 0
+            }
+          ]
+        },
+        "3": {
+          "support_count": 4,
+          "candidates_tested": 48,
+          "best_mismatches": 1,
+          "exact_fit_count": 0,
+          "exact_fits": []
+        },
+        "4": {
+          "support_count": 16,
+          "candidates_tested": 48,
+          "best_mismatches": 0,
+          "exact_fit_count": 1,
+          "exact_fits": [
+            {
+              "product_digit": 1,
+              "linear_mask": 4,
+              "linear_expression": "ly0",
+              "constant": 0
+            }
+          ]
+        },
+        "5": {
+          "support_count": 16,
+          "candidates_tested": 48,
+          "best_mismatches": 0,
+          "exact_fit_count": 1,
+          "exact_fits": [
+            {
+              "product_digit": 1,
+              "linear_mask": 12,
+              "linear_expression": "ly0^ly1",
+              "constant": 0
+            }
+          ]
+        },
+        "6": {
+          "support_count": 16,
+          "candidates_tested": 48,
+          "best_mismatches": 4,
+          "exact_fit_count": 0,
+          "exact_fits": []
+        },
+        "7": {
+          "support_count": 16,
+          "candidates_tested": 48,
+          "best_mismatches": 4,
+          "exact_fit_count": 0,
+          "exact_fits": []
+        }
+      },
+      "affine_full_width3": {
+        "1": {
+          "support_count": 1,
+          "candidates_tested": 96,
+          "best_mismatches": 0,
+          "exact_fit_count": 48,
+          "exact_fits": [
+            {
+              "product_digit": 0,
+              "linear_mask": 0,
+              "linear_expression": "0",
+              "constant": 0
+            },
+            {
+              "product_digit": 0,
+              "linear_mask": 1,
+              "linear_expression": "lx0",
+              "constant": 1
+            },
+            {
+              "product_digit": 0,
+              "linear_mask": 2,
+              "linear_expression": "lx1",
+              "constant": 0
+            },
+            {
+              "product_digit": 0,
+              "linear_mask": 3,
+              "linear_expression": "lx0^lx1",
+              "constant": 1
+            },
+            {
+              "product_digit": 0,
+              "linear_mask": 4,
+              "linear_expression": "ly0",
+              "constant": 0
+            },
+            {
+              "product_digit": 0,
+              "linear_mask": 5,
+              "linear_expression": "lx0^ly0",
+              "constant": 1
+            },
+            {
+              "product_digit": 0,
+              "linear_mask": 6,
+              "linear_expression": "lx1^ly0",
+              "constant": 0
+            },
+            {
+              "product_digit": 0,
+              "linear_mask": 7,
+              "linear_expression": "lx0^lx1^ly0",
+              "constant": 1
+            },
+            {
+              "product_digit": 0,
+              "linear_mask": 8,
+              "linear_expression": "ly1",
+              "constant": 0
+            },
+            {
+              "product_digit": 0,
+              "linear_mask": 9,
+              "linear_expression": "lx0^ly1",
+              "constant": 1
+            },
+            {
+              "product_digit": 0,
+              "linear_mask": 10,
+              "linear_expression": "lx1^ly1",
+              "constant": 0
+            },
+            {
+              "product_digit": 0,
+              "linear_mask": 11,
+              "linear_expression": "lx0^lx1^ly1",
+              "constant": 1
+            },
+            {
+              "product_digit": 0,
+              "linear_mask": 12,
+              "linear_expression": "ly0^ly1",
+              "constant": 0
+            },
+            {
+              "product_digit": 0,
+              "linear_mask": 13,
+              "linear_expression": "lx0^ly0^ly1",
+              "constant": 1
+            },
+            {
+              "product_digit": 0,
+              "linear_mask": 14,
+              "linear_expression": "lx1^ly0^ly1",
+              "constant": 0
+            },
+            {
+              "product_digit": 0,
+              "linear_mask": 15,
+              "linear_expression": "lx0^lx1^ly0^ly1",
+              "constant": 1
+            },
+            {
+              "product_digit": 1,
+              "linear_mask": 0,
+              "linear_expression": "0",
+              "constant": 0
+            },
+            {
+              "product_digit": 1,
+              "linear_mask": 1,
+              "linear_expression": "lx0",
+              "constant": 1
+            },
+            {
+              "product_digit": 1,
+              "linear_mask": 2,
+              "linear_expression": "lx1",
+              "constant": 0
+            },
+            {
+              "product_digit": 1,
+              "linear_mask": 3,
+              "linear_expression": "lx0^lx1",
+              "constant": 1
+            },
+            {
+              "product_digit": 1,
+              "linear_mask": 4,
+              "linear_expression": "ly0",
+              "constant": 0
+            },
+            {
+              "product_digit": 1,
+              "linear_mask": 5,
+              "linear_expression": "lx0^ly0",
+              "constant": 1
+            },
+            {
+              "product_digit": 1,
+              "linear_mask": 6,
+              "linear_expression": "lx1^ly0",
+              "constant": 0
+            },
+            {
+              "product_digit": 1,
+              "linear_mask": 7,
+              "linear_expression": "lx0^lx1^ly0",
+              "constant": 1
+            },
+            {
+              "product_digit": 1,
+              "linear_mask": 8,
+              "linear_expression": "ly1",
+              "constant": 0
+            },
+            {
+              "product_digit": 1,
+              "linear_mask": 9,
+              "linear_expression": "lx0^ly1",
+              "constant": 1
+            },
+            {
+              "product_digit": 1,
+              "linear_mask": 10,
+              "linear_expression": "lx1^ly1",
+              "constant": 0
+            },
+            {
+              "product_digit": 1,
+              "linear_mask": 11,
+              "linear_expression": "lx0^lx1^ly1",
+              "constant": 1
+            },
+            {
+              "product_digit": 1,
+              "linear_mask": 12,
+              "linear_expression": "ly0^ly1",
+              "constant": 0
+            },
+            {
+              "product_digit": 1,
+              "linear_mask": 13,
+              "linear_expression": "lx0^ly0^ly1",
+              "constant": 1
+            },
+            {
+              "product_digit": 1,
+              "linear_mask": 14,
+              "linear_expression": "lx1^ly0^ly1",
+              "constant": 0
+            },
+            {
+              "product_digit": 1,
+              "linear_mask": 15,
+              "linear_expression": "lx0^lx1^ly0^ly1",
+              "constant": 1
+            },
+            {
+              "product_digit": 2,
+              "linear_mask": 0,
+              "linear_expression": "0",
+              "constant": 0
+            },
+            {
+              "product_digit": 2,
+              "linear_mask": 1,
+              "linear_expression": "lx0",
+              "constant": 1
+            },
+            {
+              "product_digit": 2,
+              "linear_mask": 2,
+              "linear_expression": "lx1",
+              "constant": 0
+            },
+            {
+              "product_digit": 2,
+              "linear_mask": 3,
+              "linear_expression": "lx0^lx1",
+              "constant": 1
+            },
+            {
+              "product_digit": 2,
+              "linear_mask": 4,
+              "linear_expression": "ly0",
+              "constant": 0
+            },
+            {
+              "product_digit": 2,
+              "linear_mask": 5,
+              "linear_expression": "lx0^ly0",
+              "constant": 1
+            },
+            {
+              "product_digit": 2,
+              "linear_mask": 6,
+              "linear_expression": "lx1^ly0",
+              "constant": 0
+            },
+            {
+              "product_digit": 2,
+              "linear_mask": 7,
+              "linear_expression": "lx0^lx1^ly0",
+              "constant": 1
+            },
+            {
+              "product_digit": 2,
+              "linear_mask": 8,
+              "linear_expression": "ly1",
+              "constant": 0
+            },
+            {
+              "product_digit": 2,
+              "linear_mask": 9,
+              "linear_expression": "lx0^ly1",
+              "constant": 1
+            },
+            {
+              "product_digit": 2,
+              "linear_mask": 10,
+              "linear_expression": "lx1^ly1",
+              "constant": 0
+            },
+            {
+              "product_digit": 2,
+              "linear_mask": 11,
+              "linear_expression": "lx0^lx1^ly1",
+              "constant": 1
+            },
+            {
+              "product_digit": 2,
+              "linear_mask": 12,
+              "linear_expression": "ly0^ly1",
+              "constant": 0
+            },
+            {
+              "product_digit": 2,
+              "linear_mask": 13,
+              "linear_expression": "lx0^ly0^ly1",
+              "constant": 1
+            },
+            {
+              "product_digit": 2,
+              "linear_mask": 14,
+              "linear_expression": "lx1^ly0^ly1",
+              "constant": 0
+            },
+            {
+              "product_digit": 2,
+              "linear_mask": 15,
+              "linear_expression": "lx0^lx1^ly0^ly1",
+              "constant": 1
+            }
+          ]
+        },
+        "2": {
+          "support_count": 4,
+          "candidates_tested": 96,
+          "best_mismatches": 0,
+          "exact_fit_count": 4,
+          "exact_fits": [
+            {
+              "product_digit": 0,
+              "linear_mask": 1,
+              "linear_expression": "lx0",
+              "constant": 0
+            },
+            {
+              "product_digit": 0,
+              "linear_mask": 3,
+              "linear_expression": "lx0^lx1",
+              "constant": 0
+            },
+            {
+              "product_digit": 0,
+              "linear_mask": 9,
+              "linear_expression": "lx0^ly1",
+              "constant": 0
+            },
+            {
+              "product_digit": 0,
+              "linear_mask": 11,
+              "linear_expression": "lx0^lx1^ly1",
+              "constant": 0
+            }
+          ]
+        },
+        "3": {
+          "support_count": 4,
+          "candidates_tested": 96,
+          "best_mismatches": 0,
+          "exact_fit_count": 4,
+          "exact_fits": [
+            {
+              "product_digit": 0,
+              "linear_mask": 5,
+              "linear_expression": "lx0^ly0",
+              "constant": 1
+            },
+            {
+              "product_digit": 0,
+              "linear_mask": 7,
+              "linear_expression": "lx0^lx1^ly0",
+              "constant": 1
+            },
+            {
+              "product_digit": 0,
+              "linear_mask": 13,
+              "linear_expression": "lx0^ly0^ly1",
+              "constant": 1
+            },
+            {
+              "product_digit": 0,
+              "linear_mask": 15,
+              "linear_expression": "lx0^lx1^ly0^ly1",
+              "constant": 1
+            }
+          ]
+        },
+        "4": {
+          "support_count": 16,
+          "candidates_tested": 96,
+          "best_mismatches": 0,
+          "exact_fit_count": 1,
+          "exact_fits": [
+            {
+              "product_digit": 1,
+              "linear_mask": 4,
+              "linear_expression": "ly0",
+              "constant": 0
+            }
+          ]
+        },
+        "5": {
+          "support_count": 16,
+          "candidates_tested": 96,
+          "best_mismatches": 0,
+          "exact_fit_count": 1,
+          "exact_fits": [
+            {
+              "product_digit": 1,
+              "linear_mask": 12,
+              "linear_expression": "ly0^ly1",
+              "constant": 0
+            }
+          ]
+        },
+        "6": {
+          "support_count": 16,
+          "candidates_tested": 96,
+          "best_mismatches": 4,
+          "exact_fit_count": 0,
+          "exact_fits": []
+        },
+        "7": {
+          "support_count": 16,
+          "candidates_tested": 96,
+          "best_mismatches": 4,
+          "exact_fit_count": 0,
+          "exact_fits": []
+        }
+      }
+    },
+    "verdict": "A single product digit XOR strictly linear terms fits chiD=2,4,5 exactly, but fails chiD=3 without a constant and fails chiD=6,7 even with a constant and even when boundary digit q2 is included. chiD=6,7 require the two-digit block q1^q2. chiD=1 is the degenerate linear top0 case and is not evidence for the quadratic family."
+  },
+  "general_inverse_hankel_law": {
+    "statement": "For top t>=1 define c_k=chiD_{t-k} for k=0..t-1 and r(z)=c(z)^(-1) mod z^t over F2. Let B_{ij}=r_{i+j-(t-1)} when i+j>=t-1 and 0 otherwise, alpha_i=chiD_{2i}, beta_i=chiD_{2i+1}. On the nonzero support, f=(lambda_x+alpha)^T B (lambda_y+beta). Equivalently the quadratic part is xor_{h=0}^{t-1} r_h q<t-1+h>, with affine terms lx^T B beta, alpha^T B ly, and constant alpha^T B beta.",
+    "magnitude": "S=(-1)^f 2^(2L-t)",
+    "pure_top_even": "chiD=2^(2m): f=q<2m-1> ^ ly<m-1>",
+    "pure_top_odd": "chiD=2^(2m+1): f=q<2m> ^ lx<m>",
+    "width_warning": "the lower chiD digits can select product digits above the input width; e.g. at t=2 digit q2 is required. A width-(L-1) truncation of qmul destroys exactly those boundary digits."
+  },
+  "hostile_validation": {
+    "decoded_law_L3_all_nonzero": {
+      "nonzero_lambdas": 73,
+      "sign_or_value_mismatches": 0,
+      "pass": true
+    },
+    "decoded_law_exhaustive_exact_values": {
+      "L3": {
+        "characters_tested": 112,
+        "nonzero_lambdas": 73,
+        "exact_value_mismatches": 0,
+        "first_mismatches": [],
+        "pass": true
+      },
+      "L4": {
+        "characters_tested": 960,
+        "nonzero_lambdas": 585,
+        "exact_value_mismatches": 0,
+        "first_mismatches": [],
+        "pass": true
+      },
+      "L5": {
+        "characters_tested": 7936,
+        "nonzero_lambdas": 4681,
+        "exact_value_mismatches": 0,
+        "first_mismatches": [],
+        "pass": true
+      }
+    },
+    "L4_chiD8": {
+      "table": {
+        "top": 3,
+        "support_count": 64,
+        "magnitude": 32,
+        "sign_rows": [
+          "++++++++",
+          "++++----",
+          "--++--++",
+          "--++++--",
+          "+-+-+-+-",
+          "+-+--+-+",
+          "-++--++-",
+          "-++-+--+"
+        ],
+        "value_rows": [
+          [
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32
+          ],
+          [
+            32,
+            32,
+            32,
+            32,
+            -32,
+            -32,
+            -32,
+            -32
+          ],
+          [
+            -32,
+            -32,
+            32,
+            32,
+            -32,
+            -32,
+            32,
+            32
+          ],
+          [
+            -32,
+            -32,
+            32,
+            32,
+            32,
+            32,
+            -32,
+            -32
+          ],
+          [
+            32,
+            -32,
+            32,
+            -32,
+            32,
+            -32,
+            32,
+            -32
+          ],
+          [
+            32,
+            -32,
+            32,
+            -32,
+            -32,
+            32,
+            -32,
+            32
+          ],
+          [
+            -32,
+            32,
+            32,
+            -32,
+            -32,
+            32,
+            32,
+            -32
+          ],
+          [
+            -32,
+            32,
+            32,
+            -32,
+            32,
+            -32,
+            -32,
+            32
+          ]
+        ],
+        "nonzero": [
+          {
+            "lx": 0,
+            "ly": 0,
+            "sum": 32,
+            "sign_bit": 0
+          },
+          {
+            "lx": 0,
+            "ly": 1,
+            "sum": 32,
+            "sign_bit": 0
+          },
+          {
+            "lx": 0,
+            "ly": 2,
+            "sum": 32,
+            "sign_bit": 0
+          },
+          {
+            "lx": 0,
+            "ly": 3,
+            "sum": 32,
+            "sign_bit": 0
+          },
+          {
+            "lx": 0,
+            "ly": 4,
+            "sum": 32,
+            "sign_bit": 0
+          },
+          {
+            "lx": 0,
+            "ly": 5,
+            "sum": 32,
+            "sign_bit": 0
+          },
+          {
+            "lx": 0,
+            "ly": 6,
+            "sum": 32,
+            "sign_bit": 0
+          },
+          {
+            "lx": 0,
+            "ly": 7,
+            "sum": 32,
+            "sign_bit": 0
+          },
+          {
+            "lx": 1,
+            "ly": 0,
+            "sum": 32,
+            "sign_bit": 0
+          },
+          {
+            "lx": 1,
+            "ly": 1,
+            "sum": 32,
+            "sign_bit": 0
+          },
+          {
+            "lx": 1,
+            "ly": 2,
+            "sum": 32,
+            "sign_bit": 0
+          },
+          {
+            "lx": 1,
+            "ly": 3,
+            "sum": 32,
+            "sign_bit": 0
+          },
+          {
+            "lx": 1,
+            "ly": 4,
+            "sum": -32,
+            "sign_bit": 1
+          },
+          {
+            "lx": 1,
+            "ly": 5,
+            "sum": -32,
+            "sign_bit": 1
+          },
+          {
+            "lx": 1,
+            "ly": 6,
+            "sum": -32,
+            "sign_bit": 1
+          },
+          {
+            "lx": 1,
+            "ly": 7,
+            "sum": -32,
+            "sign_bit": 1
+          },
+          {
+            "lx": 2,
+            "ly": 0,
+            "sum": -32,
+            "sign_bit": 1
+          },
+          {
+            "lx": 2,
+            "ly": 1,
+            "sum": -32,
+            "sign_bit": 1
+          },
+          {
+            "lx": 2,
+            "ly": 2,
+            "sum": 32,
+            "sign_bit": 0
+          },
+          {
+            "lx": 2,
+            "ly": 3,
+            "sum": 32,
+            "sign_bit": 0
+          },
+          {
+            "lx": 2,
+            "ly": 4,
+            "sum": -32,
+            "sign_bit": 1
+          },
+          {
+            "lx": 2,
+            "ly": 5,
+            "sum": -32,
+            "sign_bit": 1
+          },
+          {
+            "lx": 2,
+            "ly": 6,
+            "sum": 32,
+            "sign_bit": 0
+          },
+          {
+            "lx": 2,
+            "ly": 7,
+            "sum": 32,
+            "sign_bit": 0
+          },
+          {
+            "lx": 3,
+            "ly": 0,
+            "sum": -32,
+            "sign_bit": 1
+          },
+          {
+            "lx": 3,
+            "ly": 1,
+            "sum": -32,
+            "sign_bit": 1
+          },
+          {
+            "lx": 3,
+            "ly": 2,
+            "sum": 32,
+            "sign_bit": 0
+          },
+          {
+            "lx": 3,
+            "ly": 3,
+            "sum": 32,
+            "sign_bit": 0
+          },
+          {
+            "lx": 3,
+            "ly": 4,
+            "sum": 32,
+            "sign_bit": 0
+          },
+          {
+            "lx": 3,
+            "ly": 5,
+            "sum": 32,
+            "sign_bit": 0
+          },
+          {
+            "lx": 3,
+            "ly": 6,
+            "sum": -32,
+            "sign_bit": 1
+          },
+          {
+            "lx": 3,
+            "ly": 7,
+            "sum": -32,
+            "sign_bit": 1
+          },
+          {
+            "lx": 4,
+            "ly": 0,
+            "sum": 32,
+            "sign_bit": 0
+          },
+          {
+            "lx": 4,
+            "ly": 1,
+            "sum": -32,
+            "sign_bit": 1
+          },
+          {
+            "lx": 4,
+            "ly": 2,
+            "sum": 32,
+            "sign_bit": 0
+          },
+          {
+            "lx": 4,
+            "ly": 3,
+            "sum": -32,
+            "sign_bit": 1
+          },
+          {
+            "lx": 4,
+            "ly": 4,
+            "sum": 32,
+            "sign_bit": 0
+          },
+          {
+            "lx": 4,
+            "ly": 5,
+            "sum": -32,
+            "sign_bit": 1
+          },
+          {
+            "lx": 4,
+            "ly": 6,
+            "sum": 32,
+            "sign_bit": 0
+          },
+          {
+            "lx": 4,
+            "ly": 7,
+            "sum": -32,
+            "sign_bit": 1
+          },
+          {
+            "lx": 5,
+            "ly": 0,
+            "sum": 32,
+            "sign_bit": 0
+          },
+          {
+            "lx": 5,
+            "ly": 1,
+            "sum": -32,
+            "sign_bit": 1
+          },
+          {
+            "lx": 5,
+            "ly": 2,
+            "sum": 32,
+            "sign_bit": 0
+          },
+          {
+            "lx": 5,
+            "ly": 3,
+            "sum": -32,
+            "sign_bit": 1
+          },
+          {
+            "lx": 5,
+            "ly": 4,
+            "sum": -32,
+            "sign_bit": 1
+          },
+          {
+            "lx": 5,
+            "ly": 5,
+            "sum": 32,
+            "sign_bit": 0
+          },
+          {
+            "lx": 5,
+            "ly": 6,
+            "sum": -32,
+            "sign_bit": 1
+          },
+          {
+            "lx": 5,
+            "ly": 7,
+            "sum": 32,
+            "sign_bit": 0
+          },
+          {
+            "lx": 6,
+            "ly": 0,
+            "sum": -32,
+            "sign_bit": 1
+          },
+          {
+            "lx": 6,
+            "ly": 1,
+            "sum": 32,
+            "sign_bit": 0
+          },
+          {
+            "lx": 6,
+            "ly": 2,
+            "sum": 32,
+            "sign_bit": 0
+          },
+          {
+            "lx": 6,
+            "ly": 3,
+            "sum": -32,
+            "sign_bit": 1
+          },
+          {
+            "lx": 6,
+            "ly": 4,
+            "sum": -32,
+            "sign_bit": 1
+          },
+          {
+            "lx": 6,
+            "ly": 5,
+            "sum": 32,
+            "sign_bit": 0
+          },
+          {
+            "lx": 6,
+            "ly": 6,
+            "sum": 32,
+            "sign_bit": 0
+          },
+          {
+            "lx": 6,
+            "ly": 7,
+            "sum": -32,
+            "sign_bit": 1
+          },
+          {
+            "lx": 7,
+            "ly": 0,
+            "sum": -32,
+            "sign_bit": 1
+          },
+          {
+            "lx": 7,
+            "ly": 1,
+            "sum": 32,
+            "sign_bit": 0
+          },
+          {
+            "lx": 7,
+            "ly": 2,
+            "sum": 32,
+            "sign_bit": 0
+          },
+          {
+            "lx": 7,
+            "ly": 3,
+            "sum": -32,
+            "sign_bit": 1
+          },
+          {
+            "lx": 7,
+            "ly": 4,
+            "sum": 32,
+            "sign_bit": 0
+          },
+          {
+            "lx": 7,
+            "ly": 5,
+            "sum": -32,
+            "sign_bit": 1
+          },
+          {
+            "lx": 7,
+            "ly": 6,
+            "sum": -32,
+            "sign_bit": 1
+          },
+          {
+            "lx": 7,
+            "ly": 7,
+            "sum": 32,
+            "sign_bit": 0
+          }
+        ]
+      },
+      "corrected_candidate": {
+        "expression": "q2 ^ lx1",
+        "nonzero_lambdas": 64,
+        "mismatches": 0,
+        "mismatch_points": [],
+        "pass": true
+      },
+      "naive_L3_extrapolation_negative_control": {
+        "expression": "q2 ^ ly0",
+        "nonzero_lambdas": 64,
+        "mismatches": 32,
+        "mismatch_points": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            6,
+            4
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            7,
+            0
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            7,
+            4
+          ],
+          [
+            7,
+            6
+          ]
+        ],
+        "pass": false
+      },
+      "single_digit_strict_width3_fit_audit": {
+        "candidates_tested": 192,
+        "best_mismatches": 0,
+        "exact_fit_count": 1,
+        "exact_fits": [
+          {
+            "product_digit": 2,
+            "linear_mask": 2,
+            "linear_expression": "lx1",
+            "constant": 0
+          }
+        ]
+      }
+    }
+  }
+}
