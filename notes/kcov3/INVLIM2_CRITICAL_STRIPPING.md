@@ -269,6 +269,40 @@ closed-form corrections. These are marginals, not joint independence; but the
 product-structure theorem for digit cylinders of the input distribution. This is
 evidence-grade, computed by exact convolution, not yet artifacted.
 
+## CORRECTION: stateless criticality is not the transition-loss automaton
+
+Exact measurement (precision 3 -> 4, both integer-exact input distributions):
+grouping precision-4 accepted mass by reduction to precision-3 states shows that
+states critical in the stateless digit-extension sense die with probability exactly
+**1/2**, not 1. Reason: the stateless lift test varied only the two new witness
+digits `(e0,e1)`, but the actual precision refinement also adds new coefficient
+digits of `H,A,B,D`, and the new digits of `A,B,D` all enter the obstruction bit
+linearly (`D`'s new digit directly, `A,B`'s through the polar term). For a critical
+state (`c0=c1=0`, witness cancellation impossible) the coefficient digits still
+rescue exactly half of the extensions.
+
+Additional measurements: most non-critical accepted states have death fraction 0
+(395 of the positive-mass states at precision 3); a minority have 1/2 or other
+mass-weighted fractions. The transition loss `d(v,L)` is therefore NOT the mass of
+the stateless-critical set (verified negative: e.g. v0/L3 critical-set mass
+81/4096 vs actual loss 4095/65536, ratio ~3.16); it is the mu-weighted sum of
+per-state death probabilities over ALL accepted states.
+
+Consequences:
+
+- The stripping count recurrence (Lemmas S,E, fiber geometry) remains exact
+  combinatorics of witness fibers, but its direct link to transition losses is
+  broken; the corrected automaton must include coefficient-digit rescue.
+- The correct finite object: for each accepted state, the obstruction bit of each
+  witness is a LINEAR equation in six new digits `(e0,e1,h,a,b,d)`; death means no
+  witness equation is satisfied. This is finite, triangular, and analyzable — the
+  proper sharpening of the finite statement.
+- The unit-stratum proof is unaffected: there completion is invertible, acceptance
+  is norm membership of `W`, and no witness-existence subtlety arises.
+
+Recorded as a correction per methodology; the affected interpretive claims in this
+memo (not the count/fiber facts) are superseded.
+
 ## What remains for the critical-ladder proof
 
 1. Prove the stripping bijection for all `L,v` (the algebra above is the core; the
