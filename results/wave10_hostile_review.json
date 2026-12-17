@@ -1,0 +1,1239 @@
+{
+ "wave": 10,
+ "role": "independent hostile reviewer",
+ "branch": "research/kcov-iv-invariance-20261216",
+ "date": "2026-12-17",
+ "method": "from-scratch rebuild; exact arithmetic (F2[q] carryless, frozenset-monomial boolean polynomials, GF(2) linear algebra, Python bigints); no author-checker reuse; double-run determinism on the two numeric batteries",
+ "claims": {
+  "claim1_carrier_open_c": {
+   "target": "S2(b)-linear (decimation lemma r(z^2)c(z)=r(z), D_x0=F, D_yj=Psi(2j)); CUBE (inverse-Hankel collapse M'^-1[i][j]=sigma_{k-1-i-j}, WW->sigma_1, affine phase); E-law L=kappa*E mod z^k; constant psi(0)=H1+(kappa E)_k=H1+E_k",
+   "verdict": "SURVIVES",
+   "double_run_byte_identical": true,
+   "checks": [
+    {
+     "id": "A1_decimation",
+     "claim": "r(z^2)c(z)=r(z) and digit form",
+     "scope": "k in {2..8,10,12,14}, 20 dl each",
+     "bad": 0,
+     "total": 4460
+    },
+    {
+     "id": "B1_wform_numeric",
+     "claim": "true Phi == W-form (M'=W_{i+j-k+1} etc.)",
+     "scope": "k in [2, 3, 4, 5, 6, 7, 8, 9, 10], 25 centers x 3 dl x 4 (a,b)",
+     "bad": 0,
+     "total": 2700
+    },
+    {
+     "id": "B2_wform_symbolic",
+     "claim": "W-form all-parameter symbolic (M', la, lb, phi0)",
+     "scope": "k = 2..4",
+     "bad": 0,
+     "total": 50
+    },
+    {
+     "id": "C1_inverse_hankel_collapse",
+     "claim": "M'^-1 = sigma-Hankel; T=sigma; <O,M'^-1E> = W_1",
+     "scope": "k in [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], 12 centers each",
+     "bad": 0,
+     "total": 132
+    },
+    {
+     "id": "D1_elaw_constant",
+     "claim": "L == kappa*E mod z^k; psi(0) == H1 + (kappa E)_k (+locus form)",
+     "scope": "k in [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14], <= 60 centers each",
+     "bad": 0,
+     "total": 703
+    },
+    {
+     "id": "D2_psi_affinity_numeric",
+     "claim": "boxed psi(dl) == psi0 ^ XOR dl_m Lambda_m",
+     "scope": "same centers, 30 (k<=10) / 12 random dl each",
+     "bad": 0,
+     "total": 16080
+    },
+    {
+     "id": "D3_cube_sum_law_psi",
+     "claim": "sum_dl (-1)^psi == 2^k (-1)^{H1+Ek} [E_<k=0]",
+     "scope": "k in [8, 9, 10, 11, 12, 13, 14], 120 centers each",
+     "bad": 0,
+     "total": 840
+    },
+    {
+     "id": "D3_cube_sum_law_psi",
+     "claim": "sum_dl (-1)^psi == 2^k (-1)^{H1+Ek} [E_<k=0]",
+     "scope": "k in [2, 3, 4, 5, 6, 7], 60 centers each",
+     "bad": 0,
+     "total": 360
+    },
+    {
+     "id": "D4_cube_sum_law_psi_brute",
+     "claim": "same, brute sum over all 2^k dl",
+     "scope": "k in [2, 3, 4, 5, 6, 7, 8, 9, 10], 12 centers each",
+     "bad": 0,
+     "total": 108
+    },
+    {
+     "id": "E1_cube_sum_truePhi_fullcube",
+     "claim": "sum_cube (-1)^Phi == 2^{2k} c_k  (full cube, L = k+2 centers)",
+     "scope": "k in [2, 3, 4], 6 centers each",
+     "bad": 0,
+     "total": 18
+    },
+    {
+     "id": "E2_truePhi_sampled_k6",
+     "claim": "true Phi == W-form at sampled cube points",
+     "scope": "k=6, 4000 random cube points",
+     "bad": 0,
+     "total": 4000
+    },
+    {
+     "id": "E2_truePhi_sampled_k7",
+     "claim": "true Phi == W-form at sampled cube points",
+     "scope": "k=7, 3000 random cube points",
+     "bad": 0,
+     "total": 3000
+    },
+    {
+     "id": "A2_s2b_linear_numeric",
+     "claim": "lin(Q_0) == F x_0 (S2(b)-linear)",
+     "scope": "k in [2, 3, 4, 5, 6, 7, 8, 9, 10] at L=k+2, 150 cube points each",
+     "bad": 0,
+     "total": 1350
+    },
+    {
+     "id": "F1_formulaP_anchor",
+     "claim": "Q_0 (h=0) ANF: x_i y_j coeff == Psi(i+j) [d<k], 0 above; x0-coeff == F",
+     "scope": "k in [3, 4] at L=k+2, exhaustive cube points",
+     "bad": 0,
+     "total": 1152
+    }
+   ],
+   "total_checks": 34953,
+   "total_bad": 0,
+   "coverage": "k = 2..14 (E-law, cube-sum sampled at k=8..14), boundary L=k+2 explicit in A2/E1/E2/F1"
+  },
+  "claim2_g4_critical_line": {
+   "target": "C1 (K globally Hankel, rank K <= tau+1), C2 (resonance g_{p0-1}=0 on r=t+p0), C3 (range law s <= p0-1, proved-general), C5 (p0=1 collapse)",
+   "verdict": "SURVIVES",
+   "layer0_validation": "J0 closed form, pair-form, box law J1, Theorem-B S-form, master reduction W=2^{2L-t} SJ: 0 bad at L=3,4,5 all regimes (own raw-semantics implementation)",
+   "double_run_byte_identical": true,
+   "checks": {
+    "main_sweep_L4_7": {
+     "tried": 972,
+     "bad": 0,
+     "per_counter_totals": {
+      "tried": 972,
+      "samepar_bad": 0,
+      "hankel_bad": 0,
+      "resonance_bad": 0,
+      "stairtop_bad": 0,
+      "second_bad": 0,
+      "ftop_bad": 0,
+      "range_bad": 0,
+      "offline_rank_bad": 0,
+      "zero_offline_bad": 0,
+      "stair_sig_bad": 0,
+      "f_sig_bad": 0,
+      "c5_profile_bad": 0,
+      "c5_value_bad": 0,
+      "eval_bad": 0,
+      "value_range_bad": 0
+     }
+    },
+    "t8_fresh_L9_10": [
+     {
+      "id": "t8_fresh_cells",
+      "scope": "t=8, p0=1..7, L=9/10, all regimes, 40 pts each",
+      "tried": 2000,
+      "bad": 0,
+      "counters": {
+       "samepar_bad": 0,
+       "hankel_bad": 0,
+       "resonance_bad": 0,
+       "stairtop_bad": 0,
+       "second_bad": 0,
+       "ftop_bad": 0,
+       "range_bad": 0,
+       "offline_rank_bad": 0,
+       "zero_offline_bad": 0,
+       "stair_sig_bad": 0,
+       "f_sig_bad": 0,
+       "c5_profile_bad": 0,
+       "c5_value_bad": 0,
+       "eval_bad": 0,
+       "value_range_bad": 0,
+       "mono_bad": 0
+      }
+     }
+    ],
+    "t8_fresh_L8_9": [
+     {
+      "id": "t8_fresh_cells",
+      "scope": "t=8, p0=1..7, L=8/9, all regimes, 40 pts each",
+      "tried": 1840,
+      "bad": 0,
+      "counters": {
+       "samepar_bad": 0,
+       "hankel_bad": 0,
+       "resonance_bad": 0,
+       "stairtop_bad": 0,
+       "second_bad": 0,
+       "ftop_bad": 0,
+       "range_bad": 0,
+       "offline_rank_bad": 0,
+       "zero_offline_bad": 0,
+       "stair_sig_bad": 0,
+       "f_sig_bad": 0,
+       "c5_profile_bad": 0,
+       "c5_value_bad": 0,
+       "eval_bad": 0,
+       "value_range_bad": 0,
+       "mono_bad": 0
+      }
+     },
+     {
+      "id": "dirty_cell_3_2_4",
+      "scope": "(t,p0,r)=(3,2,4) exhaustive chiD x c x chiH, L=3..6",
+      "tried": 1024,
+      "bad": 0,
+      "counters": {
+       "samepar_bad": 0,
+       "hankel_bad": 0,
+       "resonance_bad": 0,
+       "stairtop_bad": 0,
+       "second_bad": 0,
+       "ftop_bad": 0,
+       "range_bad": 0,
+       "offline_rank_bad": 0,
+       "zero_offline_bad": 0,
+       "stair_sig_bad": 0,
+       "f_sig_bad": 0,
+       "c5_profile_bad": 0,
+       "c5_value_bad": 0,
+       "eval_bad": 0,
+       "value_range_bad": 0,
+       "mono_bad": 0
+      }
+     },
+     {
+      "id": "dirty_cell_3_1_5",
+      "scope": "(t,p0,r)=(3,1,5) exhaustive chiD x c x chiH, L=3..6",
+      "tried": 768,
+      "bad": 0,
+      "counters": {
+       "samepar_bad": 0,
+       "hankel_bad": 0,
+       "resonance_bad": 0,
+       "stairtop_bad": 0,
+       "second_bad": 0,
+       "ftop_bad": 0,
+       "range_bad": 0,
+       "offline_rank_bad": 0,
+       "zero_offline_bad": 0,
+       "stair_sig_bad": 0,
+       "f_sig_bad": 0,
+       "c5_profile_bad": 0,
+       "c5_value_bad": 0,
+       "eval_bad": 0,
+       "value_range_bad": 0,
+       "mono_bad": 0
+      }
+     },
+     {
+      "id": "monomial_law",
+      "scope": "c = 2^(r-1), L=4..8, t=2..6, all regimes, 8 chiD/chiH each",
+      "tried": 1152,
+      "bad": 0
+     }
+    ],
+    "dirty_cell_3_2_4_exhaustive": [
+     {
+      "id": "dirty_cell_3_2_4",
+      "scope": "(t,p0,r)=(3,2,4) exhaustive chiD x c x chiH, L=3..6",
+      "tried": 1024,
+      "bad": 0,
+      "counters": {
+       "samepar_bad": 0,
+       "hankel_bad": 0,
+       "resonance_bad": 0,
+       "stairtop_bad": 0,
+       "second_bad": 0,
+       "ftop_bad": 0,
+       "range_bad": 0,
+       "offline_rank_bad": 0,
+       "zero_offline_bad": 0,
+       "stair_sig_bad": 0,
+       "f_sig_bad": 0,
+       "c5_profile_bad": 0,
+       "c5_value_bad": 0,
+       "eval_bad": 0,
+       "value_range_bad": 0,
+       "mono_bad": 0
+      }
+     }
+    ],
+    "dirty_cell_3_1_5_exhaustive": [
+     {
+      "id": "dirty_cell_3_1_5",
+      "scope": "(t,p0,r)=(3,1,5) exhaustive chiD x c x chiH, L=3..6",
+      "tried": 768,
+      "bad": 0,
+      "counters": {
+       "samepar_bad": 0,
+       "hankel_bad": 0,
+       "resonance_bad": 0,
+       "stairtop_bad": 0,
+       "second_bad": 0,
+       "ftop_bad": 0,
+       "range_bad": 0,
+       "offline_rank_bad": 0,
+       "zero_offline_bad": 0,
+       "stair_sig_bad": 0,
+       "f_sig_bad": 0,
+       "c5_profile_bad": 0,
+       "c5_value_bad": 0,
+       "eval_bad": 0,
+       "value_range_bad": 0,
+       "mono_bad": 0
+      }
+     }
+    ],
+    "monomial_window_law": [
+     {
+      "id": "monomial_law",
+      "scope": "c = 2^(r-1), L=4..8, t=2..6, all regimes, 8 chiD/chiH each",
+      "tried": 1152,
+      "bad": 0
+     }
+    ],
+    "exhaustive_critical_cell_L9_t8_p0_1": {
+     "cell": "L9_t8_p0_1_crit",
+     "points": 131072,
+     "bad": 0,
+     "value_set": {
+      "262144": 32768,
+      "0": 65536,
+      "-262144": 32768
+     }
+    }
+   },
+   "total_bad": 0
+  },
+  "claim3_pairing_hypotheses": {
+   "target": "Theorems W3-top/W3-rec/W3-h0 (given Formula P) and E-boundary (Q0 = delta_{k-1} closed form + Gauss law)",
+   "verdict": "SURVIVES",
+   "symbolic_checks": [
+    {
+     "id": "W3top",
+     "claim": "Psi(d)=0 for d>=k-2; Psi(k-3)=beta_{k-2}; Psi(k-4)=a_{k-2}(1^b_{k-2})^d_{k-1}b_{k-2}",
+     "scope": "symbolic, k in [4, 5, 6, 7, 8]",
+     "bad": 0,
+     "total": 25
+    },
+    {
+     "id": "W3rec",
+     "claim": "Psi^(k)(d) == shift(Psi^(k-1)(d-1)) for d >= 1; both 0 for d >= k-2",
+     "scope": "symbolic, k in [4, 5, 6, 7]",
+     "bad": 0,
+     "total": 30
+    },
+    {
+     "id": "L1L2",
+     "claim": "r-shift and product-shift lemmas (with AB corrections)",
+     "scope": "symbolic, k in [4, 5, 6, 7]",
+     "bad": 0,
+     "total": 90
+    },
+    {
+     "id": "S4a",
+     "claim": "F^(k) == Psi^(k)(-1) = sum r_t[(A2)_n + (AB)_n + (B2)_{n-1}], n = t+k-1 (J_0 = 0)",
+     "scope": "symbolic, k in [3, 4, 5, 6, 7, 8]",
+     "bad": 0,
+     "total": 6
+    },
+    {
+     "id": "O2_Jfamily",
+     "claim": "J_i == 0 for all i >= 0 (x/y linear-coefficient identities)",
+     "scope": "symbolic, k in [3, 4, 5, 6, 7], i = 0..k",
+     "bad": 0,
+     "total": 30
+    },
+    {
+     "id": "O3_const",
+     "claim": "sum_t r_t (De.Do)_{t+k-1} == delta_{k-1}",
+     "scope": "symbolic, k in [3, 4, 5, 6, 7, 8]",
+     "bad": 0,
+     "total": 6
+    },
+    {
+     "id": "W3h0_diff",
+     "claim": "F^(k) != shift(F^(k-1)); diff structure recorded",
+     "scope": "symbolic, k in [5, 6, 7]",
+     "bad": 0,
+     "total": 3,
+     "diffs": {
+      "5": {
+       "missing": [
+        64,
+        72,
+        132,
+        2176
+       ],
+       "extra": [
+        4,
+        40,
+        68,
+        130,
+        1152,
+        2056,
+        2184,
+        4160,
+        4168,
+        4228
+       ],
+       "missing_without_displaced_extra": [
+        64
+       ],
+       "extra_unmatched": [
+        4,
+        40,
+        2056,
+        2184,
+        4160,
+        4168,
+        4228
+       ]
+      },
+      "6": {
+       "missing": [
+        8,
+        144,
+        264,
+        516,
+        8704,
+        16400,
+        16912
+       ],
+       "extra": [
+        80,
+        128,
+        136,
+        260,
+        514,
+        4608,
+        8208,
+        8720,
+        16640,
+        16656,
+        16896,
+        16904,
+        32776,
+        32912,
+        33032,
+        33284,
+        49664
+       ],
+       "missing_without_displaced_extra": [
+        8
+       ],
+       "extra_unmatched": [
+        80,
+        128,
+        8720,
+        16640,
+        16656,
+        16896,
+        32776,
+        32912,
+        33032,
+        33284,
+        49664
+       ]
+      },
+      "7": {
+       "missing": [
+        288,
+        512,
+        528,
+        1032,
+        2052,
+        34816,
+        65568,
+        67616,
+        132096,
+        132128,
+        133120,
+        133136
+       ],
+       "extra": [
+        8,
+        160,
+        272,
+        520,
+        1028,
+        2050,
+        18432,
+        32800,
+        34848,
+        66560,
+        66592,
+        67600,
+        131088,
+        131104,
+        131616,
+        132112,
+        133128,
+        133152,
+        262432,
+        262656,
+        262672,
+        263176,
+        264196,
+        329728,
+        393248,
+        395296
+       ],
+       "missing_without_displaced_extra": [
+        512,
+        133120
+       ],
+       "extra_unmatched": [
+        8,
+        160,
+        34848,
+        66592,
+        131088,
+        131104,
+        131616,
+        133152,
+        262432,
+        262656,
+        262672,
+        263176,
+        264196,
+        329728,
+        393248,
+        395296
+       ]
+      }
+     }
+    },
+    {
+     "id": "byte_match_k6",
+     "scope": "vs pairing_g9_data.json",
+     "match": true,
+     "mine_missing": [
+      8,
+      144,
+      264,
+      516,
+      8704,
+      16400,
+      16912
+     ],
+     "mine_extra": [
+      80,
+      128,
+      136,
+      260,
+      514,
+      4608,
+      8208,
+      8720,
+      16640,
+      16656,
+      16896,
+      16904,
+      32776,
+      32912,
+      33032,
+      33284,
+      49664
+     ],
+     "recorded_missing": [
+      8,
+      144,
+      264,
+      516,
+      8704,
+      16400,
+      16912
+     ],
+     "recorded_extra": [
+      80,
+      128,
+      136,
+      260,
+      514,
+      4608,
+      8208,
+      8720,
+      16640,
+      16656,
+      16896,
+      16904,
+      32776,
+      32912,
+      33032,
+      33284,
+      49664
+     ]
+    }
+   ],
+   "byte_match_k6": {
+    "match": true,
+    "missing": [
+     8,
+     144,
+     264,
+     516,
+     8704,
+     16400,
+     16912
+    ],
+    "extra": [
+     80,
+     128,
+     136,
+     260,
+     514,
+     4608,
+     8208,
+     8720,
+     16640,
+     16656,
+     16896,
+     16904,
+     32776,
+     32912,
+     33032,
+     33284,
+     49664
+    ],
+    "source": "pairing_g9_data.json observations.L7_h0_recursion_fails"
+   },
+   "displacement_samples_verified": [
+    "a4b2->a3b2",
+    "b4d3->b4d2",
+    "a4d4->a4d3"
+   ],
+   "eboundary_independent_regen": {
+    "stratum": "K1 = full depth-k cube (K1 top-digit constraints automatic); L7: 65536 pts regenerated from scratch (no surv7.bin)",
+    "L4_L6": [
+     {
+      "id": "EB1_L4",
+      "scope": "L=4, all cube pts, basis-linear test",
+      "bad": 0,
+      "total": 256
+     },
+     {
+      "id": "EB2_L4",
+      "scope": "L=4, mode=full",
+      "bad": 0,
+      "total": 128
+     },
+     {
+      "id": "EB3_L4",
+      "scope": "L=4, full Gauss sums",
+      "bad": 0,
+      "total": 128
+     },
+     {
+      "id": "EB1_L5",
+      "scope": "L=5, all cube pts, basis-linear test",
+      "bad": 0,
+      "total": 2048
+     },
+     {
+      "id": "EB2_L5",
+      "scope": "L=5, mode=full",
+      "bad": 0,
+      "total": 1024
+     },
+     {
+      "id": "EB3_L5",
+      "scope": "L=5, full Gauss sums",
+      "bad": 0,
+      "total": 1024
+     },
+     {
+      "id": "EB1_L6",
+      "scope": "L=6, all cube pts, basis-linear test",
+      "bad": 0,
+      "total": 16384
+     },
+     {
+      "id": "EB2_L6",
+      "scope": "L=6, mode=deriv+sample",
+      "bad": 0,
+      "total": 8192
+     },
+     {
+      "id": "EB3_L6",
+      "scope": "L=6, full Gauss sums",
+      "bad": 0,
+      "total": 512
+     },
+     {
+      "id": "EBdeg_L6",
+      "scope": "L=6, 3rd-derivative spot",
+      "bad": 0,
+      "total": 32
+     }
+    ],
+    "L7_chunks": [
+     {
+      "chunk": 0,
+      "n": 16384,
+      "bad_eb1": 0,
+      "bad_eb2": 0,
+      "bad_eb3": 0,
+      "n_gauss": 64,
+      "n_third": 4,
+      "bad_deg": 0
+     },
+     {
+      "chunk": 1,
+      "n": 16384,
+      "bad_eb1": 0,
+      "bad_eb2": 0,
+      "bad_eb3": 0,
+      "n_gauss": 64,
+      "n_third": 4,
+      "bad_deg": 0
+     },
+     {
+      "chunk": 2,
+      "n": 16384,
+      "bad_eb1": 0,
+      "bad_eb2": 0,
+      "bad_eb3": 0,
+      "n_gauss": 64,
+      "n_third": 4,
+      "bad_deg": 0
+     },
+     {
+      "chunk": 3,
+      "n": 16384,
+      "bad_eb1": 0,
+      "bad_eb2": 0,
+      "bad_eb3": 0,
+      "n_gauss": 64,
+      "n_third": 4,
+      "bad_deg": 0
+     }
+    ],
+    "L7_total_points": 65536,
+    "L7_total_bad": 0,
+    "L7_full_gauss_sums": 256,
+    "convention_discriminator": "unfolded De fails 96/128 at L4; folded (chiD_k included) is correct, matching the note's warning"
+   }
+  },
+  "claim4_width8_census": {
+   "target": "lift-bijection law DP(v,L+1) = n_pos(v,L) at 21/21 measured transitions",
+   "verdict": "SURVIVES (as measured); law is a triviality for v < L \u2014 novelty downgraded, see structural_finding",
+   "committed_arithmetic": {
+    "transitions": 21,
+    "mismatches": 0,
+    "rows": [
+     {
+      "v": 0,
+      "L": 5,
+      "L+1": 6,
+      "n_pos(v,L)": 32768,
+      "DP(v,L+1)": 32768,
+      "equal": true,
+      "src": "g11/w8 json",
+      "link_fail_parent(dst)": null,
+      "link_fail_pattern(dst)": null
+     },
+     {
+      "v": 0,
+      "L": 6,
+      "L+1": 7,
+      "n_pos(v,L)": 262144,
+      "DP(v,L+1)": 262144,
+      "equal": true,
+      "src": "g11/w8 json",
+      "link_fail_parent(dst)": 0,
+      "link_fail_pattern(dst)": 0
+     },
+     {
+      "v": 0,
+      "L": 7,
+      "L+1": 8,
+      "n_pos(v,L)": 2097152,
+      "DP(v,L+1)": 2097152,
+      "equal": true,
+      "src": "g11/w8 json",
+      "link_fail_parent(dst)": 0,
+      "link_fail_pattern(dst)": 0
+     },
+     {
+      "v": 1,
+      "L": 3,
+      "L+1": 4,
+      "n_pos(v,L)": 64,
+      "DP(v,L+1)": 64,
+      "equal": true,
+      "src": "g11/w8 json",
+      "link_fail_parent(dst)": null,
+      "link_fail_pattern(dst)": null
+     },
+     {
+      "v": 1,
+      "L": 4,
+      "L+1": 5,
+      "n_pos(v,L)": 512,
+      "DP(v,L+1)": 512,
+      "equal": true,
+      "src": "g11/w8 json",
+      "link_fail_parent(dst)": null,
+      "link_fail_pattern(dst)": null
+     },
+     {
+      "v": 1,
+      "L": 5,
+      "L+1": 6,
+      "n_pos(v,L)": 4096,
+      "DP(v,L+1)": 4096,
+      "equal": true,
+      "src": "g11/w8 json",
+      "link_fail_parent(dst)": null,
+      "link_fail_pattern(dst)": null
+     },
+     {
+      "v": 1,
+      "L": 6,
+      "L+1": 7,
+      "n_pos(v,L)": 32768,
+      "DP(v,L+1)": 32768,
+      "equal": true,
+      "src": "g11/w8 json",
+      "link_fail_parent(dst)": 0,
+      "link_fail_pattern(dst)": 0
+     },
+     {
+      "v": 1,
+      "L": 7,
+      "L+1": 8,
+      "n_pos(v,L)": 262144,
+      "DP(v,L+1)": 262144,
+      "equal": true,
+      "src": "g11/w8 json",
+      "link_fail_parent(dst)": 0,
+      "link_fail_pattern(dst)": 0
+     },
+     {
+      "v": 2,
+      "L": 4,
+      "L+1": 5,
+      "n_pos(v,L)": 576,
+      "DP(v,L+1)": 576,
+      "equal": true,
+      "src": "g11/w8 json",
+      "link_fail_parent(dst)": null,
+      "link_fail_pattern(dst)": null
+     },
+     {
+      "v": 2,
+      "L": 5,
+      "L+1": 6,
+      "n_pos(v,L)": 512,
+      "DP(v,L+1)": 512,
+      "equal": true,
+      "src": "g11/w8 json",
+      "link_fail_parent(dst)": null,
+      "link_fail_pattern(dst)": null
+     },
+     {
+      "v": 2,
+      "L": 6,
+      "L+1": 7,
+      "n_pos(v,L)": 4096,
+      "DP(v,L+1)": 4096,
+      "equal": true,
+      "src": "g11/w8 json",
+      "link_fail_parent(dst)": 0,
+      "link_fail_pattern(dst)": 0
+     },
+     {
+      "v": 2,
+      "L": 7,
+      "L+1": 8,
+      "n_pos(v,L)": 32768,
+      "DP(v,L+1)": 32768,
+      "equal": true,
+      "src": "g11/w8 json",
+      "link_fail_parent(dst)": 0,
+      "link_fail_pattern(dst)": 0
+     },
+     {
+      "v": 3,
+      "L": 5,
+      "L+1": 6,
+      "n_pos(v,L)": 6208,
+      "DP(v,L+1)": 6208,
+      "equal": true,
+      "src": "g11/w8 json",
+      "link_fail_parent(dst)": null,
+      "link_fail_pattern(dst)": null
+     },
+     {
+      "v": 3,
+      "L": 6,
+      "L+1": 7,
+      "n_pos(v,L)": 16896,
+      "DP(v,L+1)": 16896,
+      "equal": true,
+      "src": "g11/w8 json",
+      "link_fail_parent(dst)": 0,
+      "link_fail_pattern(dst)": 0
+     },
+     {
+      "v": 3,
+      "L": 7,
+      "L+1": 8,
+      "n_pos(v,L)": 4096,
+      "DP(v,L+1)": 4096,
+      "equal": true,
+      "src": "g11/w8 json",
+      "link_fail_parent(dst)": 0,
+      "link_fail_pattern(dst)": 0
+     },
+     {
+      "v": 4,
+      "L": 5,
+      "L+1": 6,
+      "n_pos(v,L)": 3080,
+      "DP(v,L+1)": 3080,
+      "equal": true,
+      "src": "g11/w8 json",
+      "link_fail_parent(dst)": null,
+      "link_fail_pattern(dst)": null
+     },
+     {
+      "v": 4,
+      "L": 6,
+      "L+1": 7,
+      "n_pos(v,L)": 24640,
+      "DP(v,L+1)": 24640,
+      "equal": true,
+      "src": "g11/w8 json",
+      "link_fail_parent(dst)": 0,
+      "link_fail_pattern(dst)": 0
+     },
+     {
+      "v": 4,
+      "L": 7,
+      "L+1": 8,
+      "n_pos(v,L)": 197120,
+      "DP(v,L+1)": 197120,
+      "equal": true,
+      "src": "g11/w8 json",
+      "link_fail_parent(dst)": 65536,
+      "link_fail_pattern(dst)": 0
+     },
+     {
+      "v": 5,
+      "L": 6,
+      "L+1": 7,
+      "n_pos(v,L)": 12296,
+      "DP(v,L+1)": 12296,
+      "equal": true,
+      "src": "g11/w8 json",
+      "link_fail_parent(dst)": 0,
+      "link_fail_pattern(dst)": 0
+     },
+     {
+      "v": 5,
+      "L": 7,
+      "L+1": 8,
+      "n_pos(v,L)": 98368,
+      "DP(v,L+1)": 98368,
+      "equal": true,
+      "src": "g11/w8 json",
+      "link_fail_parent(dst)": 32768,
+      "link_fail_pattern(dst)": 0
+     },
+     {
+      "v": 6,
+      "L": 7,
+      "L+1": 8,
+      "n_pos(v,L)": 49160,
+      "DP(v,L+1)": 49160,
+      "equal": true,
+      "src": "g11/w8 json",
+      "link_fail_parent(dst)": 49160,
+      "link_fail_pattern(dst)": 0
+     }
+    ]
+   },
+   "independent_engine": {
+    "per_stratum_matches_committed": [
+     {
+      "(v,L)": "(0,3)",
+      "acc": 320,
+      "dp": 128,
+      "regen": 64
+     },
+     {
+      "(v,L)": "(1,3)",
+      "acc": 104,
+      "dp": 8,
+      "regen": 8
+     },
+     {
+      "(v,L)": "(0,4)",
+      "acc": 4608,
+      "dp": 512,
+      "regen": 512
+     },
+     {
+      "(v,L)": "(1,4)",
+      "acc": 1600,
+      "dp": 64,
+      "regen": 64
+     },
+     {
+      "(v,L)": "(2,4)",
+      "acc": 872,
+      "dp": 200,
+      "regen": 8
+     },
+     {
+      "(v,L)": "(2,5)",
+      "acc": 13888,
+      "dp": 576,
+      "regen": 64
+     },
+     {
+      "(v,L)": "(3,5)",
+      "acc": 7016,
+      "dp": 776,
+      "regen": 520
+     },
+     {
+      "(v,L)": "(4,5)",
+      "acc": 3511,
+      "dp": 386,
+      "regen": 0
+     }
+    ],
+    "set_bijections_v_lt_L": [
+     {
+      "v": 1,
+      "L": 3,
+      "L+1": 4,
+      "n_pos": 64,
+      "DP": 64,
+      "set_eq": true,
+      "count_ok": true,
+      "in_claimed_21": true
+     },
+     {
+      "v": 1,
+      "L": 4,
+      "L+1": 5,
+      "n_pos": 512,
+      "DP": 512,
+      "set_eq": true,
+      "count_ok": true,
+      "in_claimed_21": true
+     },
+     {
+      "v": 2,
+      "L": 4,
+      "L+1": 5,
+      "n_pos": 576,
+      "DP": 576,
+      "set_eq": true,
+      "count_ok": true,
+      "in_claimed_21": true
+     },
+     {
+      "v": 2,
+      "L": 5,
+      "L+1": 6,
+      "n_pos": 512,
+      "DP": 512,
+      "set_eq": true,
+      "count_ok": true,
+      "in_claimed_21": true
+     },
+     {
+      "v": 3,
+      "L": 5,
+      "L+1": 6,
+      "n_pos": 6208,
+      "DP": 6208,
+      "set_eq": true,
+      "count_ok": true,
+      "in_claimed_21": true
+     },
+     {
+      "v": 4,
+      "L": 5,
+      "L+1": 6,
+      "n_pos": 3080,
+      "DP": 3080,
+      "set_eq": true,
+      "count_ok": true,
+      "in_claimed_21": true
+     },
+     {
+      "v": 0,
+      "L": 3,
+      "L+1": 4,
+      "n_pos": 512,
+      "DP": 512,
+      "set_eq": true,
+      "count_ok": true,
+      "in_claimed_21": false
+     },
+     {
+      "v": 2,
+      "L": 3,
+      "L+1": 4,
+      "n_pos": 200,
+      "DP": 200,
+      "set_eq": true,
+      "count_ok": true,
+      "in_claimed_21": false
+     },
+     {
+      "v": 0,
+      "L": 4,
+      "L+1": 5,
+      "n_pos": 4096,
+      "DP": 4096,
+      "set_eq": true,
+      "count_ok": true,
+      "in_claimed_21": false
+     },
+     {
+      "v": 3,
+      "L": 4,
+      "L+1": 5,
+      "n_pos": 776,
+      "DP": 776,
+      "set_eq": true,
+      "count_ok": true,
+      "in_claimed_21": false
+     }
+    ],
+    "fresh_transitions_also_satisfying_law": [
+     {
+      "v": 0,
+      "L": 3,
+      "L+1": 4,
+      "n_pos": 512,
+      "DP": 512,
+      "set_eq": true,
+      "count_ok": true,
+      "in_claimed_21": false
+     },
+     {
+      "v": 2,
+      "L": 3,
+      "L+1": 4,
+      "n_pos": 200,
+      "DP": 200,
+      "set_eq": true,
+      "count_ok": true,
+      "in_claimed_21": false
+     },
+     {
+      "v": 0,
+      "L": 4,
+      "L+1": 5,
+      "n_pos": 4096,
+      "DP": 4096,
+      "set_eq": true,
+      "count_ok": true,
+      "in_claimed_21": false
+     },
+     {
+      "v": 3,
+      "L": 4,
+      "L+1": 5,
+      "n_pos": 776,
+      "DP": 776,
+      "set_eq": true,
+      "count_ok": true,
+      "in_claimed_21": false
+     }
+    ],
+    "boundary_probes_v_eq_L_fail_as_expected": [
+     {
+      "v": 3,
+      "L": 3,
+      "L+1": 4,
+      "n_pos": 195,
+      "DP": 98,
+      "set_eq": false,
+      "count_ok": false,
+      "in_claimed_21": false
+     },
+     {
+      "v": 4,
+      "L": 4,
+      "L+1": 5,
+      "n_pos": 771,
+      "DP": 386,
+      "set_eq": false,
+      "count_ok": false,
+      "in_claimed_21": false
+     },
+     {
+      "v": 5,
+      "L": 4,
+      "L+1": 5,
+      "n_pos": 771,
+      "DP": 385,
+      "set_eq": false,
+      "count_ok": false,
+      "in_claimed_21": false
+     },
+     {
+      "v": 5,
+      "L": 5,
+      "L+1": 6,
+      "n_pos": 3075,
+      "DP": 1538,
+      "set_eq": false,
+      "count_ok": false,
+      "in_claimed_21": false
+     }
+    ],
+    "consistency_rule_crosscheck_fast_vs_generic": {
+     "bad": 0,
+     "total": 304
+    }
+   },
+   "structural_finding": {
+    "status": "PROOF-SKETCH (in fact a complete 2-line argument at engine-semantics level)",
+    "statement": "For v < L, DP(v,L+1) = n_pos(v,L) is a tautology: (1) F_{L+1}(S';z2) = F_L(S; z2 mod q^L) mod q^L, so a dp child's witness reduces to a parent witness, hence every dp state's truncation parent is accepted; (2) S' |-> (trunc(S'), (dd,a,b,h)) is injective with definitional inverse. Verified numerically: 576/576 dp states at (2,5) have accepted same-stratum parents.",
+    "consequence": "The 21/21 measurements verify bookkeeping; Open-11's difficulty concerns the closed-form lift accounting (regen=8, artifact births, x4 recurrences), not the bijection identity. Boundary v=L genuinely breaks the naive stratum bijection ((4,4)->(4,5), (5,4)->(5,5): 771 vs 386/385) consistent with the note's separate (7,8) birth-class treatment; no claimed transition has v = L."
+   }
+  }
+ },
+ "reviewer_defects_fixed": [
+  "D3 tested sum(Lambda) parity instead of all-zero Lambda vector",
+  "G4 lambda pairing direction (interlaced, not pair-packed)",
+  "Theorem-B alpha/beta are delta's own digits (no double-XOR with De/Do)",
+  "cwin interleave packing",
+  "box mask direction (low rp digits)",
+  "Mobius butterfly direction",
+  "batch lambda-mask from wrong cd half",
+  "G4 validity gate t <= L-1; C5 gated on-line",
+  "f-side sign law: net sign (-1)^[postcritical] 2^{2L-w}",
+  "battery3: L2 corrections range-limited; S4a Psi(-1) includes (AB) window",
+  "battery4: missing mod-q^M mask; XX/YY packing swap; Ay+Bx (carries) vs Ay^Bx; cross-width index repacking; H=0 stratum at v=M",
+  "environment: shell-backgrounded jobs reaped at call end (2 silent deaths; all runs redone via process API or foreground chunks)",
+  "N-convention robustness: census counts identical under N = x^2+qxy+y2 substitution at all 7 tested strata (note's convention used)"
+ ],
+ "all_exact_checks_pass": true,
+ "notes": "all_exact_checks_pass refers to the reviewer's own checks of the claims' tested scope: 0 violations anywhere, including all claimed transitions, both dirty cells (exhaustive), the complete t=8 p0=1 critical cell (131072 pts), the full L7 survivor stratum (65536 pts), and the symbolic identities. Boundary probes at v=L are convention artifacts outside the claims."
+}

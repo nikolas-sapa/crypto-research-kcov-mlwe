@@ -1,0 +1,332 @@
+{
+ "note": "notes/kcov3/O1_COLLAPSE_LEMMA.md",
+ "generated": "2026-12-18T00:02:01",
+ "branch": "research/kcov-iv-invariance-20261216",
+ "subject": "O1 anti-diagonal collapse lemma: Formula P at general k; consequences [W3], [E], [W2] (boundary), O2, O3 unconditional",
+ "arithmetic": "exact (Python ints / F2 truth tables); no floats; no compiled code",
+ "runs": {
+  "run1": {
+   "sections": {
+    "S": {
+     "k2": {
+      "bad": 0,
+      "S1_pairs": 9,
+      "W3rec_d0_3_bad": 0,
+      "secs": 0.0
+     },
+     "k3": {
+      "bad": 0,
+      "S1_pairs": 16,
+      "W3rec_d0_3_bad": 0,
+      "secs": 0.0
+     },
+     "k4": {
+      "bad": 0,
+      "S1_pairs": 25,
+      "W3rec_d0_3_bad": 0,
+      "secs": 0.0
+     },
+     "k5": {
+      "bad": 0,
+      "S1_pairs": 36,
+      "W3rec_d0_3_bad": 0,
+      "secs": 0.0
+     },
+     "k6": {
+      "bad": 0,
+      "S1_pairs": 49,
+      "W3rec_d0_3_bad": 0,
+      "secs": 0.1
+     },
+     "k7": {
+      "bad": 0,
+      "S1_pairs": 64,
+      "W3rec_d0_3_bad": 0,
+      "secs": 0.7
+     },
+     "k8": {
+      "bad": 0,
+      "S1_pairs": 81,
+      "W3rec_d0_3_bad": 0,
+      "secs": 6.7
+     }
+    },
+    "N": {
+     "L4": {
+      "cube_points": 128,
+      "checked": 128,
+      "bad": 0,
+      "coef_checks": 2432,
+      "secs": 0.3
+     },
+     "L5": {
+      "cube_points": 1024,
+      "checked": 1024,
+      "bad": 0,
+      "coef_checks": 23552,
+      "secs": 15.0
+     },
+     "L6": {
+      "cube_points": 8192,
+      "checked": 600,
+      "bad": 0,
+      "coef_checks": 16200,
+      "secs": 47.2
+     },
+     "L7": {
+      "cube_points": 65536,
+      "checked": 200,
+      "bad": 0,
+      "coef_checks": 6200,
+      "secs": 81.6
+     }
+    },
+    "W": {
+     "L4": {
+      "survivors": 128,
+      "bad": 0,
+      "h0_one_count": 64,
+      "secs": 0.0
+     },
+     "L5": {
+      "survivors": 1024,
+      "bad": 0,
+      "h0_one_count": 512,
+      "secs": 0.0
+     },
+     "L6": {
+      "survivors": 8192,
+      "bad": 0,
+      "h0_one_count": 4096,
+      "secs": 0.0
+     },
+     "L7": {
+      "survivors": 65536,
+      "bad": 0,
+      "h0_one_count": 32768,
+      "secs": 0.0
+     }
+    },
+    "X": {
+     "k9": {
+      "points": 24,
+      "bad": 0,
+      "checks": 4680,
+      "secs": 0.2
+     },
+     "k10": {
+      "points": 24,
+      "bad": 0,
+      "checks": 5376,
+      "secs": 0.2
+     },
+     "k11": {
+      "points": 24,
+      "bad": 0,
+      "checks": 6120,
+      "secs": 0.3
+     },
+     "k12": {
+      "points": 24,
+      "bad": 0,
+      "checks": 6912,
+      "secs": 0.4
+     }
+    }
+   },
+   "n_failures": 0,
+   "wall_secs": 152.6
+  },
+  "run2": {
+   "sections": {
+    "S": {
+     "k2": {
+      "bad": 0,
+      "S1_pairs": 9,
+      "W3rec_d0_3_bad": 0,
+      "secs": 0.0
+     },
+     "k3": {
+      "bad": 0,
+      "S1_pairs": 16,
+      "W3rec_d0_3_bad": 0,
+      "secs": 0.0
+     },
+     "k4": {
+      "bad": 0,
+      "S1_pairs": 25,
+      "W3rec_d0_3_bad": 0,
+      "secs": 0.0
+     },
+     "k5": {
+      "bad": 0,
+      "S1_pairs": 36,
+      "W3rec_d0_3_bad": 0,
+      "secs": 0.0
+     },
+     "k6": {
+      "bad": 0,
+      "S1_pairs": 49,
+      "W3rec_d0_3_bad": 0,
+      "secs": 0.1
+     },
+     "k7": {
+      "bad": 0,
+      "S1_pairs": 64,
+      "W3rec_d0_3_bad": 0,
+      "secs": 0.7
+     },
+     "k8": {
+      "bad": 0,
+      "S1_pairs": 81,
+      "W3rec_d0_3_bad": 0,
+      "secs": 6.6
+     }
+    },
+    "N": {
+     "L4": {
+      "cube_points": 128,
+      "checked": 128,
+      "bad": 0,
+      "coef_checks": 2432,
+      "secs": 0.3
+     },
+     "L5": {
+      "cube_points": 1024,
+      "checked": 1024,
+      "bad": 0,
+      "coef_checks": 23552,
+      "secs": 15.3
+     },
+     "L6": {
+      "cube_points": 8192,
+      "checked": 600,
+      "bad": 0,
+      "coef_checks": 16200,
+      "secs": 48.7
+     },
+     "L7": {
+      "cube_points": 65536,
+      "checked": 200,
+      "bad": 0,
+      "coef_checks": 6200,
+      "secs": 83.9
+     }
+    },
+    "W": {
+     "L4": {
+      "survivors": 128,
+      "bad": 0,
+      "h0_one_count": 64,
+      "secs": 0.0
+     },
+     "L5": {
+      "survivors": 1024,
+      "bad": 0,
+      "h0_one_count": 512,
+      "secs": 0.0
+     },
+     "L6": {
+      "survivors": 8192,
+      "bad": 0,
+      "h0_one_count": 4096,
+      "secs": 0.0
+     },
+     "L7": {
+      "survivors": 65536,
+      "bad": 0,
+      "h0_one_count": 32768,
+      "secs": 0.0
+     }
+    },
+    "X": {
+     "k9": {
+      "points": 24,
+      "bad": 0,
+      "checks": 4680,
+      "secs": 0.2
+     },
+     "k10": {
+      "points": 24,
+      "bad": 0,
+      "checks": 5376,
+      "secs": 0.2
+     },
+     "k11": {
+      "points": 24,
+      "bad": 0,
+      "checks": 6120,
+      "secs": 0.3
+     },
+     "k12": {
+      "points": 24,
+      "bad": 0,
+      "checks": 6912,
+      "secs": 0.4
+     }
+    }
+   },
+   "n_failures": 0,
+   "wall_secs": 156.7
+  }
+ },
+ "double_run_match": true,
+ "all_exact_checks_pass": true,
+ "failures": [],
+ "n_failures": 0,
+ "coefficient_level_checks": 71472,
+ "xval_prior_core": {
+  "description": "cross-validation vs prior certified core (~/scratch/pairing_hyp_w3er/core.py, read-only import): r = c^-1 mod z^k, psi_formula (all anti-diagonals), lin_formula (all 2L coefficients, both families), h* \u2014 8 seeded random cube points per k, k = 3..8",
+  "contract_note": "prior lin_formula takes the FULL D-field (forced top bit chiD_k = 1); its fold is automatic there; identical to this engine convention",
+  "checks": 1200,
+  "bad": 0,
+  "per_k": {
+   "k3": 0,
+   "k4": 0,
+   "k5": 0,
+   "k6": 0,
+   "k7": 0,
+   "k8": 0
+  }
+ },
+ "defects_found_and_fixed_in_development": [
+  "gamma-extraction y-bit packing bug (caught by brute-ANF disagreement, pre-validation)",
+  "decimation lemma mis-statement (dropped lower chiD-index constraint) \u2014 FALSE; exact form proved in the note \u00a75 and checked (S9)",
+  "truth-table shift: source-bit base off by one; then scatter-vs-projection bug (shifted function is alpha0/beta0/delta0-independent)",
+  "battery v1 compared h-free closed forms against h-literal brute ANF linear parts",
+  "surv7.bin byte field is sign(W_inc), not sign(W) (established by direct brute W_inc at L4 and the full L7 sweep)",
+  "xval harness passed the free k-bit delta to prior lin_formula instead of the full D-field (its contract; the fold enters there as the forced top bit at position k) \u2014 100 spurious mismatches, all gone after correcting the harness; no defect in either implementation"
+ ],
+ "proved_general": [
+  "O1: anti-diagonal collapse lemma => Formula P at general k (Theorem B)",
+  "S4a / Theorem F: F = Psi(-1)-formula (unconditional, no O1 needed)",
+  "O2: J-family identity J_i = 0 for all i >= 0, x- and y-family (Theorem C)",
+  "O3: const-identity sum_t r_t (DeDo)_{t+k-1} = delta_{k-1}, folded (Theorem D)",
+  "W3-top, W3-rec (incl. new general S4b base), W3-h0 \u2014 unconditional",
+  "[E]: constant-maker existence + closed form; survivor set = explicit graph S = {(u, h*(u))}; Q0 = delta_{k-1} + (F + h0) x0 at h = h*",
+  "[W2] at the boundary stratum: W_inc = (-1)^{d_{L-2}} 2^{3L+1} for every survivor, magnitude and sign, all k >= 2",
+  "alpha-linearity factorization of Phi_c (the [R] reduction) \u2014 unconditional",
+  "dd-bias G9.1(d) (Hat-only table) \u2014 unconditional via PT-8"
+ ],
+ "now_conditional_on_R_only": [
+  "dd-bias magnitude law G9.1(c) |Md| = 2^(7L+9) (PT-9 layer)"
+ ],
+ "still_open": [
+  "O4 / [R] at general L (support criterion; R1/R2 proofs; R4 fiber law L >= 7)",
+  "boundary sign of the measured stratum law at k = L-1 (CARRIER_OPEN_C_FINAL \u00a73)",
+  "G9.1(b) cascade digits i >= 5; sigma_L closed form; f_L = sigma_{L-1} + h1; odd-H laws (O2/O3/O4/O5 of DD_BIAS_LAW_G9 numbering)",
+  "Open A / Open B"
+ ],
+ "validation_summary": {
+  "S_symbolic_cube_k2_8": "Formula P all (k+1)^2 cells (280 over k=2..8); extraction; S4a; O2 x/y; O3; W3-top; S2(a) xx/yy; W3-rec d=0..3; decimation \u2014 0 bad",
+  "N_numeric_anchors": {
+   "L4": "all 128 cube points",
+   "L5": "all 1024",
+   "L6": "600 sampled of 8192",
+   "L7": "200 sampled of 65536",
+   "per_point": "brute 2L-var ANF: forcing, const, Formula P (all anti-diagonals), all linear coefficients, h* == measured h, brute W_inc magnitude+sign"
+  },
+  "W_all_survivor_sweeps": "sign(W) = (-1)^(h0+d_{L-2}) at all L4/L5/L6 survivors with magnitude laws; sign(W_inc) = (-1)^{d_{L-2}} at ALL 65536 L7 survivors \u2014 0 bad",
+  "X_pointwise_k9_12": "24 seeded random cube points per k: Formula P, extraction, O2 verbatim, O3 verbatim, W3-top verbatim, h* end-to-end \u2014 0 bad"
+ }
+}
