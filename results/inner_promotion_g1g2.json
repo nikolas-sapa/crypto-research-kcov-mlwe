@@ -1,0 +1,523 @@
+{
+ "experiment": "inner_promotion_g1g2",
+ "created_utc": "2026-12-16",
+ "branch": "research/kcov-iv-invariance-20261216",
+ "gap_targets": [
+  "G1 promote inner support/magnitude theorem",
+  "G2 promote inverse-Hankel sign law"
+ ],
+ "note": "notes/kcov3/INNER_PROMOTION_G1G2.md",
+ "harness": "~/scratch/inner_promotion_g1g2/verify.py (pure Python ints, exact; FWHT cross-validated against literal double-sum definition at L3 and L4, 0 mismatches)",
+ "arithmetic": "exact: Python int bitwise F2 algebra, integer Walsh spectra, no floats",
+ "scope_of_checks": "every L in {3,...,8}: every chiD in R_L (including chiD=0), every full-width lambda in R_L^2",
+ "all_exact_checks_pass": true,
+ "per_precision": {
+  "3": {
+   "checks": {
+    "norm_digit_decomposition": {
+     "points": 64,
+     "bad": 0
+    },
+    "fwht_seconds": 0.0,
+    "G1_support_magnitude": {
+     "points": 512,
+     "bad_support": 0,
+     "bad_magnitude": 0,
+     "seconds": 0.0
+    },
+    "G1_position0_invariance": {
+     "pairs": 3,
+     "points": 192,
+     "bad": 0
+    },
+    "G1_kernel_attack": {
+     "chiD_tested": 6,
+     "kernel_points": 48,
+     "bad_kernel": 0,
+     "bad_rank": 0
+    },
+    "G1_image_consistency": {
+     "targets": 20,
+     "bad": 0
+    },
+    "G2_inverse_hankel_exact_value": {
+     "points": 448,
+     "nonzero": 73,
+     "bad": 0,
+     "seconds": 0.0
+    },
+    "G2_digit_expansion_equivalence": {
+     "points": 72,
+     "bad": 0
+    },
+    "G2_B_inverse_certificate": {
+     "chiD_tested": 6,
+     "bad": 0
+    },
+    "G2_inverse_series_crosscheck": {
+     "chiD_tested": 6,
+     "bad": 0
+    },
+    "G2_pure_top_corollary": {
+     "points": 20,
+     "bad": 0
+    },
+    "fwht_vs_direct_crosscheck": {
+     "points": 512,
+     "bad": 0
+    },
+    "G1_negative_control_wrong_law": {
+     "points": 128,
+     "wrong_law_violations": 48,
+     "fails_as_required": true
+    },
+    "G2_negative_control_single_digit": {
+     "6": {
+      "nonzero_points": 16,
+      "min_mismatches_strict": 4,
+      "min_mismatches_affine": 4
+     },
+     "7": {
+      "nonzero_points": 16,
+      "min_mismatches_strict": 4,
+      "min_mismatches_affine": 4
+     }
+    }
+   },
+   "total_violations": 0,
+   "pass": true,
+   "negative_controls_fail_as_required": true
+  },
+  "4": {
+   "checks": {
+    "norm_digit_decomposition": {
+     "points": 256,
+     "bad": 0
+    },
+    "fwht_seconds": 0.0,
+    "G1_support_magnitude": {
+     "points": 4096,
+     "bad_support": 0,
+     "bad_magnitude": 0,
+     "seconds": 0.0
+    },
+    "G1_position0_invariance": {
+     "pairs": 7,
+     "points": 1792,
+     "bad": 0
+    },
+    "G1_kernel_attack": {
+     "chiD_tested": 14,
+     "kernel_points": 224,
+     "bad_kernel": 0,
+     "bad_rank": 0
+    },
+    "G1_image_consistency": {
+     "targets": 84,
+     "bad": 0
+    },
+    "G2_inverse_hankel_exact_value": {
+     "points": 3840,
+     "nonzero": 585,
+     "bad": 0,
+     "seconds": 0.0
+    },
+    "G2_digit_expansion_equivalence": {
+     "points": 584,
+     "bad": 0
+    },
+    "G2_B_inverse_certificate": {
+     "chiD_tested": 14,
+     "bad": 0
+    },
+    "G2_inverse_series_crosscheck": {
+     "chiD_tested": 14,
+     "bad": 0
+    },
+    "G2_pure_top_corollary": {
+     "points": 84,
+     "bad": 0
+    },
+    "fwht_vs_direct_crosscheck": {
+     "points": 4096,
+     "bad": 0
+    },
+    "G1_negative_control_wrong_law": {
+     "points": 2048,
+     "wrong_law_violations": 672,
+     "fails_as_required": true
+    },
+    "G2_negative_control_single_digit": {
+     "6": {
+      "nonzero_points": 16,
+      "min_mismatches_strict": 4,
+      "min_mismatches_affine": 4
+     },
+     "7": {
+      "nonzero_points": 16,
+      "min_mismatches_strict": 4,
+      "min_mismatches_affine": 4
+     }
+    }
+   },
+   "total_violations": 0,
+   "pass": true,
+   "negative_controls_fail_as_required": true
+  },
+  "5": {
+   "checks": {
+    "norm_digit_decomposition": {
+     "points": 1024,
+     "bad": 0
+    },
+    "fwht_seconds": 0.0,
+    "G1_support_magnitude": {
+     "points": 32768,
+     "bad_support": 0,
+     "bad_magnitude": 0,
+     "seconds": 0.0
+    },
+    "G1_position0_invariance": {
+     "pairs": 15,
+     "points": 15360,
+     "bad": 0
+    },
+    "G1_kernel_attack": {
+     "chiD_tested": 30,
+     "kernel_points": 960,
+     "bad_kernel": 0,
+     "bad_rank": 0
+    },
+    "G1_image_consistency": {
+     "targets": 340,
+     "bad": 0
+    },
+    "G2_inverse_hankel_exact_value": {
+     "points": 31744,
+     "nonzero": 4681,
+     "bad": 0,
+     "seconds": 0.0
+    },
+    "G2_digit_expansion_equivalence": {
+     "points": 4680,
+     "bad": 0
+    },
+    "G2_B_inverse_certificate": {
+     "chiD_tested": 30,
+     "bad": 0
+    },
+    "G2_inverse_series_crosscheck": {
+     "chiD_tested": 30,
+     "bad": 0
+    },
+    "G2_pure_top_corollary": {
+     "points": 340,
+     "bad": 0
+    },
+    "G1_negative_control_wrong_law": {
+     "points": 22528,
+     "wrong_law_violations": 6672,
+     "fails_as_required": true
+    },
+    "G2_negative_control_single_digit": {
+     "6": {
+      "nonzero_points": 16,
+      "min_mismatches_strict": 4,
+      "min_mismatches_affine": 4
+     },
+     "7": {
+      "nonzero_points": 16,
+      "min_mismatches_strict": 4,
+      "min_mismatches_affine": 4
+     }
+    }
+   },
+   "total_violations": 0,
+   "pass": true,
+   "negative_controls_fail_as_required": true
+  },
+  "6": {
+   "checks": {
+    "norm_digit_decomposition": {
+     "points": 4096,
+     "bad": 0
+    },
+    "fwht_seconds": 0.7,
+    "G1_support_magnitude": {
+     "points": 262144,
+     "bad_support": 0,
+     "bad_magnitude": 0,
+     "seconds": 0.1
+    },
+    "G1_position0_invariance": {
+     "pairs": 31,
+     "points": 126976,
+     "bad": 0
+    },
+    "G1_kernel_attack": {
+     "chiD_tested": 62,
+     "kernel_points": 3968,
+     "bad_kernel": 0,
+     "bad_rank": 0
+    },
+    "G1_image_consistency": {
+     "targets": 1364,
+     "bad": 0
+    },
+    "G2_inverse_hankel_exact_value": {
+     "points": 258048,
+     "nonzero": 37449,
+     "bad": 0,
+     "seconds": 1.3
+    },
+    "G2_digit_expansion_equivalence": {
+     "points": 37448,
+     "bad": 0
+    },
+    "G2_B_inverse_certificate": {
+     "chiD_tested": 62,
+     "bad": 0
+    },
+    "G2_inverse_series_crosscheck": {
+     "chiD_tested": 62,
+     "bad": 0
+    },
+    "G2_pure_top_corollary": {
+     "points": 1364,
+     "bad": 0
+    },
+    "G1_negative_control_wrong_law": {
+     "points": 212992,
+     "wrong_law_violations": 58752,
+     "fails_as_required": true
+    },
+    "G2_negative_control_single_digit": {
+     "6": {
+      "nonzero_points": 16,
+      "min_mismatches_strict": 4,
+      "min_mismatches_affine": 4
+     },
+     "7": {
+      "nonzero_points": 16,
+      "min_mismatches_strict": 4,
+      "min_mismatches_affine": 4
+     }
+    }
+   },
+   "total_violations": 0,
+   "pass": true,
+   "negative_controls_fail_as_required": true
+  },
+  "7": {
+   "checks": {
+    "norm_digit_decomposition": {
+     "points": 16384,
+     "bad": 0
+    },
+    "fwht_seconds": 6.4,
+    "G1_support_magnitude": {
+     "points": 2097152,
+     "bad_support": 0,
+     "bad_magnitude": 0,
+     "seconds": 0.3
+    },
+    "G1_position0_invariance": {
+     "pairs": 63,
+     "points": 1032192,
+     "bad": 0
+    },
+    "G1_kernel_attack": {
+     "chiD_tested": 126,
+     "kernel_points": 16128,
+     "bad_kernel": 0,
+     "bad_rank": 0
+    },
+    "G1_image_consistency": {
+     "targets": 5460,
+     "bad": 0
+    },
+    "G2_inverse_hankel_exact_value": {
+     "points": 2080768,
+     "nonzero": 299593,
+     "bad": 0,
+     "seconds": 5.2
+    },
+    "G2_digit_expansion_equivalence": {
+     "points": 299592,
+     "bad": 0
+    },
+    "G2_B_inverse_certificate": {
+     "chiD_tested": 126,
+     "bad": 0
+    },
+    "G2_inverse_series_crosscheck": {
+     "chiD_tested": 126,
+     "bad": 0
+    },
+    "G2_pure_top_corollary": {
+     "points": 5460,
+     "bad": 0
+    },
+    "G1_negative_control_wrong_law": {
+     "points": 1867776,
+     "wrong_law_violations": 491760,
+     "fails_as_required": true
+    },
+    "G2_negative_control_single_digit": {
+     "6": {
+      "nonzero_points": 16,
+      "min_mismatches_strict": 4,
+      "min_mismatches_affine": 4
+     },
+     "7": {
+      "nonzero_points": 16,
+      "min_mismatches_strict": 4,
+      "min_mismatches_affine": 4
+     }
+    }
+   },
+   "total_violations": 0,
+   "pass": true,
+   "negative_controls_fail_as_required": true
+  },
+  "8": {
+   "checks": {
+    "norm_digit_decomposition": {
+     "points": 65536,
+     "bad": 0
+    },
+    "fwht_seconds": 63.7,
+    "G1_support_magnitude": {
+     "points": 16777216,
+     "bad_support": 0,
+     "bad_magnitude": 0,
+     "seconds": 2.7
+    },
+    "G1_position0_invariance": {
+     "pairs": 127,
+     "points": 8323072,
+     "bad": 0
+    },
+    "G1_kernel_attack": {
+     "chiD_tested": 254,
+     "kernel_points": 65024,
+     "bad_kernel": 0,
+     "bad_rank": 0
+    },
+    "G1_image_consistency": {
+     "targets": 21844,
+     "bad": 0
+    },
+    "G2_inverse_hankel_exact_value": {
+     "points": 16711680,
+     "nonzero": 2396745,
+     "bad": 0,
+     "seconds": 65.6
+    },
+    "G2_digit_expansion_equivalence": {
+     "points": 2396744,
+     "bad": 0
+    },
+    "G2_B_inverse_certificate": {
+     "chiD_tested": 254,
+     "bad": 0
+    },
+    "G2_inverse_series_crosscheck": {
+     "chiD_tested": 254,
+     "bad": 0
+    },
+    "G2_pure_top_corollary": {
+     "points": 21844,
+     "bad": 0
+    },
+    "G1_negative_control_wrong_law": {
+     "points": 15728640,
+     "wrong_law_violations": 4021344,
+     "fails_as_required": true
+    },
+    "G2_negative_control_single_digit": {
+     "6": {
+      "nonzero_points": 16,
+      "min_mismatches_strict": 4,
+      "min_mismatches_affine": 4
+     },
+     "7": {
+      "nonzero_points": 16,
+      "min_mismatches_strict": 4,
+      "min_mismatches_affine": 4
+     }
+    }
+   },
+   "total_violations": 0,
+   "pass": true,
+   "negative_controls_fail_as_required": true
+  }
+ },
+ "crosschecks_vs_published_artifacts": {
+  "L3_published_sign_tables_chiD_1_to_7": {
+   "entries": 112,
+   "mismatches": 0,
+   "source": "AGENT_SIGN_LAW.md L3 tables",
+   "pass": true
+  },
+  "L4_published_chiD_8_table": {
+   "entries": 64,
+   "mismatches": 0,
+   "magnitude_set": [
+    32
+   ],
+   "source": "AGENT_SIGN_LAW.md L4 chiD=8 spot check",
+   "pass": true
+  },
+  "artifact_nonzero_count_reproduction": {
+   "L3": {
+    "artifact": 73,
+    "rerun": 73
+   },
+   "L4": {
+    "artifact": 585,
+    "rerun": 585
+   },
+   "L5": {
+    "artifact": 4681,
+    "rerun": 4681
+   },
+   "pass": true
+  }
+ },
+ "ledger": {
+  "proved_general": [
+   "Theorem A (inner support box, pure-linear exception, magnitude 2^(2L-top), position-0 clause, width firewall) for every L>=1, every chiD in R_L, every full-width lambda",
+   "Theorem B (exact integer value of S(chiD,lambda) including sign via the inverse-Hankel law f=(lx+alpha)^T B (ly+beta)) for every L>=1, every chiD, every full-width lambda, with the same pure-linear exception and width firewall"
+  ],
+  "proved_finite": [
+   "exhaustive re-verification L3-L8, full width, full character range, all sub-checks zero violations (corroborating only)",
+   "published L3 sign tables (chiD=1..7) and L4 chiD=8 table reproduced entry-by-entry"
+  ],
+  "open": [
+   "composition-layer uses (G3 chiD=0 outer layer, G4 joint layer, G5/G6 piece coefficients)",
+   "general-L measure-side bookkeeping of the hostile-review addendum (2^41 derivation remains an L4 fact)",
+   "any statement about truncated-width inner sums (firewall boundary)"
+  ]
+ },
+ "stale_header_corrections": [
+  {
+   "file": "notes/kcov3/INNER_SUM_THEOREM.md",
+   "claim_was": "Status: PROOF DRAFT - machine-validated exhaustively at L3 and sampled at L4 (results/inner_sum.json); general-L proof has NOT yet passed the hostile line-review gate",
+   "stale_because": [
+    "results/inner_sum_l4_exhaustive.json records a completed exhaustive L4 run (1024 characters, all pass), so 'sampled at L4' understates the evidence",
+    "notes/kcov3/INNER_SUM_HOSTILE_REVIEW.md records a completed hostile line review: both computational attacks (kernel exactness L3-L5, image consistency L4) survived, and the three required fixes (pure-linear edge case, explicit image-dimension argument, width firewall) are present in the current theorem text; the review conditioned promotion only on a post-fix independent re-read, which this promotion supplies"
+   ],
+   "correction": "status header rewritten 2026-12-16 to record the completed review, the post-fix re-read (INNER_PROMOTION_G1G2.md), the promotion of the support/magnitude theorem, and the supersession of the '## Sign' and '## What is NOT yet done' sections by AGENT_SIGN_LAW.md and INNER_PROMOTION_G1G2.md; theorem body untouched",
+   "permitted_edit": "yes - task explicitly authorizes stale status-header correction"
+  },
+  {
+   "file": "notes/kcov3/AGENT_SIGN_LAW.md",
+   "claim_was": "no stale header found; verdict text accurate",
+   "stale_because": [],
+   "correction": "none (content lacks a packaged theorem statement, position-0 integration, and width firewall; supplied by Theorem B in INNER_PROMOTION_G1G2.md rather than edited)",
+   "permitted_edit": "n/a - no correction needed"
+  }
+ ],
+ "hostile_self_critique_summary": "12 attacks launched on the promotion (FWHT convention, proved-general audit, t=L-1 boundary, position-0, pure-linear exception, firewall scoping, inverse series, sign convention, digit-expansion equivalence, evidence coverage, stale-doc residuals, overclaim). All survive; residuals are documented out-of-scope items, not defects in the promoted statements."
+}

@@ -1,0 +1,337 @@
+{
+ "experiment": "general-L carrier stratum proof transcription (stratum-valuation law)",
+ "date": "2026-12-16",
+ "branch": "research/kcov-iv-invariance-20261216",
+ "companion_document": "notes/kcov3/AGENT_CARRIER_GENERAL_PROOF.md",
+ "arithmetic": "exact integer (Python int) and exact C++ (__int128); no floating point, no sampling",
+ "all_exact_checks_pass": true,
+ "checks": {
+  "independent_rebuild_cross_validation": {
+   "L4": {
+    "incspec_mismatches": 0,
+    "spec_mismatches": 0,
+    "characters": 16384
+   },
+   "L5": {
+    "incspec_mismatches": 0,
+    "spec_mismatches": 0,
+    "characters": 262144
+   },
+   "L6": {
+    "fresh_vs_prior_spec_mismatches": 0,
+    "characters": 4194304
+   },
+   "totals": {
+    "L4": "2^56",
+    "L5": "2^70",
+    "L6": "2^84"
+   },
+   "power_of_two_control": "inc_not_pow2=init_not_pow2=meas_not_pow2=0 at L4,L5,L6"
+  },
+  "valuation_law": {
+   "L4": {
+    "mismatches": 0,
+    "centers": 128
+   },
+   "L5": {
+    "mismatches": 0,
+    "centers": 2048
+   },
+   "L6": {
+    "mismatches": 0,
+    "centers": 32768
+   },
+   "L7": {
+    "rows": 524288,
+    "mismatches": 0,
+    "source": "prior note AGENT_CARRIER_PROOF.md (inherited)"
+   }
+  },
+  "stratum_identity_Zk": {
+   "L4": {
+    "mismatches": 0,
+    "checked": 256
+   },
+   "L5": {
+    "mismatches": 0,
+    "checked": 6144
+   },
+   "L6": {
+    "mismatches": 0,
+    "checked": 131072
+   }
+  },
+  "lemma_RED_quadrilateral_count": {
+   "L4_depth1": {
+    "mismatches": 0,
+    "centers": 128
+   },
+   "L4_depth2": {
+    "mismatches": 0,
+    "centers": 128
+   },
+   "implementation_agreement": "two independent implementations agree at every center (step2_red and step8b true-variant)"
+  },
+  "lemma_RED_hostile": {
+   "1": {
+    "centers": 128,
+    "exact": {
+     "true": 128,
+     "noshift": 0,
+     "phasek1": 32
+    }
+   },
+   "2": {
+    "centers": 128,
+    "exact": {
+     "true": 128,
+     "noshift": 64,
+     "phasek1": 48
+    }
+   }
+  },
+  "backbone_magnitude_table_vs_measured": {
+   "L4_k1": {
+    "tested": 4,
+    "magnitude_or_nonzero_mismatches": 0
+   },
+   "L4_k2": {
+    "tested": 16,
+    "magnitude_or_nonzero_mismatches": 0
+   },
+   "L5_k1": {
+    "tested": 4,
+    "magnitude_or_nonzero_mismatches": 0
+   },
+   "L5_k2": {
+    "tested": 16,
+    "magnitude_or_nonzero_mismatches": 0
+   },
+   "L5_k3": {
+    "tested": 64,
+    "magnitude_or_nonzero_mismatches": 0
+   },
+   "L6_k1": {
+    "tested": 4,
+    "magnitude_or_nonzero_mismatches": 0
+   },
+   "L6_k2": {
+    "tested": 16,
+    "magnitude_or_nonzero_mismatches": 0
+   },
+   "L6_k3": {
+    "tested": 64,
+    "magnitude_or_nonzero_mismatches": 0
+   },
+   "L6_k4": {
+    "tested": 256,
+    "magnitude_or_nonzero_mismatches": 0
+   }
+  },
+  "backbone_gauss_l_independent": {
+   "5": {
+    "params": 1024,
+    "n_active": 16,
+    "rank_mismatches": 0,
+    "radical_mismatches": 0,
+    "seconds": 0.0
+   },
+   "6": {
+    "params": 4096,
+    "n_active": 19,
+    "rank_mismatches": 0,
+    "radical_mismatches": 0,
+    "seconds": 0.3
+   },
+   "7": {
+    "params": 16384,
+    "n_active": 22,
+    "rank_mismatches": 0,
+    "radical_mismatches": 0,
+    "seconds": 1.4
+   },
+   "8": {
+    "params": 65536,
+    "n_active": 25,
+    "rank_mismatches": 0,
+    "radical_mismatches": 0,
+    "seconds": 8.1
+   },
+   "9": {
+    "params": 262144,
+    "n_active": 28,
+    "rank_mismatches": 0,
+    "radical_mismatches": 0,
+    "seconds": 42.7
+   },
+   "10": {
+    "params": 1048576,
+    "n_active": 31,
+    "rank_mismatches": 0,
+    "radical_mismatches": 0,
+    "seconds": 308.2
+   },
+   "total_forms": 1397760
+  },
+  "theorem_BB_backbone_sufficiency": {
+   "L4": {
+    "1": {
+     "size": 4,
+     "all_mag_ok": true,
+     "all_positive": true,
+     "centers_exact": 128,
+     "centers_total": 128
+    },
+    "2": {
+     "size": 16,
+     "all_mag_ok": true,
+     "all_positive": true,
+     "centers_exact": 128,
+     "centers_total": 128
+    }
+   },
+   "L5": {
+    "1": {
+     "size": 4,
+     "all_mag_ok": true,
+     "all_positive": true,
+     "centers_exact": 2048,
+     "centers_total": 2048
+    },
+    "2": {
+     "size": 16,
+     "all_mag_ok": true,
+     "all_positive": true,
+     "centers_exact": 2048,
+     "centers_total": 2048
+    },
+    "3": {
+     "size": 64,
+     "all_mag_ok": true,
+     "all_positive": true,
+     "centers_exact": 1920,
+     "centers_total": 2048
+    }
+   },
+   "L6": {
+    "1": {
+     "size": 4,
+     "all_mag_ok": true,
+     "all_positive": true,
+     "centers_exact": 32768,
+     "centers": 32768
+    },
+    "2": {
+     "size": 16,
+     "all_mag_ok": true,
+     "all_positive": true,
+     "centers_exact": 32768,
+     "centers": 32768
+    },
+    "3": {
+     "size": 64,
+     "all_mag_ok": true,
+     "all_positive": true,
+     "centers_exact": 30720,
+     "centers": 32768
+    },
+    "4": {
+     "size": 256,
+     "all_mag_ok": true,
+     "all_positive": true,
+     "centers_exact": 31232,
+     "centers": 32768
+    }
+   }
+  },
+  "theorem_BB_branch_predictions": {
+   "L5_k3": {
+    "predicted": 128,
+    "observed": 128
+   },
+   "L6_k3": {
+    "predicted": 2048,
+    "observed": 2048
+   },
+   "L6_k4": {
+    "predicted": 1536,
+    "observed": 1536
+   },
+   "all_observed_failures_have_law_term_nonzero_and_BB_zero": true
+  },
+  "in_branch_E_cascade_identity": {
+   "L4": {
+    "branch_centers": 96,
+    "cascade_ok": 96,
+    "cascade_bad": 0
+   },
+   "L5": {
+    "branch_centers": 1664,
+    "cascade_ok": 1664,
+    "cascade_bad": 0
+   },
+   "L6": {
+    "branch_centers": 27136,
+    "cascade_ok": 27136,
+    "cascade_bad": 0
+   }
+  },
+  "depth1_inc_closed_form": {
+   "L4": true,
+   "L5": true,
+   "form": "W_inc(chi) = (-1)^{chi_h0} 2^(4L-1) on all four depth-1 backbone characters"
+  },
+  "depth3_secondary_anatomy_L5_0204": {
+   "stratum_characters": 8192,
+   "h0_pairs": 4096,
+   "anti_pairs": 3584,
+   "one_zero_selective_pairs": 512,
+   "both_zero_pairs": 0,
+   "survivors": 512,
+   "survivor_absW": "2^55",
+   "survivor_absW_inc": "2^17 = 2^(4L-k)",
+   "survivor_phased_sum": 2305843009213693952,
+   "law_term_2^61": 2305843009213693952,
+   "primary_backbone_phased_sum": 0,
+   "higher_rank_classes": "2k+2: 1024, 2k+4: 2048, 2k+6: 4096 characters, all perfectly anti-paired"
+  },
+  "hostile_controls_law": {
+   "residual_HD_instead_of_(1+H)D": {
+    "L4": {
+     "mismatches": 112,
+     "centers": 128
+    },
+    "L5": {
+     "mismatches": 1856,
+     "centers": 2048
+    }
+   }
+  }
+ },
+ "proved_general": [
+  "coefficient equivalence: sign-run form of c_k == (-1)^{h1} prod_{j<k}[E_j=0] (-1)^{E_k}",
+  "height-0 stratum (chiD=1) vanishes identically: W_init = Nhat(1)^3 = 0 (Theorem FS)",
+  "Lemma 1 (RED): Z_k(c) = 2^(9L-2k-5) T_k(c) \u2014 chiD-height-k stratum equals the signed quadrilateral count with valuation conditions (H1),(A1),(B1),(D1) and phase digit (D+N(b)+N(b))_k; certified at L4 depths 1-2, all centers, two implementations",
+  "Lemma 2 (AFF): per-xor-difference affine F2 systems for T_k",
+  "Lemma 3 (active set): on the 2^(2k) backbone characters W_inc = 2^(4L-3k-1) S_k with S_k an L-independent exact table; depth-1 closed form W_inc = (-1)^{chi_h0} 2^(4L-1)",
+  "Lemma 4 (backbone magnitude): polar rank 2k and radical vanishing for all parameter settings, k = 1..10 (1,398,300 forms, L-independent exact Gauss computation) => |W_inc| = 2^(4L-k) != 0 on all backbone characters for every L at those depths",
+  "Lemma 5: backbone phase factorization and the in-branch E-cascade identity E_j = D_j (j<k), E_k = D_k xor sel_k (certified 0 failures at L4/L5/L6)",
+  "Theorem BB (k<=10): backbone sum = law term * Lambda_k; never overshoots; depths 1-2 carrier terms proved at every even center for every L; depth>=3 deficit support exactly {E_(<k)=0} and {middle A_j or B_j = 1} (branch counts 128/2048/1536 exact)"
+ ],
+ "proved_finite": [
+  "SVL coefficient law exact at L4 (128), L5 (2048), L6 (32768) here; L7 (524288) inherited",
+  "stratum identity at L4 (256), L5 (6144), L6 (131072) checks",
+  "polar-rank magnitude law over all characters at L4 and L5 (inherited, 278,528 characters)",
+  "depth-3 secondary decomposition at the L5 witness center (0,2,0,4): complete 8192-character anatomy"
+ ],
+ "open": [
+  "Open A: general-L h0/cross-flip magnitude-invariance classification (non-backbone cancellation; also the chiD=0 layer)",
+  "Open B: classification of the depth>=3 selective residual (nonlinear in character digits) and its phased sum = LawTerm_k (1 - Lambda_k)",
+  "Open C: master counting theorem T_k = 2^(5L-k+5) (-1)^(h1+E_k) prod_{j<k}[E_j=0] (equivalent to SVL via Lemma 1)",
+  "Open D: all-k backbone magnitude law (inductive rank recursion)",
+  "extension outside the all-even parent scope"
+ ],
+ "correction_to_prior_note": "AGENT_CARRIER_PROOF.md section 6.2 per-character reading (2^(2k) backbone characters each 2^(14L-5k) carrying the stratum) is exact only at depths 1-2; at depth >= 3 the stratum is carried by a larger selective residual with internal cancellation, and the primary backbone alone sums to zero on cascade-cancelled branches.",
+ "bottom_line": "The depth-k stratum is exactly a signed valuation count (Lemma 1, new, general L); the backbone column is proved for all L at depths 1-2 outright and depths 3-10 up to the precisely stated secondary-carrier deficit; the residual gap is isolated into four promotable open theorems.",
+ "check_semantics": "all positive (law/lemma) checks have zero mismatches; all hostile controls fail as required (nonzero mismatch counts under any key containing \"hostile\")"
+}

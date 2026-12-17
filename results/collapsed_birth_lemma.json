@@ -1,0 +1,149 @@
+{
+  "gap": "G16",
+  "title": "Collapsed-birth lemma: B_{v+1} = B_v - d(v,v) proved at general v",
+  "deliverables": {
+    "note": "notes/kcov3/COLLAPSED_BIRTH_LEMMA.md",
+    "proof_source_of_record": "~/scratch/g16/g16-final-proof.md",
+    "generator_model": "experiments/invlim2_qcompressed.c",
+    "reference_artifacts": [
+      "results/invlim2_qcompressed.json",
+      "results/invlim2_critical_ladder.json",
+      "notes/kcov3/AGENT_BOUNDARY_CONTROL.md",
+      "notes/kcov3/AGENT_CARRIER_PROOF.md"
+    ]
+  },
+  "lemma_statement": {
+    "definitions": {
+      "ring": "R_L = F2[q]/(q^L), q = 2; E_L = R_L[theta]/(theta^2 + q*theta + q), rank 2 free over R_L",
+      "norm": "N(x,y) = x^2 + q*xy + q*y^2 = (x + theta*y) * sigma(x + theta*y), multiplicative, sigma-invariant",
+      "state": "S = (H, A, B, D), H,D in R_L, A,B in R_{L-1}",
+      "measure": "a1,a2,b1,b2,c1,c2,c3 uniform iid in E_L; H = 1 + N(a1) + N(a2); (A,B) = coords of sigma(a1)b1 + sigma(a2)b2 mod q^{L-1}; D = N(b1)+N(b2)+N(c1)+N(c2)+N(c3)",
+      "acceptance": "acc(S) iff exists z=(x,y) in R_{L-1}^2: D + H*N(z) + q*(A*y + B*x) = 0 in R_L",
+      "A_vL": "P_L(acc | v_q(H) = v) for v < L; A_{L,L} = P_L(acc | H = 0) (collapsed tail cylinder, represents union of strata w >= L)",
+      "B_v": "A_{v,v}",
+      "d_vL": "A_{v,L} - A_{v,L+1}"
+    },
+    "claim": "For every v >= 1: B_{v+1} = B_v - d(v,v), with base B_1 = 1/2, including that the source stratum at L=v is the collapsed tail carrying all deeper valuations.",
+    "equivalent_split_identity": "For every L >= 2: A_{L,L} = A_{L-1,L}, i.e. P_L(acc|H=0) = P_L(acc|H=q^{L-1}) — the two branches of the collapsed boundary at the next h digit carry exactly equal accepted mass."
+  },
+  "proof_chain": {
+    "reduction_lemma_R": {
+      "statement": "mu_L(H,A,B,D) = 2^14 * sum_G cnt(1+H,(A,B),G) * edist(D+G), cnt/edist over E_{L-1} draws",
+      "status": "proved_general",
+      "verified_L": [2, 3, 4]
+    },
+    "perturbation_lemmas": {
+      "P1": "N(m+vartheta) + N(m) = q^{L-1}*s0(m) + q^{2L-3} (mod q^L), vartheta = (0, q^{L-2})",
+      "P2": "pmul(m+vartheta,b) + pmul(m,b) = (0, x0(b) q^{L-2}); pmul(m,b+vartheta) + pmul(m,b) = (0, s0(m) q^{L-2}); pmul(vartheta,vartheta) = 0 (mod q^{L-1})",
+      "status": "proved_general",
+      "verified_L": [2, 3, 4, 5]
+    },
+    "transport_theorem_T1": {
+      "statement": "For odd C (C0=1): cnt(C,P,G) = cnt(C + q^{L-1}, P + (0,q^{L-2}), G), via involutions Sigma1 (G even: all four of m1,m2,b1,b2 flipped) and Sigma2 (G odd: m1,m2 flipped only)",
+      "status": "proved_general",
+      "config_sweeps": {
+        "L2": {"configs": 256, "violations": 0},
+        "L3": {"configs": 65536, "violations": 0},
+        "L4": {"configs": 16777216, "violations": 0},
+        "L5": {"configs": 4294967296, "violations": 0},
+        "L6": {"configs": 1099511627776, "shards": 16, "violations": 0}
+      }
+    },
+    "even_H_transport_corollary_E": {
+      "statement": "mu_L(H,A,B,D) = mu_L(H + q^{L-1}, A, B + q^{L-2}, D) for every even H",
+      "status": "proved_general",
+      "cells_checked": {"L2": 32, "L3": 512, "L4": 8192, "L5": 131072},
+      "violations": 0
+    },
+    "fiber_symmetry_lemma_A": {
+      "statement": "W(H + q^{L-1}, A, B + q^{L-2}, D) = W(H,A,B,D) for ALL H; residual change q^{L-1}(N0(z) + x0) = 0 pointwise",
+      "status": "proved_general",
+      "supported_states_checked": {"L2": 56, "L3": 896, "L4": 14336, "L5": 229376},
+      "violations": 0
+    },
+    "assembly_theorem": {
+      "statement": "A_{v+1,v+1} = A_{v,v+1} for all v >= 1, hence B_{v+1} = B_v - d(v,v); base B_1 = 1/2",
+      "status": "proved_general"
+    },
+    "base_case": {"B_1": "1/2", "method": "exact count over all 2^14 configs at L=1; P(H=0)=1/2, P(D=0)=1/2, independent"}
+  },
+  "exact_values": {
+    "B_ladder": {
+      "B_1": "1/2",
+      "B_2": "57/128",
+      "B_3": "3577/8192",
+      "B_4": "228345/524288",
+      "B_5": "14609401/33554432",
+      "B_6": "934964217/2147483648",
+      "B_7": "59837410297/137438953472"
+    },
+    "d_vv_ladder": {
+      "d_1_1": "7/128",
+      "d_2_2": "71/8192",
+      "d_3_3": "583/524288",
+      "d_4_4": "4679/33554432",
+      "d_5_5": "37447/2147483648",
+      "d_6_6": "299591/137438953472"
+    }
+  },
+  "checks": {
+    "measure_rebuild_matches_artifact": {
+      "scope": "L=2..5, full model rebuilt independently in Python, all rows/strata vs results/invlim2_qcompressed.json",
+      "mismatches": 0,
+      "pass": true
+    },
+    "split_acceptance_identity": {
+      "statement": "A_{L,L} = A_{L-1,L}",
+      "scope": "L=2..5 independent exact rebuild; L=6,7 from artifact rows",
+      "L_values": [2, 3, 4, 5, 6, 7],
+      "pass": true
+    },
+    "birth_closed_form_checks": {
+      "statement": "B_v - B_{v+1} = [((8^v-1)/7)*2^(4L-4v+3) - 1]/2^(5L+v+1) evaluated at L=v, i.e. d(v,v) = [((8^v-1)/7)*8 - 1]/2^(6v+1)",
+      "scope": "v=2..6 exact from artifact rows through q-length 7; v=2..4 also by independent rebuild",
+      "v_values": [2, 3, 4, 5, 6],
+      "pass": true,
+      "note": "the closed form itself is the critical-ladder law (G10/G11/G13), NOT proved here; only its exact coincidence with d(v,v) at these v is checked"
+    },
+    "negative_control_even_C_transport_fails": {
+      "scope": "L=2,3,4 signature cells",
+      "mismatched_cells": {"L2": 11, "L3": 43, "L4": 299},
+      "pass": true
+    },
+    "negative_control_single_draw_no_shift_symmetry": {
+      "scope": "L=2,3,4",
+      "result": "no nontrivial shift symmetry of the single-draw signature law rho; transport is genuinely second-order (rho*rho)",
+      "pass": true
+    },
+    "negative_control_joint_laws_differ": {
+      "scope": "L=2,3,4",
+      "result": "joint (A,B,D) laws differ between H=0 and H=q^{L-1} branches (checkerboard difference measure, support {A odd, D=1 mod q^2}, zero total mass) while all marginals and accepted mass coincide; identity uses the tau-coupling essentially",
+      "pass": true
+    }
+  },
+  "ledger": {
+    "proved_general": [
+      "Lemma R (effective reduction)",
+      "Lemma P1 (norm perturbation)",
+      "Lemma P2 (product perturbation)",
+      "Theorem T1 (odd-C transport via involutions Sigma1/Sigma2)",
+      "Corollary E (even-H measure transport)",
+      "Lemma A (pointwise witness-fiber symmetry, all H)",
+      "Theorem G16: B_{v+1} = B_v - d(v,v) for all v >= 1, base B_1 = 1/2, with the collapsed-tail interpretation of A_{v,v}"
+    ],
+    "proved_finite": [
+      "closed-form d(v,v) coincidence at v=2..6",
+      "stratum-mass law 2^{-(v+1)} / 2^{-L} at L<=5 (this note) and L2-L4 (campaign artifacts)",
+      "T1 config sweeps L=2..6 (2^40 configs at L=6, 16 sharded exact runs)",
+      "all machine checks at their stated finite scopes"
+    ],
+    "open": [
+      "general closed-form ladder law d(v,L) for all (v,L) — gaps G10/G11/G13",
+      "boundary control and countable additivity at general L (G17), newborn deep-stratum ledger at all widths",
+      "direct enumeration of birth checks at v >= 7 (q-length >= 9; compute-bounded; covered by the general proof)",
+      "independent hostile line review of P1/P2/Lemma A (draft grade, as for Theorem B1)"
+    ]
+  },
+  "scope_boundary": "Closes G16 as stated in UNIFIED_PROOF_DRAFT.md section 5. Does NOT close the ladder-law closed form (G10/G11/G13), G17, or the total invlim(2) = 9088/19685 theorem; asserts no cryptographic implication.",
+  "all_exact_checks_pass": true
+}

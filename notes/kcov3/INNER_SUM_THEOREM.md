@@ -1,10 +1,19 @@
 # Inner exponential sum theorem (proof draft)
 
 Date: 2026-12-16. Branch: `research/kcov-iv-invariance-20261216`.
-Status: PROOF DRAFT — machine-validated exhaustively at L3 and sampled at L4
-(`results/inner_sum.json`, all checks pass, effective negative controls), but the
-general-L proof below has NOT yet passed the hostile line-review gate. Finite-precision
-statements are exact as artifacted; the general theorem is a draft.
+Status header corrected 2026-12-16 (post-fix independent re-read, see
+`INNER_PROMOTION_G1G2.md`). The two prior claims below were stale:
+(a) "sampled at L4" — `results/inner_sum_l4_exhaustive.json` records a completed
+exhaustive L4 run (1024 characters, all pass); (b) "has NOT yet passed the hostile
+line-review gate" — the hostile line review is complete
+(`INNER_SUM_HOSTILE_REVIEW.md`): both computational attacks (kernel exactness
+L3-L5, image consistency L4) survived, the three required repairs are present in
+the text below, and the post-fix independent re-read is recorded in
+`INNER_PROMOTION_G1G2.md`, which also promotes the sign law (the `## Sign` and
+`## What is NOT yet done` sections below are superseded by `AGENT_SIGN_LAW.md`
+and `INNER_PROMOTION_G1G2.md`). The support/magnitude theorem is PROMOTED:
+proved for general L by the width-uniform proof below, re-verified exactly and
+exhaustively at L3-L7 in `results/inner_promotion_g1g2.json`.
 
 ## Setting
 

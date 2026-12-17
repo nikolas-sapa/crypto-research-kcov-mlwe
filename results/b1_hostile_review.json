@@ -1,0 +1,124 @@
+{
+  "review": "Hostile review of Theorem B1 (rescue dichotomy) and AGENT_BOUNDARY_CONTROL.md",
+  "date": "2026-12-16",
+  "branch": "research/kcov-iv-invariance-20261216",
+  "reviewer": "independent hostile-review agent; all checker code written from scratch in ~/scratch/b1_hostile/ from documented conventions (AGENT_FIBER_REDUCTION.md sec 0); no code shared with the reviewed agent; Python and C implementations cross-validated at L=2,3,4",
+  "all_exact_checks_pass": true,
+  "verdicts": {
+    "theorem_B1_part1_low_bit_lemma": "SURVIVES_proved_general",
+    "theorem_B1_part2_bitL_linearity_and_C_closed_form": "SURVIVES_proved_general",
+    "theorem_B1_part3_rescue_dichotomy_set_level": "SURVIVES_proved_general",
+    "corollary_B1_1_oddAB_v_ge1_zero_death_all_widths": "SURVIVES_proved_general_algebraic",
+    "theorem_B2_finite_accounting": "SURVIVES_proved_finite_reproduced",
+    "counterexamples_found": "none"
+  },
+  "ledger": {
+    "proved_general": [
+      "B1(1) low-bit lemma for all L>=2, incl. arbitrary-z' converse (child witnesses truncate to parent-fiber witnesses)",
+      "B1(2) bit-L affine form: row (1, y0, x0, x0) over (dd,a,b,h); C(w)=(H0*y0 xor B0, H0*x0 xor A0) for L>=3; C_x=H0*(1 xor y0) xor B0 at L=2",
+      "B1(3) dichotomy as a set identity (dead set = empty if some witness non-aligned, else e=0-only system solution set)",
+      "Corollary B1.1: zero actual dead children (hence zero dead mass) for every accepted oddAB v>=1 state at every width; C(w)=(B0,A0) independent of w when H0=0; L=2 included via corrected C_x=B0"
+    ],
+    "proved_finite_reproduced": [
+      "measure cache sha256 cb4988be82f8bda97f12059f38dde651eff4c40f21b4f687b605b3ea5b9b4256; totals 2^28/2^42/2^56",
+      "independent measure rebuilds L2/L3/L4-construction bit-identical to prior session pickles",
+      "cylinder projections 3->2 (64/64) and 4->3 (1024/1024), scale 2^14, zero mismatches",
+      "stratum masses exactly 2^-(v+1) (v<L) and 2^-L (v=L) at L=2,3,4",
+      "class censuses and masses of AGENT_BOUNDARY_CONTROL.md sec 2.1 (all rows)",
+      "L3 unit census: 64 companions (death 1/2) + 64 exceptional (death 1/4, fiber 4, two bottom pairs, zero actual dead)",
+      "e0-model mispredictions 26/112/384 at L=2/3/4 with the claimed class decomposition; all phantom (predicted>0, actual=0)",
+      "dead masses and law d(v,L) matches of sec 4.1 at 2->3 and 3->4 (all rows)",
+      "measure-flow identities 9/9; accepted children of unaccepted parents: mass 0 at every stratum (the identity's content)",
+      "deep state (0,0,0,0): death 1/8, mass ratios 9/8, 73/64, 585/512, dead bits {1,13} at L=2,3,4",
+      "H=0 next-digit split: exact equal mass and equal accepted mass at 2->3 and 3->4",
+      "K=2 strip cells: 1024 cells, 256 naive failures, 0 corrected failures, 0 direct-obstruction failures",
+      "4->5 count-only claims: births 4 dead patterns + 4 death-positive children each; oddab 384 states, 1536 predicted vs 0 actual; deep dead bits {1,13}",
+      "L4 artifact forward closure: 512/768/768 death-positive children at L5 by parent valuation v=2/3/4"
+    ],
+    "new_facts_from_this_review": [
+      "exhaustive set-level dichotomy verification at L=5 (122646 accepted states) and L=6 (1924886 accepted states): zero mismatches of every kind",
+      "unit_exceptional class empty at L5 and L6 (4096 and 32768 death-positive unit states respectively, all companions, all model-exact 8/16); open question narrowed to L>=7",
+      "L5 oddab census: 2048 accepted death-positive oddAB v>=1 states (v2:512, v3:768, v4:384, v5:384), zero actual dead children",
+      "L6 oddab census: 12288 states (v3:6144, v4:3072, v5:1536, v6:1536), zero actual dead children",
+      "deep H=0 censuses: L5 439 fiber-active (only (0,0,0,0) death-positive), L6 3511 (same); H=0 oddAB accepted states (L5: 3072, L6: 24576) all rescued",
+      "norm ANF N_n = v_n xor XOR_{i+j=2n-1,i<j} v_i v_j verified on 3000 random witnesses, all bits up to width 6: 0 mismatches",
+      "accepted all-even count at L5 = 7958 = accepted count at L4 (fourfold fiber law cross-check)",
+      "observation: no v1 oddab artifacts at any L>=3 (v1 appears only at L2)"
+    ],
+    "open": [
+      "general-width census classification of boundary classes",
+      "unit_exceptional reappearance for L>=7",
+      "K=1 strip boundary (structurally uncontrolled; not re-audited here)",
+      "mass law at 4->5 and beyond as a mass statement (delegated to invlim2_critical_ladder.json)",
+      "countable additivity of the inverse limit"
+    ]
+  },
+  "own_checks": {
+    "independent_implementation": "mylib.py + sweep.c written from doc conventions; no imports from ~/scratch/agent_boundary/",
+    "cross_validation_python_vs_c": "identical aggregates at L=2,3,4",
+    "sweeps": {
+      "L2": {"states": 256, "accepted": 38, "witnesses": 64, "low_bit_violations": 0, "affine_form_failures": 0, "closed_vs_operational_C_mismatches": 0, "predictor_set_mismatches": 0, "hidden_deaths": 0, "partial": 0, "excess": 0},
+      "L3": {"states": 1024, "accepted": 534, "witnesses": 2048, "low_bit_violations": 0, "affine_form_failures": 0, "closed_vs_operational_C_mismatches": 0, "predictor_set_mismatches": 0, "hidden_deaths": 0, "partial": 0, "excess": 0},
+      "L4": {"states": 16384, "accepted": 7958, "witnesses": 65536, "low_bit_violations": 0, "affine_form_failures": 0, "closed_vs_operational_C_mismatches": 0, "predictor_set_mismatches": 0, "hidden_deaths": 0, "partial": 0, "excess": 0},
+      "L5": {"states": 262144, "accepted": 122646, "witnesses": 2097152, "low_bit_violations": 0, "affine_form_failures": 0, "closed_vs_operational_C_mismatches": 0, "predictor_set_mismatches": 0, "hidden_deaths": 0, "partial": 0, "excess": 0},
+      "L6": {"states": 4194304, "accepted": 1924886, "witnesses": 67108864, "low_bit_violations": 0, "affine_form_failures": 0, "closed_vs_operational_C_mismatches": 0, "predictor_set_mismatches": 0, "hidden_deaths": 0, "partial": 0, "excess": 0}
+    },
+    "totals": {
+      "accepted_states_swept_all_widths": 2056062,
+      "witness_analyses": 69273664,
+      "affine_form_residual_checks": 4433514496,
+      "predictor_set_comparisons": 2056062,
+      "note": "predictor comparisons are 16-bit dead-set identities (set level, stronger than count level); low-bit checks cover ALL z' in R_L^2, not only fiber lifts"
+    },
+    "e0_model_deadcount_histograms": {
+      "L2": {"0": 1, "2": 1, "4": 20, "8": 16},
+      "L3": {"0": 347, "2": 1, "4": 114, "8": 72},
+      "L4": {"0": 6987, "2": 1, "4": 386, "8": 584},
+      "L5": {"0": 115915, "2": 1, "4": 2050, "8": 4680},
+      "L6": {"0": 1875147, "2": 1, "4": 12290, "8": 37448}
+    },
+    "controls_reproduced": {
+      "measure_sha256": "cb4988be82f8bda97f12059f38dde651eff4c40f21b4f687b605b3ea5b9b4256",
+      "totals_pass": true,
+      "measure_rebuild_matches_prior": true,
+      "projection_3_to_2_mismatches": 0,
+      "projection_4_to_3_mismatches": 0,
+      "stratum_masses_pass_L234": true,
+      "l3_exceptional_census_pass": true,
+      "l4_unit_exceptional_empty": true,
+      "l5_unit_exceptional_empty": true,
+      "l6_unit_exceptional_empty": true,
+      "law_d_matches_on_carrying_rows": true,
+      "flow_identities_9_of_9": true,
+      "accepted_orphan_mass_zero_every_stratum": true,
+      "h0_split_exact_2to3_3to4": true,
+      "strip_K2_naive_256_corrected_0": true,
+      "transition_4_to_5_counts_reproduced": true,
+      "artifact_forward_closure_512_768_768": true,
+      "anf_identity_mismatches": 0,
+      "accepted_all_even_L5": 7958
+    },
+    "oddab_corollary_checks": {
+      "L2": {"count": 10, "by_valuation": {"1": 4, "2": 6}, "total_dead_children": 0},
+      "L3": {"count": 48, "by_valuation": {"2": 24, "3": 24}, "total_dead_children": 0},
+      "L4": {"count": 384, "by_valuation": {"2": 192, "3": 96, "4": 96}, "total_dead_children": 0},
+      "L5": {"count": 2048, "by_valuation": {"2": 512, "3": 768, "4": 384, "5": 384}, "total_dead_children": 0},
+      "L6": {"count": 12288, "by_valuation": {"3": 6144, "4": 3072, "5": 1536, "6": 1536}, "total_dead_children": 0}
+    }
+  },
+  "issues_found_in_reviewed_artifact": [
+    {
+      "severity": "documentation_hazard",
+      "location": "AGENT_BOUNDARY_CONTROL.md sec 4.1 deep rows",
+      "detail": "dead masses 4764729344 (2->3) and 5007931867136 (3->4) are the stratum-v child only; the deep state has two dead children (bits {1,13}) of equal mass, the twin landing in the newborn stratum v=L+1 and recorded separately in sec 4.3. Per-stratum attributions are correct; a state-total reading would be half the truth.",
+      "affects_theorem_B1": false
+    },
+    {
+      "severity": "proof_gap_minor",
+      "location": "AGENT_BOUNDARY_CONTROL.md sec 3, Theorem B1(3) proof",
+      "detail": "'width-L witnesses are exactly extensions w^e of parent-fiber witnesses' needs the converse of B1(1) (a child witness must truncate into the parent fiber); follows from the same low-bit identity applied to arbitrary z' in R_L^2, which is machine-verified exhaustively at L=2..6 in this review. One sentence fixes the written proof.",
+      "affects_theorem_B1": false
+    }
+  ],
+  "scope_and_integrity": "All checks exact integer/GF(2). The dist4 measure is treated as campaign data verified internally (sha, totals, projections, stratum laws, rebuild identity); its derivation from the chain model was not re-derived here. No inverse-limit or cryptographic claim is made. Corollary B1.1's zero-death-mass reading: zero dead children, hence zero dead mass under any nonnegative measure."
+}
