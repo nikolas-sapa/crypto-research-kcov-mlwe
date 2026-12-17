@@ -1,0 +1,719 @@
+{
+ "campaign": "kcov3 exact-mechanism cryptanalysis",
+ "date": "2026-12-16",
+ "branch": "research/kcov-iv-invariance-20261216",
+ "note": "notes/kcov3/EXCL_PROMOTION.md",
+ "topic": "EXCL(k): onezero => quadratic-cube form, proved at general k; Theorem OC-k unconditional at k=1,2",
+ "all_exact_checks_pass": true,
+ "failures": [],
+ "n_failures": 0,
+ "determinism": {
+  "parts_run1": [
+   "a14",
+   "excl_k1_L4",
+   "excl_k1_L5",
+   "excl_k1_L6",
+   "excl_k1_L7",
+   "excl_k2_L4",
+   "excl_k2_L5",
+   "excl_k2_L6",
+   "excl_k2_L7",
+   "excl_k3_L4",
+   "excl_k3_L5",
+   "excl_k3_L6",
+   "excl_k3_L7",
+   "excl_k4_L5",
+   "excl_k4_L6",
+   "excl_k4_L7",
+   "excl_k5_L6",
+   "excl_k5_L7",
+   "measured",
+   "part2_k1_L3",
+   "part2_k2_L4",
+   "part2_k3_L5",
+   "part2_k4_L6",
+   "part2_k5_L7",
+   "part2_k6_L8",
+   "part2_k7_L9",
+   "part2_k8_L10",
+   "random_k10",
+   "random_k11",
+   "random_k12",
+   "random_k13",
+   "random_k14",
+   "random_k15",
+   "random_k16",
+   "random_k17",
+   "random_k18",
+   "random_k20",
+   "random_k24",
+   "random_k30",
+   "random_k6",
+   "random_k7",
+   "random_k8",
+   "random_k9",
+   "selfcheck"
+  ],
+  "parts_run2": [
+   "a14",
+   "excl_k1_L4",
+   "excl_k1_L5",
+   "excl_k1_L6",
+   "excl_k1_L7",
+   "excl_k2_L4",
+   "excl_k2_L5",
+   "excl_k2_L6",
+   "excl_k2_L7",
+   "excl_k3_L4",
+   "excl_k3_L5",
+   "excl_k3_L6",
+   "excl_k3_L7",
+   "excl_k4_L5",
+   "excl_k4_L6",
+   "excl_k4_L7",
+   "excl_k5_L6",
+   "excl_k5_L7",
+   "measured",
+   "part2_k1_L3",
+   "part2_k2_L4",
+   "part2_k3_L5",
+   "part2_k4_L6",
+   "part2_k5_L7",
+   "part2_k6_L8",
+   "part2_k7_L9",
+   "part2_k8_L10",
+   "random_k10",
+   "random_k11",
+   "random_k12",
+   "random_k13",
+   "random_k14",
+   "random_k15",
+   "random_k16",
+   "random_k17",
+   "random_k18",
+   "random_k20",
+   "random_k24",
+   "random_k30",
+   "random_k6",
+   "random_k7",
+   "random_k8",
+   "random_k9",
+   "selfcheck"
+  ],
+  "same_sections": true,
+  "differing_parts": [],
+  "double_run_match": true
+ },
+ "checks": {
+  "a14": {
+   "comparisons": 185148,
+   "iff_bad": 0,
+   "count_bad": 0,
+   "xtilde_total": 1123,
+   "onezero_total": 1123,
+   "all_exact_checks_pass": true
+  },
+  "excl_k1_L4": {
+   "k": 1,
+   "L": 4,
+   "chars": 2048,
+   "onezero_x0kernel": 16,
+   "onezero_expected": 16,
+   "count_ok": true,
+   "quadcube": 16,
+   "part1_certs": 120,
+   "oztrue_sampled": 86,
+   "oztrue_bad": 0,
+   "exhaustive": true,
+   "seconds": 0.0,
+   "all_exact_checks_pass": true
+  },
+  "excl_k1_L5": {
+   "k": 1,
+   "L": 5,
+   "chars": 16384,
+   "onezero_x0kernel": 16,
+   "onezero_expected": 16,
+   "count_ok": true,
+   "quadcube": 16,
+   "part1_certs": 504,
+   "oztrue_sampled": 46,
+   "oztrue_bad": 0,
+   "exhaustive": true,
+   "seconds": 1.5,
+   "all_exact_checks_pass": true
+  },
+  "excl_k1_L6": {
+   "k": 1,
+   "L": 6,
+   "chars": 131072,
+   "onezero_x0kernel": 16,
+   "onezero_expected": 16,
+   "count_ok": true,
+   "quadcube": 16,
+   "part1_certs": 2040,
+   "oztrue_sampled": 25,
+   "oztrue_bad": 0,
+   "exhaustive": true,
+   "seconds": 18.5,
+   "all_exact_checks_pass": true
+  },
+  "excl_k1_L7": {
+   "k": 1,
+   "L": 7,
+   "chars": 1048576,
+   "onezero_x0kernel": 16,
+   "onezero_expected": 16,
+   "count_ok": true,
+   "quadcube": 16,
+   "part1_certs": 8184,
+   "oztrue_sampled": 13,
+   "oztrue_bad": 0,
+   "exhaustive": true,
+   "seconds": 93.8,
+   "all_exact_checks_pass": true
+  },
+  "excl_k2_L4": {
+   "k": 2,
+   "L": 4,
+   "chars": 4096,
+   "onezero_x0kernel": 128,
+   "onezero_expected": 128,
+   "count_ok": true,
+   "quadcube": 128,
+   "part1_certs": 192,
+   "oztrue_sampled": 68,
+   "oztrue_bad": 0,
+   "exhaustive": true,
+   "seconds": 0.2,
+   "all_exact_checks_pass": true
+  },
+  "excl_k2_L5": {
+   "k": 2,
+   "L": 5,
+   "chars": 32768,
+   "onezero_x0kernel": 128,
+   "onezero_expected": 128,
+   "count_ok": true,
+   "quadcube": 128,
+   "part1_certs": 960,
+   "oztrue_sampled": 37,
+   "oztrue_bad": 0,
+   "exhaustive": true,
+   "seconds": 3.3,
+   "all_exact_checks_pass": true
+  },
+  "excl_k2_L6": {
+   "k": 2,
+   "L": 6,
+   "chars": 262144,
+   "onezero_x0kernel": 128,
+   "onezero_expected": 128,
+   "count_ok": true,
+   "quadcube": 128,
+   "part1_certs": 4032,
+   "oztrue_sampled": 19,
+   "oztrue_bad": 0,
+   "exhaustive": true,
+   "seconds": 36.9,
+   "all_exact_checks_pass": true
+  },
+  "excl_k2_L7": {
+   "k": 2,
+   "L": 7,
+   "chars": 2097152,
+   "onezero_x0kernel": 128,
+   "onezero_expected": 128,
+   "count_ok": true,
+   "quadcube": 128,
+   "part1_certs": 16320,
+   "oztrue_sampled": 13,
+   "oztrue_bad": 0,
+   "exhaustive": true,
+   "seconds": 204.9,
+   "all_exact_checks_pass": true
+  },
+  "excl_k3_L4": {
+   "k": 3,
+   "L": 4,
+   "chars": 8192,
+   "onezero_x0kernel": 1024,
+   "onezero_expected": 1024,
+   "count_ok": true,
+   "quadcube": 1024,
+   "part1_certs": 0,
+   "oztrue_sampled": 98,
+   "oztrue_bad": 0,
+   "exhaustive": true,
+   "seconds": 0.1,
+   "all_exact_checks_pass": true
+  },
+  "excl_k3_L5": {
+   "k": 3,
+   "L": 5,
+   "chars": 65536,
+   "onezero_x0kernel": 1024,
+   "onezero_expected": 1024,
+   "count_ok": true,
+   "quadcube": 1024,
+   "part1_certs": 1536,
+   "oztrue_sampled": 43,
+   "oztrue_bad": 0,
+   "exhaustive": true,
+   "seconds": 6.0,
+   "all_exact_checks_pass": true
+  },
+  "excl_k3_L6": {
+   "k": 3,
+   "L": 6,
+   "chars": 524288,
+   "onezero_x0kernel": 1024,
+   "onezero_expected": 1024,
+   "count_ok": true,
+   "quadcube": 1024,
+   "part1_certs": 7680,
+   "oztrue_sampled": 28,
+   "oztrue_bad": 0,
+   "exhaustive": true,
+   "seconds": 70.2,
+   "all_exact_checks_pass": true
+  },
+  "excl_k3_L7": {
+   "k": 3,
+   "L": 7,
+   "chars": 4194304,
+   "onezero_x0kernel": 1024,
+   "onezero_expected": 1024,
+   "count_ok": true,
+   "quadcube": 1024,
+   "part1_certs": 32256,
+   "oztrue_sampled": 9,
+   "oztrue_bad": 0,
+   "exhaustive": true,
+   "seconds": 236.1,
+   "all_exact_checks_pass": true
+  },
+  "excl_k4_L5": {
+   "k": 4,
+   "L": 5,
+   "chars": 131072,
+   "onezero_x0kernel": 8192,
+   "onezero_expected": 8192,
+   "count_ok": true,
+   "quadcube": 8192,
+   "part1_certs": 0,
+   "oztrue_sampled": 52,
+   "oztrue_bad": 0,
+   "exhaustive": true,
+   "seconds": 4.4,
+   "all_exact_checks_pass": true
+  },
+  "excl_k4_L6": {
+   "k": 4,
+   "L": 6,
+   "chars": 1048576,
+   "onezero_x0kernel": 8192,
+   "onezero_expected": 8192,
+   "count_ok": true,
+   "quadcube": 8192,
+   "part1_certs": 12288,
+   "oztrue_sampled": 23,
+   "oztrue_bad": 0,
+   "exhaustive": true,
+   "seconds": 131.6,
+   "all_exact_checks_pass": true
+  },
+  "excl_k4_L7": {
+   "k": 4,
+   "L": 7,
+   "chars": 8388608,
+   "onezero_x0kernel": 8192,
+   "onezero_expected": 8192,
+   "count_ok": true,
+   "quadcube": 8192,
+   "part1_certs": 61440,
+   "oztrue_sampled": 13,
+   "oztrue_bad": 0,
+   "exhaustive": true,
+   "seconds": 452.7,
+   "all_exact_checks_pass": true
+  },
+  "excl_k5_L6": {
+   "k": 5,
+   "L": 6,
+   "chars": 2097152,
+   "onezero_x0kernel": 65536,
+   "onezero_expected": 65536,
+   "count_ok": true,
+   "quadcube": 65536,
+   "part1_certs": 0,
+   "oztrue_sampled": 27,
+   "oztrue_bad": 0,
+   "exhaustive": true,
+   "seconds": 104.6,
+   "all_exact_checks_pass": true
+  },
+  "excl_k5_L7": {
+   "k": 5,
+   "L": 7,
+   "chars": 16777216,
+   "onezero_x0kernel": 65536,
+   "onezero_expected": 65536,
+   "count_ok": true,
+   "quadcube": 65536,
+   "part1_certs": 98304,
+   "oztrue_sampled": 10,
+   "oztrue_bad": 0,
+   "exhaustive": true,
+   "seconds": 1000.1,
+   "all_exact_checks_pass": true
+  },
+  "measured": {
+   "comparisons": 405442,
+   "bad": 0,
+   "all_exact_checks_pass": true
+  },
+  "part2_k1_L3": {
+   "cube_points": 8,
+   "h_tests": 32,
+   "exhaustive_cube": true,
+   "exhaustive_h": true,
+   "seconds": 0.0,
+   "all_exact_checks_pass": true
+  },
+  "part2_k2_L4": {
+   "cube_points": 64,
+   "h_tests": 512,
+   "exhaustive_cube": true,
+   "exhaustive_h": true,
+   "seconds": 0.0,
+   "all_exact_checks_pass": true
+  },
+  "part2_k3_L5": {
+   "cube_points": 512,
+   "h_tests": 8192,
+   "exhaustive_cube": true,
+   "exhaustive_h": true,
+   "seconds": 1.9,
+   "all_exact_checks_pass": true
+  },
+  "part2_k4_L6": {
+   "cube_points": 4096,
+   "h_tests": 131072,
+   "exhaustive_cube": true,
+   "exhaustive_h": true,
+   "seconds": 54.4,
+   "all_exact_checks_pass": true
+  },
+  "part2_k5_L7": {
+   "cube_points": 32768,
+   "h_tests": 262144,
+   "exhaustive_cube": true,
+   "exhaustive_h": false,
+   "seconds": 171.9,
+   "all_exact_checks_pass": true
+  },
+  "part2_k6_L8": {
+   "cube_points": 20000,
+   "h_tests": 160000,
+   "exhaustive_cube": false,
+   "exhaustive_h": false,
+   "seconds": 143.6,
+   "all_exact_checks_pass": true
+  },
+  "part2_k7_L9": {
+   "cube_points": 8000,
+   "h_tests": 64000,
+   "exhaustive_cube": false,
+   "exhaustive_h": false,
+   "seconds": 79.7,
+   "all_exact_checks_pass": true
+  },
+  "part2_k8_L10": {
+   "cube_points": 4000,
+   "h_tests": 32000,
+   "exhaustive_cube": false,
+   "exhaustive_h": false,
+   "seconds": 54.9,
+   "all_exact_checks_pass": true
+  },
+  "random_k10": {
+   "k": 10,
+   "N": 200000,
+   "seed": 5150,
+   "L12": {
+    "tested": 200000,
+    "onezero": 28,
+    "part1_certs": 149768
+   },
+   "L13": {
+    "tested": 200000,
+    "onezero": 2,
+    "part1_certs": 187326
+   },
+   "all_exact_checks_pass": true
+  },
+  "random_k11": {
+   "k": 11,
+   "N": 200000,
+   "seed": 5150,
+   "L13": {
+    "tested": 200000,
+    "onezero": 5,
+    "part1_certs": 149791
+   },
+   "L14": {
+    "tested": 200000,
+    "onezero": 1,
+    "part1_certs": 187502
+   },
+   "all_exact_checks_pass": true
+  },
+  "random_k12": {
+   "k": 12,
+   "N": 200000,
+   "seed": 5150,
+   "L14": {
+    "tested": 200000,
+    "onezero": 12,
+    "part1_certs": 150029
+   },
+   "L15": {
+    "tested": 200000,
+    "onezero": 0,
+    "part1_certs": 187378
+   },
+   "all_exact_checks_pass": true
+  },
+  "random_k13": {
+   "k": 13,
+   "N": 200000,
+   "seed": 5150,
+   "L15": {
+    "tested": 200000,
+    "onezero": 0,
+    "part1_certs": 149906
+   },
+   "L16": {
+    "tested": 200000,
+    "onezero": 0,
+    "part1_certs": 187568
+   },
+   "all_exact_checks_pass": true
+  },
+  "random_k14": {
+   "k": 14,
+   "N": 200000,
+   "seed": 5150,
+   "L16": {
+    "tested": 200000,
+    "onezero": 2,
+    "part1_certs": 149679
+   },
+   "L17": {
+    "tested": 200000,
+    "onezero": 0,
+    "part1_certs": 187413
+   },
+   "all_exact_checks_pass": true
+  },
+  "random_k15": {
+   "k": 15,
+   "N": 200000,
+   "seed": 5150,
+   "L17": {
+    "tested": 200000,
+    "onezero": 0,
+    "part1_certs": 150017
+   },
+   "L18": {
+    "tested": 200000,
+    "onezero": 0,
+    "part1_certs": 187329
+   },
+   "all_exact_checks_pass": true
+  },
+  "random_k16": {
+   "k": 16,
+   "N": 200000,
+   "seed": 5150,
+   "L18": {
+    "tested": 200000,
+    "onezero": 1,
+    "part1_certs": 149756
+   },
+   "L19": {
+    "tested": 200000,
+    "onezero": 1,
+    "part1_certs": 187568
+   },
+   "all_exact_checks_pass": true
+  },
+  "random_k17": {
+   "k": 17,
+   "N": 100000,
+   "seed": 5150,
+   "L19": {
+    "tested": 100000,
+    "onezero": 0,
+    "part1_certs": 75255
+   },
+   "L20": {
+    "tested": 100000,
+    "onezero": 0,
+    "part1_certs": 93767
+   },
+   "all_exact_checks_pass": true
+  },
+  "random_k18": {
+   "k": 18,
+   "N": 100000,
+   "seed": 5150,
+   "L20": {
+    "tested": 100000,
+    "onezero": 0,
+    "part1_certs": 75073
+   },
+   "L21": {
+    "tested": 100000,
+    "onezero": 0,
+    "part1_certs": 93617
+   },
+   "all_exact_checks_pass": true
+  },
+  "random_k20": {
+   "k": 20,
+   "N": 40000,
+   "seed": 5150,
+   "L22": {
+    "tested": 40000,
+    "onezero": 0,
+    "part1_certs": 29927
+   },
+   "L23": {
+    "tested": 40000,
+    "onezero": 0,
+    "part1_certs": 37406
+   },
+   "all_exact_checks_pass": true
+  },
+  "random_k24": {
+   "k": 24,
+   "N": 20000,
+   "seed": 5150,
+   "L26": {
+    "tested": 20000,
+    "onezero": 0,
+    "part1_certs": 15038
+   },
+   "L27": {
+    "tested": 20000,
+    "onezero": 0,
+    "part1_certs": 18748
+   },
+   "all_exact_checks_pass": true
+  },
+  "random_k30": {
+   "k": 30,
+   "N": 10000,
+   "seed": 5150,
+   "L32": {
+    "tested": 10000,
+    "onezero": 0,
+    "part1_certs": 7573
+   },
+   "L33": {
+    "tested": 10000,
+    "onezero": 0,
+    "part1_certs": 9401
+   },
+   "all_exact_checks_pass": true
+  },
+  "random_k6": {
+   "k": 6,
+   "N": 200000,
+   "seed": 5150,
+   "L8": {
+    "tested": 200000,
+    "onezero": 397,
+    "part1_certs": 150093
+   },
+   "L9": {
+    "tested": 200000,
+    "onezero": 64,
+    "part1_certs": 187580
+   },
+   "all_exact_checks_pass": true
+  },
+  "random_k7": {
+   "k": 7,
+   "N": 200000,
+   "seed": 5150,
+   "L9": {
+    "tested": 200000,
+    "onezero": 197,
+    "part1_certs": 150072
+   },
+   "L10": {
+    "tested": 200000,
+    "onezero": 32,
+    "part1_certs": 187566
+   },
+   "all_exact_checks_pass": true
+  },
+  "random_k8": {
+   "k": 8,
+   "N": 200000,
+   "seed": 5150,
+   "L10": {
+    "tested": 200000,
+    "onezero": 90,
+    "part1_certs": 149980
+   },
+   "L11": {
+    "tested": 200000,
+    "onezero": 14,
+    "part1_certs": 187466
+   },
+   "all_exact_checks_pass": true
+  },
+  "random_k9": {
+   "k": 9,
+   "N": 200000,
+   "seed": 5150,
+   "L11": {
+    "tested": 200000,
+    "onezero": 59,
+    "part1_certs": 149832
+   },
+   "L12": {
+    "tested": 200000,
+    "onezero": 5,
+    "part1_certs": 187684
+   },
+   "all_exact_checks_pass": true
+  },
+  "selfcheck": {
+   "struct": 4800,
+   "point": 38400,
+   "h0flip": 4800,
+   "all_exact_checks_pass": true
+  }
+ },
+ "theorem_status": {
+  "EXCL_operative": "PROVED-GENERAL (all k>=1, L>=k+2; also boundary k=L-1)",
+  "EXCL_pair_level": "PROVED-GENERAL (onezero => x0 nonconstant on ker P [corrected Gauss criterion] + operative form)",
+  "converse_cube_to_onezero": "PROVED-FINITE k<=8; general k conditional on S2(b) linear-part identity",
+  "OC_k_k1_k2": "UNCONDITIONAL (all L>=4, even centers)",
+  "half_of_CA": "onezero => rho=2k, conditional on S2(b) linear-part at general k",
+  "G2_prose_correction": "criterion is (q2+lin)|_K == 0; witness L4 k1 h=4 a=2 b=0 d=2; prior data unaffected",
+  "still_open": [
+   "S2(b) linear-part identity at general k",
+   "CUBE(k) at general k",
+   "CA converse (rho=2k => onezero)",
+   "boundary sign k=L-1",
+   "Open B"
+  ]
+ },
+ "arithmetic": "exact: Python ints, F2 bitmask linear algebra; no floating point; no compiled binaries used"
+}

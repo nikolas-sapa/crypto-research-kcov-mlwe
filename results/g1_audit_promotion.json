@@ -1,0 +1,1638 @@
+{
+ "experiment": "g1_audit_promotion",
+ "created_utc": "2026-12-17",
+ "branch": "research/kcov-iv-invariance-20261216",
+ "role": "independent formal AUDIT PROMOTION of Theorems A and B of notes/kcov3/INNER_PROMOTION_G1G2.md (last blocking debt on G1)",
+ "audited_note": "notes/kcov3/INNER_PROMOTION_G1G2.md",
+ "deliverable_note": "notes/kcov3/G1_AUDIT_PROMOTION.md",
+ "no_repo_files_modified": true,
+ "harness": {
+  "scratch_dir": "~/scratch/g1_audit_g1g2/",
+  "files": [
+   "symbolic.py",
+   "numeric.py"
+  ],
+  "arithmetic": "exact: Python ints only; F2 as XOR; Walsh coefficients are integers |S| <= 2^{2L} <= 2^16; no floats, no modular reduction of signs; symbolic layer uses square-free (multilinear) F2 polynomial identities",
+  "independence_from_prior_harness": "written from the theorem statements, not from ~/scratch/inner_promotion_g1g2/verify.py; key independent routes: B computed by F2 Gaussian elimination (not the r-recurrence, which is instead certified against the elimination inverse); Parseval identity sum_w S(w)^2 = 2^{4L} checked per chiD; support-set equality via nonzero-count == 2^{2t}; FWHT cross-validated against the literal double-sum definition and by an inverse-transform round trip; double-run determinism (byte-identical outputs)"
+ },
+ "all_exact_checks_pass": true,
+ "symbolic_layer": {
+  "method": "each lemma identity re-derived as a formal polynomial identity over F2 in free variables (x_i, y_i, d_p, lx_i, ly_i, r_h); accepted only if both sides agree as square-free F2 polynomials (= identity of all Boolean evaluations); no point sampling; per-parameter certificates with an L-uniform code path (only the truncation bound depends on L)",
+  "ranges": {
+   "lemma0_digit_relocation_L": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "lemma1_bilinear_normal_form_L": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "lemma2_antitriangular_det_t": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "lemma3_kernel_high_positions_(L,t)": [
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     7,
+     3
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     7,
+     5
+    ],
+    [
+     7,
+     6
+    ],
+    [
+     8,
+     1
+    ],
+    [
+     8,
+     2
+    ],
+    [
+     8,
+     3
+    ],
+    [
+     8,
+     4
+    ],
+    [
+     8,
+     5
+    ],
+    [
+     8,
+     6
+    ],
+    [
+     8,
+     7
+    ],
+    [
+     9,
+     1
+    ],
+    [
+     9,
+     2
+    ],
+    [
+     9,
+     3
+    ],
+    [
+     9,
+     4
+    ],
+    [
+     9,
+     5
+    ],
+    [
+     9,
+     6
+    ],
+    [
+     9,
+     7
+    ],
+    [
+     9,
+     8
+    ],
+    [
+     10,
+     1
+    ],
+    [
+     10,
+     2
+    ],
+    [
+     10,
+     3
+    ],
+    [
+     10,
+     4
+    ],
+    [
+     10,
+     5
+    ],
+    [
+     10,
+     6
+    ],
+    [
+     10,
+     7
+    ],
+    [
+     10,
+     8
+    ],
+    [
+     10,
+     9
+    ],
+    [
+     11,
+     1
+    ],
+    [
+     11,
+     2
+    ],
+    [
+     11,
+     3
+    ],
+    [
+     11,
+     4
+    ],
+    [
+     11,
+     5
+    ],
+    [
+     11,
+     6
+    ],
+    [
+     11,
+     7
+    ],
+    [
+     11,
+     8
+    ],
+    [
+     11,
+     9
+    ],
+    [
+     11,
+     10
+    ],
+    [
+     12,
+     1
+    ],
+    [
+     12,
+     2
+    ],
+    [
+     12,
+     3
+    ],
+    [
+     12,
+     4
+    ],
+    [
+     12,
+     5
+    ],
+    [
+     12,
+     6
+    ],
+    [
+     12,
+     7
+    ],
+    [
+     12,
+     8
+    ],
+    [
+     12,
+     9
+    ],
+    [
+     12,
+     10
+    ],
+    [
+     12,
+     11
+    ]
+   ],
+   "lemma4_orthogonality_n_exhaustive_all_w": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "lemma5_frobenius_box_(L,t)": [
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     7,
+     3
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     7,
+     5
+    ],
+    [
+     7,
+     6
+    ],
+    [
+     8,
+     1
+    ],
+    [
+     8,
+     2
+    ],
+    [
+     8,
+     3
+    ],
+    [
+     8,
+     4
+    ],
+    [
+     8,
+     5
+    ],
+    [
+     8,
+     6
+    ],
+    [
+     8,
+     7
+    ],
+    [
+     9,
+     1
+    ],
+    [
+     9,
+     2
+    ],
+    [
+     9,
+     3
+    ],
+    [
+     9,
+     4
+    ],
+    [
+     9,
+     5
+    ],
+    [
+     9,
+     6
+    ],
+    [
+     9,
+     7
+    ],
+    [
+     9,
+     8
+    ],
+    [
+     10,
+     1
+    ],
+    [
+     10,
+     2
+    ],
+    [
+     10,
+     3
+    ],
+    [
+     10,
+     4
+    ],
+    [
+     10,
+     5
+    ],
+    [
+     10,
+     6
+    ],
+    [
+     10,
+     7
+    ],
+    [
+     10,
+     8
+    ],
+    [
+     10,
+     9
+    ]
+   ],
+   "lemma6_image_containment_(L,t)": [
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     7,
+     3
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     7,
+     5
+    ],
+    [
+     7,
+     6
+    ],
+    [
+     8,
+     1
+    ],
+    [
+     8,
+     2
+    ],
+    [
+     8,
+     3
+    ],
+    [
+     8,
+     4
+    ],
+    [
+     8,
+     5
+    ],
+    [
+     8,
+     6
+    ],
+    [
+     8,
+     7
+    ],
+    [
+     9,
+     1
+    ],
+    [
+     9,
+     2
+    ],
+    [
+     9,
+     3
+    ],
+    [
+     9,
+     4
+    ],
+    [
+     9,
+     5
+    ],
+    [
+     9,
+     6
+    ],
+    [
+     9,
+     7
+    ],
+    [
+     9,
+     8
+    ],
+    [
+     10,
+     1
+    ],
+    [
+     10,
+     2
+    ],
+    [
+     10,
+     3
+    ],
+    [
+     10,
+     4
+    ],
+    [
+     10,
+     5
+    ],
+    [
+     10,
+     6
+    ],
+    [
+     10,
+     7
+    ],
+    [
+     10,
+     8
+    ],
+    [
+     10,
+     9
+    ],
+    [
+     11,
+     1
+    ],
+    [
+     11,
+     2
+    ],
+    [
+     11,
+     3
+    ],
+    [
+     11,
+     4
+    ],
+    [
+     11,
+     5
+    ],
+    [
+     11,
+     6
+    ],
+    [
+     11,
+     7
+    ],
+    [
+     11,
+     8
+    ],
+    [
+     11,
+     9
+    ],
+    [
+     11,
+     10
+    ],
+    [
+     12,
+     1
+    ],
+    [
+     12,
+     2
+    ],
+    [
+     12,
+     3
+    ],
+    [
+     12,
+     4
+    ],
+    [
+     12,
+     5
+    ],
+    [
+     12,
+     6
+    ],
+    [
+     12,
+     7
+    ],
+    [
+     12,
+     8
+    ],
+    [
+     12,
+     9
+    ],
+    [
+     12,
+     10
+    ],
+    [
+     12,
+     11
+    ]
+   ],
+   "lemma7_inverse_hankel_t": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "digit_expansion_equivalence_t": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  "n_failures": 0,
+  "double_run_identical": true
+ },
+ "numeric_layer": {
+  "scope": "every L in {1,...,8}: every chiD in R_L including chiD=0, every full-width lambda in R_L^2 (position-0 lambdas included); L1-L2 added beyond the requested L3-L8 at negligible cost",
+  "per_L": {
+   "1": {
+    "L0_norm_digit_decomposition": {
+     "points": 4,
+     "bad": 0
+    },
+    "fwht_vs_direct_points": {
+     "points": 8,
+     "bad": 0
+    },
+    "fwht_roundtrip": {
+     "points": 4,
+     "bad": 0
+    },
+    "parseval": {
+     "points": 2,
+     "bad": 0
+    },
+    "AB_t0_exact_values": {
+     "points": 8,
+     "bad": 0
+    },
+    "NEG1_wrong_support_law": {
+     "points": 0,
+     "bad": 0,
+     "chiD_tested": 0,
+     "violations": 0,
+     "fails_as_required": false
+    }
+   },
+   "2": {
+    "L0_norm_digit_decomposition": {
+     "points": 16,
+     "bad": 0
+    },
+    "fwht_vs_direct_points": {
+     "points": 64,
+     "bad": 0
+    },
+    "fwht_roundtrip": {
+     "points": 16,
+     "bad": 0
+    },
+    "parseval": {
+     "points": 4,
+     "bad": 0
+    },
+    "AB_t0_exact_values": {
+     "points": 32,
+     "bad": 0
+    },
+    "A_support_size": {
+     "points": 2,
+     "bad": 0
+    },
+    "A_support_magnitude": {
+     "points": 8,
+     "bad": 0
+    },
+    "B_closed_vs_gauss": {
+     "points": 2,
+     "bad": 0
+    },
+    "B_exact_value": {
+     "points": 8,
+     "bad": 0
+    },
+    "B_digit_expansion_equiv": {
+     "points": 8,
+     "bad": 0
+    },
+    "B_pure_top": {
+     "points": 4,
+     "bad": 0
+    },
+    "A_position0_invariance": {
+     "points": 32,
+     "bad": 0
+    },
+    "A_position0_sign_shift": {
+     "points": 8,
+     "bad": 0
+    },
+    "A_rank": {
+     "points": 2,
+     "bad": 0
+    },
+    "A_kernel_dim": {
+     "points": 2,
+     "bad": 0
+    },
+    "A_kernel_high": {
+     "points": 6,
+     "bad": 0
+    },
+    "A_image_consistency": {
+     "points": 4,
+     "bad": 0
+    },
+    "NEG1_wrong_support_law": {
+     "points": 0,
+     "bad": 0,
+     "chiD_tested": 1,
+     "violations": 3,
+     "fails_as_required": true
+    }
+   },
+   "3": {
+    "L0_norm_digit_decomposition": {
+     "points": 64,
+     "bad": 0
+    },
+    "fwht_vs_direct_points": {
+     "points": 512,
+     "bad": 0
+    },
+    "fwht_roundtrip": {
+     "points": 64,
+     "bad": 0
+    },
+    "parseval": {
+     "points": 8,
+     "bad": 0
+    },
+    "AB_t0_exact_values": {
+     "points": 128,
+     "bad": 0
+    },
+    "A_support_size": {
+     "points": 6,
+     "bad": 0
+    },
+    "A_support_magnitude": {
+     "points": 72,
+     "bad": 0
+    },
+    "B_closed_vs_gauss": {
+     "points": 6,
+     "bad": 0
+    },
+    "B_exact_value": {
+     "points": 72,
+     "bad": 0
+    },
+    "B_digit_expansion_equiv": {
+     "points": 72,
+     "bad": 0
+    },
+    "B_pure_top": {
+     "points": 20,
+     "bad": 0
+    },
+    "A_position0_invariance": {
+     "points": 384,
+     "bad": 0
+    },
+    "A_position0_sign_shift": {
+     "points": 72,
+     "bad": 0
+    },
+    "A_rank": {
+     "points": 6,
+     "bad": 0
+    },
+    "A_kernel_dim": {
+     "points": 6,
+     "bad": 0
+    },
+    "A_kernel_high": {
+     "points": 24,
+     "bad": 0
+    },
+    "A_image_consistency": {
+     "points": 20,
+     "bad": 0
+    },
+    "NEG1_wrong_support_law": {
+     "points": 0,
+     "bad": 0,
+     "chiD_tested": 4,
+     "violations": 45,
+     "fails_as_required": true
+    },
+    "NEG2_single_product_digit": {
+     "6": {
+      "nonzero_points": 16,
+      "min_mismatches_strict": 4,
+      "min_mismatches_affine": 4
+     },
+     "7": {
+      "nonzero_points": 16,
+      "min_mismatches_strict": 4,
+      "min_mismatches_affine": 4
+     }
+    },
+    "published_tables": {
+     "L3_chiD1": {
+      "entries": 16,
+      "mismatches": 0
+     },
+     "L3_chiD2": {
+      "entries": 16,
+      "mismatches": 0
+     },
+     "L3_chiD3": {
+      "entries": 16,
+      "mismatches": 0
+     },
+     "L3_chiD4": {
+      "entries": 16,
+      "mismatches": 0
+     },
+     "L3_chiD5": {
+      "entries": 16,
+      "mismatches": 0
+     },
+     "L3_chiD6": {
+      "entries": 16,
+      "mismatches": 0
+     },
+     "L3_chiD7": {
+      "entries": 16,
+      "mismatches": 0
+     },
+     "L4_chiD8": {
+      "entries": 64,
+      "mismatches": 0
+     }
+    },
+    "artifact_nonzero_counts": {
+     "3": {
+      "artifact": 73,
+      "rerun": 73,
+      "match": true
+     },
+     "4": {
+      "artifact": 585,
+      "rerun": 585,
+      "match": true
+     },
+     "5": {
+      "artifact": 4681,
+      "rerun": 4681,
+      "match": true
+     }
+    }
+   },
+   "4": {
+    "L0_norm_digit_decomposition": {
+     "points": 256,
+     "bad": 0
+    },
+    "fwht_vs_direct_points": {
+     "points": 4096,
+     "bad": 0
+    },
+    "fwht_roundtrip": {
+     "points": 256,
+     "bad": 0
+    },
+    "parseval": {
+     "points": 16,
+     "bad": 0
+    },
+    "AB_t0_exact_values": {
+     "points": 512,
+     "bad": 0
+    },
+    "A_support_size": {
+     "points": 14,
+     "bad": 0
+    },
+    "A_support_magnitude": {
+     "points": 584,
+     "bad": 0
+    },
+    "B_closed_vs_gauss": {
+     "points": 14,
+     "bad": 0
+    },
+    "B_exact_value": {
+     "points": 584,
+     "bad": 0
+    },
+    "B_digit_expansion_equiv": {
+     "points": 584,
+     "bad": 0
+    },
+    "B_pure_top": {
+     "points": 84,
+     "bad": 0
+    },
+    "A_position0_invariance": {
+     "points": 3584,
+     "bad": 0
+    },
+    "A_position0_sign_shift": {
+     "points": 584,
+     "bad": 0
+    },
+    "A_rank": {
+     "points": 14,
+     "bad": 0
+    },
+    "A_kernel_dim": {
+     "points": 14,
+     "bad": 0
+    },
+    "A_kernel_high": {
+     "points": 70,
+     "bad": 0
+    },
+    "A_image_consistency": {
+     "points": 84,
+     "bad": 0
+    },
+    "NEG1_wrong_support_law": {
+     "points": 0,
+     "bad": 0,
+     "chiD_tested": 11,
+     "violations": 465,
+     "fails_as_required": true
+    },
+    "published_tables": {
+     "points": 64,
+     "bad": 0
+    },
+    "artifact_nonzero_counts": {
+     "points": 1,
+     "bad": 0
+    }
+   },
+   "5": {
+    "L0_norm_digit_decomposition": {
+     "points": 1024,
+     "bad": 0
+    },
+    "fwht_vs_direct_points": {
+     "points": 512,
+     "bad": 0
+    },
+    "fwht_roundtrip": {
+     "points": 1024,
+     "bad": 0
+    },
+    "parseval": {
+     "points": 32,
+     "bad": 0
+    },
+    "AB_t0_exact_values": {
+     "points": 2048,
+     "bad": 0
+    },
+    "A_support_size": {
+     "points": 30,
+     "bad": 0
+    },
+    "A_support_magnitude": {
+     "points": 4680,
+     "bad": 0
+    },
+    "B_closed_vs_gauss": {
+     "points": 30,
+     "bad": 0
+    },
+    "B_exact_value": {
+     "points": 4680,
+     "bad": 0
+    },
+    "B_digit_expansion_equiv": {
+     "points": 4680,
+     "bad": 0
+    },
+    "B_pure_top": {
+     "points": 340,
+     "bad": 0
+    },
+    "A_position0_invariance": {
+     "points": 30720,
+     "bad": 0
+    },
+    "A_position0_sign_shift": {
+     "points": 4680,
+     "bad": 0
+    },
+    "A_rank": {
+     "points": 30,
+     "bad": 0
+    },
+    "A_kernel_dim": {
+     "points": 30,
+     "bad": 0
+    },
+    "A_kernel_high": {
+     "points": 180,
+     "bad": 0
+    },
+    "A_image_consistency": {
+     "points": 340,
+     "bad": 0
+    },
+    "NEG1_wrong_support_law": {
+     "points": 0,
+     "bad": 0,
+     "chiD_tested": 26,
+     "violations": 4185,
+     "fails_as_required": true
+    },
+    "artifact_nonzero_counts": {
+     "points": 1,
+     "bad": 0
+    }
+   },
+   "6": {
+    "L0_norm_digit_decomposition": {
+     "points": 4096,
+     "bad": 0
+    },
+    "fwht_vs_direct_points": {
+     "points": 512,
+     "bad": 0
+    },
+    "fwht_roundtrip": {
+     "points": 4096,
+     "bad": 0
+    },
+    "parseval": {
+     "points": 64,
+     "bad": 0
+    },
+    "AB_t0_exact_values": {
+     "points": 8192,
+     "bad": 0
+    },
+    "A_support_size": {
+     "points": 62,
+     "bad": 0
+    },
+    "A_support_magnitude": {
+     "points": 37448,
+     "bad": 0
+    },
+    "B_closed_vs_gauss": {
+     "points": 62,
+     "bad": 0
+    },
+    "B_exact_value": {
+     "points": 37448,
+     "bad": 0
+    },
+    "B_digit_expansion_equiv": {
+     "points": 37448,
+     "bad": 0
+    },
+    "B_pure_top": {
+     "points": 1364,
+     "bad": 0
+    },
+    "A_position0_invariance": {
+     "points": 253952,
+     "bad": 0
+    },
+    "A_position0_sign_shift": {
+     "points": 37448,
+     "bad": 0
+    },
+    "A_rank": {
+     "points": 62,
+     "bad": 0
+    },
+    "A_kernel_dim": {
+     "points": 62,
+     "bad": 0
+    },
+    "A_kernel_high": {
+     "points": 434,
+     "bad": 0
+    },
+    "A_image_consistency": {
+     "points": 1364,
+     "bad": 0
+    },
+    "NEG1_wrong_support_law": {
+     "points": 0,
+     "bad": 0,
+     "chiD_tested": 57,
+     "violations": 35433,
+     "fails_as_required": true
+    }
+   },
+   "7": {
+    "L0_norm_digit_decomposition": {
+     "points": 16384,
+     "bad": 0
+    },
+    "fwht_vs_direct_points": {
+     "points": 512,
+     "bad": 0
+    },
+    "fwht_roundtrip": {
+     "points": 16384,
+     "bad": 0
+    },
+    "parseval": {
+     "points": 128,
+     "bad": 0
+    },
+    "AB_t0_exact_values": {
+     "points": 32768,
+     "bad": 0
+    },
+    "A_support_size": {
+     "points": 126,
+     "bad": 0
+    },
+    "A_support_magnitude": {
+     "points": 299592,
+     "bad": 0
+    },
+    "B_closed_vs_gauss": {
+     "points": 126,
+     "bad": 0
+    },
+    "B_exact_value": {
+     "points": 299592,
+     "bad": 0
+    },
+    "B_digit_expansion_equiv": {
+     "points": 299592,
+     "bad": 0
+    },
+    "B_pure_top": {
+     "points": 5460,
+     "bad": 0
+    },
+    "A_position0_invariance": {
+     "points": 2064384,
+     "bad": 0
+    },
+    "A_position0_sign_shift": {
+     "points": 299592,
+     "bad": 0
+    },
+    "A_rank": {
+     "points": 126,
+     "bad": 0
+    },
+    "A_kernel_dim": {
+     "points": 126,
+     "bad": 0
+    },
+    "A_kernel_high": {
+     "points": 1008,
+     "bad": 0
+    },
+    "A_image_consistency": {
+     "points": 5460,
+     "bad": 0
+    },
+    "NEG1_wrong_support_law": {
+     "points": 0,
+     "bad": 0,
+     "chiD_tested": 120,
+     "violations": 291465,
+     "fails_as_required": true
+    }
+   },
+   "8": {
+    "L0_norm_digit_decomposition": {
+     "points": 65536,
+     "bad": 0
+    },
+    "fwht_vs_direct_points": {
+     "points": 512,
+     "bad": 0
+    },
+    "fwht_roundtrip": {
+     "points": 65536,
+     "bad": 0
+    },
+    "parseval": {
+     "points": 256,
+     "bad": 0
+    },
+    "AB_t0_exact_values": {
+     "points": 131072,
+     "bad": 0
+    },
+    "A_support_size": {
+     "points": 254,
+     "bad": 0
+    },
+    "A_support_magnitude": {
+     "points": 2396744,
+     "bad": 0
+    },
+    "B_closed_vs_gauss": {
+     "points": 254,
+     "bad": 0
+    },
+    "B_exact_value": {
+     "points": 2396744,
+     "bad": 0
+    },
+    "B_digit_expansion_equiv": {
+     "points": 2396744,
+     "bad": 0
+    },
+    "B_pure_top": {
+     "points": 21844,
+     "bad": 0
+    },
+    "A_position0_invariance": {
+     "points": 16646144,
+     "bad": 0
+    },
+    "A_position0_sign_shift": {
+     "points": 2396744,
+     "bad": 0
+    },
+    "A_rank": {
+     "points": 254,
+     "bad": 0
+    },
+    "A_kernel_dim": {
+     "points": 254,
+     "bad": 0
+    },
+    "A_kernel_high": {
+     "points": 2286,
+     "bad": 0
+    },
+    "A_image_consistency": {
+     "points": 21844,
+     "bad": 0
+    },
+    "NEG1_wrong_support_law": {
+     "points": 0,
+     "bad": 0,
+     "chiD_tested": 247,
+     "violations": 2364105,
+     "fails_as_required": true
+    }
+   }
+  },
+  "total_points": 30376752,
+  "total_bad": 0,
+  "n_failures": 0,
+  "double_run_identical": true
+ },
+ "failures": [],
+ "negative_controls": {
+  "NEG1_wrong_support_law": {
+   "description": "support predicted by 'lambda vanishes on positions >= LOWEST set chiD position' instead of top; symmetric-difference violations counted over chiD with a strictly lower set position, full lambda space",
+   "per_L_violations": {
+    "1": 0,
+    "2": 3,
+    "3": 45,
+    "4": 465,
+    "5": 4185,
+    "6": 35433,
+    "7": 291465,
+    "8": 2364105
+   },
+   "fails_as_required": true,
+   "note": "violation counts are convention-dependent (which chiD enter, how mismatches are tallied) and are NOT directly comparable to the prior harness's 48/672/6672/58752/491760/4021344; the qualitative control result (wrong law refuted) matches; L=1 is vacuous (no chiD has a strictly lower set position) and is excluded from the aggregate"
+  },
+  "NEG2_single_product_digit": {
+   "6": {
+    "nonzero_points": 16,
+    "min_mismatches_strict": 4,
+    "min_mismatches_affine": 4
+   },
+   "7": {
+    "nonzero_points": 16,
+    "min_mismatches_strict": 4,
+    "min_mismatches_affine": 4
+   }
+  }
+ },
+ "crosschecks_vs_published_artifacts": {
+  "L3_sign_tables_chiD_1_to_7_and_L4_chiD_8": {
+   "entries": 176,
+   "mismatches": 0,
+   "source": "notes/kcov3/AGENT_SIGN_LAW.md (parsed programmatically)"
+  },
+  "artifact_nonzero_counts": {
+   "L3": {
+    "artifact": 73,
+    "rerun": 73
+   },
+   "L4": {
+    "artifact": 585,
+    "rerun": 585
+   },
+   "L5": {
+    "artifact": 4681,
+    "rerun": 4681
+   },
+   "match": true,
+   "note": "independent re-derivation; also follows from Parseval + magnitude law (nnz = 2^{2t} per chiD)"
+  },
+  "prior_promotion_md_vs_json": {
+   "file": "results/inner_promotion_g1g2.json",
+   "section6_table_consistent": true,
+   "L8_row_present_and_passing": true
+  }
+ },
+ "audit_findings": {
+  "defects_in_promoted_statements": [],
+  "nits": [
+   {
+    "where": "notes/kcov3/INNER_SUM_THEOREM.md corrected header",
+    "what": "header says 're-verified exactly and exhaustively at L3-L7' but results/inner_promotion_g1g2.json also contains an exhaustive L8 run, all pass -- understatement, not overstatement; no reader is misled toward confidence",
+    "disposition": "flagged only; header content edit not re-made (outside this task's permissions)"
+   },
+   {
+    "where": "notes/kcov3/INNER_SUM_THEOREM.md '## Machine validation status'",
+    "what": "section still says '64-character sample at L4' and 'exhaustive at L3: all 128 (chiD,lambda-truncated)' -- true but understates the subsequent exhaustive evidence; covered by the header correction of stale claim (a)",
+    "disposition": "flagged as part of residual R3"
+   }
+  ],
+  "checker_shakedown": "during shakedown the audit's own checker exhibited 3 real self-bugs (h1 shift/convention, q*y^2 double-count, parity-bit mixing) that produced thousands of failures before being fixed -- evidence the checker is capable of failing and that the final zero-violation state is not vacuous"
+ },
+ "stale_residual_audit": {
+  "R1_sign_sections": {
+   "where": "notes/kcov3/INNER_SUM_THEOREM.md '## Sign' (line 130) and '## SIGN TABLES (exact, L3) -- partial decoding status' (line 156)",
+   "stale_claims": [
+    "sign 'General form to be determined'",
+    "'[OPEN but finite]'",
+    "'the fully general closed form is not yet written'",
+    "'Status: open finite problem, partially decoded'"
+   ],
+   "superseded_by": [
+    "notes/kcov3/AGENT_SIGN_LAW.md (written later the same day; general inverse-Hankel law, exhaustive L3/L4/L5 exact-value validation)",
+    "Theorem B of notes/kcov3/INNER_PROMOTION_G1G2.md (packaged quantifiers, position-0 integration, width firewall)",
+    "this audit: Theorem B independently re-verified exhaustively at L1-L8, 0 violations; all 112 published L3 table entries (chiD=1..7) and all 64 L4 chiD=8 entries reproduced"
+   ],
+   "still_true_parts": [
+    "the L3 partial fits quoted there are special cases of the general law and remain exact (chiD=4: f = q1 ^ ly0 = (lx.ly)[1] ^ ly[0]; chiD=2: f = q0 ^ lx0; chiD=6 rows reproduced entry-by-entry)",
+    "'the sign law is NOT load-bearing for magnitude/support applications downstream' remains accurate for the promoted clauses (G17's Theorem SM uses only |nhat|)"
+   ],
+   "what_a_reader_must_trust": [
+    "the corrected status header of INNER_SUM_THEOREM.md governs over the two stale sections",
+    "the two stale sections are historical partial-decoding records, not current status",
+    "the current law is Theorem B of INNER_PROMOTION_G1G2.md as audited by notes/kcov3/G1_AUDIT_PROMOTION.md"
+   ]
+  },
+  "R2_what_is_not_yet_done": {
+   "where": "notes/kcov3/INNER_SUM_THEOREM.md '## What is NOT yet done' (line 146)",
+   "items": [
+    {
+     "item": "the three flagged proof lines",
+     "status": "SUPERSEDED -- all three hostile-review required fixes are present in the current text (pure-linear exemption in theorem items 1/3; explicit image-dimension argument in the completion lemma; firewall section 'Application boundary')"
+    },
+    {
+     "item": "general-L induction",
+     "status": "SUPERSEDED -- the promoted proof is width-uniform with no induction; this audit's symbolic re-derivation confirms the elimination chain is a chain of F2 identities at arbitrary L"
+    },
+    {
+     "item": "width-truncation of witness components in the inc piece",
+     "status": "STILL OPEN -- correctly excluded from the promotion by the width-firewall clause; remains open composition-layer debt (G3/G4/G5-G6 boundary)"
+    },
+    {
+     "item": "hostile line review",
+     "status": "SUPERSEDED -- INNER_SUM_HOSTILE_REVIEW.md records the completed review; both computational attacks survived; the review conditioned promotion on fixes plus one independent re-read, which INNER_PROMOTION_G1G2.md supplied and this audit independently repeats"
+    }
+   ],
+   "what_a_reader_must_trust": [
+    "items 1, 2, 4 are done and must not be treated as open",
+    "item 3 remains genuinely open and is fenced off by the firewall clauses of both theorems"
+   ]
+  },
+  "R3_machine_validation_status_section": {
+   "where": "notes/kcov3/INNER_SUM_THEOREM.md '## Machine validation status' (line 138)",
+   "status": "statements true but understated (pre-exhaustive); superseded by results/inner_sum_l4_exhaustive.json (1024 characters, all pass) and by the L3-L8 exhaustive re-verification"
+  }
+ },
+ "verdicts": {
+  "Theorem_A_inner_support_magnitude": {
+   "verdict": "PROMOTED",
+   "exact_scope": "every L >= 1; every chiD in R_L including chiD = 0; every full-width lambda = (lx,ly) in R_L^2 (position-0 included); clause 1: t=0 class is exactly {chiD 0, 1} with S(0,(0,0)) = S(1,(1,0)) = +2^{2L} and zero elsewhere; clause 2: for t = top(chiD) >= 1, S != 0 iff lx and ly both vanish on positions >= t (support set = box of size 2^{2t} exactly); clause 3: |S| = 2^{2L-t} on the box; clause 4: position-0 digit d_0 changes neither support nor |S| for t >= 1; clause 5: width firewall (full-width sums only; composition truncations act at the outer level)",
+   "failing_steps": [],
+   "evidence": "algebraic proof chain Lemmas 0-6 independently re-derived as symbolic F2 identities (L <= 14); exhaustive exact numeric verification L1-L8, full character range, full lambda space, 0 violations in 18 check classes; Parseval per chiD; support size == 2^{2t}; double-run byte-identical"
+  },
+  "Theorem_B_inverse_hankel_sign_law": {
+   "verdict": "PROMOTED",
+   "exact_scope": "same quantifiers as Theorem A; item 1: for t >= 1 and lambda in the Theorem A box, S = (-1)^f 2^{2L-t} with f = (lx XOR alpha)^T B (ly XOR beta), alpha_i = d_{2i}, beta_i = d_{2i+1}, B = A_t^{-1} the inverse Hankel matrix B[i][j] = r_{i+j-(t-1)} for i+j >= t-1 (else 0), r from r(z)c(z) = 1 mod z^t, c(z) = 1 + d_{t-1} z + ... + d_1 z^{t-1}; item 2: digit-expansion form equivalent (verified symbolically t <= 8 and numerically in-box at L1-L8); item 3: pure-top corollary f = q<2m-1> ^ ly_{m-1} (t = 2m) resp. q<2m> ^ lx_m (t = 2m+1); item 4: t = 0 exception S(0,(0,0)) = S(1,(1,0)) = +2^{2L}, sign + in both degenerate cases; item 5: width firewall",
+   "failing_steps": [],
+   "evidence": "Lemma 7 re-derived symbolically (t <= 12, A_t B = B A_t = I over F2[d] and series identity); B cross-certified by F2 Gaussian elimination against the r-recurrence closed form for every chiD at L1-L8; exact integer equality with the computed Walsh spectra at every in-box lambda, every chiD, L1-L8 (0 violations; e.g. 2,396,744 exact-value points at L8); all 176 published sign-table entries reproduced; sign convention f = 0 <=> S > 0 confirmed"
+  },
+  "overall": "PROMOTED (both theorems; no failing step found)"
+ },
+ "ledger": {
+  "proved_general": [
+   "Theorem A of INNER_PROMOTION_G1G2.md in the exact scope above (algebraic proof chain Lemmas 0-6; restated and independently re-derived; hypotheses H1-H4 labeled)",
+   "Theorem B of INNER_PROMOTION_G1G2.md in the exact scope above (algebraic proof chain Lemmas 0-7; restated and independently re-derived; hypotheses H1-H4 labeled)",
+   "audit byproduct: exact position-0 sign shift f(chiD^1) = f(chiD) XOR ly_{t-1} XOR [t = 1] (derived here from row 0 of B; verified at L1-L8)"
+  ],
+  "proved_finite": [
+   "all numeric layers of this audit: exhaustive L1-L8, full character range, full lambda space, 18 check classes, 0 violations, double-run byte-identical (corroborating only; no general claim rests on it)",
+   "published L3 tables (chiD=1..7, 112 entries) and L4 chiD=8 table (64 entries) reproduced entry-by-entry",
+   "artifact nonzero counts 73/585/4681 reproduced at L3/L4/L5",
+   "negative controls fail as required (wrong support law; single-product-digit law)"
+  ],
+  "open": [
+   "composition-layer uses (G3 chiD=0 outer layer, G4 joint layer, G5/G6 piece coefficients, width-anchor piece laws) -- unchanged from the promotion's section 8",
+   "general-L measure-side bookkeeping of the hostile-review addendum (2^41 derivation remains an L4 fact)",
+   "any statement about truncated-width inner sums (firewall boundary; inc-piece truncation still to be incorporated in proof)",
+   "INNER_SUM_THEOREM.md still physically contains the stale '## Sign', '## Machine validation status', '## What is NOT yet done' and '## SIGN TABLES' sections (content edits outside this task's permissions); the corrected header plus this audit's residual record fence them off"
+  ],
+  "hypotheses": {
+   "H1": "computational model: R_L = F2[q]/(q^L) with truncation semantics; N(x,y) = x^2 + q xy + q y^2 carryless, reduced mod q^L (definitional, from the source documents)",
+   "H2": "character convention: digit-parity characters (-1)^{chiD.N(b)}, linear characters (-1)^{parity(lambda.b)}; S is the integer Walsh coefficient (definitional)",
+   "H3": "full-width scope: the theorems quantify lambda over R_L^2; the width-firewall clauses are part of the statements and are audited as scoping, not as composition theorems",
+   "H4": "uniformity: the symbolic certificates were run at L <= 14 (t <= 12); the general-L claim rests on the restated algebraic proofs, whose code path and derivation contain no L-dependent branching beyond the truncation bound; finite checks at L1-L8 corroborate"
+  }
+ }
+}

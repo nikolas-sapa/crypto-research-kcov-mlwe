@@ -13,6 +13,81 @@ asymptotic scaling is now closed by `JOINT_FOURIER_MIXING.md` (limit `9/20` alon
 joint path); exact `invlim(2)`, finite-`m` rates, and non-uniform noise models remain open.
 Artifact: `results/invariance_proof_verification.json` (`all_pass: true`).
 
+## 2026-12-17 waves 5-9: the nonunit m=2 ladder campaign
+
+Four waves of exact-arithmetic agent results have landed and are committed
+(f15c672 = waves 5-6, 2470e71 = waves 7-8; 25 agent notes in `notes/kcov3/`
+with machine-readable companions in `results/`). A wave-9 round (G1 audit
+promotion, pillar line review, G9 pairing theorem, EXCL promotion, G4 short
+interior, width-8 census) is in flight; nothing below reflects it.
+
+**Closed proved-general** (each cited to its note; full scoreboard in
+`UNIFIED_PROOF_DRAFT.md` section 5):
+
+- Inner sum: support/magnitude and exact sign promoted as theorems at every
+  `L` (G1/G2, `INNER_PROMOTION_G1G2.md`).
+- chiD=0 outer layer: coordinate-box rank law `r = 2t+b` and staircase law
+  (G3, `OUTER_CHID0_THEOREM.md`).
+- Joint chiD!=0 layer: rank/box law, staircase, far/half-sum/nearest branches
+  at general `L`; `t=1` complete; collapse/hybrid/short-character laws over
+  all existing cells L4-L8 (G4, `JOINT_LAYER_G4.md` + `G4_OPEN_CLASSES.md`;
+  residuals: collapse-law algebra, hybrid sign boundary, one censused
+  sub-case).
+- Piece coefficients: single-block theorem at general `L` plus the H-layer
+  law, and an exact polynomial-time orbit mechanization at every `L`
+  (G5/G6, `PIECE_COEFFICIENT_THEOREM_G5G6.md`).
+- Annihilator orbit theorem: normalization + h0-pair cancellation at all `L`,
+  closed backbone form (G7, `ANNIHILATOR_ORBIT_THEOREM_G7.md`).
+- Single-character support of digit marginals at general `L >= 4`
+  (G8, `SINGLE_CHAR_SUPPORT_G8.md` + `G8_OPEN_ITEMS.md`).
+- Death automaton: six-bit refinement law, witness resolution, death-rank
+  law, deep-boundary closed forms — all `L >= 2`, `H=0` included
+  (G10, `DEATH_AUTOMATON_G10.md`).
+- Regeneration/counting: converse automaton theorem and recursion
+  `DP(v,L+1) = 8 REGEN(v,L)` at general `(v,L)`, boundary lemmas closed,
+  hostile-verified through width 7 (G11, `COUNTING_RECURSION_G11.md` +
+  `G11_BOUNDARY_LEMMAS.md` + `WAVE7_HOSTILE_REVIEW.md`).
+- Boundary control B1/B2, hostile-verified through L6
+  (`AGENT_BOUNDARY_CONTROL.md` + `B1_HOSTILE_REVIEW.md`).
+- Collapsed-birth lemma `B_{v+1} = B_v − d(v,v)` at general `v`
+  (G16, `COLLAPSED_BIRTH_LEMMA.md`).
+- Countable additivity, stratum masses, K=1 exclusion, Dsum telescoping
+  (G17, `COUNTABLE_ADDITIVITY_G17.md`; wave-7 hostile audit survives).
+- Carrier Open D (all-k backbone magnitude, incl. sign) closed
+  (`CARRIER_ALLK.md`).
+
+**Conditioned or refuted** (do not build on the superseded forms — full list
+in `UNIFIED_PROOF_DRAFT.md` section 6.6):
+
+- Regeneration orthogonality (G12): the literal per-coset transport statement
+  is refuted (16 exact failures at 4→5); census-level transport is exact and
+  is the actual mechanism (`REGEN_ORTHOGONALITY_G12.md`).
+- G11 Theorem E broken as stated; refined law
+  `mult_P(u,r) = 2^(2v−1)(mult_S(u,r)+mult_S(u,r+1))` supplied; counting
+  recursion unaffected (`WAVE7_HOSTILE_REVIEW.md`).
+- G9's dd-bias law: structured and exhaustive at L4-L6, nothing proved-
+  general; the G8 backbone **count** law fails at L6 while the **magnitude**
+  `2^(7L+9)` survives (`DD_BIAS_LAW_G9.md`).
+- Atom aggregation (G15) conditional on hypotheses H1+H2+H3
+  (`ATOM_AGGREGATION_G15.md`).
+- The carrier Open B is a cubic Gauss sum (CUBE); the interior carrier sign
+  law fails at boundary depth `k = L−1`; `CARRIER_OPEN_CD`'s CD2 symbolic
+  certificates are superseded by `CARRIER_ALLK`'s proof.
+
+**Status of `invlim(2)`:** `9088/19685` is a sharp conditional candidate with
+the conditioning made exact by `G18_SUMMATION.md`: unconditional given the
+closed-form ladder law `[LAW] d(v,L)` plus the (draft-grade) G16/G17
+machinery, with closed forms `B_v`, `Sig_d(v)`, `A_{v,infty}` at general `v`
+and three independent exact routes to the total. What still blocks `[LAW]`:
+the carrier Open A/C cluster (Open D is closed), the G4 residuals
+(transitive), and the H1+H2+H3 atom hypotheses; plus line-review promotion
+of the G16/G17 digit lemmas. Wave 9 targets exactly several of these.
+
+**Integrity boundaries unchanged:** no key recovery, no plaintext recovery,
+no complete encryption attack, no BJTW contradiction. The `m=1` constants
+`4/7`, `3923/8680`, `1269/2480` and the refutations/squeeze cap are
+unaffected by the `m=2` campaign.
+
 Date: 2026-12-15. Everything below is live on `main` of
 `github.com/nikolas-sapa/crypto-research-kcov-mlwe`.
 
@@ -62,9 +137,17 @@ Squeeze theorem proved (liminf `>= 9/20` every path; advantage capped at `11/20`
 
 ## User-action items (agent cannot do)
 
-1. Apply ePrint erratum: `notes/kcov3/EPRINT_ERRATUM.md` has exact replacement text.
-2. Decide whether/when to revise ePrint 2026/3290 with the inverse-limit results.
-3. Venue decisions for cic2027/crypto2027 drafts.
+1. Apply ePrint erratum: `notes/kcov3/EPRINT_ERRATUM.md` has exact replacement
+   text. Still pending.
+2. Decide whether/when to revise ePrint 2026/3290 with the inverse-limit
+   results. The `m=1` constants (`4/7`, `3923/8680`, `1269/2480`) are
+   hostile-verified and revision-ready; the `m=2` ladder remains a conditional
+   candidate (`9088/19685` conditional on [LAW] + H1-H3, see the 2026-12-17
+   section above) — so either revise now with the explicit conditional status,
+   or wait for the wave-9/10 closure of the carrier opens and the atom
+   hypotheses. Decision needed.
+3. Venue decisions for cic2027/crypto2027 drafts. Note: `paper/crypto2027.pdf`
+   exists untracked in the working tree.
 
 ## Integrity boundaries (never cross in writeups)
 

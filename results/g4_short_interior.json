@@ -1,0 +1,259 @@
+{
+ "layer": "G4",
+ "title": "The short-character interior of G4 (chiH != 0, rp = 0, p0 <= r-1): reduction, sheet-rank laws, five-regime value law, L7-L9 census",
+ "note": "notes/kcov3/G4_SHORT_INTERIOR.md",
+ "branch": "research/kcov-iv-invariance-20261216",
+ "date": "2026-12-17",
+ "arithmetic": "exact integer (Python ints, XOR/parity); no floating point; no C",
+ "conventions": "identical to notes/kcov3/JOINT_LAYER_G4.md section 0 and notes/kcov3/G4_OPEN_CLASSES.md sections 0/5 (R_L, S_L, sigma, N, interlacing, chi window digits of height r, lambda, B = A_t^{-1}, alpha/beta, f, f0, rp, Box, p0 = top0(chiH), SJ)",
+ "all_exact_checks_pass": true,
+ "failures": [],
+ "checks": {
+  "v1_selfval": {
+   "description": "closed-form structural objects vs independent ANF extraction; bipartite Gauss evaluator vs Gray-code engine and brute force",
+   "comparator_points": 60000,
+   "comparator_mismatches": 0,
+   "gauss_evaluator_forms": 300,
+   "gauss_evaluator_mismatches": 0,
+   "anfpath_vs_gt_points": 400,
+   "anfpath_bad": 0,
+   "structural_vs_gt_points": 400,
+   "structural_bad": 0,
+   "pass": true
+  },
+  "v2_structural_vs_gt": {
+   "points": 103514,
+   "violations": {
+    "gt": 0,
+    "mag": 0,
+    "bound": 0
+   },
+   "modes": "exhaustive L3-L5, stratified L6-L7 (seeded)",
+   "pass": true
+  },
+  "v6_per_point_law_sweep": {
+   "points": 222120,
+   "violations": {
+    "law": 0,
+    "range": 0,
+    "engine": 0
+   },
+   "modes": "exhaustive L3-L5, stratified L6-L8 (seeded; caps chi=10, chiD=8, chiH_p0=8)",
+   "pass": true
+  },
+  "v7_census_L7_L8_L9": {
+   "grand": {
+    "points": 2375880,
+    "gt_checks": 113870,
+    "gt_bad": 0,
+    "law_bad": 0,
+    "crit_range_bad": 0
+   },
+   "per_L": {
+    "L7": {
+     "points": 503648,
+     "cells": 142,
+     "modes": {
+      "exhaustive": 19,
+      "chiH-exhaustive": 123
+     }
+    },
+    "L8": {
+     "points": 770552,
+     "cells": 223,
+     "modes": {
+      "exhaustive": 19,
+      "chiH-exhaustive": 192,
+      "stratified": 12
+     }
+    },
+    "L9": {
+     "points": 1101680,
+     "cells": 330,
+     "modes": {
+      "exhaustive": 19,
+      "chiH-exhaustive": 275,
+      "stratified": 36
+     }
+    }
+   },
+   "caps": {
+    "chiD": 10,
+    "chi": 10,
+    "chiH": 10
+   },
+   "gt_subsampling": "1/16 at L<9, 1/32 at L=9",
+   "pass": true
+  },
+  "critical_line_completeness_L7_L9": {
+   "full_set": "{0} u {+/-2^(2L-s) : 0 <= s <= p0-1}",
+   "complete_cells": 64,
+   "incomplete_cells": 0,
+   "incomplete": [],
+   "example_t5_r9_p0=4_L9": {
+    "vals": [
+     -262144,
+     -131072,
+     -65536,
+     -32768,
+     0,
+     32768,
+     65536,
+     131072,
+     262144
+    ],
+    "mode": "chiH-exhaustive",
+    "n": 2304
+   },
+   "example_t2_r3_p0=1_L9": {
+    "vals": [
+     -262144,
+     0,
+     262144
+    ],
+    "mode": "exhaustive",
+    "n": 32
+   },
+   "pass": true
+  },
+  "v8_invariances": {
+   "invH_deep": [
+    474,
+    0
+   ],
+   "invH_boundary": [
+    966,
+    0
+   ],
+   "invL_deep": [
+    6429,
+    0
+   ],
+   "invL_precrit": [
+    5269,
+    0
+   ],
+   "note": "s2sign_viol/s2sign = the DETECTED falsity of global S2 sign rigidity at r<t (negative knowledge item 6); correct statement is Corollary S2'",
+   "pass": true
+  },
+  "v12_adversarial_L_eq_2t_plus_2_3": {
+   "cells": [
+    "(3,5)",
+    "(4,7)",
+    "(5,8)",
+    "(5,9)",
+    "(6,10)",
+    "(6,11)",
+    "(7,12)",
+    "(7,13)"
+   ],
+   "L_values": "2t+2 and 2t+3",
+   "chiD": "all 2^t characters with top digit t",
+   "windows": [
+    "2^r-1 (all ones)",
+    "1+q^(r-1) (max sparse)",
+    "1+q^2+q^(r-1)",
+    "alternating",
+    "2 random (seeded 20261219/20261220)"
+   ],
+   "chiH": "(1<<p0) | low, low in {0, 1, 1<<(p0-1), (1<<(p0-1))+1}; assert top0(chiH) == p0",
+   "points": 276416,
+   "law_violations": 0,
+   "rank_trials": 276416,
+   "rank_violations": 0,
+   "gt_spot_checks": 17348,
+   "gt_bad": 0,
+   "pass": true
+  },
+  "fixed_data_L_stability": {
+   "statement": "for fixed (chiH, chiD, chi), SJ(L+1) = 4*SJ(L): magnitude exponent s and sign are L-independent (the 2^(2L-1-D) divisibility factor)",
+   "verified": "all probe points of the harness-bug investigation, L = L0..12 (and L0..13 for the t=5 probes)",
+   "pass": true
+  }
+ },
+ "laws": {
+  "Lemma_I1_tail_truncation": "E = par(chiH.N) + f(lambda) depends only on v_0..v_D, D = max(r-1, 2p0-1); SJ = 2^(2L-1-D) G (proved-general)",
+  "Lemma_I2_exact_evaluation": "total polar is even-x-odd bipartite (same-parity cancellation, proof via B[i][j] = rho_(i+j) Hankel + shifted convolution); K = h-Hankel sheet + ladder-pulled symmetrized B sheet; SJ = 0 iff ell not perp rad K, else (-1)^(f0 + sum a_k b_k) 2^(2L-s), s = rank K (proved-general)",
+  "Lemma_I4_h_sheet_rank": "rank H_h = p0 (proved-general: anti-triangular corner det 1 + shift-span upper bound)",
+  "Lemma_I5_B_sheet_rank": "rank Bt = max(0, r-t) (proved-general: same technique; window (rho_(t-1)..rho_(X+Y)) of length r-t)",
+  "Law_I3_five_regimes": {
+   "staircase_deep_r_le_t_plus_p0_minus_2": "SJ = (-1)^f0 * SS, SS = (-1)^h_(p0-1) 2^(2L-p0)",
+   "precritical_r_eq_t_plus_p0_minus_1": "SJ = (-1)^(f0+1) * SS",
+   "critical_r_eq_t_plus_p0": "SJ in {0} u {+/-2^(2L-s) : 0 <= s <= p0-1}, data-dependent; complete set observed at every exhaustively censused cell and all 64 L7-L9 critical cells",
+   "postcritical_r_eq_t_plus_p0_plus_1": "SJ = -2^(2L-r+t) = -S2v",
+   "f_deep_r_ge_t_plus_p0_plus_2": "SJ = +2^(2L-r+t) = +S2v",
+   "status": "proved-finite (machine, 2.9M+ point-level checks, 0 violations); the algebraic rank-composition and sign-displacement step open"
+  },
+  "Law_I6_chiH_1": "p0=0: r<t -> 0; r=t -> +/-2^(2L) both signs, no zeros; r=t+1 -> -2^(2L-1); r>=t+2 -> +2^(2L-r+t)",
+  "Corollary_S2prime_chiH_0": "r>t -> +2^(2L-r+t) rigid (all chiD, all chi, exhaustive L3-L6); r=t -> 0 identically; r<t -> +/-2^(2L) data-dependent 50/50",
+  "strengthened_divisibility": "|SJ| in {0} u {2^(2L-s)}, s = rank K <= ceil(D/2) - subsumes S7: 2^(2L-1-max(r-1,2p0-1)) | SJ",
+  "offline_rank_law": "rank K = max(p0, max(0, r-t)) off the critical line; rank K <= p0-1 on it (machine: 205,760 adversarial trials + census crit_range checks; algebraic composition open)"
+ },
+ "negative_knowledge": [
+  "K = Bt in v-coordinates is wrong; the f-sheet is the pulled form M + M^T",
+  "missing square-collapse linear terms M[p][p] in ell_f",
+  "par(sum(terms)) vs sum(terms) % 2 popcount bug in (B^T alpha) extraction",
+  "p0 > L-1 cells are invalid (chiH has L digits); enforce p0 <= min(r-1, L-1)",
+  "J3f sign (-1)^(f0+h_(p0-1)) fails on the precritical line",
+  "global S2 sign rigidity false at r<t (1486 probe violations); rigidity holds only for r>t",
+  "cross-type (no same-parity monomials) is a full-ladder fact; the truncated ladder HAS same-parity monomials",
+  "the p0-off-by-one phantom cascade: three waves of apparent law violations (sparse windows, r-t>=4, large-L) were ALL artifacts of test scripts building chiH = 1<<(p0-1) (actual top digit p0-1); GT values were correct, labels wrong; correct-by-construction reruns (assert top0(chiH)==p0): 205,760 points, 0 violations"
+ ],
+ "ledger": {
+  "proved_general": [
+   "Lemma I1 (tail truncation, D = max(r-1, 2p0-1))",
+   "Lemma I2(a,b) (exact staircase ANF; exact f-sheet polar/linear/const)",
+   "Lemma I2(c) (same-parity cancellation of the total polar)",
+   "Lemma I2(d) (exact Gauss evaluation + strengthened magnitude bound)",
+   "Lemma I4 (rank H_h = p0)",
+   "Lemma I5 (rank Bt = max(0, r-t))"
+  ],
+  "proved_finite": [
+   "Law I3 (five-regime value law, both invariances, both flip lines, critical-line range)",
+   "critical-line completeness {0} u {+/-2^(2L-s), s <= p0-1} at every exhaustively censused cell and all 64 L7-L9 critical cells",
+   "Law I6 (chiH = 1 row)",
+   "Corollary S2' (chiH = 0 sign rigidity for r > t)",
+   "off-line rank law rank K = max(p0, max(0, r-t)); on-line bound rank K <= p0-1"
+  ],
+  "open": [
+   "algebraic composition: rank(H_h + K_f) = max(p0, max(0, r-t)) off the line, and the exact sign displacement ((-1)^f0 / +/-S2v equalities)",
+   "closed form for (s, sig) on the critical line r = t+p0 (data-dependent on the chi digits; exact algorithmic evaluation available)",
+   "items carried from G4_OPEN_CLASSES.md section 6 and JOINT_LAYER_G4 OPEN-3/OPEN-4",
+   "boundary row p0 = r at rp = 0; far regime p0 > r (J3f proved-general already)"
+  ]
+ },
+ "reproducibility": {
+  "scratch_dir": "~/scratch/g4int/",
+  "library_chain": "~/scratch/g4/g4lib.py -> ~/scratch/g4open/lib.py (validated) -> engine.py (this session)",
+  "scripts": [
+   "engine.py",
+   "f2lin.py",
+   "v1_selfval.py",
+   "v2_sweep.py",
+   "v6_law_sweep.py",
+   "v7_census.py",
+   "v8_invariance.py",
+   "lawcheck.py",
+   "lawcheck2.py",
+   "tabA.py",
+   "tabhigh.py",
+   "tabp00.py",
+   "v12b_rank.py",
+   "v12c.py",
+   "v9_dense_r4.py",
+   "v10_cmap.py",
+   "v11_probe.py",
+   "v12_clean.py (harness-bug wave, see negative_knowledge)"
+  ],
+  "seeds": {
+   "v2": "20261216+k",
+   "v6": "20261216+61",
+   "v7": "20261216+71",
+   "v8": "in script",
+   "v12b": "20261219",
+   "v12c": "20261220"
+  },
+  "no_repo_file_modified": true,
+  "not_committed": true
+ }
+}

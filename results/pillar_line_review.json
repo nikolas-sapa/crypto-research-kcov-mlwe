@@ -1,0 +1,777 @@
+{
+ "experiment": "pillar_line_review",
+ "date": "2026-12-16",
+ "branch": "research/kcov-iv-invariance-20261216",
+ "companion_note": "notes/kcov3/PILLAR_LINE_REVIEW.md",
+ "task": "Hostile line review of the three draft-grade pillar documents (COLLAPSED_BIRTH_LEMMA.md = G16, COUNTABLE_ADDITIVITY_G17.md = G17, G18_SUMMATION.md = G18) to upgrade their general statuses from draft to certified.",
+ "reviewer_independence": {
+  "author_checkers_reused": false,
+  "model_rebuilt_from": "definitions in the notes' own sections 1 (R_L=F2[q]/(q^L), N, sigma, pmul in E_L, state map St_L, acceptance over witnesses z in R_{L-1}^2)",
+  "harness": "~/scratch/pillar_review/: model.py, part1.py, part2.py, part3.py, pillar_check.c (own exact C), consolidate.py",
+  "ground_truth_anchor": "direct decomposition-free enumeration of all 2^28 configs at L=2 (own C) matches own FWHT measure engine and the campaign artifact results/invlim2_qcompressed.json at L=2..5 with zero mismatches"
+ },
+ "arithmetic": "exact Python int/fractions.Fraction and exact C (u64/u128); no floating point; no fixed-width total exceeded u128",
+ "binary_validation": {
+  "optimization": "all C results from -O2 builds (campaign rule after the prior -O3 census miscompilation)",
+  "sanitizers": "same sources rebuilt -O1 -fsanitize=address,undefined; enum2, digits, t1, meas, smass paths re-run identically, no findings",
+  "double_run_determinism": [
+   "enum2",
+   "digits 6",
+   "meas 3",
+   "meas 6"
+  ],
+  "reviewer_harness_bugs_found_and_fixed": [
+   "missing 2^14 factor in pushforward config-count comparison",
+   "top vs ctz in inner-sum magnitude expectation",
+   "32-bit shard bounds truncated the 2^40 T1 sweep (last shards silently unchecked; caught by comparing checked-config count to the exactly computed odd-C count 2^31 / 2^39)",
+   "range-exclusivity off-by-ones in partial-sum checks",
+   "omitted unit-row term and a 2^-(V+1) tail off-by-one in the route-3 reconstruction",
+   "witness-fiber size vs accepted-D-set size in the K=1 census; zero-mass unsupported abstract states in the re-acceptance census ((3,1,0,1),(3,1,0,3),(3,1,1,1),(3,1,1,3) are accepted with mu_2-mass exactly 0)"
+  ]
+ },
+ "all_exact_checks_pass": true,
+ "failure_list": [],
+ "num_checks": 84,
+ "verdicts": {
+  "G16": {
+   "document": "notes/kcov3/COLLAPSED_BIRTH_LEMMA.md",
+   "verdict": "CERTIFIED",
+   "items_upgraded_draft_to_certified": [
+    "Lemma R (effective reduction, L>=2; L=1 handled as explicit base)",
+    "Lemma P1 (norm perturbation)",
+    "Lemma P2 (product perturbation)",
+    "Theorem T1 (odd-C transport; involutions Sigma1/Sigma2)",
+    "Corollary E (even-H transport)",
+    "Lemma A (pointwise witness-fiber symmetry)",
+    "split identity A_{L,L} = A_{L-1,L}",
+    "Theorem G16: B_{v+1} = B_v - d(v,v) for every v >= 1 with B_1 = 1/2"
+   ],
+   "defects_found": [
+    {
+     "id": "G16-D1",
+     "location": "section 6.1 (hostile self-critique; not load-bearing)",
+     "content": "the delta-support claim '{A odd, D = 1 mod q^2}' is wrong at L=2: the four differing cells there are (A,B,D) in {(0,0,0),(0,0,2),(0,1,0),(0,1,2)} (A even, D even); the claim holds at L>=3",
+     "action": "documentation correction; no theorem affected"
+    },
+    {
+     "id": "G16-D2",
+     "location": "section 6.1 (hostile self-critique; not load-bearing)",
+     "content": "the claimed linear delta sign character (-1)^(a_{L-2}+b_{L-2}+D_{L-1}) is refuted at L=3,4; counterexample L=3 cell (A,B,D)=(3,1,1): claimed sign -1, actual +1; the actual sign is a quadratic character of the state digits (exact exponent at L=3: D_2 + b_1 + a_1 + a_1*b_0; at L=4 a quadratic-form F2 fit is consistent, rank 26/56, no linear character fits); the magnitude (branch mass * 2^{-6(L-1)}) and cell counts (4/16, 16/128, 64/1024) are correct",
+     "action": "documentation correction; no theorem affected"
+    }
+   ],
+   "completeness_nits": [
+    "section 1 says 'Fix width L >= 1' but Lemma R's 2^14-preimage reduction holds only for L >= 2 (L=1 is the explicit base case; acknowledged in the note's 6.4)",
+    "section 7 ledger credits 'Corollary M (split masses)', never stated in the body (the equal-branch-mass fact is G17's SM; the theorem itself needs only equal conditional acceptance, which is proved)"
+   ],
+   "hunt": {
+    "hidden_finite_extrapolation": "none found",
+    "limit_inversions": "none",
+    "tonelli_misuse": "n/a",
+    "index_bugs": "none found"
+   }
+  },
+  "G17": {
+   "document": "notes/kcov3/COUNTABLE_ADDITIVITY_G17.md",
+   "verdict": "CERTIFIED",
+   "items_upgraded_draft_to_certified": [
+    "RC: C1, C2, C3, C4, C5 (pushforward), C6, C7 + C7.1 (all-z congruence, monotonicity, no re-acceptance at L>=2)",
+    "SM: stratum-mass law P(v_q(H)=v)=2^-(v+1), P(H=0)=2^-L, limit P(H=0)=0",
+    "SM edge lemma (task item 2): for top(c)=v-1 the cross matrix A[i][j]=c_{i+j+1} is anti-triangular with all anti-diagonal entries c_{v-1}=1, det A = 1 over F2, rank v-1; the double Gauss sum collapses to +/-2^{v-1}",
+    "SM G1-dependency finding: only the lambda=0 instance of G1 Theorem A is needed, |S(chiD,0)| = 2^{2L-top(chiD)}, here independently verified for all chiD at L=2..7 and re-derived via the same determinant argument; the G1 audit-promotion blocker for SM specifically is dissolved",
+    "PA: partition, zero-mass H=0 residue, measurability, continuity from above, Konig identification, countable additivity, deep-state general ledger",
+    "FL: pure and diagonal flow with d >= 0, branch halving",
+    "W12: K=1 exclusion, K=2 absorption, positive-precision conclusion, B_1 = 1/2, d(1,1) = 7/128",
+    "DS: (T1) finite telescope, (T2) limit, (T3) aggregation B_2/4 - Dsum - Tsum, (T4) diagonal double-entry weight 2^-j, (T5) deep-ledger closure"
+   ],
+   "defects_found": [
+    {
+     "id": "G17-D1",
+     "location": "section 6 (textual; wave7's finding, still uncorrected)",
+     "content": "'12 re-accepted children of unaccepted parents' should read '8 distinct re-accepted child states; 12 (state,witness) pairs'; independently re-confirmed here (8 states = wave7's list exactly; fiber sizes 2,1,2,1,2,1,2,1; mass 21/128 under both readings)",
+     "action": "required one-sentence fix; no numerical claim changes"
+    },
+    {
+     "id": "G17-D2",
+     "location": "section 6 (minor)",
+     "content": "the stated reason for the tail parent's zero re-acceptance covers only the H'=0 children; the H'=2 children also fail (D' odd, residual digit 0 never vanishes); census-confirmed either way",
+     "action": "optional wording fix"
+    }
+   ],
+   "census_facts_reverified": {
+    "unaccepted_width1_parents": [
+     "(0,0,0,1)",
+     "(1,0,0,1)"
+    ],
+    "accepted_width1_tail_parents": [
+     "(0,0,0,0)"
+    ],
+    "distinct_reaccepted_child_states": 8,
+    "state_witness_pairs": 12,
+    "reaccepted_mass": "21/128",
+    "unit_parent_only": true,
+    "tail_parent_reaccepted_children": 0,
+    "identity_child_witnesses": [
+     "(1,0)",
+     "(1,1)"
+    ],
+    "dead_children_of_tail_parent": [
+     "(0,0,0,2)",
+     "(2,0,1,2)"
+    ],
+    "dead_child_masses": "7/512 each",
+    "tail_side_flow": "7/128 = d(1,1) = B_1 - B_2, exact at 1->2",
+    "k1_census": "3 accepted all-even L2 sources; fourfold-fiber violators exactly (2,0,0,0) and (2,0,0,2), each with witness-fiber size 2"
+   },
+   "hunt": {
+    "hidden_finite_extrapolation": "none found",
+    "limit_inversions": "none (continuity from above on decreasing positive-mass-conditioned events; Konig tree explicitly finitely branching)",
+    "tonelli_misuse": "none (nonnegative series, explicit domination, finite exchange machine-verified V=3..7)",
+    "index_bugs": "none found in load-bearing steps"
+   }
+  },
+  "G18": {
+   "document": "notes/kcov3/G18_SUMMATION.md",
+   "verdict": "CERTIFIED (as a conditional derivation; conditional/unconditional split verified accurate)",
+   "items_upgraded_draft_to_certified": [
+    "closed birth column B_v = 64/147 + (32/49) 8^-v - (160/147) 64^-v (v >= 1; B_inf = 64/147)",
+    "closed tail series Sig_d(v) = (8/7) 8^-v - (360/217) 64^-v",
+    "closed stratum limit A_{v,inf} = 64/147 - (24/49) 8^-v + (2600/4557) 64^-v",
+    "closed aggregates Dsum = (1/7)(1/120 - 15/65024) = 1129/975360, Tsum = 143/60960 - 1/62992 = 4403/1889760",
+    "three-route master identity invlim(2) = 9088/19685 (all three routes reproduced exactly)",
+    "diagonal double-entry weight 2^-j explicit in the algebra"
+   ],
+   "conditional_status": "every numerical evaluation inherits [LAW] (d(v,L) = c_v 2^{-L-5v+2} - 2^{-(5L+v+1)}), exactly as the note labels; the telescoping algebra is unconditional given G16+G17 (now certified)",
+   "blocker_analysis": "confirmed consistent: main term blocked by carrier Open A/C + Open D (+ Open B on the spectrum route), G4 transitive; correction atom blocked by G15 hypotheses H1 (via G11 Open-1/Open-2), H2, H3 (G9-class dd-bias); machinery blockers G1 promotion (now partially dissolved: SM no longer needs G1) and the digit-lemma hostile review (discharged by this document)",
+   "negative_controls_reverified": [
+    "mutant coefficient 8^{v-1} changes A_{2,inf}",
+    "dropping the correction atom changes A_{3,inf}",
+    "dropping Dsum changes the total"
+   ],
+   "hunt": {
+    "hidden_finite_extrapolation": "none found (closed forms checked against direct partial sums plus exact geometric tails, never raw extrapolation)",
+    "limit_inversions": "none",
+    "tonelli_misuse": "none",
+    "index_bugs": "none found"
+   }
+  }
+ },
+ "new_exact_facts_this_review": [
+  "independent measure rebuilds at L=6,7 (state spaces 2^22, 2^26): split identity, Corollary-E cells, Lemma-A cells, strata rows, full A_{v,L} tables at L<=7 \u2014 two widths beyond the pillars' own machine base, independent of the campaign artifact",
+  "Theorem-T1 transport verified over the complete odd-C class: L=2 (128), L=3 (32768), L=4 (8388608), L=5 (2^31), L=6 (2^39) configurations, zero violations",
+  "C7 all-z congruence exhaustive through transition 5->6 (2^32 state-witness pairs); C5 pushforward exhaustive through 5->6; C1/C2/C3 exhaustive through L=6",
+  "stratum-mass law exact through L=12 from an independent H-marginal engine; P(N(a1)+N(a2)=1) = 2^-L exact at L=2..9 by direct pair count",
+  "|S(chiD,0)| = 2^{2L-top(chiD)} for all chiD at L=2..7 (the lambda=0 G1 instance SM needs)",
+  "edge-lemma determinant law det A = 1 at v=2..41; Walsh spectrum law |nhat(c)| = 2^{2(v-1)-top(c)} exhaustive at v=2..8 with the aggregate cancellation",
+  "deep-children census at widths 6,7 and equal branch splits at parent widths 5,6; through width 7 the dead-children-of-accepted-tail-parents mass equals exactly the deep state's two children's masses (finite support for the open immortality item)",
+  "corrected delta structure: L=2 support {A even, D even}; sign is a quadratic character (L=3 exact exponent D_2+b_1+a_1+a_1*b_0); magnitude and cell counts confirmed"
+ ],
+ "checks": [
+  {
+   "id": "G16.P1",
+   "scope": "exhaustive L=2..7 all m in E_{L-1}",
+   "pass": true,
+   "detail": "5460 elements, 0 violations",
+   "kind": "positive_check"
+  },
+  {
+   "id": "G16.P2",
+   "scope": "exhaustive L=2..6 all (m,b) pairs + vartheta^2",
+   "pass": true,
+   "detail": "3355440 tuples, 0 violations",
+   "kind": "positive_check"
+  },
+  {
+   "id": "G16.LemmaA.pointwise",
+   "scope": "N(z)_0 == x_0 for all z, L=2..9 (=> tau preserves every fiber)",
+   "pass": true,
+   "detail": "87380 witnesses, 0 violations",
+   "kind": "positive_check"
+  },
+  {
+   "id": "G16.B1.base",
+   "scope": "L=1 exhaustive 2^14 configs",
+   "pass": true,
+   "detail": "P(H=0)=1/2 P(D=0)=1/2 P(both)=1/4",
+   "kind": "positive_check"
+  },
+  {
+   "id": "G17.SM.masses.statelevel",
+   "scope": "all strata, L=2..7 (own measures)",
+   "pass": true,
+   "detail": "",
+   "kind": "positive_check"
+  },
+  {
+   "id": "G16.splitidentity",
+   "scope": "A_{v,v+1}=A_{v+1,v+1}, v=1..6 (L=2..7)",
+   "pass": true,
+   "detail": "A_1,2=57/128; A_2,3=3577/8192; A_3,4=228345/524288; A_4,5=14609401/33554432; A_5,6=934964217/2147483648; A_6,7=59837410297/137438953472",
+   "kind": "positive_check"
+  },
+  {
+   "id": "G16.recurrence",
+   "scope": "B_{v+1}=B_v-d(v,v) v=1..6 from own A tables",
+   "pass": true,
+   "detail": "B_2: 57/128 vs B_1-d(1,1): 57/128; B_3: 3577/8192 vs B_2-d(2,2): 3577/8192; B_4: 228345/524288 vs B_3-d(3,3): 228345/524288; B_5: 14609401/33554432 vs B_4-d(4,4): 14609401/33554432; B_6: 934964217/2147483648 vs B_5-d(5,5): 934964217/2147483648; B_7: 59837410297/137438953472 vs B_6-d(6,6): 59837410297/137438953472",
+   "kind": "positive_check"
+  },
+  {
+   "id": "G16.B2",
+   "scope": "B_2 = 57/128",
+   "pass": true,
+   "detail": "57/128",
+   "kind": "positive_check"
+  },
+  {
+   "id": "G16.B5.notevalue",
+   "scope": "B_5 = 14609401/33554432 (G16 note claim)",
+   "pass": true,
+   "detail": "14609401/33554432",
+   "kind": "positive_check"
+  },
+  {
+   "id": "G17.FL.dlaw",
+   "scope": "measured d(v,L) == closed-form law, all v<=6, transitions L=2..6->7",
+   "pass": true,
+   "detail": "0 mismatches []",
+   "kind": "positive_check"
+  },
+  {
+   "id": "G17.W12.d11",
+   "scope": "d(1,1) = B_1 - A_{1,2} = 7/128",
+   "pass": true,
+   "detail": "7/128",
+   "kind": "positive_check"
+  },
+  {
+   "id": "G17.FL.quoted",
+   "scope": "all quoted d(v,L) fractions in G17 \u00a75 reproduced",
+   "pass": true,
+   "detail": "",
+   "kind": "positive_check"
+  },
+  {
+   "id": "ART.ladder.flags",
+   "scope": "ladder artifact transition_checks all pass=True",
+   "pass": true,
+   "detail": "25 rows",
+   "kind": "positive_check"
+  },
+  {
+   "id": "ART.ladder.vsMine",
+   "scope": "ladder artifact 'actual' d values == my measured d(v,L)",
+   "pass": true,
+   "detail": "",
+   "kind": "positive_check"
+  },
+  {
+   "id": "G16.NC.evenC",
+   "scope": "even-C transport must FAIL, L=2",
+   "pass": true,
+   "detail": "11/19 cells mismatch",
+   "kind": "positive_check"
+  },
+  {
+   "id": "G16.NC.evenC",
+   "scope": "even-C transport must FAIL, L=3",
+   "pass": true,
+   "detail": "43/259 cells mismatch",
+   "kind": "positive_check"
+  },
+  {
+   "id": "G16.NC.jointlaw",
+   "scope": "joint law (A,B,D) given H=0 differs from H=q^(L-1), L=2",
+   "pass": true,
+   "detail": "4/16 cells differ",
+   "kind": "positive_check"
+  },
+  {
+   "id": "G16.NC.jointlaw",
+   "scope": "joint law (A,B,D) given H=0 differs from H=q^(L-1), L=3",
+   "pass": true,
+   "detail": "16/128 cells differ",
+   "kind": "positive_check"
+  },
+  {
+   "id": "G16.NC.jointlaw",
+   "scope": "joint law (A,B,D) given H=0 differs from H=q^(L-1), L=4",
+   "pass": true,
+   "detail": "64/1024 cells differ",
+   "kind": "positive_check"
+  },
+  {
+   "id": "G17.SM.spectrum",
+   "scope": "nhat law |nhat(c)|=2^{2(v-1)-top(c)} all c, v=2..8; nhat(1)=0; aggregate",
+   "pass": true,
+   "detail": "",
+   "kind": "positive_check"
+  },
+  {
+   "id": "G17.SM.claimX",
+   "scope": "P(N(a1)+N(a2)=1) = 2^-L exactly, L=2..9 (direct pair count)",
+   "pass": true,
+   "detail": "",
+   "kind": "positive_check"
+  },
+  {
+   "id": "G17.SM.edgelemma.det",
+   "scope": "anti-triangular A[i][j]=c_{i+j+1} has det=1 (rank v-1), v=2..41",
+   "pass": true,
+   "detail": "",
+   "kind": "positive_check"
+  },
+  {
+   "id": "G17.SM.edgelemma.structure",
+   "scope": "random top=v-1 words c: anti-diagonal all 1, zero below, full rank",
+   "pass": true,
+   "detail": "",
+   "kind": "positive_check"
+  },
+  {
+   "id": "G17.SM.edgelemma.collapse",
+   "scope": "full-rank symmetric bilinear form: |double Gauss sum| = 2^{v-1}",
+   "pass": true,
+   "detail": "",
+   "kind": "positive_check"
+  },
+  {
+   "id": "G17.W12.unacc.parents",
+   "scope": "unaccepted width-1 parents are exactly {(0,0,0,1),(1,0,0,1)}",
+   "pass": true,
+   "detail": "[(0, 0, 0, 1), (1, 0, 0, 1)]",
+   "kind": "positive_check"
+  },
+  {
+   "id": "G17.W12.census.states",
+   "scope": "distinct re-accepted child states at 1->2 == 8",
+   "pass": true,
+   "detail": "[(1, 0, 0, 1), (1, 0, 1, 3), (1, 1, 0, 1), (1, 1, 0, 3), (1, 1, 1, 1), (1, 1, 1, 3), (3, 0, 0, 3), (3, 0, 1, 1)]",
+   "kind": "positive_check"
+  },
+  {
+   "id": "G17.W12.census.pairs",
+   "scope": "(state,witness)-pair count == 12",
+   "pass": true,
+   "detail": "pairs=12 breakdown=[((1, 0, 0, 1), 2), ((1, 0, 1, 3), 2), ((1, 1, 0, 1), 1), ((1, 1, 0, 3), 1), ((1, 1, 1, 1), 1), ((1, 1, 1, 3), 1), ((3, 0, 0, 3), 2), ((3, 0, 1, 1), 2)]",
+   "kind": "positive_check"
+  },
+  {
+   "id": "G17.W12.census.mass",
+   "scope": "re-accepted mass == 21/128 of width-2 total",
+   "pass": true,
+   "detail": "21/128",
+   "kind": "positive_check"
+  },
+  {
+   "id": "G17.W12.census.unitonly",
+   "scope": "all re-acceptance flows from the unit parent (1,0,0,1)",
+   "pass": true,
+   "detail": "",
+   "kind": "positive_check"
+  },
+  {
+   "id": "G17.W12.census.tailzero",
+   "scope": "tail parent (0,0,0,1) has zero re-accepted children",
+   "pass": true,
+   "detail": "",
+   "kind": "positive_check"
+  },
+  {
+   "id": "G17.W12.identity",
+   "scope": "child (1,0,0,1) at width 2 accepted with witnesses {(1,0),(1,1)}",
+   "pass": true,
+   "detail": "[(1, 0), (1, 1)]",
+   "kind": "positive_check"
+  },
+  {
+   "id": "G17.W12.census.wave7list",
+   "scope": "my 8 states == WAVE7_HOSTILE_REVIEW's list",
+   "pass": true,
+   "detail": "[(1, 0, 0, 1), (1, 0, 1, 3), (1, 1, 0, 1), (1, 1, 0, 3), (1, 1, 1, 1), (1, 1, 1, 3), (3, 0, 0, 3), (3, 0, 1, 1)]",
+   "kind": "positive_check"
+  },
+  {
+   "id": "G17.W12.tailparents",
+   "scope": "accepted width-1 tail parents == {(0,0,0,0)}",
+   "pass": true,
+   "detail": "",
+   "kind": "positive_check"
+  },
+  {
+   "id": "G17.W12.deadchildren",
+   "scope": "dead children of (0,0,0,0) == {(0,0,0,2),(2,0,1,2)}, each 7/512",
+   "pass": true,
+   "detail": "[((0, 0, 0, 2), Fraction(7, 512)), ((2, 0, 1, 2), Fraction(7, 512))]",
+   "kind": "positive_check"
+  },
+  {
+   "id": "G17.W12.tailflow",
+   "scope": "tail-side flow at 1->2: 7/128 == d(1,1)",
+   "pass": true,
+   "detail": "7/128",
+   "kind": "positive_check"
+  },
+  {
+   "id": "G17.W12.K1census",
+   "scope": "accepted all-even L2 states: 3 accepted; fiber-law violators {(2,0,0,0),(2,0,0,2)}",
+   "pass": true,
+   "detail": "[((0, 0, 0, 0), 4), ((2, 0, 0, 0), 2), ((2, 0, 0, 2), 2)] violators [(2, 0, 0, 0), (2, 0, 0, 2)]",
+   "kind": "positive_check"
+  },
+  {
+   "id": "G17.PA.deep",
+   "scope": "deep parent width 2: dead children == [(0, 0, 0, 4), (4, 0, 2, 4)], equal masses",
+   "pass": true,
+   "detail": "[Fraction(71, 65536), Fraction(71, 65536)]",
+   "kind": "positive_check"
+  },
+  {
+   "id": "G17.PA.deep",
+   "scope": "deep parent width 3: dead children == [(0, 0, 0, 8), (8, 0, 4, 8)], equal masses",
+   "pass": true,
+   "detail": "[Fraction(583, 8388608), Fraction(583, 8388608)]",
+   "kind": "positive_check"
+  },
+  {
+   "id": "G17.PA.deep",
+   "scope": "deep parent width 4: dead children == [(0, 0, 0, 16), (16, 0, 8, 16)], equal masses",
+   "pass": true,
+   "detail": "[Fraction(4679, 1073741824), Fraction(4679, 1073741824)]",
+   "kind": "positive_check"
+  },
+  {
+   "id": "G17.DS.T1",
+   "scope": "finite telescope A_{v,N} = B_v - sum_{L=v}^{N-1} d(v,L), all reachable (v,N), N<=7",
+   "pass": true,
+   "detail": "[]",
+   "kind": "positive_check"
+  },
+  {
+   "id": "G17.DS.unitrow",
+   "scope": "unit telescope from base A_{0,2}=49/64 with d(0,L), N<=7",
+   "pass": true,
+   "detail": "49/64",
+   "kind": "positive_check"
+  },
+  {
+   "id": "G18.Bclosed",
+   "scope": "B_v closed form == measured B_v, v=1..7",
+   "pass": true,
+   "detail": "",
+   "kind": "positive_check"
+  },
+  {
+   "id": "G18.Sigd",
+   "scope": "Sig_d(v) == partial sum to N=60 + exact geometric tail, v=1..39",
+   "pass": true,
+   "detail": "",
+   "kind": "positive_check"
+  },
+  {
+   "id": "G18.Sigd.tail",
+   "scope": "Sig_d(v) == partial sum to N=200 + exact tail, spot v",
+   "pass": true,
+   "detail": "",
+   "kind": "positive_check"
+  },
+  {
+   "id": "G18.Ainf.candidates",
+   "scope": "closed-form A_{v,inf} == artifact candidates v=0..7",
+   "pass": true,
+   "detail": "",
+   "kind": "positive_check"
+  },
+  {
+   "id": "G18.A1inf",
+   "scope": "A_{1,inf} = 95/248",
+   "pass": true,
+   "detail": "",
+   "kind": "positive_check"
+  },
+  {
+   "id": "G18.Dsum",
+   "scope": "Dsum = 1129/975360 == (1/7)(1/120 - 15/65024)",
+   "pass": true,
+   "detail": "1129/975360",
+   "kind": "positive_check"
+  },
+  {
+   "id": "G18.Tsum",
+   "scope": "Tsum = 4403/1889760 == 143/60960 - 1/62992",
+   "pass": true,
+   "detail": "4403/1889760",
+   "kind": "positive_check"
+  },
+  {
+   "id": "G18.route1",
+   "scope": "route 1 (aggregation) = 9088/19685",
+   "pass": true,
+   "detail": "9088/19685",
+   "kind": "positive_check"
+  },
+  {
+   "id": "G18.route2",
+   "scope": "route 2 (closed three-term) = 9088/19685",
+   "pass": true,
+   "detail": "9088/19685",
+   "kind": "positive_check"
+  },
+  {
+   "id": "G18.route2b",
+   "scope": "unit term + direct v-sum of 2^{-(v+1)} A_{v,inf} (v<=199) = 9088/19685 up to exact tail",
+   "pass": true,
+   "detail": "24949213981404959746011276292457667935205561180655564751445526205956380826681585594262723831606632679607726018506267935175939068627440364008574639817107871024319570356857895879734652984733577698785086686119939055806064492582907012312023407199208359854172718695247742736548250099757404662730000053680091228158763708567346060831064252944105819883529687023752765401917414689634792559230935626338089798661889588500257636825/54041073638199453411117074583740008066078507024780456880744440095009013744260193159126871337711643174276167055011717370835713955806598842197610605823149759636564597346153222937469099534293068743437145221157229639324672734813213395338400829197399702142058385728239636404171912825964953368905525278918335948366062273360873854511303575615711747407972692596812147934365195231034078412794171368518745160178180824142549352448",
+   "kind": "positive_check"
+  },
+  {
+   "id": "G18.route3",
+   "scope": "route 3 (finite V=39 + exact geometric tails) = 9088/19685",
+   "pass": true,
+   "detail": "9088/19685",
+   "kind": "positive_check"
+  },
+  {
+   "id": "G18.NC.mutant",
+   "scope": "mutant coefficient 8^{v-1} changes A_{2,inf}",
+   "pass": true,
+   "detail": "",
+   "kind": "positive_check"
+  },
+  {
+   "id": "G18.NC.atom",
+   "scope": "dropping the correction atom changes A_{3,inf}",
+   "pass": true,
+   "detail": "",
+   "kind": "positive_check"
+  },
+  {
+   "id": "G18.NC.Dsum",
+   "scope": "dropping Dsum changes the total",
+   "pass": true,
+   "detail": "",
+   "kind": "positive_check"
+  },
+  {
+   "id": "G17.DS.Tonelli",
+   "scope": "finite Tonelli exchange of the B-column, V=3..7",
+   "pass": true,
+   "detail": "",
+   "kind": "positive_check"
+  },
+  {
+   "id": "G16.NC.evenC",
+   "scope": "L=2: even-C transport fails in exactly 11 signature cells",
+   "pass": true,
+   "detail": "11/19 cells mismatch (note claims 11)",
+   "kind": "positive_check"
+  },
+  {
+   "id": "G16.NC.evenC",
+   "scope": "L=3: even-C transport fails in exactly 43 signature cells",
+   "pass": true,
+   "detail": "43/259 cells mismatch (note claims 43)",
+   "kind": "positive_check"
+  },
+  {
+   "id": "G16.NC.evenC",
+   "scope": "L=4: even-C transport fails in exactly 299 signature cells",
+   "pass": true,
+   "detail": "299/3779 cells mismatch (note claims 299)",
+   "kind": "positive_check"
+  },
+  {
+   "id": "G16.NC.rho",
+   "scope": "L=2: FWHT support of single-draw law spans a proper subspace iff shift symmetry",
+   "pass": true,
+   "detail": "support rank 6 of 6 (rank<dim would allow a shift symmetry)",
+   "kind": "positive_check"
+  },
+  {
+   "id": "G16.NC.rho",
+   "scope": "L=3: FWHT support of single-draw law spans a proper subspace iff shift symmetry",
+   "pass": true,
+   "detail": "support rank 10 of 10 (rank<dim would allow a shift symmetry)",
+   "kind": "positive_check"
+  },
+  {
+   "id": "G16.NC.rho",
+   "scope": "L=4: FWHT support of single-draw law spans a proper subspace iff shift symmetry",
+   "pass": true,
+   "detail": "support rank 14 of 14 (rank<dim would allow a shift symmetry)",
+   "kind": "positive_check"
+  },
+  {
+   "id": "G16.NC.delta.cells",
+   "scope": "L=2: differing-cell count == 4 of 16",
+   "pass": true,
+   "detail": "4/16",
+   "kind": "positive_check"
+  },
+  {
+   "id": "G16.NC.delta.mag",
+   "scope": "L=2: |delta| == branch*2^(-6(L-1)) on every differing cell",
+   "pass": true,
+   "detail": "mag=1048576",
+   "kind": "positive_check"
+  },
+  {
+   "id": "G16.NC.delta.support.L2",
+   "scope": "L=2: differing cells have A even and D even \u2014 G16 \u00a76.1's support claim {A odd, D=1 mod q^2} is wrong at L=2",
+   "pass": true,
+   "detail": "L=2 is the degenerate width q^{2L-3}=q != 0; sign pattern still (-1)^(a0+b0+D1) there",
+   "kind": "negative_finding_confirmed_refutation"
+  },
+  {
+   "id": "G16.NC.delta.cells",
+   "scope": "L=3: differing-cell count == 16 of 128",
+   "pass": true,
+   "detail": "16/128",
+   "kind": "positive_check"
+  },
+  {
+   "id": "G16.NC.delta.mag",
+   "scope": "L=3: |delta| == branch*2^(-6(L-1)) on every differing cell",
+   "pass": true,
+   "detail": "mag=134217728",
+   "kind": "positive_check"
+  },
+  {
+   "id": "G16.NC.delta.support",
+   "scope": "L=3: differing cells have A odd and D = 1 mod q^2",
+   "pass": true,
+   "detail": "",
+   "kind": "positive_check"
+  },
+  {
+   "id": "G16.NC.delta.sign.REFUTED",
+   "scope": "L=3: claimed linear sign character (-1)^(a_(L-2)+b_(L-2)+D_(L-1)) \u2014 REFUTED as stated",
+   "pass": true,
+   "detail": "counterexample cell at L=3: (A,B,D)=(3,1,1): claimed sign -1, actual +1; actual sign is a quadratic character of the state digits",
+   "kind": "negative_finding_confirmed_refutation"
+  },
+  {
+   "id": "G16.NC.delta.sign.quadratic",
+   "scope": "L=3: actual sign IS a quadratic character of the digits (F2 fit)",
+   "pass": true,
+   "detail": "consistent fit, rank 11/29",
+   "kind": "positive_check"
+  },
+  {
+   "id": "G16.NC.delta.cells",
+   "scope": "L=4: differing-cell count == 64 of 1024",
+   "pass": true,
+   "detail": "64/1024",
+   "kind": "positive_check"
+  },
+  {
+   "id": "G16.NC.delta.mag",
+   "scope": "L=4: |delta| == branch*2^(-6(L-1)) on every differing cell",
+   "pass": true,
+   "detail": "mag=17179869184",
+   "kind": "positive_check"
+  },
+  {
+   "id": "G16.NC.delta.support",
+   "scope": "L=4: differing cells have A odd and D = 1 mod q^2",
+   "pass": true,
+   "detail": "",
+   "kind": "positive_check"
+  },
+  {
+   "id": "G16.NC.delta.sign.REFUTED",
+   "scope": "L=4: claimed linear sign character (-1)^(a_(L-2)+b_(L-2)+D_(L-1)) \u2014 REFUTED as stated",
+   "pass": true,
+   "detail": "counterexample cell at L=3: (A,B,D)=(3,1,1): claimed sign -1, actual +1; actual sign is a quadratic character of the state digits",
+   "kind": "negative_finding_confirmed_refutation"
+  },
+  {
+   "id": "G16.NC.delta.sign.quadratic",
+   "scope": "L=4: actual sign IS a quadratic character of the digits (F2 fit)",
+   "pass": true,
+   "detail": "consistent fit, rank 26/56",
+   "kind": "positive_check"
+  },
+  {
+   "id": "C.enum2",
+   "scope": "direct full 2^28 config enumeration at L=2 (own C, -O2 + ASan, double-run)",
+   "pass": true,
+   "detail": "strata (acc/total): v0 102760448/134217728 = 49/64; v1 29884416/67108864 = 57/128; v2 29884416/67108864 = 57/128 \u2014 matches campaign artifact and FWHT measure",
+   "kind": "positive_check"
+  },
+  {
+   "id": "C.digits",
+   "scope": "C1/C2/C3 exhaustive L=2..6",
+   "pass": true,
+   "detail": "0 violations (note claimed exhaustive L=2..5)",
+   "kind": "positive_check"
+  },
+  {
+   "id": "C.t1",
+   "scope": "Theorem-T1 transport involution, exhaustive over ALL odd-C configurations",
+   "pass": true,
+   "detail": "L=2: 128; L=3: 32768; L=4: 8388608; L=5: 2147483648 (=2^31, all odd-C); L=6: 549755813888 (=2^39, all odd-C, 16 threads); violations=0 at every width",
+   "kind": "positive_check"
+  },
+  {
+   "id": "C.meas",
+   "scope": "FWHT state measure, strata rows, split identity, Corollary-E cells, Lemma-A state cells, branch split",
+   "pass": true,
+   "detail": "L=2..7: split identity EQUAL at every width (L=6,7 are two widths beyond the note's own machine base); CorE fails=0; LemmaA fails=0; branch split EQUAL at parent widths 1..6",
+   "kind": "positive_check"
+  },
+  {
+   "id": "C.congr",
+   "scope": "C7 all-z congruence, exhaustive all states x all witnesses",
+   "pass": true,
+   "detail": "transitions 2->3 (16384 pairs), 3->4 (1048576), 4->5 (67108864), 5->6 (4294967296): 0 violations",
+   "kind": "positive_check"
+  },
+  {
+   "id": "C.push",
+   "scope": "C5 pushforward pi_*(mu_{L+1}) = mu_L, all parent states",
+   "pass": true,
+   "detail": "2->3, 3->4, 4->5, 5->6: 0 mismatched states (config-count form: children sum = 2^14 x parent)",
+   "kind": "positive_check"
+  },
+  {
+   "id": "C.smass",
+   "scope": "stratum-mass law via H-marginal, exact counts",
+   "pass": true,
+   "detail": "L=2..12: P(v_q(H)=v) = 2^-(v+1) for all v<L and P(H=0) = 2^-L, 0 exceptions",
+   "kind": "positive_check"
+  },
+  {
+   "id": "C.inner",
+   "scope": "lambda=0 inner-sum magnitude |S(chiD,0)| = 2^{2L-top(chiD)} (G1 Theorem A, lambda=0 instance used by SM), all chiD",
+   "pass": true,
+   "detail": "L=2..7: 0 violations (incl. S(0,0)=2^{2L}, S(1,0)=0)",
+   "kind": "positive_check"
+  },
+  {
+   "id": "C.deep",
+   "scope": "deep-state children census at width L (h,a,b,dd) x acceptance x mass",
+   "pass": true,
+   "detail": "widths 2..7: exactly two unaccepted children of (0,0,0,0): (0,0,0,q^{L-1}) and (q^{L-1},0,q^{L-2},q^{L-1}), equal masses = 2^{-(L)} d(L-1,L-1) absolute; widths 6,7 are beyond the note's base",
+   "kind": "positive_check"
+  }
+ ],
+ "proved_general_certified": [
+  "G16: Lemma R (L>=2), P1, P2, T1, Corollary E, Lemma A, split identity, Theorem G16 (B_{v+1}=B_v-d(v,v) at every v>=1, B_1=1/2)",
+  "G17: C1-C7 + C7.1, SM (G1-dependency removable), PA, FL, W12 (with section-6 phrasing fix), DS (T1-T5)",
+  "G18: closed forms B_v, Sig_d(v), A_{v,inf}, Dsum, Tsum, double-entry weight 2^-j, three-route identity \u2014 exact algebra conditional on [LAW]"
+ ],
+ "proved_finite": [
+  "all checks in this JSON at their stated scopes (anchors for the general proofs, not replacements): measures L=2..7, T1 odd-C sweeps L=2..6, congruence/pushforward through 5->6, stratum masses L=2..12, spectrum v=2..8, determinant v=2..41, deep ledger widths 2..7, telescope (v,N) with N<=7, partial sums v=1..39/N=60 and spots N=200"
+ ],
+ "open_unchanged": [
+  "[LAW] the closed-form ladder law at general (v,L): carrier Open A/C + Open D (+ Open B), G4 transitive; correction atom: G15 H1 (via G11 Open-1/Open-2), H2, H3",
+  "G1 audit promotion for G1's uses other than the lambda=0 instance certified here",
+  "G11 Open-1 (k=0 unit class), Open-2 (zero filler), Open-3 (odd-AB census)",
+  "G15 deep-stratum doubling at general width",
+  "immortality of non-deep accepted H=0 states (exact evidence now through width 7)",
+  "terminality law at all widths",
+  "unit-row input A_{0,inf} = 16/31 (consumed from the unit campaign, external, not re-verified)"
+ ],
+ "integrity_boundary": "Hostile line review of three internal mathematics notes of the campaign's finite-cylinder measure model; upgrades the reviewed general statuses from draft to certified, records two non-load-bearing documentation defects (G16 section 6.1) and one required textual correction (G17 section 6); asserts no cryptographic implication. No repo file modified; no commit made."
+}

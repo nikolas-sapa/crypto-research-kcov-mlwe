@@ -1,0 +1,321 @@
+{
+  "review": "wave8_hostile_review",
+  "agent": "independent hostile reviewer (falsification stance)",
+  "date": "2026-12-17",
+  "branch": "research/kcov-iv-invariance-20261216",
+  "scope": [
+    "CARRIER_ALLK.md (Theorems ALLK-E, ALLK-D)",
+    "G8_OPEN_ITEMS.md (O1-O5 closure, corrections C1-C3, Theorem G8)",
+    "G11_BOUNDARY_LEMMAS.md (Lemma 1, Lemma 2)",
+    "G4_OPEN_CLASSES.md (hybrid sign laws H-a/H-b/H-c, B00=[t=1])",
+    "G18_SUMMATION.md (three-route master identity, invlim(2)=9088/19685)"
+  ],
+  "method": {
+    "code_reuse": "none; all checkers rebuilt from scratch (hwlib.py, aform.py, hw_engine.c, xval.py, core_check.py, g11_checks.py, g11_l8_sample.py, o1_check.py, anchor_check2.py, g18_checks.py)",
+    "compiler": "gcc -O2 only (O3 never used; prior campaign census was miscompiled at O3)",
+    "determinism": "all headline checks double-run with bit-identical output; fixed LCG seeds",
+    "arithmetic": "exact: Python int/Fraction, GF(2) bitmask algebra; C i64/i128 with magnitudes <= 2^84 documented per mode",
+    "anchoring": "reviewer rebuild validated against brute-force direct spectra (all chars L4, L5; mixed L6; L3 atoms; Md/fiber laws) before any claim-level check",
+    "cross_validation": "C engine vs independent Python a-form: 1500/1500 exact Q0 agreements at k=17,20,26 (L=k+2,k+3)"
+  },
+  "reviewer_bugs_found_and_fixed": [
+    "packed int character overflow at L>=9 (4L-2 bits): all L>=9 runs voided; engine refactored to 4x i64 fields (aform_ctx4), packed-int modes guarded to L<=8",
+    "undefined int shifts in inverse_hankel at 2t-1>=32 (k>=17): produced fake ALLK-E counterexamples (up to ~50% bad) and impossible 'singular' skips; fixed to i64, all affected k re-run",
+    "int shift in polar row builder (1<<j, j up to 4L-1>=31): impossible odd ranks and fake rank-law failures; fixed, re-run clean",
+    "narrow 56-bit sampled a-space: widened to L<=31",
+    "pre-compaction reviewer bugs (fixed before final runs): lambda OR-vs-XOR, interlaced-vs-packed lambda masks, e_{y_{L-2}} flip vector bit (2L-2 not L-2), cross-flip vectors, i128 cylinder FWHT, per-u pre-sign, center extraction, argv dispatch, two G18 tail exponents"
+  ],
+  "claims": [
+    {
+      "id": 1,
+      "claim": "CARRIER_ALLK: ALLK-E (E(a) = h0 on backbone, all k>=1, L>=k+2) and ALLK-D (W_inc = (-1)^h0 2^(4L-k))",
+      "verdict": "SURVIVES",
+      "checks": [
+        {
+          "name": "backbone convention audit vs note sec.1 parametrization",
+          "result": "match"
+        },
+        {
+          "name": "ALLK-D vs brute-force direct spectra, all backbone chars k=1..L-2 + 3000 random general chars, L4-L7",
+          "tested": 13686,
+          "backbone_chars": {
+            "L4": 40,
+            "L5": 168,
+            "L6": 680,
+            "L7": 2728
+          },
+          "bad": 0
+        },
+        {
+          "name": "ALLK-E collapse pointwise Q0(a)=h0, k=6..29, L in {k+2,k+3} (L=k+2 boundary at every k), 400 settings/k, exhaustive or 20000 pts/setting",
+          "tested_points": 394214400,
+          "bad": 0,
+          "skipped": 0,
+          "note": "k=29 covers L=31 only (63-bit sampler cap L<=31 recorded); k=17 counterexample hunt: none"
+        },
+        {
+          "name": "pure-algebra core: De^T Hinv Do = h0; corner cell Hinv[mu][nu]=r0=1; full Lemma-7 anti-triangular form",
+          "settings": 423216,
+          "exhaustive": "k=17 (131072) and k=18 (262144) all deltas x both h0",
+          "sampled": "k=20,22,24,26,28 (6000 deltas each)",
+          "bad": 0
+        },
+        {
+          "name": "backbone polar rank = 2k (corroboration of sec 2.3)",
+          "settings": 25300,
+          "range": "k=1..5 (200 each, L=k+2<=7); k=6,7,8 (500 each, L=k+2, post-fix re-run); k=8..12 at L in {k+2,k+3} (2000 each); k=13 at L=15 (2000); plus post-fix spot retests (12,8),(13,11),(16,11),(11,9) at 200",
+          "badrank": 0,
+          "note": "k=14..16 extension started and abandoned for time (corroborative-only layer)"
+        }
+      ],
+      "counterexamples_found": "none (two apparent high-k families were reviewer-engine defects: int-pack overflow at L>=9, int-shift UB at k>=17; both voided and re-run clean)"
+    },
+    {
+      "id": 2,
+      "claim": "G8_OPEN_ITEMS: O1-O5 closed at general L; C1-C3 legitimate; Theorem G8",
+      "verdict": "SURVIVES",
+      "checks": [
+        {
+          "name": "O4 cross-flip triviality on Q0, complete member sets (not samples), cosets {3,13,15}",
+          "per_coset": {
+            "L4": 1024,
+            "L5": 16384,
+            "L6": 262144,
+            "L7": 4194304
+          },
+          "bad": 0
+        },
+        {
+          "name": "O2 fixed translation e_{y_{L-2}}: pointwise slice-kill and A=0, cosets {5,7,9,11}+coset-8 residual",
+          "reps": {
+            "L5": 1818,
+            "L6": 1839,
+            "L7": 1830
+          },
+          "bad": 0
+        },
+        {
+          "name": "C1 corrected one-zero criterion",
+          "tested": {
+            "L4_all": 16384,
+            "L5_even_low_all": 32768,
+            "L5_non_even_low_sample": 1500
+          },
+          "corrected_bad": 0,
+          "old_criterion_violators": {
+            "L4": [
+              1024,
+              1025
+            ],
+            "L5": [
+              8192
+            ]
+          },
+          "matches_note": "2/1/0 all kappa0",
+          "one_zero_members": {
+            "L4": 1170,
+            "L5_even_low": 1171,
+            "L5_sample": 58
+          },
+          "one_zero_L4_pair_patterns": "147 even-low members, multiplicities 19/32/32/32/32 (matches V4)"
+        },
+        {
+          "name": "C3 flip-perturbation table with alpha_{t-1}=d_{2L-4} term, pointwise L4-L7",
+          "tested": {
+            "L4": 230400,
+            "L5": 921600,
+            "L6": 3686400,
+            "L7": 14745600
+          },
+          "bad": 0
+        },
+        {
+          "name": "O1 dichotomy: rank + magnitude law |W_inc|=2^(4L-rho/2)",
+          "tested": {
+            "L4_all": 16384,
+            "L5_even_low_all": 32768,
+            "L5_sample": 1500
+          },
+          "bad": 0
+        },
+        {
+          "name": "Theorem G8 cylinder census, all all-even centers (new reviewer evidence: first complete L7)",
+          "L6": {
+            "centers": 32768,
+            "mixed_violations": 0,
+            "Md_states": 1024,
+            "Md_formula": "2^(3L-8)",
+            "fiber_active": 7958
+          },
+          "L7": {
+            "centers": 524288,
+            "mixed_violations": 0,
+            "Md_states": 8192,
+            "Md_formula": "2^21",
+            "fiber_active": 122646
+          }
+        },
+        {
+          "name": "L3 anchor: exactly the two excised boundary atoms (deep +2^30 kappa3; collapsed-birth -2^30 at centers (0,0,0,0),(2,0,0,0))",
+          "result": "reproduced exactly"
+        },
+        {
+          "name": "C1-C3 narrowing audit",
+          "result": "C1 corrects a false criterion (violators reproduced exactly); C2 strengthens (false negative of prior artifact confirmed independently at L5-L7); C3 adds a term identically 0 for L>=4 and explains L3; no narrowing of the assembled G8 statement; L3 scope explicit in the note"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "claim": "G11_BOUNDARY_LEMMAS: Lemma 1 (ANF identity) and Lemma 2 (free-digit conflict)",
+      "verdict": "SURVIVES",
+      "checks": [
+        {
+          "name": "Theorems 1.1+1.2 (k-bijection + ANF identity coeff(x1 x_{L-2})=1, coeff(y0 x1 x_{L-2})=0), all l=1 mod 4, delta-level",
+          "range": "L=4..9",
+          "bad": 0,
+          "L9": "128 l-values, 0 bad"
+        },
+        {
+          "name": "Theorem 1.4 l-invariance",
+          "range": "L=4,5",
+          "bad": 0
+        },
+        {
+          "name": "Lemma 1 state level",
+          "L4": {
+            "states": 2048,
+            "coverage": "all val-0 unit states",
+            "bad": 0,
+            "positive_lifts": 0
+          },
+          "L5": {
+            "states": 600,
+            "coverage": "capped",
+            "bad": 0,
+            "positive_lifts": 0
+          },
+          "L8": {
+            "states": 150,
+            "coverage": "random from accepted set",
+            "bad": 0,
+            "positive_lifts": 0
+          }
+        },
+        {
+          "name": "Lemma 2 state level",
+          "L4": {
+            "states": 187,
+            "incl_children": true,
+            "bad": 0,
+            "dlaw_violations": 0
+          },
+          "L5": {
+            "states": 811,
+            "coverage": "capped incl children",
+            "bad": 0,
+            "dlaw_violations": 0
+          },
+          "L8": {
+            "states": 150,
+            "coverage": "directed draws val(H) in {2,3,4}, even AB, val(A)=1 filler",
+            "bad": 0,
+            "dlaw_violations": 0,
+            "regenerations": 0
+          }
+        }
+      ],
+      "scope_limits": "state-level L8/L9 full enumeration (~2^30 candidates) not attempted; L8 evidence is 300 sampled states; L9 only delta-level"
+    },
+    {
+      "id": 4,
+      "claim": "G4_OPEN_CLASSES: hybrid sign laws (H-a)/(H-b)/(H-c); B00=[t=1]; naive (H-a) fails only at D'>=t+2 cells (first appearing L7/L8)",
+      "verdict": "SURVIVES",
+      "checks": [
+        {
+          "name": "B00 = [t=1] identity on all top-t chiD",
+          "matrices": 2026,
+          "range": "t<=10, L<=10",
+          "note": "extends the note's 126 matrices 16x",
+          "failures": 0
+        },
+        {
+          "name": "Lemma-7 closed form of Hinv vs reviewer's plain Gauss-Jordan inverse",
+          "entries": 27342,
+          "mismatches": 0
+        },
+        {
+          "name": "hybrid cell sweep L4-L8 (~45 cells): |SJ|=2^(2L-rho-D') never 0; sign per (H-a)/(H-b)/(H-c)",
+          "badmag": 0,
+          "badlaw": 0
+        },
+        {
+          "name": "naive (H-a) failure pattern",
+          "result": "badHa > 0 exactly at D'=t+2 cells, 100% of points there (e.g. (L7,3,1,5),(L8,3,1,5),(L8,3,2,5),(L8,4,1,6)); 0 at all D'<=t+1 cells; matches the note's negative-knowledge claim"
+        },
+        {
+          "name": "L9 extension (new; note has no L9 cells): 21 valid cells incl. the three first appearing at L9 (p0=8): (5,1,7) H-b, (5,2,6) H-a, (6,1,7) H-a",
+          "triples": 304320,
+          "badmag": 0,
+          "badlaw": 0,
+          "badHa_signature": "100% failure at every D'=t+2 cell incl. L9-first (5,1,7); 0 elsewhere",
+          "excluded": [
+            "(1,1,3) out of law-H scope (D'>2t; engine's regime dispatch does not apply; its 63 'badlaw' are out-of-scope, not violations)",
+            "3 nonexistent parameter tuples (p0>8)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "claim": "G18_SUMMATION: three-route master identity, invlim(2)=9088/19685, geometric tails, Tonelli",
+      "verdict": "SURVIVES",
+      "checks": [
+        {
+          "name": "route independence (structurally different computations, not rearrangements)",
+          "routes": {
+            "1": "G17 DS-stratum aggregation (no closed forms)",
+            "2": "closed three-term B2/4 - Dsum - Tsum with re-derived Dsum=1129/975360, Tsum=4403/1889760",
+            "3": "finite partial sums + exact geometric tails"
+          },
+          "agreement": "all three exact at 9088/19685"
+        },
+        {
+          "name": "closed forms re-derived (B_v, Sig_d(v), A_{v,inf}); aggregation identity sum 2^-(v+1) A_{v,inf} = B2/4 - Dsum - Tsum",
+          "result": "holds exactly"
+        },
+        {
+          "name": "Tonelli inputs d(v,L)>=0, Sig_d<=B_v; sum-sum exchange over nonnegative terms",
+          "result": "verified"
+        },
+        {
+          "name": "[LAW] closed form vs artifacts/results/invlim2_critical_ladder.json",
+          "rows": {
+            "transition": 25,
+            "birth": 5,
+            "stratum_limit_candidates": 8,
+            "known_B_rows": 7
+          },
+          "mismatches": 0
+        },
+        {
+          "name": "reviewer tail-exponent re-derivation",
+          "note": "two reviewer slips found and fixed before acceptance (2^(4V+1) class); tails genuinely re-derived, not copied"
+        }
+      ]
+    }
+  ],
+  "all_exact_checks_pass": true,
+  "all_exact_checks_pass_meaning": "every exact check listed above and executed by THIS review completed with zero mismatches on exact arithmetic; expected-exception structures (L3 atoms, out-of-scope G4 cell) are listed explicitly and are not counted as failures",
+  "not_established": [
+    "collapse sweep capped at k=29 / L=31 (reviewer 63-bit a-space sampler); k>=30 untested",
+    "polar rank corroboration only to k=13 (k=14..16 abandoned for time; corroborative-only layer)",
+    "G11 state-level L8 evidence is 300 sampled states, not exhaustive; L9 delta-level only",
+    "G4 L9 cells sampled (16x40x40 triples per large cell), not exhaustive; L4-L6 cells exhaustive",
+    "Theorem B of INNER_PROMOTION_G1G2 consumed as a black box, as CARRIER_ALLK itself does"
+  ],
+  "artifacts": {
+    "review_note": "notes/kcov3/WAVE8_HOSTILE_REVIEW.md",
+    "scratch": "~/scratch/hostile_wave8/ (hw_engine.c, hwlib.py, aform.py, xval.py, core_check.py, g11_checks.py, g11_l8_sample.py, o1_check.py, anchor_check2.py, g18_checks.py, final_sweep.sh, g4_l9.sh, logs: collapse_final.log, polar_final.log, core_check.log, xval (stdout), g11_l8.log, g4_l9.log, g4_l9_priority.log, g4_sweep.log, run_all.log, o2_fixed.log, o1_check.log, cyl6.log, cyl7.log, aformval.log)"
+  }
+}

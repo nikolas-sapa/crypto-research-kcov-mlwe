@@ -1,0 +1,519 @@
+{
+ "note": "notes/kcov3/PAIRING_THEOREM_G9.md",
+ "all_exact_checks_pass": true,
+ "meta": {
+  "branch": "research/kcov-iv-invariance-20261216",
+  "topic": "G9 open item O1: the dd digit-bias pairing theorem at general (v,L)",
+  "scope": "L >= 4, even canonical centers, kappa=1 (chi_d); L3 excluded (G9.4 regime)",
+  "arithmetic": "exact integers only (Python int; C int64/__int128 for L7); no floating point",
+  "l7_binary": "l7probe.c, gcc -O2, ASan build clean, double-run diff-identical",
+  "certified_inputs": [
+   "~/scratch/g9/measure4.pkl",
+   "~/scratch/g9/measure5.pkl",
+   "~/scratch/g9/measure6.pkl",
+   "~/scratch/g9/w6.bin",
+   "~/scratch/g9/g9lib.py"
+  ],
+  "generator": "~/scratch/pairing_g9/stageW.py -> pairing_g9_data.json -> make_results.py",
+  "n_checks": 47
+ },
+ "headline": {
+  "proved_general": [
+   "PT-1 digit-marginal reduction Md(c) = 2^(6-4L) * sum_{K1} (-1)^{<chi,c>} W(chi) (unconditional)",
+   "PT-2 W_init = (-1)^{h0+d_{L-2}} 2^(3L+3) pointwise on K1 (unconditional)",
+   "PT-3 h0-pair cancellation on K1 (general via G8_OPEN_ITEMS O1 linear-perturbation + box strengthening; verified full-space L4-L6)",
+   "PT-4 sign(W) = (-1)^{h0+d_{L-2}} on one-zero survivors (unconditional)",
+   "PT-5 assembly Md(c) = 2^(5L+11) nuhat(c) (general given PT-3)",
+   "PT-6 J closed form J(y) = 2^(7L-3) (-1)^{y_{d,L-1}} [y in Eh], |Eh| = 16 (unconditional)",
+   "PT-7 uniqueness of the constant-maker (unconditional, inherited mechanism)"
+  ],
+  "proved_finite": [
+   "[E] constant-maker existence at all 2^(3L-5) cube points: L4-L7 (128/1024/8192/65536)",
+   "[W2] |W_inc(surv)| = 2^(3L+1): L4-L7 (hard C assertion at L7)",
+   "[R] |nuhat| in {0, 2^(2L-2)} with base-0 polar rank 2L-6: every supported even canonical center L4-L6 (16/128/1024) and L7 (208 sampled); phase is CUBIC (ANF deg 3) at L5/L6",
+   "[W3] Psi(u)_{h,L-2} = 0: all cube points L4-L7",
+   "magnitude law |Md| = 2^(7L+9) on support: L4-L7 (16/128/1024/208), 0 exceptions",
+   "Hhat-only table property: L4-L7 (8/64/512/48 pairs, value-exact)",
+   "corrected support law: digits of A,B at positions 1..L-3, D=4D^pr, d_{L-1}=0; L6 corrected-box support = 1024 = 2^(3L-8) (restores G8 backbone count)",
+   "corrected sigma6: sigma6c = sigma6 + a3*b1 + a1*b3 (1024/1024 at L6); load-bearing for the L7 O4 recursion",
+   "Psi width recursion h_i^L = shift(h_{i-1}^{L-1}) for i>=1: exact at L4->L5 (4/4), L5->L6 (5/5), L6->L7 (6/6)",
+   "h0 recursion FAILS at L5->L6 and L6->L7 (missing/extra monomial lists recorded)",
+   "cascade d5 = sigma6c ^ h1 at L7 (0/208); d2,d3,d4 re-verified",
+   "G9.2 level law at L7: |W_inc| = 2^(3L+1-j), counts 2^(3L-5+j), j=0..L-2; zeros 2^(3L-5)",
+   "odd-H at L7: unit parents 63*2^57 and 61*2^57; flat family H=5 mod 8: 5*2^(7L+9) sign (-1)^{(H-5)/8}; H=3 rows exactly 2^(7L+9); (7,4,0,24) = 0 (L6 non-fa class does not persist)",
+   "O7 closed: NK4 quoted width-5 raw kappa=8 values (in 2^50..2^55); G9 L6 values are width-6; no normalization discrepancy"
+  ],
+  "open": {
+   "O1_residual": "promotion statement: prove [E], [W2], [R], [W3] at general L; equivalently CARRIER_ALLK Open C at boundary depth k=L-1 on the kappa1 coset plus [R],[W3]",
+   "O2": "closed sigma_L: localized to h0^L (bits>=1 of Psi recurse cleanly); h0^L term counts 3,7,13,23 at L4-L7; no closed form",
+   "O3": "cascade digits d_i, i >= 6 (d5 now closed)",
+   "O4": "algebraic proof of f_L = sigma_{L-1} ^ h1 (verified L5,L6,L7 with corrected sigma6)",
+   "O5": "general odd-H law (extended to L7; two extrapolation corrections recorded)",
+   "O6": "general proof of the digit-support law (exact L4/L5/L6-corrected, L7-sampled)"
+  },
+  "closed": [
+   "O7"
+  ]
+ },
+ "promotion_statement": {
+  "target": "PAIRING THEOREM at general (v,L): |Md| = 2^(7L+9) on support and the (sign,magnitude) table is a function of Hhat = H mod 2^(L-2)",
+  "route": "Md = 2^(5L+11) nuhat (PT-5, general) + Gauss evaluation of the cube phase Phi_c",
+  "hypotheses": {
+   "E": "constant-maker exists at every cube point u in F2^(3L-5) (uniqueness proved-general)",
+   "W2": "|W_inc(surv)| = 2^(3L+1) on the one-zero survivor set; matches ALLK-D shape 2^(4L-k) at k=L-1, outside its hypothesis range L>=k+2",
+   "R": "|sum_u (-1)^{Phi_c(u)}| in {0, 2^(2L-2)} at every even canonical center (mechanism: base-0 polar rank 2L-6 of a possibly cubic phase)",
+   "W3": "Psi(u)_{h,L-2} = 0 for all u"
+  },
+  "all_verified_finite_at": [
+   4,
+   5,
+   6,
+   7
+  ]
+ },
+ "checks": {
+  "L5_h0pair_cancellation": {
+   "bad": 0,
+   "tested": 7168,
+   "pairs": 8192,
+   "both_alive": 7168
+  },
+  "L6_h0pair_cancellation": {
+   "bad": 0,
+   "tested": 122880,
+   "pairs": 131072,
+   "both_alive": 122880
+  },
+  "L4_survivor_magnitude": {
+   "bad": 0,
+   "tested": 128,
+   "one_zero_pairs": 128,
+   "h0_pairs": 512,
+   "target_exp": 41
+  },
+  "L4_survivor_sign": {
+   "bad": 0,
+   "tested": 128
+  },
+  "L4_survivor_cube_graph": {
+   "bad": 0,
+   "tested": 128,
+   "cube_points": 128,
+   "expected": 128
+  },
+  "L4_assembly": {
+   "bad": 0,
+   "tested": 512
+  },
+  "L4_magnitude_law": {
+   "bad": 0,
+   "tested": 16,
+   "support_states": 16,
+   "target": 37,
+   "count_2^(3L-8)": 16
+  },
+  "L4_support_law": {
+   "bad": 0,
+   "tested": 16,
+   "Hhat_classes": 8
+  },
+  "L4_sigma_anf": {
+   "bad": 0,
+   "tested": 16
+  },
+  "L4_J_closed_form": {
+   "bad": 0,
+   "tested": 16384,
+   "support_points": 16
+  },
+  "L4_phase_magnitude": {
+   "bad": 0,
+   "tested": 16,
+   "nuhat_target_exp": 6,
+   "anf_degree_dist": {
+    "2": 16
+   },
+   "polar_rank_dist": {
+    "2": 16
+   }
+  },
+  "L4_Hhat_invariance": {
+   "bad": 0,
+   "tested": 8
+  },
+  "L5_survivor_magnitude": {
+   "bad": 0,
+   "tested": 1024,
+   "one_zero_pairs": 1024,
+   "h0_pairs": 8192,
+   "target_exp": 50
+  },
+  "L5_survivor_sign": {
+   "bad": 0,
+   "tested": 1024
+  },
+  "L5_survivor_cube_graph": {
+   "bad": 0,
+   "tested": 1024,
+   "cube_points": 1024,
+   "expected": 1024
+  },
+  "L5_assembly": {
+   "bad": 0,
+   "tested": 8192
+  },
+  "L5_magnitude_law": {
+   "bad": 0,
+   "tested": 128,
+   "support_states": 128,
+   "target": 44,
+   "count_2^(3L-8)": 128
+  },
+  "L5_support_law": {
+   "bad": 0,
+   "tested": 128,
+   "Hhat_classes": 64
+  },
+  "L5_sigma_anf": {
+   "bad": 0,
+   "tested": 128
+  },
+  "L5_J_closed_form": {
+   "bad": 0,
+   "tested": 262144,
+   "support_points": 16
+  },
+  "L5_phase_magnitude": {
+   "bad": 0,
+   "tested": 128,
+   "nuhat_target_exp": 8,
+   "anf_degree_dist": {
+    "3": 128
+   },
+   "polar_rank_dist": {
+    "4": 128
+   }
+  },
+  "L5_Hhat_invariance": {
+   "bad": 0,
+   "tested": 64
+  },
+  "L6_survivor_magnitude": {
+   "bad": 0,
+   "tested": 8192,
+   "one_zero_pairs": 8192,
+   "target_exp": 59
+  },
+  "L6_survivor_sign": {
+   "bad": 0,
+   "tested": 8192
+  },
+  "L6_survivor_cube_graph": {
+   "bad": 0,
+   "tested": 8192,
+   "cube_points": 8192,
+   "expected": 8192
+  },
+  "L6_assembly": {
+   "bad": 0,
+   "tested": 131072
+  },
+  "L6_magnitude_law": {
+   "bad": 0,
+   "tested": 1024,
+   "support_states": 1024,
+   "target": 51,
+   "count_2^(3L-8)": 1024
+  },
+  "L6_support_law": {
+   "bad": 0,
+   "tested": 1024,
+   "Hhat_classes": 512
+  },
+  "L6_sigma6_corrected_anf": {
+   "bad": 0,
+   "tested": 1024
+  },
+  "L6_cascade_d2_d3": {
+   "bad": 0,
+   "tested": 1024
+  },
+  "L6_O4_recursion_d4=sigma5^h1": {
+   "bad": 0,
+   "tested": 1024
+  },
+  "L6_phase_magnitude": {
+   "bad": 0,
+   "tested": 1024,
+   "nuhat_target_exp": 10,
+   "anf_degree_dist": {
+    "3": 1024
+   },
+   "polar_rank_dist": {
+    "6": 1024
+   }
+  },
+  "L6_Hhat_invariance": {
+   "bad": 0,
+   "tested": 512
+  },
+  "psi_width_recursion_L4toL6_bits>=1": {
+   "bad": 0,
+   "tested": 9
+  },
+  "L7_survivors": {
+   "bad": 0,
+   "tested": 65536,
+   "cube_points": 65536,
+   "expected": 65536,
+   "sign_bad": 0,
+   "sign_law": "sign(W_inc(surv)) = (-1)^{d_{L-2}}, h0-independent"
+  },
+  "L7_width_recursion_bits>=1": {
+   "bad": 0,
+   "tested": 6
+  },
+  "L7_magnitude_law": {
+   "bad": 0,
+   "tested": 208,
+   "centers": 13312,
+   "support": 208,
+   "target": 58
+  },
+  "L7_cascade_d2_d3_d4": {
+   "bad": 0,
+   "tested": 208
+  },
+  "L7_O4_recursion_d5=sigma6c^h1": {
+   "bad": 0,
+   "tested": 208
+  },
+  "L7_support_law_sampled": {
+   "bad": 0,
+   "tested": 208,
+   "Hhat_classes": 160
+  },
+  "L7_Hhat_invariance": {
+   "bad": 0,
+   "tested": 48
+  },
+  "L7_level_law_G9.2": {
+   "bad": 0,
+   "tested": 6,
+   "levels": {
+    "17": 2097152,
+    "18": 1048576,
+    "19": 524288,
+    "20": 262144,
+    "21": 131072,
+    "22": 65536
+   },
+   "zero_count": 65536,
+   "zeros_expected_2^(3L-5)": 65536
+  },
+  "L7_odd_unit_parents": {
+   "bad": 0,
+   "tested": 2,
+   "values": [
+    9079256848778919936,
+    8791026472627208192
+   ]
+  },
+  "L7_odd_flat_family_H5mod8": {
+   "bad": 0,
+   "tested": 4
+  },
+  "L7_odd_H3_rows": {
+   "bad": 0,
+   "tested": 5,
+   "values": {
+    "(3, 0, 0, 0)": 288230376151711744,
+    "(7, 0, 0, 0)": -288230376151711744,
+    "(3, 0, 4, 16)": 288230376151711744,
+    "(3, 4, 0, 8)": 288230376151711744,
+    "(7, 4, 0, 24)": 0
+   }
+  },
+  "O7_kappa8_L5_raw_in_NK4_range": {
+   "bad": 0,
+   "tested": 5,
+   "values": {
+    "(1, 0, 0, 8)": 63050394783186944,
+    "(9, 0, 0, 8)": 10133099161583616,
+    "(1, 0, 4, 8)": 45035996273704960,
+    "(1, 0, 0, 0)": 63050394783186944,
+    "(5, 0, 0, 0)": 0
+   }
+  },
+  "O7_kappa8_L6_recorded_values": {
+   "bad": 0,
+   "tested": 2,
+   "(1,0,0,16)": 69175290276410818560,
+   "(17,0,0,16)": 11096869481840902144
+  }
+ },
+ "observations": {
+  "psi_L4_anf_terms": {
+   "0": 3,
+   "1": 1,
+   "2": 0,
+   "3": 0
+  },
+  "psi_L4_h0_anf": [
+   [
+    2,
+    10,
+    72
+   ]
+  ],
+  "psi_L5_anf_terms": {
+   "0": 7,
+   "1": 3,
+   "2": 1,
+   "3": 0,
+   "4": 0
+  },
+  "psi_L5_h0_anf": [
+   [
+    16,
+    20,
+    34,
+    288,
+    516,
+    544,
+    548
+   ]
+  ],
+  "psi_L6_anf_terms": {
+   "0": 13,
+   "1": 7,
+   "2": 3,
+   "3": 1,
+   "4": 0,
+   "5": 0
+  },
+  "psi_L6_h0_anf": [
+   [
+    4,
+    40,
+    68,
+    130,
+    1152,
+    2056,
+    2184,
+    4104,
+    4160,
+    4168,
+    4224,
+    4228,
+    4232
+   ]
+  ],
+  "psi_L7_anf_terms": {
+   "0": 23,
+   "1": 13,
+   "2": 7,
+   "3": 3,
+   "4": 1,
+   "5": 0,
+   "6": 0
+  },
+  "psi_L7_h0_anf": [
+   [
+    80,
+    128,
+    136,
+    260,
+    514,
+    4608,
+    8208,
+    8720,
+    16640,
+    16656,
+    16896,
+    16904,
+    32776,
+    32784,
+    32912,
+    33024,
+    33032,
+    33040,
+    33280,
+    33284,
+    33288,
+    33296,
+    49664
+   ]
+  ],
+  "L7_h0_recursion_fails": {
+   "predicted_shift_h0_L6": [
+    8,
+    144,
+    264,
+    516,
+    8704,
+    16400,
+    16912,
+    32784,
+    33024,
+    33040,
+    33280,
+    33288,
+    33296
+   ],
+   "actual_h0_L7": [
+    80,
+    128,
+    136,
+    260,
+    514,
+    4608,
+    8208,
+    8720,
+    16640,
+    16656,
+    16896,
+    16904,
+    32776,
+    32784,
+    32912,
+    33024,
+    33032,
+    33040,
+    33280,
+    33284,
+    33288,
+    33296,
+    49664
+   ],
+   "missing": [
+    8,
+    144,
+    264,
+    516,
+    8704,
+    16400,
+    16912
+   ],
+   "extra": [
+    80,
+    128,
+    136,
+    260,
+    514,
+    4608,
+    8208,
+    8720,
+    16640,
+    16656,
+    16896,
+    16904,
+    32776,
+    32912,
+    33032,
+    33284,
+    49664
+   ]
+  }
+ }
+}

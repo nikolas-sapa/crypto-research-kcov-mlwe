@@ -1,6 +1,7 @@
 # Unified proof draft: nonunit inverse-limit ladder at m=2
 
-Date: 2026-12-16. Branch context: `research/kcov-iv-invariance-20261216`.
+Date: 2026-12-17 (integrates waves 5-8; wave 9 in flight). Branch context:
+`research/kcov-iv-invariance-20261216`.
 
 Status: UNIFIED PROOF ARCHITECTURE, not an unconditional theorem. This document
 integrates the completed agent notes into one dependency-correct proof skeleton.
@@ -8,7 +9,12 @@ It does not promote finite exact evidence beyond its audited precision. Where a
 source document itself disagrees with a later agent note, the later status is
 recorded explicitly rather than silently upgraded.
 
-Primary sources integrated here:
+Wave-9 round (G1 audit promotion, pillar line review, G9 pairing theorem, EXCL
+promotion, G4 short interior, width-8 census) is currently in flight; its six
+notes are not yet on disk. Every status below is as of the end of wave 8
+(commit `2470e71`), and statuses wave 9 may change are flagged where relevant.
+
+Primary sources integrated here (waves 1-4):
 
 ```text
 INVLIM2_CONDITIONAL_PROOF.md
@@ -22,6 +28,25 @@ AGENT_ORBIT_ASSEMBLY.md
 AGENT_REGEN_ORTHOGONALITY.md
 INNER_SUM_THEOREM.md
 INNER_SUM_HOSTILE_REVIEW.md
+```
+
+Wave 5-8 agent notes integrated into sections 2, 3, 5, and 6 (each with a
+machine-readable companion in `results/`):
+
+```text
+INNER_PROMOTION_G1G2.md        OUTER_CHID0_THEOREM.md
+AGENT_BOUNDARY_CONTROL.md      AGENT_CARRIER_GENERAL_PROOF.md
+DEATH_BOUNDARY_CLASSIFICATION.md  COLLAPSED_BIRTH_LEMMA.md
+B1_HOSTILE_REVIEW.md           JOINT_LAYER_G4.md
+PIECE_COEFFICIENT_THEOREM_G5G6.md  ANNIHILATOR_ORBIT_THEOREM_G7.md
+SINGLE_CHAR_SUPPORT_G8.md      G8_OPEN_ITEMS.md
+DEATH_AUTOMATON_G10.md         COUNTING_RECURSION_G11.md
+G11_BOUNDARY_LEMMAS.md         REGEN_ORTHOGONALITY_G12.md
+DD_BIAS_LAW_G9.md              ATOM_AGGREGATION_G15.md
+COUNTABLE_ADDITIVITY_G17.md    G18_SUMMATION.md
+CARRIER_OPEN_AB.md             CARRIER_OPEN_CD.md
+CARRIER_ALLK.md                G4_OPEN_CLASSES.md
+WAVE7_HOSTILE_REVIEW.md
 ```
 
 Supplementary campaign context used for boundary and indexing accuracy:
@@ -178,13 +203,39 @@ The finite rows therefore make `9088/19685` a sharp conditional candidate. They
 do not prove convergence, universal recurrence, collapsed-birth compatibility,
 or boundary control.
 
+Wave-8 assembly (`G18_SUMMATION.md`) evaluates the ladder conditionally at
+general `v`. Conditional only on the closed-form law
+
+```text
+[LAW]   d(v,L) = c_v 2^(-L-5v+2) - 2^(-(5L+v+1)),
+```
+
+together with the proved-general draft-grade machinery of G16/G17, the
+summation closes in closed form at general `v`:
+
+```text
+B_v         = 64/147 + (32/49) 8^(-v) - (160/147) 64^(-v),
+Sig_d(v)    = sum_{L=v}^infinity d(v,L) = (8/7) 8^(-v) - (360/217) 64^(-v),
+A_{v,infty} = 64/147 - (24/49) 8^(-v) + (2600/4557) 64^(-v),
+Dsum = 1129/975360,     Tsum = 4403/1889760,
+```
+
+with the master identity `9088/19685` reproduced by three independent exact
+routes (97/97 exact checks; deep-stratum limit `A_{v,infty} -> 64/147` from
+below). These are conditional closed forms, not new evidence: every numerical
+value inherits [LAW]. The telescoping, limit identification, and Tonelli
+exchanges themselves are already unconditional given G16 + G17.
+
 ## 2. Current status of Lemmas S/E and L1-L4
 
 ### 2.1 Lemma S: strip invariance of criticality
 
 Status: `[PG]` inside the exact stated semantic range, with independent hostile
 line review still required before final promotion. Machine validation is exact
-for source-to-target pairs `3->2`, `4->3`, and `5->4`.
+for source-to-target pairs `3->2`, `4->3`, and `5->4`. Wave 5-8 did not change
+this status: no wave-5-8 note touches the strip lemmas, and the wave-9 pillar
+line review of S/E is in flight — until it lands, the review requirement above
+stands verbatim for Lemma S and Lemma E.
 
 Proved content:
 
@@ -235,10 +286,18 @@ with automaton death.
 
 ### 2.3 Lemma L1: regeneration/counting recursion
 
-Status: `[OPEN]` as a general theorem. Strong finite-exact mechanistic cores now
-exist, and the old statement that the correction class had no closed form is
-obsolete. The correct residual gap is the general-width automaton converse and
-counting induction.
+Status: the automaton and counting half of L1 is now `[PG]`. G10 proved the
+six-bit affine refinement law, witness resolution, death-rank law, and the
+deep-boundary closed forms at every `L >= 2` (`DEATH_AUTOMATON_G10.md`,
+Theorems A-D; two independent implementations; exact through L5). G11 proved
+the converse automaton theorem and the counting recursion
+`DP(v,L+1) = 8 R(v,L)` at general `(v,L)` (`COUNTING_RECURSION_G11.md`,
+Theorem F), and its two conditional boundary lemmas were then closed at
+general width (`G11_BOUNDARY_LEMMAS.md`: Lemma 1 via the val-0 ANF identity,
+Lemma 2 zero-filler exclusion). `WAVE7_HOSTILE_REVIEW.md` independently
+re-verified the recursion through width 7. The old `[OPEN]` status survives
+only as the narrow, precisely-listed residual below; the theorem is no longer
+blocked by an unknown converse.
 
 Required theorem shape:
 
@@ -289,51 +348,68 @@ Dependencies: Lemmas S/E, the six-bit affine refinement law, death-rank
 classification, the inverse-norm correction graph, and the affine regeneration
 automaton.
 
+Supersessions since the previous revision of this section:
+
+- The affine lift/direction law is now a theorem at all widths, not a finite
+  decoding: Theorem D of `COUNTING_RECURSION_G11.md` proves the lift coset
+  (a rank-1 hyperplane whose constant is pinned by the shadow `c_P`, with the
+  `L = 2` correction derived there), `kappa = c_P` is proved at all widths
+  (Theorem B4), the DP dead-set constant is `1 + c_P + U_1`, and the census
+  direction law `(1,beta,alpha,alpha)` (m >= 3) / `(1,1+beta,alpha,alpha)`
+  (m = 2) is confirmed through m = 6 and at width 7 by the wave-7 review.
+  The "closed all-width kappa/flatness theorem" open item is closed.
+- The precision-3 boundary artifact is explained: the 64 exceptional
+  death-positive unit states at L3 are exactly the `val(l) = 0` class, whose
+  ANF identity degenerates to a linear term at width 3
+  (`G11_BOUNDARY_LEMMAS.md` section 1.6); they die out at L4 and do not
+  propagate.
+- The m >= 5 gap is closed by census: all canonical counters zero at
+  m = 5, 6 (`COUNTING_RECURSION_G11.md`) and across width 7
+  (`WAVE7_HOSTILE_REVIEW.md`).
+- G11 Theorem E (row-exact strip transport) is BROKEN as stated: exact
+  counterexamples at every audited `(m,v)` with `k = val(l(S')) = 1`
+  (`WAVE7_HOSTILE_REVIEW.md` section 2.2). The refined law
+  `mult_P(u,r) = 2^(2v-1) (mult_S(u,r) + mult_S(u,r+1))` is exact on all
+  34,944 k=1 states tested; row-exact transport holds exactly for the safe
+  classes `l = 0` and `k >= 2` — the only ones Theorem F consumes — and
+  status-level transport is exact throughout, so the counting recursion is
+  unaffected. See section 6.6.
+
 Precisely what remains finite-to-general:
 
-1. prove at general width that every regenerating unit state is completion-zero,
-   not merely that every inverse-norm state has the validated regeneration
-   structure. This converse is the central residual automaton gap;
-2. promote the affine lift law to a general-width proof. The finite decoding is
-   now substantially complete and the strip transport is finite-exact:
-
-   ```text
-   strip pullback: the full affine lift hyperplane (normal AND constant) of a
-   stratum-v parent equals the positive-lift hyperplane of its stripped unit
-   shadow S at width m=L-v: 664/664 row instances (24 at m=2, 128 at m=3,
-   512 at m=4), zero mismatches;
-
-   canonical direction at unit width m>=3, physical digit order (dd,a,b,h):
-   (1,beta,alpha,alpha), alpha=X0, beta=Y0, derived algebraically in
-   AGENT_CORR_LAW as A0 h ^ B0 a ^ A0 b ^ d = 1 ^ c_P and confirmed at m=3,4;
-
-   width-2 boundary law: dd ^ (1+beta) a ^ alpha b ^ alpha h
-   = 1 ^ u(alpha ^ beta ^ alpha beta), proved exactly by Boolean elimination
-   on the boundary base class (the a-coefficient 1+beta is a genuine boundary
-   obstruction coefficient, not an indexing error);
-
-   constants: exact formulas at m=2,3,4. m=2 proved by elimination and checked
-   on all 512 Boolean assignments, m=3 exact on all 64 unit states, m=4 exact
-   on all 512 unit states; a closed all-width kappa/flatness theorem remains
-   open; m>=5 direction unmeasured.
-   ```
-
-   The older observational confusion, `(A[v],1 xor B[v],A[v],1)` exact at
-   v1/L3 and v2/L4 but failing at v1/L4, is resolved: those are the width-2
-   boundary rows, while v1/L4 is the first canonical width-3 case. It is
-   retained as negative knowledge only;
-3. prove the strip-tree counting recursion and exact birth injection at every
-   precision;
-4. handle the precision-3 boundary artifact: at unit L3 exactly 64 of the 128
-   death-positive states are inverse-graph top companions (death probability
-   1/2) and 64 are exceptional boundary states (death probability 1/4, nonminimal
-   fibers). At L4 the population is clean: all 512 death-positive unit states
-   are inverse companions. The general theorem must explain the width cutoff.
+1. transcribe the refined k=1 transport law and the row-exact restriction to
+   `w = 0 mod q` fibers into the Theorem E statement of
+   `COUNTING_RECURSION_G11.md` — the refinement is proved, the note text
+   still carries the broken universal claim;
+2. the odd-AB artifact population law at general strip width `m >= 3`
+   (`G11_BOUNDARY_LEMMAS.md` open item 15; exact at m = 1,2 and at (3,6);
+   the regen window closes at (3,7)). Recursion impact is exactly zero at
+   every width by Corollary B1.1, so this is classification debt only;
+3. the `unit_exceptional` width cutoff: the class is empty, exhaustively, at
+   L = 4,5,6,7; the first possible occurrence is now `L >= 8` (the wave-9
+   width-8 census is in flight);
+4. the Theorem 3.3 boundary digit `p = L-v` bookkeeping: the A-odd orbit
+   condition `B = B_0 A (mod q^v)` is exhaustively verified with zero
+   counterexamples at every measured width, but its general-width proof is
+   complete only on the strict interior.
 
 ### 2.4 Lemma L2: chain-mass enhancement
 
-Status: `[PF precision 4]` as an exact mechanism, `[OPEN]` as the required
-general theorem.
+Status: `[PG]` for the carrier machinery at general `L`, `[OPEN]` for the
+ratio law `r_v = c_v/8^(v-1)` itself at general `(v,L)`.
+`AGENT_CARRIER_GENERAL_PROOF.md` proved the orthogonality-to-valuation
+translation (Lemma 1 RED), the per-difference affine structure (Lemma 2), the
+active-set reduction (Lemma 3), and the backbone phase bookkeeping with the
+in-branch E-cascade (Lemma 5) at general `L`, and proved Theorem BB (the
+backbone equals the law term on aligned branches and never overshoots), with
+depths 1-2 of the stratum law exact at every even center outright. The
+backbone magnitude law — formerly proved only for `k <= 10` — is now a
+theorem at all `k`: `CARRIER_ALLK.md` proves the master identity `E(a) = h0`
+at all `k` by a five-step Gohberg-Semencul collapse and closes carrier Open D
+with the exact signed form `W_inc = (-1)^{h0} 2^(4L-k)`. `CARRIER_OPEN_AB.md`
+proved the h0-pair law, the even-center collapse (the survivors carry the
+full law term — there is no `(1 - Lambda_k)` discount), box automaticity, and
+the h* closed-form derivation at general `L`.
 
 Required theorem shape:
 
@@ -443,23 +519,46 @@ and boundary injection.
 
 Precisely what remains finite-to-general:
 
-1. a general-`(v,L)` carrier theorem for the two zero-mode interference
-   backbone families;
-2. general regeneration orthogonality: the precision-4 theorem is a
-   one-character support theorem only; the general multi-character annihilator
-   statement and general-width transversality are unproved;
-3. the sign/multiplicity recursion is decoded at point-mass level at precision
-   4 but not proved at general `(v,L)`: the norm-graph low-digit split, the
-   birth-pair center cancellation, and the dd-bias killing must be shown to
-   recur at every width and valuation;
-4. the plus-branch injection argument is precision-4-specific; a general
-   boundary-center theorem is missing;
-5. general automaton closure. The finite transport facts do not supply it.
+1. the general stratum identity `Z_k = c_k 2^(14L-3k)` is reduced, with
+   proofs, to two finite-looking statements (`CARRIER_OPEN_AB.md`): the
+   census law CA (onezero iff polar rank `2k`) and the cube phase identity
+   CUBE — a cubic Gauss sum over `F2^{3k}`, validated exhaustively at L7 k=1
+   over all 524288 even centers and sampled at k = 2-5. `CARRIER_ALLK.md`
+   sharpens this further: Open C at general `(k,L)` is exactly the three
+   L-independent identities S2(b) (h* existence + closed form at non-forced
+   cube points), CUBE, and EXCL (survivor classification), with the backbone
+   slice of the cube image proved at all `k`;
+2. the boundary stratum `k = L-1`: the interior sign factor `(-1)^{E_k}` is
+   ill-defined and wrong there; support (`Z != 0` iff `E = 0`) and the exact
+   magnitude `2^(14L-3k)` are proved (full sweeps at L4/L5), the boundary
+   sign has no closed form (`CARRIER_OPEN_AB.md` section 4.5). State the
+   general-`L` valuation law for interior strata `k <= L-2`;
+3. census-level transport: the general pairing/cancellation theorem behind
+   G12's census-level transport is open (`REGEN_ORTHOGONALITY_G12.md`
+   section 5.3); the precision-4 per-coset reading is refuted and must not
+   be promoted;
+4. the general dd-bias law (G9-class) and the sign/multiplicity recursion
+   beyond the structured proved-finite law of `DD_BIAS_LAW_G9.md`;
+5. the plus-branch boundary injection and the deep-stratum doubling beyond
+   the audited widths (`ATOM_AGGREGATION_G15.md` section 1.3; doubling
+   proved-finite widths 2-6).
 
 ### 2.5 Lemma L3: correction atom
 
-Status: `[PF transition 3->4]` as an end-to-end mechanism, `[PF through
-q-length 7]` as a numerical ladder phenomenon, `[OPEN]` as a general theorem.
+Status: the atom aggregation theorem is `[PG]` as a reduction chain and
+`[conditional]` in its closed form. `ATOM_AGGREGATION_G15.md` proves, at
+general `(v,L)` with `L >= 3` and `1 <= v <= L`, that the signed deviations
+aggregate to exactly one atom `-2^-(5L+v+1)` (absolute `-2^(9L-2v+12)`)
+modulo three labeled hypotheses: H1 (census weight law, G11/G13-shaped),
+H2 (single-character support on DP cylinders, G8-refined), H3 (digit-bias
+mass law, G9-refined). The reduction chain — exact Walsh reduction, the deep
+half-split from Corollary E, and the general psi-mass law for `Z_dd` — is
+proved at general `L`; the identity is verified exactly at all strata of
+transitions 2->3 through 5->6 and reproduces all 25 ladder rows through
+q-length 7. The G8 half of H2 is now a theorem at general `L >= 4` over all
+all-even cylinders (`G8_OPEN_ITEMS.md` closed O1-O5); at `L = 3` the support
+statement holds with exactly the two excised boundary classes carrying the
+classified `±2^30` chi_d chi_a atom.
 
 Required theorem shape:
 
@@ -520,31 +619,38 @@ law, boundary-alignment classification, and chain census.
 
 Precisely what remains finite-to-general:
 
-1. symbolic single-character support: all mixed digit characters vanish on the
-   relevant even fiber-active cylinders. Current evidence is 31/31 tested
-   fiber-active even states at v1/v2, zero exceptions;
-2. a general zero/sign rule for the `chi_d` coefficient. At precision 4 the
-   fiber-active v1 rule is exact:
-
-   ```text
-   nonzero requires A=0,D=0;
-   coefficient sign = -(-1)^(B/2);
-   no H dependence inside the v1 strip.
-   ```
-
-   The raw cylinder law also has a positive `(A,D)=(2,4)` survivor, but those
-   positions have empty v1 parent fibers and are outside the mortality
-   population;
-3. a complete symbolic classification of death-boundary normals. The aligned
-   `B=2` boundary and the immortal biased `B=0` class are proved algebraically
-   at precision 4. The remaining clean normals `(a+d)`, `(h+a+b+d)`, and
-   `(h+b+d)` are finite fiber/rank certificates, not a general classification;
-4. proof that the signed deviations aggregate to exactly one atom at every
-   `(v,L)`.
+1. H1, H2, H3 at general `(v,L)` — this is now precisely the remaining atom
+   debt (see G15 and the G18 blocker list); H2's G8 half is closed at
+   general `L >= 4`, H3 is the G9-class law;
+2. the `v = 0` unit-side aggregation: a validated observation under a
+   labeled unit-side hypothesis, not part of Theorem G15 (the unit
+   population violates H3's magnitude law; `449·2^30`-type values);
+3. the deep-stratum doubling at general width (proved-finite widths 2-6);
+   it affects only the conditional reading at `v = L`, not the absolute
+   aggregate;
+4. the `k = L` boundary adaptation of the carrier phase law (Lemma 5(ii)
+   covers `k <= L-1` in-branch; the boundary case is flagged, not claimed,
+   in `ATOM_AGGREGATION_G15.md` section 2.6).
 
 ### 2.6 Lemma L4: boundary control
 
-Status: `[OPEN]`.
+Status: the countable-additivity half of L4 is now `[PG]` (draft grade).
+`COUNTABLE_ADDITIVITY_G17.md` proves reduction compatibility (RC: state
+commutation, pushforward, stratum fibration, all-z congruence, monotonicity
+and no-re-acceptance at `L >= 2`), the stratum-mass law with `P(H=0) = 0`
+(SM), partition and countable additivity with no hidden residue (PA,
+including the König identification of the infinite-witness event), the pure
+and diagonal flow lemmas with `d >= 0` and exact branch halving (FL), the
+explicit K=1 exclusion with the new exact negative fact that acceptance
+monotonicity itself fails at the 1->2 transition — re-accepted mass exactly
+21/128, confined to the unit row (W12) — and the general Dsum telescoping
+with the diagonal double-entry weight `2^-j` (DS). Boundary control proper
+is `AGENT_BOUNDARY_CONTROL.md` (Theorems B1/B2: the rescue dichotomy and
+oddAB immortality are algebraic at every width; finite accounting mass-exact
+at precisions 2-4, count-only at 4->5), independently confirmed by
+`B1_HOSTILE_REVIEW.md` with exhaustive counterexample hunts at L = 5 and
+L = 6 (no counterexample in ~4.5M states; the corollary is algebraic, not
+exhaustion-bred).
 
 Required theorem shape:
 
@@ -555,7 +661,7 @@ finite telescoping sums converge stratum by stratum in the inverse limit with
 cylinder compatibility and no hidden mass.
 ```
 
-Known finite facts:
+Known finite facts (several now superseded, see below):
 
 - strip target precision `K=1` is genuinely degenerate, not a near miss;
 - there are no nonunit critical states at L2, so the counting rows are not
@@ -566,7 +672,29 @@ Known finite facts:
   at the boundary, so the birth recurrence must be proved with that exact
   finite-cylinder definition.
 
-No general boundary theorem currently exists.
+Superseded details: the deep `H=0` boundary is no longer excluded —
+`DEATH_AUTOMATON_G10.md` Theorem D includes `H = 0` verbatim, with the deep
+closed forms at every `L >= 2`, and `COUNTABLE_ADDITIVITY_G17.md` closes the
+deep-state ledger (two dead children per transition, exact branch halving, no
+double count) at general width. The finite-cylinder birth recurrence is
+proved at general `v` (G16).
+
+Precisely what remains finite-to-general:
+
+1. independent hostile line review of the G16/G17 digit lemmas (P1/P2,
+   Lemma A; C1-C3; SM's edge case) — the campaign's standing draft-grade
+   exposure; boundary-control B1 has had its review (B1_HOSTILE_REVIEW);
+2. Theorem SM leans on G1 Theorem A for `top(c) <= v-2`; G1 is promoted and
+   the wave-9 audit round re-reviews it (in flight) — the law itself is
+   machine-exact through L = 12 (L = 13 in the wave-7 review);
+3. the general-width census classification of the boundary classes
+   (`unit_exceptional` cutoff `L >= 8`; odd-AB populations at general
+   `m >= 3`), the terminality law at all widths, and the deep-stratum
+   doubling as a measure-transport theorem;
+4. the K=1 strip boundary remains structurally uncontrolled — by design: its
+   recursion impact is exactly zero (W12; the wave-7 review reproduces the
+   1->2 census exactly), and no transition used by the summation depends on
+   any K=1 statement.
 
 ## 3. Proof dependency graph
 
@@ -588,26 +716,26 @@ inner exponential sum
 
 The actual edge status is not uniformly closed:
 
-| edge | status | exact content |
+| edge | status | exact content (proving note) |
 |---|---|---|
-| inner support/magnitude -> composition box | `[PG, audit promotion pending]` | full-width support box, magnitude `2^(2L-top)`, position-0 exception |
-| inner inverse-Hankel sign -> exact coefficients | `[PG-draft]`, `[PF L3-L5]` | exact integer sign law validated exhaustively through L5 |
-| composition identity -> inc spectrum | `[PF L3 all 1024 characters]` | direct FWHT equals composition, zero mismatches |
-| chiD=0 constraint rank -> outer layer | `[PF L3-L8]`, `[PG-draft]` | interlaced height cutoff, rank law `r=2t+b` |
-| chiH sign-weighted count -> outer coefficients | `[PF L3-L8]`, `[PG-draft]` | exact staircase law below |
-| joint chiD nonzero rank/sign -> general piece spectra | `[OPEN]` | only partial finite decoding |
-| width-parametric witness law -> piece coefficients | `[PF L3-L7 direct]` | A/B single and joint digit variations |
-| convolution factorization -> measure coefficients | `[PG]` as Fourier algebra; coefficient values `[PF L4]` | `W_measure = W_initial W_inc^2` pointwise |
-| piece rules -> correct orbit reconstruction | `[PF L4]` | all 1024 correct-orbit coefficients exact |
-| annihilator inversion -> cylinder moments | `[PG]` finite Fourier inversion; orbit values `[PF L4]` | normalization exactly `2^-10` at transition 3->4 |
-| phased orbit -> digit-bias sign/zero law | `[PF L4]` | symbolic inversion from finite coefficient law |
-| digit bias + boundary alignment -> correction atom | `[PF L4 v1]`, v2 accounting `[PF L4]` | general classification open |
-| zero-mode carriers -> enhancement ratios | `[PF L4]` | ratio law exact at 128/128 even centers |
-| regeneration orthogonality -> ratio transport | `[PF L4]` | singleton `dd` marginal `+-2^37`; transversality exact in all rows; 11/11 parent rows transport |
-| affine lift law + strip pullback -> automaton transport | `[PF widths m=2,3,4]` | full hyperplane pullback exact at 664/664 rows; direction decoded; all-width proof open |
-| S/E + inverse-norm base -> counting recursion | mixed | S/E `[PG]`; corr/regeneration `[PG-draft/PF]`; counting `[OPEN]` |
-| L1+L2+L3 -> critical ladder | `[OPEN]` | this is the conditional proof core |
-| ladder+births+L4 -> total invlim | mechanical once inputs stand | countable additivity and boundary control still open |
+| inner support/magnitude -> composition box | `[PG]` promoted | INNER_PROMOTION_G1G2 Theorem A; exhaustive L3-L8, position-0 exception and width firewall in the statement |
+| inner inverse-Hankel sign -> exact coefficients | `[PG]` promoted | INNER_PROMOTION_G1G2 Theorem B (Lemma 7 inverse series; pure-top corollary); exhaustive L3-L8 |
+| composition identity -> inc spectrum | `[PF L3 all 1024 characters]` | unchanged; direct FWHT equals composition, zero mismatches |
+| chiD=0 constraint rank -> outer layer | `[PG]` promoted | OUTER_CHID0_THEOREM Theorem A: coordinate box, rank `r = 2t+b`, all `L >= 2` at the composition widths |
+| chiH sign-weighted count -> outer coefficients | `[PG]` promoted | OUTER_CHID0_THEOREM Theorem B: staircase law, all three branches |
+| joint chiD != 0 rank/box -> layer value | `[PG]` core; `[PF L4-L8]` residual regimes | JOINT_LAYER_G4 J1 (`rho = max(0, r-2t)`), J2, J3f, J3z, J3b0/J3b1 proved-general; G4_OPEN_CLASSES: collapse law, critical diagonal, hybrid value law, short-character closed form over all existing cells |
+| width-parametric witness law -> piece coefficients | `[PG]` single-block; `[PF L4-L10]` joint A+B | PIECE_COEFFICIENT_THEOREM_G5G6 Theorem G5 + H-layer Theorem H; joint law exhaustive, general proof open |
+| convolution factorization -> measure coefficients | `[PG]` via mechanization; L4 closed forms `[PF]` | PIECE_COEFFICIENT_THEOREM_G5G6 Theorems R/M: exact support/magnitude/sign for every orbit character at every `L` |
+| piece rules -> correct orbit reconstruction | `[PF L4]` exact; `[PG]` general | all 1024 orbit coefficients exact; general coverage by Theorem M |
+| annihilator inversion -> cylinder moments | `[PG]` all centers | ANNIHILATOR_ORBIT_THEOREM_G7 Theorem N: `O_d = 2^(4L-6) M_d` (Poisson) |
+| phased orbit -> digit-bias sign/zero law | `[PG]` backbone all `k`; residual classified L4-L6, open general | G7 Theorems C/B; backbone magnitude all `k` via CARRIER_ALLK (Open D closed); obstructed residual R(L) = Open G7-A; structured dd-bias law `[PF L4-L6]` (DD_BIAS_LAW_G9) |
+| digit bias + boundary alignment -> correction atom | `[PG]` reduction; closed form conditional on H1+H2+H3 | ATOM_AGGREGATION_G15 |
+| zero-mode carriers -> enhancement ratios | `[PG]` depths 1-2 exact; general stratum law reduced to CA + CUBE | AGENT_CARRIER_GENERAL_PROOF Theorem BB; CARRIER_OPEN_AB (h0-pair law, even-center collapse); CARRIER_ALLK (Open D closed, backbone slice all `k`) |
+| regeneration orthogonality -> ratio transport | `[PG]` criterion; per-coset transport REFUTED; census-level transport `[PF 3->4, 4->5]` | REGEN_ORTHOGONALITY_G12 Theorems A/A.1/A.2; census-level transport exact, general pairing theorem open |
+| affine lift law + strip pullback -> automaton transport | `[PG]` all widths (lift coset, `kappa = c_P`); strip transport `[PG]` for `l = 0`, `k >= 2`, refined law at `k = 1` | COUNTING_RECURSION_G11 Theorems D/E; WAVE7_HOSTILE_REVIEW (Theorem E broken as stated; refined law supplied) |
+| S/E + inverse-norm base -> counting recursion | `[PG]` | DEATH_AUTOMATON_G10 Theorems A-D; COUNTING_RECURSION_G11 Theorem F; G11_BOUNDARY_LEMMAS Lemmas 1-2 close the boundary lemmas |
+| L1+L2+L3 -> critical ladder | `[OPEN]` conditional on [LAW] | ladder law blocked by carrier Opens A/C (+CUBE/CA) and the H1+H2+H3 atom cluster; G4 transitive |
+| ladder+births+L4 -> total invlim | `[PG]` draft grade given [LAW] | COLLAPSED_BIRTH_LEMMA + COUNTABLE_ADDITIVITY_G17 DS; G18_SUMMATION closes the summation in three exact routes |
 
 ## 4. Algebraic core, exact current state
 
@@ -646,6 +774,14 @@ are visible in the current theorem text, but no second independent re-read is
 recorded. Therefore this draft treats the result as `[PG]` mathematically with
 audit promotion still pending. If the strict gate requires a post-fix re-review,
 it remains `[PG-draft]` administratively.
+
+Wave 5-8 update: the promotion is done — `INNER_PROMOTION_G1G2.md` Theorem A
+proves support, the position-0 exception, and the magnitude at every `L >= 1`
+by the elimination Lemmas 0-6 (rank = top via the anti-triangular determinant,
+explicit image-dimension argument), with the independent re-read performed and
+the stale header of `INNER_SUM_THEOREM.md` corrected. Exhaustive
+re-verification L3-L8; the wave-9 audit round re-reviews this promotion
+(in flight).
 
 Firewall: the inner theorem is about the full-width sum over `b in R_L^2`. In
 the inc-piece composition the witness components are truncated to width `L-1`.
@@ -700,6 +836,12 @@ not had the same hostile line-review closure as the support/magnitude skeleton.
 The sign is not needed for support/magnitude alone, but signed orbit assembly
 cannot ignore it unless cancellations are proved independently.
 
+Wave 5-8 update: promoted to `[PG]` — `INNER_PROMOTION_G1G2.md` Theorem B,
+with the `B[i][j] = r_{i+j-(t-1)}` characterization proved (Lemma 7, `A_t B = I`
+certified per chiD), the digit-expansion form machine-equivalent in-box, the
+pure-top corollary derived, and the position-0 (`alpha_0 = d_0`) and
+width-firewall clauses integrated into the statement. Exhaustive L3-L8.
+
 ### 4.3 chiD=0 composition layer
 
 At `chiD=0`, `S(0,lambda)` is nonzero only when `lambda=0`, so
@@ -749,6 +891,12 @@ Status: `[PF L3-L8]` plus `[PG-draft]`. The triangular rank proof and staircase
 cascade are written, but theorem promotion still requires line-by-line
 transcription and hostile review.
 
+Wave 5-8 update: promoted to `[PG]` — `OUTER_CHID0_THEOREM.md` Theorems A and
+B, proved at every `L >= 2` at the composition widths (interlaced grading,
+lower-triangular sigma, explicit nonzero witness, cascade elimination), with
+the principal-annihilator shortcut recorded as refuted. Exhaustive L2-L8
+including the campaign's 4,792,968 SS pairs, independently reproduced.
+
 ### 4.4 General chiD != 0 layer
 
 This is the first hard open algebraic layer. The inner support law reduces the
@@ -771,6 +919,17 @@ Current exact partial knowledge:
   written.
 
 This layer is load-bearing for orbit assembly. It is not optional bookkeeping.
+
+Wave 5-8 update: largely closed. `JOINT_LAYER_G4.md` proves the joint
+rank/box law J1 (`rho = max(0, r-2t)` — note this corrects the partial L3/top1
+rule quoted above, which was wrong in 6/15 cases), the unified staircase J2,
+the far regime J3f, the half-sum law J3z, and the nearest branches J3b0/J3b1
+at general `L`; the `t = 1` layer is completely solved and the chiD=1 coset
+structure is general. `G4_OPEN_CLASSES.md` adds the collapse law (`D' < t`),
+the multi-value critical diagonal (`D' = t`), the exact hybrid value law
+(`t < D' <= 2t`), the short-character closed form at `chiH = 0`, and the
+`rp = 0` divisibility law — over all existing cells L4-L8. The residuals are
+ledgered at G4 below.
 
 ### 4.5 Width-parametric piece law
 
@@ -799,6 +958,13 @@ were 248 block-mask checks with zero mismatches. Symbolic rank/obstruction
 probes match through L12, but direct exact state enumeration ends at L7.
 
 Status: `[PF L3-L7]`, algebraic mechanism `[PG-draft]`. No general theorem yet.
+
+Wave 5-8 update: the single-block law is now a theorem at general `L` —
+`PIECE_COEFFICIENT_THEOREM_G5G6.md` Theorem G5 (raw-score law, dominance, zero
+contours, sign `+`), on the reduction Theorem R plus the matching/anti-diagonal
+lemmas and the Hankel nonsingularity lemma; the H-layer law is also general.
+The joint A+B law remains `[PF L4-L10]` exhaustive (no counterexample in
+range). Theorem M mechanizes every orbit character at every `L` exactly.
 
 ### 4.6 Orbit assembly at precision 4
 
@@ -847,6 +1013,15 @@ W_measure = (-1)^(h0 xor d2) 2^(15+2e)
 when `abs(W_inc)=2^e`, and zero otherwise. This reproduces all 1024 correct-orbit
 coefficients exactly. Status: `[PF L4]`, not a general-precision theorem.
 
+Wave 5-8 update: the orbit is now a proved structural decomposition at general
+`L` (`ANNIHILATOR_ORBIT_THEOREM_G7.md`): the normalization `O_d = 2^(4L-6) M_d`
+(Poisson, all centers) and the h0-pair cancellation (Theorem C, all `L`) are
+proved-general; the backbone is identified structurally — certified against
+the accidental position sets of section 6.3, which fail the raw-center
+identities — with the closed phased form `BB(c)`, uniformly `+2^(9L+5)`, and
+its magnitude law now proved at all `k` (`CARRIER_ALLK.md`); the obstructed
+residual `R(L)` is classified exactly at L4/L5/L6 and open in general.
+
 ### 4.7 Phased inversion and digit bias
 
 Annihilator inversion with center phases is
@@ -891,244 +1066,323 @@ No floating point or sampling occurs. This closes the atom instance at
 transition 3->4 only; it closes no additional valuation, precision, or
 inverse-limit case by itself.
 
-## 5. Gap analysis in dependency order
-
-The following is the complete proof debt in the order in which it must be
-closed. "Finite statement needed" means the statement whose general-`L` or
-general-`(v,L)` quantification is currently missing.
-
-### G1. Promote the inner support/magnitude theorem
-
-Needed statement: for every `L`, every `chiD`, and every full-width `lambda`,
-the support box, pure-linear exception, and magnitude `2^(2L-top)` hold exactly,
-with the width firewall stated.
-
-Current evidence: exhaustive L3, sampled L4, kernel attacks exhaustive at
-L3-L5, and the image-consistency attack exhaustive at L4. The structural proof
-survives hostile review after visible fixes. Remaining debt is
-formal promotion: post-fix independent re-read and correction of any stale
-status header.
-
-### G2. Promote the inverse-Hankel sign law
-
-Needed statement: for every `L` and `chiD`, the exact integer value of
-`S(chiD,lambda)`, including sign, is the inverse-Hankel formula.
-
-Current evidence: exact integer equality exhaustively at L3,L4,L5. Derivation
-written. Missing: hostile line review and integration with the position-0 and
-width-firewall statements.
-
-### G3. Close the chiD=0 outer layer as a theorem
-
-Needed statement: for every `L` and nonzero `(chiA,chiB)`, the constraint space
-is exactly the initial coordinate box determined by interlaced height `r`, and
-for every `chiH` the restricted sum obeys the constant/zero/signed geometric
-law.
-
-Current evidence: exhaustive L3-L8, 4,792,968 pairs, zero mismatches. The
-valuation-triangular argument is written in mechanism form. Missing:
-line-by-line rank proof, staircase elimination proof in theorem notation, and
-hostile review.
-
-### G4. Solve the joint chiD != 0 composition layer
-
-Needed statement: for every `L`, `chiD`, `(chiA,chiB)`, and `chiH`, determine
-exactly:
-
-```text
-rank of the linear constraint lambda(a) in Box(top(chiD)),
-the restricted quadratic character sum of chiH.N(a),
-and the inner inverse-Hankel sign interaction.
-```
-
-Current evidence: only partial finite decoding at L3, including the exact top1
-rank rule and vacuous top2 consistency check. This is a central open algebraic
-gap.
-
-### G5. Prove the width-parametric piece coefficient theorem
-
-Needed statement: for every `L`, witness block, digit mask, and position, the
-coefficient is given by the top-anchored raw scores, zero contour, and
-highest-digit dominance law.
-
-Current evidence: direct exact enumeration L3-L7, 248 mask checks, zero
-mismatches; symbolic probes through L12. Missing: hostile-reviewed general
-proof, especially outside single-block masks.
-
-### G6. Mechanize general piece coefficients in cylinder orbits
-
-Needed statement: at arbitrary precision, closed-form support, magnitude, sign,
-and zero conditions for the initial and inc piece coefficients on every character
-in the relevant cylinder annihilator.
-
-Current evidence: at L4 the finite initial rule and five-case inc magnitude/zero
-rule reproduce all 1024 correct-orbit measure coefficients exactly. Missing:
-general-`L` theorem and width-correct induction.
-
-### G7. Prove the general annihilator orbit/backbone theorem
-
-Needed statement: for every transition and cylinder center, the phased orbit sum
-over the exact annihilator has a closed-form backbone/cancellation decomposition,
-with normalization and sign determined explicitly.
-
-Current evidence: at L4 the death-bias orbit has raw sum `2^47`, backbone size
-64, each coefficient `2^41`; zero-mode enhancement families reproduce all 128
-even-center phased orbit sums. Missing: general orbit theorem. Numerical orbit
-matching is not enough, since four different size-10 position sets give the same
-raw sum at L4.
-
-### G8. Prove single-character support of digit marginals
-
-Needed statement: for every relevant even fiber-active cylinder, all mixed digit
-Walsh coefficients vanish, so the digit marginal is supported only on
-`{0,chi_d}`.
-
-Current evidence: 31/31 tested fiber-active even states at v1/v2, zero
-exceptions. Missing: symbolic proof from the orbit coefficients. This is needed
-both for exact half mass on nonaligned boundaries and for isolating the aligned
-correction.
-
-### G9. Prove the general digit-bias zero/sign law
-
-Needed statement: a closed-form rule at every `(v,L)` for whether `chi_d` is
-zero, and if nonzero its sign and magnitude, fiber-active refinement included.
-
-Current evidence: precision-4 v1 law derived symbolically from the finite orbit
-coefficients; raw `(A,D)=(2,4)` survivor identified and fiber-inactive. Missing:
-general strip-pullback/unit-scale rule and all valuations.
-
-### G10. Close the six-bit/death-rank automaton at general precision
-
-Needed statements:
-
-```text
-the six-bit affine refinement law holds at every precision L -> L+1;
-for mortal even nonzero-H states, death probability is exactly
-2^(dim-4) when the obstruction system is consistent and 0 otherwise;
-H=0 is either included or separately bounded.
-```
-
-Current evidence: exhaustive transition 3->4, all coefficient rows, negative
-control effective; death-rank zero mismatches at precisions 3 and 4. Missing:
-independent line-reviewed general-`L` proof and deep-boundary extension.
-
-### G11. Prove the regeneration/base-graph counting theorem
-
-Needed statement: for every `(v,L)`, regenerating parents are exactly the
-`v`-fold strip-preimages of the completion-zero inverse-norm unit graph, every
-parent has exactly eight death-positive lifts on one explicit affine coset, and
-the resulting count recursion is closed.
-
-Current evidence: inverse graph derived algebraically; exhaustive structural
-validation L3-L7; count chain `8 -> 64 -> 512` at v1 through L5; strip-preimage
-censuses exact at tested precisions; full affine strip-pullback of the lift
-hyperplane exact at 664/664 rows; direction law decoded into the width-2
-boundary case (proved by elimination) and the canonical `m>=3` case (derived,
-confirmed at widths 3,4); lift constants exact at m=2,3,4. Missing: converse
-automaton theorem, all-width proof including a closed `kappa`/flatness law,
-m>=5 measurement, the precision-3 boundary-artifact explanation, and the
-counting induction.
-
-### G12. Prove general regeneration orthogonality and mass transport
-
-Needed statement: at general width, every automaton-selected affine lift coset
-is transverse to all biased digit-marginal characters of its parent cylinder:
-the character support has zero intersection with the selected constraint
-rowspace. Then parent mass ratios transport exactly.
-
-Current evidence: at precision 4 every biased digit marginal in the transport
-rows is the singleton `dd` character of magnitude `+-2^37`; transversality holds
-in all rows; all 11 distinct parent rows transport exactly. This is a
-one-character support theorem at one precision. Missing: general multi-character
-annihilator statement, general-width transversality proof. Literal
-kernel-membership selection is refuted: a character constant on the coset would
-not cancel, and `dd`-constant cosets occur exactly when the parent `dd`
-coefficient is zero. Literal equal-`dd` selection is likewise not universal.
-
-### G13. Prove the general enhancement carrier and multiplicity recursion
-
-Needed statement: at every `(v,L)`, zero-mode interference carriers produce
-chain-mass ratio
-
-```text
-r_v = c_v/8^(v-1) = sum_{j=0}^{v-1} 8^-j,
-```
-
-with the correct signed class multiplicities and boundary injection branch.
-
-Current evidence: exact precision-4 carrier sectors, center phases, ratio law at
-128/128 even centers, finite class cancellation, the explicit point-mass
-deletion table `(E,E^2,E^3)` over all chain classes, and the zero-center
-plus-injection argument. Missing: all five links listed in Section 2.4 at
-general `(v,L)`; the deletion mechanism is decoded, not proved to recur.
-
-### G14. Classify death boundaries symbolically
-
-Needed statement: for every death-positive state class, the exact affine normal
-and right-hand side of its death boundary in `(h,a,b,d)` are known, including
-which boundaries are aligned with `chi_d` and which are mixed.
-
-Current evidence: precision-4 algebraic proof for the two aligned `B=2` states
-and the immortal biased `B=0` class; finite rank certificates for the remaining
-normals. Missing: general classification.
-
-### G15. Prove the atom aggregation theorem
-
-Needed statement: for every `(v,L)`, the sum of all digit-bias/boundary
-alignment deviations equals exactly
-
-```text
--2^-(5L+v+1)
-```
-
-in conditional within-stratum normalization.
-
-Current evidence: end-to-end exact mechanism at transition 3->4 for v1 and exact
-v2 accounting; the main-minus-atom arithmetic reproduces the exact ladder rows
-through precision 7. All mass-ratio and Fourier facts are precision-4 cache
-facts only; the width-5 data are automaton statements, not measure statements.
-Missing: general proof. The finite normalizer `T=55*2^40` is not the essential
-atom magnitude, since the correction is `-S/2`, but a general probabilistic form
-still needs the corresponding mass law.
-
-### G16. Prove the collapsed-birth lemma
-
-Needed statement: for every `v`, under the exact finite-cylinder definition of
-`B_v=A_{v,v}`,
-
-```text
-B_{v+1}=B_v-d(v,v),
-```
-
-including the fact that the source stratum at `L=v` contains deeper valuations
-collapsed at the boundary.
-
-Current evidence: five exact finite checks through q-length 7. Missing: general
-proof. This is not a notational triviality.
-
-### G17. Prove boundary control and countable additivity
-
-Needed statement: finite inverse-limit cylinders are reduction-compatible, exact
-valuation strata partition all mass except the zero-mass infinite-valuation
-boundary, `H=0` contributes no hidden residue, and width-1/2 degeneracies do not
-alter any positive-precision transition used in the summation.
-
-Current evidence: finite localization only. Strip `K=1` fails structurally, so
-it must be excluded or repaired explicitly rather than smoothed over.
-
-### G18. Perform the summation only after G1-G17
-
-Once L1-L4 stand universally, the summation is mechanical:
-
-```text
-d(v,L) = c_v 2^(-L-5v+2) - 2^(-(5L+v+1)),
-B_{v+1}=B_v-d(v,v),
-A_{v,infty}=B_v-sum_{L=v}^infinity d(v,L),
-invlim(2)=sum_v 2^-(v+1)A_{v,infty}=9088/19685.
-```
-
-No part of this final algebra substitutes for the missing finite automaton and
-spectrum theorems.
+Wave 5-8 update: the fiber-active v1 rule above is now understood as the L4
+shadow of the general structured law (`DD_BIAS_LAW_G9.md` section 3). Two of
+its clauses are L4-finite and must not be promoted: at L5+ supported `v = 1`
+states with `A in {2,4,6}` exist (all not fiber-active), and fiber-active
+`v = 1` states with `A = 2, D = 0` become phantoms (`Md = 0`). The general
+law (G9.1) supersedes them; see G9.
+
+## 5. Gap scoreboard (G1-G18)
+
+Status vocabulary: **CLOSED [PG]** (proved-general, citing the proving note),
+**PARTIALLY CLOSED** (exactly what remains, citing note + open items),
+**OPEN**. The authority on what still blocks the unconditional
+`invlim(2) = 9088/19685` is the blocker list of `G18_SUMMATION.md` section 4,
+reproduced at G18 below and updated for results that landed with or after
+that note (Open D closed; B1 hostile-reviewed; G11 Open-1/Open-2 closed).
+
+### G1. Inner support/magnitude theorem — CLOSED [PG]
+
+`INNER_PROMOTION_G1G2.md`, Theorem A: algebraic proof at every `L >= 1`,
+every `chiD`, every full-width `lambda`, with the `t = 0` pure-linear
+exception, the position-0 clause, and the width firewall inside the
+statement. Machine-verified exhaustively L3-L8 (up to 16,777,216 points at
+L8); the independent re-read was performed and the stale
+`INNER_SUM_THEOREM.md` header corrected. Residual: the wave-9 audit round
+re-reviews this promotion (in flight).
+
+### G2. Inverse-Hankel sign law — CLOSED [PG]
+
+Same note, Theorem B: exact integer value including sign at every `L`, with
+the inverse-series characterization proved (Lemma 7, `A_t B = I` certified
+per `chiD`), the digit-expansion form, the pure-top corollary, and the
+position-0/width-firewall clauses. Exhaustive L3-L8; negative controls
+effective.
+
+### G3. chiD=0 outer layer — CLOSED [PG]
+
+`OUTER_CHID0_THEOREM.md`, Theorems A and B at every `L >= 2` at the
+composition widths: the constraint space is exactly the interlaced
+coordinate box of height `r = 2t+b` (rank `r`, height-only dependence), and
+the restricted sign sum obeys the staircase law in all three branches, with
+the principal-annihilator shortcut recorded as refuted. Residual (not needed
+by the composition): the fully width-generic staircase without the margin
+condition `2(p-r) <= 2w-r`.
+
+### G4. Joint chiD != 0 composition layer — PARTIALLY CLOSED
+
+Proved-general (`JOINT_LAYER_G4.md`): the joint rank/box law J1
+(`rho = max(0, r-2t)`; the old partial L3/top1 rule was wrong in 6/15
+cases), the unified staircase J2, the far regime J3f, the half-sum law J3z,
+and the nearest branches J3b0/J3b1; the `t = 1` layer is completely solved
+at general `L`; the chiD=1 coset structure is general with its value law
+proved-finite. `G4_OPEN_CLASSES.md` adds, over all existing cells L4-L8: the
+collapse law for `D' < t` (singleton, subsuming J3b0/J3b1), the multi-value
+critical diagonal `D' = t` (the magnitude `j = 0` level never occurs), the
+exact hybrid value law for `t < D' <= 2t` (`|SJ| = 2^(2L-rp-D')`, never
+zero; sign piecewise in three regimes, the `D' = 2t` sign proved-general),
+the short-character closed form at `chiH = 0` (`rp = 0`, `r <= 2t`), and the
+divisibility law at `rp = 0`. Remains open: the algebraic collapse-law step
+(`det(I + A·W) = 1` plus constancy of the affine part), the general-`t`
+formalization of the hybrid sign boundary, the `rp = 0`, `chiH != 0`,
+`p0 <= r-1` sub-case (censused exactly per cell), and the algebraic proofs
+of `f0 = chiD_(t-1)` and the chiD=1 value law. G4 blocks the ladder main
+term only transitively, through the piece/orbit machinery
+(`G18_SUMMATION.md` section 4.1).
+
+### G5. Width-parametric piece coefficient theorem — CLOSED [PG] (single-block); PARTIALLY CLOSED (joint A+B)
+
+`PIECE_COEFFICIENT_THEOREM_G5G6.md`: Theorem G5 proves the single-block
+raw-score law at general `L` (highest-digit dominance, parity-dependent zero
+contours, sign `+`), on the reduction Theorem R, the matching/anti-diagonal
+lemmas, and the Hankel nonsingularity lemma; the H-layer law (Theorem H) is
+general. The joint A+B law is `[PF L4-L10]` exhaustive (347,969 masks, no
+counterexample in range); its general-`L` proof is open — the third
+anti-diagonal `pA+pB+1-L` breaks the one-block matching structure.
+
+### G6. Mechanized piece coefficients in cylinder orbits — CLOSED [PG]
+
+Same note, Theorem M: exact polynomial-time support/magnitude/sign for every
+orbit character at every `L`, width-correct by construction; the L4 closed
+forms reproduce all 1024 orbit coefficients. Open: a compact closed-form
+formula for arbitrary mixed characters (the mechanization computes them
+exactly; the L5-L6 census shows lower-digit dependence and negative signs
+occur, so any formula must be strictly finer than the dominance law);
+non-orbit characters (`chiD` not the top digit) are out of scope.
+
+### G7. Annihilator orbit/backbone theorem — PARTIALLY CLOSED
+
+`ANNIHILATOR_ORBIT_THEOREM_G7.md`: Theorem N (normalization
+`O_d = 2^(4L-6) M_d`, Poisson, all centers, all `L >= 2`) and Theorem C
+(h0-pair cancellation at even centers, all `L >= 4`) are proved-general; the
+backbone is identified structurally — template membership, L-independent
+signed active-form certification, and raw-center/count-reduction
+discrimination against every accidental position set of section 6.3 — with
+the closed phased form `BB(c)`, uniformly `+2^(9L+5)`, and the L3
+degeneracy proved (`O_d = 0` on all even centers). Its magnitude law was
+bounded `L <= 12` by the then-open carrier Lemma 4; with Open D closed
+(`CARRIER_ALLK.md`) that bound lifts to all `L`. Remains open: **Open
+G7-A**, the general-`L` classification of the obstructed residual `R(L)` —
+exact at L4/L5/L6 with the count pattern `|R| = (2^(L-3)-1) 2^(2L-2)`, and
+genuinely nonlinear (two of the six L5 classes are not affine subspaces).
+
+### G8. Single-character support of digit marginals — CLOSED [PG] at `L >= 4` (all-even); proved-finite at L3
+
+`SINGLE_CHAR_SUPPORT_G8.md` + `G8_OPEN_ITEMS.md`: the mixed-coset vanishing
+is proved at general `L >= 4` for every all-even cylinder center
+(fiber-activity not needed), via the closed mechanisms O1 (polar-rank
+stability of the h0-flip), O5 (box lemma at general width), O2 (slice
+translation — which also corrects the G8 note's false "no fixed coordinate
+flip works" record), O4 (cross-flip triviality on cosets 3/13/15 at
+`L >= 4`), and O3 (coset-8 three regimes). At `L = 3` the statement is
+exhaustive, and the violators are exactly the two excised boundary classes
+(deep, collapsed birth) carrying the classified `±2^30` chi_d chi_a atom —
+the failure is precisely localized to the width-boundary corruption
+`alpha_(t-1) = d_(2L-4) != 0` at L3. Scope: all-even centers;
+`DD_BIAS_LAW_G9.md` verifies the G12 NK4 handoff exactly (unit parents
+`H ≡ 1 mod 4` low-flat carry chi_dd⊕chi_a at 4->5 and chi_d at 5->6 — the
+biased character migrates with width, so G8-style statements must stay
+width-scoped). Open: the `Md` backbone law at general `L` (G9-class).
+
+### G9. General digit-bias zero/sign law — OPEN
+
+`DD_BIAS_LAW_G9.md` derives the structured law and verifies it exhaustively
+(censuses full at L3-L5, canonical at L6; nothing G9-specific is
+proved-general): the even-H support law (support digits only at positions
+1-2; `D = 4D'` with top cascade digit 0), the D-cascade digits `d2`, `d3`
+(L-stable) and `d4` (exact at L6), the magnitude law `|Md| = 2^(7L+9)` on
+the whole support at L3-L6 with zero exceptions, the Ĥ-function property,
+per-width sign ANFs `sigma_4/sigma_5/sigma_6` with no low-complexity
+recursion, the cascade recursion `f_L = sigma_(L-1) ⊕ h1` (verified L5/L6),
+the fiber-active refinement `fa ⟺ (D = 0 or v >= 2)` at `L >= 4`, the
+W-profile level law on `chi_d ⊕ U-perp`, the odd-H exceptional tables, and
+the L3 degenerate regime. The G8 backbone **count** law `2^(3L-8)` FAILS at
+L6 (observed even-H support 256, not 1024); the **magnitude** survives —
+the correct decomposition is profile + fiber-active refinement + Ĥ-classes.
+Open: O1 (the general pairing theorem — the core), O2 (closed-form
+`sigma_L`), O3 (cascade digits `i >= 5`), O4 (algebraic proof of the
+cascade recursion), O5 (general odd-H law), O6 (the digit-support
+conjecture at general L), O7 (kappa=8 normalization reconciliation). The
+wave-9 round includes a G9 pairing-theorem attack (in flight).
+
+### G10. Six-bit/death-rank automaton — CLOSED [PG]
+
+`DEATH_AUTOMATON_G10.md`: Theorem A (six-bit affine refinement law at every
+`L >= 2`, all accepted states, `H = 0` included, with the exact closed-form
+obstruction and the K=2 correction isolated to `Cx` at `L = 2`), Theorem B
+(witness resolution — the automaton closes on six-bit blocks), Theorem C
+(death-rank law `2^(dim-4)` / 0, rank <= 3, value set {1/8, 1/4, 1/2}),
+Theorem D (deep boundary: inclusion verbatim, affine-coset fibers, the deep
+closed form `{d=1, a=0, b⊕h=0}` with probability 1/8 at every `L >= 2`, and
+the scaling bijection). Two independent implementations; exhaustive L2-L5;
+negative controls effective; `L = 1` is genuinely outside (96/256 non-affine
+rows). Residual is debt elsewhere, not here: the census classification of
+which states are consistent (G11) and measure-weighted masses (G13).
+
+### G11. Regeneration/base-graph counting theorem — CLOSED [PG] modulo the refined transport statement
+
+`COUNTING_RECURSION_G11.md`, Theorem F: the converse automaton theorem and
+the counting recursion `DP(v,L+1) = 8 REGEN(v,L)` at general `(v,L)` on the
+canonical class, with `REGEN = DP = 8^(m-1)` and the unit column closed;
+`G11_BOUNDARY_LEMMAS.md` then closes its two conditional boundary lemmas at
+general width (Lemma 1: the val-0 unit class via the ANF identity
+`coeff(x_1 x_(L-2)) = 1`; Lemma 2: zero-filler exclusion). The census base
+is exact at 15 points plus width 7 (`WAVE7_HOSTILE_REVIEW.md` extends every
+counter to L7 with zero canonical failures and confirms Open-1's mechanism
+at L7). The precision-3 artifact is explained and dies out; the
+`kappa`-shadow and direction laws are proved at all widths. Residuals:
+Theorem E (row-exact strip transport) is BROKEN as stated — exact
+counterexamples at every audited `(m,v)` with `k = val(l(S')) = 1`; the
+refined law `mult_P(u,r) = 2^(2v-1) (mult_S(u,r) + mult_S(u,r+1))` is exact
+on all 34,944 k=1 states, row-exact transport holds exactly for `l = 0` and
+`k >= 2` (the only classes Theorem F consumes), status-level transport is
+exact throughout, and the counting recursion is unaffected — but the
+refined statement still needs transcription into the note; the odd-AB
+population law at general `m >= 3` (Open-3; recursion impact exactly zero by
+Corollary B1.1); `unit_exceptional` first occurrence now `L >= 8`; and the
+Theorem 3.3 boundary-digit bookkeeping (exhaustively verified, general-width
+proof complete only on the strict interior).
+
+### G12. Regeneration orthogonality / mass transport — CLOSED AS REPLACED (the literal statement is refuted)
+
+`REGEN_ORTHOGONALITY_G12.md` refutes the literal G12 target at general
+width: 16 exact per-coset transport failures at 4->5 (dd-constant automaton
+cosets with `C_dd = ±2^44`, excess exactly `±2^43` each). The precision-4
+per-coset transport was an m=2 accident and must not be promoted. The proved
+replacement, all proved-general: Theorem A (affine-selection mass formula),
+Corollary A.1 (transport iff the constraint normal's coefficient vanishes —
+the normal is the unique character that can break transport on a hyperplane
+coset), Corollary A.2 (Exc-classification of the failing normals), plus
+exact census-level transport at both audited transitions (the failures
+cancel in exact ± pairs; selected census mass equals `Σ_P ρ_P cyl_P` in
+every stratum; the chain ratios `r_1 = 1`, `r_2 = 9/8`, `r_3 = 73/64`
+continue at width 5; the deep E-cascade advances one level per width). Open:
+the general census-pairing/cancellation theorem (mechanism drafted, exact
+two-width base), and the general dd-bias law (G9-class).
+
+### G13. General enhancement carrier and multiplicity recursion — OPEN
+
+Blocked exactly where the carrier and transport opens are. The stratum
+identity `Z_k = c_k 2^(14L-3k)` is proved for depths 1-2 outright at every
+even center (Theorem BB) and, at general depth, reduced to CA + CUBE
+(`CARRIER_OPEN_AB.md`) — equivalently to Open C's three L-independent
+identities S2(b) + CUBE + EXCL, with Open D closed and the backbone slice of
+the cube image proved at all `k` (`CARRIER_ALLK.md`); census-level transport
+needs the general pairing theorem (G12); the sign/multiplicity recursion and
+the general dd-bias law are G9-class debt; the plus-branch injection and the
+deep doubling are proved-finite. Nothing here is decodable at general
+`(v,L)` beyond the audited widths yet.
+
+### G14. Death-boundary classification — PARTIALLY CLOSED (general-width skeleton proved)
+
+`DEATH_BOUNDARY_CLASSIFICATION.md`: Theorem 1 (normal form of every nonempty
+death boundary — an affine subspace with d-coefficient 1 and normals
+`(x_0, y_0, x_0, 1)`), Theorem 2 (deep state, every `L >= 2`), Theorem 3
+(collapsed births, every `L >= 2`), Theorem 4 with Corollaries (unit
+translation, bottom forcing, companion normal law and dichotomy), Theorem 5
+(oddAB immortality at every width), Theorem 6 (aligned/mixed stability under
+refinement, all `L >= 3`) — all proved-general, verified exactly L2-L5.
+Remains open: the right-hand-side closed form (partially answered by G10's
+Corollary A.1; constancy of `obs` on aligned fibers at general width),
+ib-companion and topflipped-companion behavior as all-width theorems,
+`unit_exceptional` at `L >= 8`, the canonical aligned family at general
+width, and the `v >= 1` mixed-bottom census beyond L <= 4.
+
+### G15. Atom aggregation — PARTIALLY CLOSED (conditional)
+
+`ATOM_AGGREGATION_G15.md`: the reduction chain (cylinder bookkeeping, exact
+Walsh reduction, deep half-split from Corollary E, the general psi-mass law
+for `Z_dd`) is proved-general, and the aggregate identity closes at
+`-2^-(5L+v+1)` for every `L >= 3`, `1 <= v <= L` **modulo H1 + H2 + H3**;
+verified exactly at all strata of transitions 2->3 through 5->6 and
+reproducing all 25 ladder rows through q-length 7. `L = 2` and `v = 0` are
+excluded from the theorem (v = 0 is a validated observation under a labeled
+unit-side hypothesis). Also records the deep-stratum doubling (proved-finite
+widths 2-6) and the normalization hazard at `v = L` (geometric capacity vs
+actual mass: under actual-mass normalization the conditional would read
+`-2^-(6L+2)`). What remains is exactly H1, H2, H3 at general `(v,L)` plus
+the general deep-doubling proof.
+
+### G16. Collapsed-birth lemma — CLOSED [PG] (draft grade)
+
+`COLLAPSED_BIRTH_LEMMA.md` proves `B_{v+1} = B_v - d(v,v)` at general `v`
+with `B_1 = 1/2`: the effective reduction, the odd-C transport involutions
+(exact to `2^40` configurations), Corollary E (even-H measure transport),
+and the pointwise witness-fiber symmetry; the split identity
+`A_{v+1,v+1} = A_{v,v+1}` is a genuinely nontrivial tau-coupling (the two
+boundary branches carry different joint laws with equal marginals).
+`B1_HOSTILE_REVIEW.md` independently re-verified the transport machinery
+through L6. Residual: independent hostile line review of P1/P2/Lemma A
+(campaign standard), and the diagonal closed form `d(v,v)` at general `v`
+remains a [LAW] instance (exact v = 1..6).
+
+### G17. Boundary control + countable additivity — CLOSED [PG] (draft grade)
+
+`COUNTABLE_ADDITIVITY_G17.md`: RC (state commutation, pushforward, stratum
+fibration, all-z congruence, monotonicity/no-re-acceptance at `L >= 2`), SM
+(stratum masses `2^-(v+1)`, `P(H=0) = 0`; leans on G1 Theorem A for the
+Walsh lemma, edge cases direct, law machine-exact through L12 — L13 in the
+wave-7 review), PA (partition, König, countable additivity, the exactly-zero
+`H=0` residue, the deep-state ledger at general width), FL (pure and
+diagonal flow with `d >= 0`, exact branch halving), W12 (explicit K=1
+exclusion with the new exact negative fact that acceptance monotonicity
+fails at 1->2 — re-accepted mass exactly 21/128, confined to the unit row;
+K=2 absorbed), and DS (telescope, limit, aggregation `B_2/4 - Dsum - Tsum`,
+diagonal double-entry weight `2^-j`, newborn deep-ledger closure). Boundary
+control proper: `AGENT_BOUNDARY_CONTROL.md` Theorems B1/B2 — the rescue
+dichotomy and oddAB immortality are algebraic at every width; accounting
+mass-exact at precisions 2-4, count-only at 4->5; no unaccounted leak found.
+`B1_HOSTILE_REVIEW.md` extends everything to L6 with zero counterexamples
+and confirms Corollary B1.1 is algebraic, not exhaustion-bred.
+`WAVE7_HOSTILE_REVIEW.md` audits G17: SURVIVES, with the ladder-law
+condition verified through 6->7 and the 1->2 census reproduced exactly.
+Residuals: hostile line review of the new digit lemmas (C1-C3, SM's edge
+case, P1/P2/Lemma A); the general census classification and the terminality
+law (classification debt, not additivity debt); the deep doubling as a
+transport theorem.
+
+### G18. The summation — PERFORMED (conditional)
+
+`G18_SUMMATION.md` assembles the ladder end-to-end at general `v`: the
+closed birth column `B_v = 64/147 + (32/49) 8^(-v) - (160/147) 64^(-v)`, the
+closed tail `Sig_d(v) = (8/7) 8^(-v) - (360/217) 64^(-v)`, the closed
+stratum limits `A_{v,infty} = 64/147 - (24/49) 8^(-v) + (2600/4557) 64^(-v)`,
+and the master identity at `9088/19685` by three independent exact routes
+(97/97 checks; the harness bugs found and fixed on the way are recorded in
+its section 5). The telescoping, limit identification, and Tonelli exchanges
+are unconditional given G16 + G17 (draft grade); every numerical value is
+conditional on [LAW] only.
+
+**Blocker list** (authority: `G18_SUMMATION.md` section 4, updated for
+results that landed with or after that note). The unconditional
+`invlim(2) = 9088/19685` still waits on:
+
+1. **[LAW]** — the closed-form ladder law at general `(v,L)`, decomposed as:
+   - the chain-mass main term: carrier **Open A** (the census law CA plus
+     the CUBE cubic Gauss-sum identity, `CARRIER_OPEN_AB.md`) **or Open C**
+     (reduced to S2(b) + CUBE + EXCL, `CARRIER_ALLK.md` section 3.4) —
+     **Open D is closed**, removing the old all-k magnitude blocker;
+   - transitive upstream: the **G4 residuals** (collapse-law algebra, hybrid
+     sign boundary at general `t`, the short-character sub-case);
+   - the correction atom: the **H1 + H2 + H3 cluster** (G15) — H2's G8
+     half is closed at general `L >= 4`; H1's G11-shaped residue has
+     shrunk (Open-1/Open-2 closed by `G11_BOUNDARY_LEMMAS.md`, leaving the
+     census weight law itself and G11 Open-3, which has zero recursion
+     impact); H3 is the G9-class law (wave-9 pairing-theorem attack in
+     flight);
+2. machinery promotion: independent hostile line review of the **G16/G17
+   digit lemmas** (P1/P2/Lemma A; C1-C3; SM's edge case). B1's review is
+   done (`B1_HOSTILE_REVIEW.md` — a correction to the G18 note's blocker
+   list, which predates that review's integration), and the wave-9 G1 audit
+   round (in flight) addresses the G1 side of SM's dependency;
+3. **G15's deep-stratum doubling** at general width (affects only the
+   `v = L` conditional reading, not the absolute aggregate);
+4. **G11 Open-3** and the boundary-census classification (no effect on the
+   recursion or the summation).
+
+No part of the G18 algebra substitutes for these: it consumes [LAW] as a
+symbol and the G16/G17 machinery at draft grade.
 
 ## 6. Negative-knowledge register
 
@@ -1216,8 +1470,13 @@ route.
   physical `(dd,a,b,h)` order holds, derived algebraically and confirmed at
   widths 3,4. The lift constant carries further width dependence through shadow
   digits, with exact formulas at m=2,3,4 but no closed all-width `kappa` law.
-  What remains unproved is the converse automaton theorem, the all-width
-  derivation, and the counting induction. `m>=5` is unmeasured.
+  Update (waves 5-8): all of this is now proved at general width — the lift
+  coset and `kappa = c_P` are Theorems D and B4 of `COUNTING_RECURSION_G11.md`,
+  the census direction law is confirmed through m = 6 and at width 7, and the
+  converse automaton theorem and counting induction are proved (Theorem F, with
+  the boundary lemmas closed in `G11_BOUNDARY_LEMMAS.md`). What remains is the
+  refined k=1 transport transcription and the odd-AB population law (G11
+  residuals, section 5).
 - One-regenerating-state-per-strip-fiber fails at v2: only 8 of 32 strip fibers
   are eligible. Eligibility is recursive down the strip tree.
 - The statement "units `H=1 mod 4` have zero correction" is false generally.
@@ -1235,7 +1494,11 @@ route.
 - Cross-precision marginal inconsistency was a false alarm. State marginals are
   cylinder-consistent; the factor `2^(v+1)` was conditional stratum
   normalization.
-- The death-rank audit excludes the deep `H=0` boundary. Do not quote it there.
+- The death-rank audit excludes the deep `H=0` boundary. Do not quote it
+  there. Update (waves 5-8): superseded for the general theorem —
+  `DEATH_AUTOMATON_G10.md` Theorem D includes `H = 0` verbatim (deep closed
+  form, probability 1/8, every `L >= 2`); the historical artifact
+  `death_rank.json` itself remains an even-nonzero-`H` audit.
 - Precision 3 has exceptional death-positive unit states outside the
   inverse-graph companion population: exactly 64 of the 128 death-positive unit
   states at L3 are boundary artifacts with death probability 1/4 and nonminimal
@@ -1264,6 +1527,68 @@ route.
   xor-digit model. No key recovery, plaintext recovery, deployed-scheme attack,
   standardized-scheme implication, or contradiction of standard lattice
   assumptions follows.
+
+### 6.6 Wave 5-8 refutations and corrections (do not build on these)
+
+- **G12's literal statement is refuted.** Universal per-coset transport of
+  mass ratios fails at general width: 16 exact counterexamples at 4->5
+  (dd-constant automaton cosets with `C_dd = ±2^44`, excess exactly `±2^43`
+  each). What is exact is census-level transport via exact partner pairing;
+  the precision-4 per-coset reading was an m=2 accident. The companion
+  precision-4 claim "`dd`-constant cosets occur exactly when the parent dd
+  coefficient is zero" is likewise false at general width
+  (`REGEN_ORTHOGONALITY_G12.md`, NK1/NK2/NK3).
+- **G11 Theorem E (row-exact strip transport) is broken as stated.** Exact
+  counterexamples at every audited `(m,v)` with `val(l(S')) = 1`; the
+  parenthetical claiming the `w = 0 mod q` argument covers "all dichotomy
+  classes `l = 0`, `k >= 1`" is false at `k = 1`. The refined law
+  `mult_P(u,r) = 2^(2v-1) (mult_S(u,r) + mult_S(u,r+1))` is supplied and is
+  exact on all 34,944 k=1 states tested; row-exact transport holds for
+  `l = 0` and `k >= 2` only. The counting recursion is unaffected
+  (`WAVE7_HOSTILE_REVIEW.md` section 2.2).
+- **The G8/G9 backbone count law fails at L6.** The count `2^(3L-8)` states
+  at `±2^(7L+9)` fits L4 (16) and L5 (128) but fails at L6 (observed even-H
+  support 256, not 1024); the magnitude law `2^(7L+9)` survives with zero
+  exceptions at L3-L6. Quote the magnitude, not the count
+  (`DD_BIAS_LAW_G9.md` section 5).
+- **The carrier interior sign law fails at boundary depth `k = L-1`.** The
+  factor `(-1)^{E_k}` is ill-defined there; support (`Z != 0` iff `E = 0`)
+  and the exact magnitude `2^(14L-3k)` hold, but the boundary sign is a
+  different, still-unclosed Gauss sum
+  (`CARRIER_OPEN_AB.md` section 4.5). State the general-`L` valuation law
+  for interior strata `k <= L-2` only.
+- **Carrier Open B is a cubic Gauss sum.** The depth->=3 selective residual
+  is not a coordinate cut and not affine (the L5 rank-`2k` class spans all
+  11 low digit directions); the correct object is the cube phase identity
+  CUBE, `Σ_{cube} (-1)^Φ = 2^{2k} c_k`, a degree-<=3 Gauss sum over
+  `F2^{3k}` (`CARRIER_OPEN_AB.md` sections 4.1, 4.4).
+- **CARRIER_OPEN_CD's Theorem CD2 symbolic certificates are superseded.**
+  Their generating script is defective (`symbolic_master2.py`: XOR-sum vs
+  product conflation); the content is replaced by `CARRIER_ALLK.md`'s
+  algebraic proof of the master identity, which also sharpens CD3's sign
+  convention to `(-1)^{h0}`. Do not cite CD2 as independent confirmation.
+- **Two recorded probe results were false negatives/mis-criteria.**
+  `SINGLE_CHAR_SUPPORT_G8.md`'s "no fixed coordinate flip works universally"
+  (inv_test.py, 128/128 negative) is wrong: the fixed translation
+  `e_{y_{L-2}}` works universally on cosets {5,7,9,11} and coset 8's
+  residual part (G8_OPEN_ITEMS correction C2). `CARRIER_OPEN_AB.md`'s A1.4
+  one-zero criterion is corrected (C1): the criterion needs the full
+  restricted exponent on the kernel, not merely `e_{x0} ∉ rowspace(P_χ)`.
+- **G17's "12 re-accepted children" counts (state, witness) pairs; the
+  distinct child-state count is 8** (mass 21/128 unchanged under both
+  readings) (`WAVE7_HOSTILE_REVIEW.md` section 1.4).
+- **The campaign's structural failure counters are canonical-class
+  (even-AB) statements.** Applied to odd-AB artifact states they fire
+  identically to the artifact populations (e.g. filler_fail = dp_odd +
+  regen_odd exactly at (5,7)); split the counters before reading them
+  (`WAVE7_HOSTILE_REVIEW.md` section 2.1, `G11_BOUNDARY_LEMMAS.md`).
+- **AGENT_CARRIER_PROOF's depth-k reading is correct only at depths 1-2.**
+  "2^(2k) backbone characters each of magnitude 2^(14L-5k)" fails at depth
+  >= 3, where a larger selective residual with internal cancellation carries
+  the stratum (`AGENT_CARRIER_GENERAL_PROOF.md`, correction note).
+- **The old partial G4 rank rule is dead.** The draft's L3/top1 rank rule
+  was wrong in 6/15 cases; the correct joint law is J1, `rho = max(0,
+  r-2t)` (`JOINT_LAYER_G4.md` section 13.4).
 
 ## 7. Exact checklist for theorem promotion
 
@@ -1307,11 +1632,21 @@ This checklist is deliberately strict.
     proof line by line, including negative controls. Only after that review may
     the words "conditional candidate" be removed.
 
+Tally after waves 5-8 (see section 5 for citations): item 1 is promoted
+(G1/G2); item 2's chiD=0 half is promoted and its chiD-nonzero half carries
+the G4 residuals; items 3-6 are proved-general modulo the residuals ledgered
+in section 5 (item 6's S/E independent audit is the wave-9 pillar review, in
+flight); items 7-8 are conditional on the H1-H3 cluster and the carrier
+opens (Open A/C; Open D closed); items 9-10 are closed at draft grade
+pending line review; item 11 is performed conditionally (G18). The gate
+itself is unchanged.
+
 Until every item is complete, the correct statement remains:
 
 ```text
 unitlim(2)=16/31 is proved;
-the nonunit ladder is open;
-invlim(2)=9088/19685 is sharp finite evidence conditioned on L1-L4,
-not a theorem.
+the closed-form ladder law d(v,L) is open (carrier Opens A/C + the G4
+residuals; atom hypotheses H1-H3);
+given [LAW] + G16 + G17, invlim(2) = 9088/19685 follows unconditionally —
+it is a sharp conditional candidate, not a theorem.
 ```

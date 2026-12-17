@@ -1,0 +1,5664 @@
+{
+ "wave": "width8_census",
+ "date": "2026-12-17",
+ "branch": "research/kcov-iv-invariance-20261216",
+ "deliverable_note": "notes/kcov3/WIDTH8_CENSUS.md",
+ "engine": {
+  "source": "~/scratch/width8/census8.c",
+  "source_sha256_16": "0cf5d2e3a7b01fcb",
+  "builds": [
+   "cc -O2 -pthread (primary)",
+   "cc -O0 -pthread",
+   "cc -O2 -fsanitize=address -pthread"
+  ],
+  "arith": "exact u32 carryless F2[q]/q^L via PMULL vmull_p64, self-tested vs bitwise reference (20000 pairs x widths 1..10); no floating point; all counters i64",
+  "validation": {
+   "committed_censuses_reproduced": "22/22 points (v,L) = (0,3)..(6,7), all population/structure counters, histograms, lxt exact",
+   "independent_python_reference": "per-state class + exact positive-lift pattern sets match at (0,3),(1,3),(0,4),(1,4),(2,4) (full strata, naive full-Gauss implementation)",
+   "determinism": {
+    "double_run": [
+     "(0,8)",
+     "(4,8)"
+    ],
+    "o0_o2_asan_agree": "15 strata L<=6 + (1,8),(5,8),(6,8),(7,8) ASan",
+    "no_asan_errors": true
+   },
+   "dirlaw_provenance_note": "committed G11 dirlaw_failures figures are legacy-counter outputs (8 points differ; characterized: beta-term-dropped functional at v>=1, swapped at v=0); non-integrity counter, superseded by wave7 Theorem D verification; our counter = current engine.c formula (Theorem D hyperplane constancy)"
+  }
+ },
+ "task1_unit_exceptional_L8": {
+  "state_space": 536870912,
+  "unit_dp": 2097152,
+  "unit_dp_companion": 2097152,
+  "unit_dp_exceptional": 0,
+  "companion_law": "dp unit state with l(S) in {0, q^(L-1)}; operational test D == ib or D == ib + q^(L-1), ib = H^-1 N(A,B) mod q^L",
+  "expected_dp": 2097152,
+  "result": "EMPTY at L=8 (cutoff moves to L >= 9)",
+  "dichotomy_lxt_val_l": {
+   "val0": [
+    0,
+    0,
+    134217728
+   ],
+   "val1": [
+    0,
+    0,
+    67108864
+   ],
+   "val2": [
+    0,
+    0,
+    33554432
+   ],
+   "val3": [
+    0,
+    0,
+    16777216
+   ],
+   "val4": [
+    0,
+    0,
+    8388608
+   ],
+   "val5": [
+    0,
+    0,
+    4194304
+   ],
+   "val6": [
+    0,
+    0,
+    2097152
+   ],
+   "val7": [
+    2097152,
+    0,
+    0
+   ],
+   "l0": [
+    0,
+    2097152,
+    0
+   ]
+  },
+  "lxt_columns": "[dp, regen, zero-no-lift]",
+  "ground_truth_scope": "complete: every accepted state's death system computed directly; every zero state's 16 children child-analyzed directly at width 9/10 (no theorem-carried exclusion)"
+ },
+ "task2_recursion_links_width8": {
+  "canonical_table": {
+   "0": {
+    "v": 0,
+    "m": 8,
+    "dp_even": 524288,
+    "regen_even": 524288,
+    "dp_odd": 1572864,
+    "regen_odd": 1572864,
+    "coset_failures": 0,
+    "coset_fail_ev": 0,
+    "filler_fail_ev": 0,
+    "graph_fail_ev": 0,
+    "topflip_fail_ev": 0,
+    "evenfill_dp": 0,
+    "evenfill_regen": 0,
+    "dirlaw_failures_even": 0,
+    "pos_parents_with_pos_lifts": 0
+   },
+   "1": {
+    "v": 1,
+    "m": 7,
+    "dp_even": 262144,
+    "regen_even": 262144,
+    "dp_odd": 0,
+    "regen_odd": 0,
+    "coset_failures": 0,
+    "coset_fail_ev": 0,
+    "filler_fail_ev": 0,
+    "graph_fail_ev": 0,
+    "topflip_fail_ev": 0,
+    "evenfill_dp": 0,
+    "evenfill_regen": 0,
+    "dirlaw_failures_even": 0,
+    "pos_parents_with_pos_lifts": 0
+   },
+   "2": {
+    "v": 2,
+    "m": 6,
+    "dp_even": 32768,
+    "regen_even": 32768,
+    "dp_odd": 0,
+    "regen_odd": 0,
+    "coset_failures": 0,
+    "coset_fail_ev": 0,
+    "filler_fail_ev": 0,
+    "graph_fail_ev": 0,
+    "topflip_fail_ev": 0,
+    "evenfill_dp": 0,
+    "evenfill_regen": 0,
+    "dirlaw_failures_even": 0,
+    "pos_parents_with_pos_lifts": 0
+   },
+   "3": {
+    "v": 3,
+    "m": 5,
+    "dp_even": 4096,
+    "regen_even": 4096,
+    "dp_odd": 0,
+    "regen_odd": 0,
+    "coset_failures": 0,
+    "coset_fail_ev": 0,
+    "filler_fail_ev": 0,
+    "graph_fail_ev": 0,
+    "topflip_fail_ev": 0,
+    "evenfill_dp": 0,
+    "evenfill_regen": 0,
+    "dirlaw_failures_even": 0,
+    "pos_parents_with_pos_lifts": 0
+   },
+   "4": {
+    "v": 4,
+    "m": 4,
+    "dp_even": 512,
+    "regen_even": 512,
+    "dp_odd": 196608,
+    "regen_odd": 32768,
+    "coset_failures": 0,
+    "coset_fail_ev": 0,
+    "filler_fail_ev": 0,
+    "graph_fail_ev": 0,
+    "topflip_fail_ev": 0,
+    "evenfill_dp": 0,
+    "evenfill_regen": 0,
+    "dirlaw_failures_even": 0,
+    "pos_parents_with_pos_lifts": 32768
+   },
+   "5": {
+    "v": 5,
+    "m": 3,
+    "dp_even": 64,
+    "regen_even": 64,
+    "dp_odd": 98304,
+    "regen_odd": 65536,
+    "coset_failures": 0,
+    "coset_fail_ev": 0,
+    "filler_fail_ev": 0,
+    "graph_fail_ev": 0,
+    "topflip_fail_ev": 0,
+    "evenfill_dp": 0,
+    "evenfill_regen": 0,
+    "dirlaw_failures_even": 0,
+    "pos_parents_with_pos_lifts": 32768
+   },
+   "6": {
+    "v": 6,
+    "m": 2,
+    "dp_even": 8,
+    "regen_even": 8,
+    "dp_odd": 49152,
+    "regen_odd": 32768,
+    "coset_failures": 0,
+    "coset_fail_ev": 0,
+    "filler_fail_ev": 0,
+    "graph_fail_ev": 0,
+    "topflip_fail_ev": 0,
+    "evenfill_dp": 0,
+    "evenfill_regen": 0,
+    "dirlaw_failures_even": 0,
+    "pos_parents_with_pos_lifts": 16384
+   },
+   "7": {
+    "v": 7,
+    "m": 1,
+    "dp_even": 2,
+    "regen_even": 0,
+    "dp_odd": 24576,
+    "regen_odd": 0,
+    "coset_failures": 0,
+    "coset_fail_ev": 0,
+    "filler_fail_ev": 0,
+    "graph_fail_ev": 0,
+    "topflip_fail_ev": 0,
+    "evenfill_dp": 0,
+    "evenfill_regen": 0,
+    "dirlaw_failures_even": 0,
+    "pos_parents_with_pos_lifts": 24578
+   }
+  },
+  "links": {
+   "0": {
+    "dp": 2097152,
+    "regen_v7": 262144,
+    "eight_regen_v7": 2097152,
+    "link_dp": 2097152,
+    "link_ok": 2097152,
+    "fail_parent": 0,
+    "fail_pattern": 0,
+    "n_pos_v7": 2097152
+   },
+   "1": {
+    "dp": 262144,
+    "regen_v7": 32768,
+    "eight_regen_v7": 262144,
+    "link_dp": 262144,
+    "link_ok": 262144,
+    "fail_parent": 0,
+    "fail_pattern": 0,
+    "n_pos_v7": 262144
+   },
+   "2": {
+    "dp": 32768,
+    "regen_v7": 4096,
+    "eight_regen_v7": 32768,
+    "link_dp": 32768,
+    "link_ok": 32768,
+    "fail_parent": 0,
+    "fail_pattern": 0,
+    "n_pos_v7": 32768
+   },
+   "3": {
+    "dp": 4096,
+    "regen_v7": 512,
+    "eight_regen_v7": 4096,
+    "link_dp": 4096,
+    "link_ok": 4096,
+    "fail_parent": 0,
+    "fail_pattern": 0,
+    "n_pos_v7": 4096
+   },
+   "4": {
+    "dp": 197120,
+    "regen_v7": 16448,
+    "eight_regen_v7": 131584,
+    "link_dp": 197120,
+    "link_ok": 131584,
+    "fail_parent": 65536,
+    "fail_pattern": 0,
+    "n_pos_v7": 197120
+   },
+   "5": {
+    "dp": 98368,
+    "regen_v7": 8200,
+    "eight_regen_v7": 65600,
+    "link_dp": 98368,
+    "link_ok": 65600,
+    "fail_parent": 32768,
+    "fail_pattern": 0,
+    "n_pos_v7": 98368
+   },
+   "6": {
+    "dp": 49160,
+    "regen_v7": 0,
+    "eight_regen_v7": 0,
+    "link_dp": 49160,
+    "link_ok": 0,
+    "fail_parent": 49160,
+    "fail_pattern": 0,
+    "n_pos_v7": 49160
+   }
+  },
+  "birth68": {
+   "dp_6_8": 49160,
+   "n_pos_6_7": 49160,
+   "all_parents_dp": true,
+   "all_patterns_in_parent_lifts": true,
+   "dp_state_npos_hist_6_7": {
+    "4": 2,
+    "8": 6144
+   }
+  },
+  "note": "at v=0..3 the full dp population is the lift image of the (v,7) regen population (8 lifts each, bijective); at v=4,5 the canonical sub-link closes (dp_ev = 8*regen_ev) and the odd-artifact births equal the dp-state lifts at (v,7); at v=6 the whole stratum is born from (6,7) dp-state lifts (regen(6,7)=0)"
+ },
+ "task3_count_chain_v1": {
+  "regen_ev_1_L": {
+   "3": 8,
+   "4": 64,
+   "5": 512,
+   "6": 4096,
+   "7": 32768,
+   "8": 262144
+  },
+  "law": "regen_ev(1,L) = dp_ev(1,L) = 8^(L-2), L=3..8",
+  "width8_term": 262144
+ },
+ "task4_odd_ab_width8": {
+  "m1_law_7_8": {
+   "dp_odd": 24576,
+   "regen_odd": 0,
+   "orbit_iff_dp": true,
+   "dp_rel_A_odd": [
+    8192,
+    8192,
+    0
+   ],
+   "dp_rel_B_odd": [
+    8192,
+    0,
+    0
+   ],
+   "in_orbit_zeros": 0,
+   "extends_Theorem_3_4p": true
+  },
+  "m2_law_6_8": {
+   "dp_odd": 49152,
+   "regen_odd": 32768,
+   "A_odd_orbit": {
+    "total": 65536,
+    "regen_dl0": 32768,
+    "dp_dl1": 32768,
+    "zeros": 0
+   },
+   "B_odd_mirror": {
+    "total": 32768,
+    "dp_dl0": 16384,
+    "zeros_dl1": 16384,
+    "regen": 0
+   },
+   "extends_Theorem_3_5": true,
+   "dl_definition": "A-odd: dl = D_1 + [B+B_0*A]_v (0 = DL); B-odd: dl = D_1 + A_v"
+  },
+  "m3_5_8": {
+   "dp_odd": 98304,
+   "regen_odd": 65536,
+   "x4_continuation_from_4_7": true
+  },
+  "m4_4_8": {
+   "dp_odd": 196608,
+   "regen_odd": 32768,
+   "note": "regen window REOPENS at (v=4, m=4): regen_odd=32768, while (v=3, m=4) had 0 (G11 (3,7) closure) -- m>=3 laws are (v,L)-dependent (Open-15)"
+  },
+  "m5_3_8": {
+   "dp_odd": 0,
+   "regen_odd": 0,
+   "note": "v=3 dp-window also closes at m=5"
+  },
+  "oddzero_inorbit_by_stratum": {
+   "1": 83886080,
+   "2": 25165824,
+   "3": 6291456,
+   "4": 1343488,
+   "5": 229376,
+   "6": 16384,
+   "7": 0
+  }
+ },
+ "task5_refined_recursion_law": {
+  "statement": "DP(v,L+1) = n_pos(v,L) for all v: the map (accepted state S at (v,L), positive-lift pattern of S) -> child state at (v,L+1) is a bijection onto the dp population at (v,L+1)",
+  "evidence_pairs": "21/21 measured transitions: all 14 committed (v,L)->(v,L+1) pairs with L+1<=7, plus (v,7)->(v,8) for v=0..6",
+  "includes_artifacts": "yes -- the odd-AB artifact populations are recursion-propagated (lifts of dp parents), not spontaneous, at every measured transition",
+  "status": "proved-finite (exact exhaustion at all measured points); no general proof claimed"
+ },
+ "width8_strata_full": {
+  "0": {
+   "v": 0,
+   "L": 8,
+   "m": 8,
+   "accepted": 270532608,
+   "acc_even": 67633152,
+   "acc_odd": 202899456,
+   "dp": 2097152,
+   "dp_even": 524288,
+   "dp_odd": 1572864,
+   "dp_fill": 0,
+   "dp_nofill": 2097152,
+   "regen": 2097152,
+   "regen_even": 524288,
+   "regen_odd": 1572864,
+   "regen_fill": 0,
+   "regen_nofill": 2097152,
+   "zero": 266338304,
+   "evenfill_dp": 0,
+   "evenfill_regen": 0,
+   "n_pos_lift_total": 16777216,
+   "pos_parents_with_pos_lifts": 0,
+   "dpdim_hist": [
+    0,
+    0,
+    0,
+    2097152,
+    0
+   ],
+   "regen_lift_hist": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2097152,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coset_failures": 0,
+   "dirlaw_failures_even": 0,
+   "dirlaw_failures_odd": 0,
+   "topflip_fail": 0,
+   "topflip_fail_ev": 0,
+   "graph_fail": 0,
+   "graph_fail_ev": 0,
+   "filler_fail": 0,
+   "filler_fail_ev": 0,
+   "coset_fail_ev": 0,
+   "unit_dp": 2097152,
+   "unit_dp_companion": 2097152,
+   "unit_dp_exceptional": 0,
+   "odddp_rel": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "oddregen_rel": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "oddzero_inorbit": 0,
+   "odddp_dl": [
+    [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   ],
+   "oddregen_dl": [
+    [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   ],
+   "link_dp": 0,
+   "link_ok": 0,
+   "link_fail_parent": 0,
+   "link_fail_pattern": 0,
+   "map_sum_popcount": 0,
+   "lxt": [
+    [
+     0,
+     0,
+     134217728
+    ],
+    [
+     0,
+     0,
+     67108864
+    ],
+    [
+     0,
+     0,
+     33554432
+    ],
+    [
+     0,
+     0,
+     16777216
+    ],
+    [
+     0,
+     0,
+     8388608
+    ],
+    [
+     0,
+     0,
+     4194304
+    ],
+    [
+     0,
+     0,
+     2097152
+    ],
+    [
+     2097152,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     2097152,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "lxt_poslift": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2097152,
+    0
+   ],
+   "n_threads": 8
+  },
+  "1": {
+   "v": 1,
+   "L": 8,
+   "m": 7,
+   "accepted": 100925440,
+   "acc_even": 17039360,
+   "acc_odd": 83886080,
+   "dp": 262144,
+   "dp_even": 262144,
+   "dp_odd": 0,
+   "dp_fill": 0,
+   "dp_nofill": 262144,
+   "regen": 262144,
+   "regen_even": 262144,
+   "regen_odd": 0,
+   "regen_fill": 0,
+   "regen_nofill": 262144,
+   "zero": 100401152,
+   "evenfill_dp": 0,
+   "evenfill_regen": 0,
+   "n_pos_lift_total": 2097152,
+   "pos_parents_with_pos_lifts": 0,
+   "dpdim_hist": [
+    0,
+    0,
+    0,
+    262144,
+    0
+   ],
+   "regen_lift_hist": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    262144,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coset_failures": 0,
+   "dirlaw_failures_even": 0,
+   "dirlaw_failures_odd": 0,
+   "topflip_fail": 0,
+   "topflip_fail_ev": 0,
+   "graph_fail": 0,
+   "graph_fail_ev": 0,
+   "filler_fail": 0,
+   "filler_fail_ev": 0,
+   "coset_fail_ev": 0,
+   "unit_dp": 0,
+   "unit_dp_companion": 0,
+   "unit_dp_exceptional": 0,
+   "odddp_rel": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "oddregen_rel": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "oddzero_inorbit": 83886080,
+   "odddp_dl": [
+    [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   ],
+   "oddregen_dl": [
+    [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   ],
+   "link_dp": 0,
+   "link_ok": 0,
+   "link_fail_parent": 0,
+   "link_fail_pattern": 0,
+   "map_sum_popcount": 0,
+   "lxt": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "lxt_poslift": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "n_threads": 8
+  },
+  "2": {
+   "v": 2,
+   "L": 8,
+   "m": 6,
+   "accepted": 56655872,
+   "acc_even": 6324224,
+   "acc_odd": 50331648,
+   "dp": 32768,
+   "dp_even": 32768,
+   "dp_odd": 0,
+   "dp_fill": 0,
+   "dp_nofill": 32768,
+   "regen": 32768,
+   "regen_even": 32768,
+   "regen_odd": 0,
+   "regen_fill": 0,
+   "regen_nofill": 32768,
+   "zero": 56590336,
+   "evenfill_dp": 0,
+   "evenfill_regen": 0,
+   "n_pos_lift_total": 262144,
+   "pos_parents_with_pos_lifts": 0,
+   "dpdim_hist": [
+    0,
+    0,
+    0,
+    32768,
+    0
+   ],
+   "regen_lift_hist": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    32768,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coset_failures": 0,
+   "dirlaw_failures_even": 0,
+   "dirlaw_failures_odd": 0,
+   "topflip_fail": 0,
+   "topflip_fail_ev": 0,
+   "graph_fail": 0,
+   "graph_fail_ev": 0,
+   "filler_fail": 0,
+   "filler_fail_ev": 0,
+   "coset_fail_ev": 0,
+   "unit_dp": 0,
+   "unit_dp_companion": 0,
+   "unit_dp_exceptional": 0,
+   "odddp_rel": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "oddregen_rel": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "oddzero_inorbit": 25165824,
+   "odddp_dl": [
+    [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   ],
+   "oddregen_dl": [
+    [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   ],
+   "link_dp": 0,
+   "link_ok": 0,
+   "link_fail_parent": 0,
+   "link_fail_pattern": 0,
+   "map_sum_popcount": 0,
+   "lxt": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "lxt_poslift": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "n_threads": 8
+  },
+  "3": {
+   "v": 3,
+   "L": 8,
+   "m": 5,
+   "accepted": 28708864,
+   "acc_even": 3543040,
+   "acc_odd": 25165824,
+   "dp": 4096,
+   "dp_even": 4096,
+   "dp_odd": 0,
+   "dp_fill": 0,
+   "dp_nofill": 4096,
+   "regen": 4096,
+   "regen_even": 4096,
+   "regen_odd": 0,
+   "regen_fill": 0,
+   "regen_nofill": 4096,
+   "zero": 28700672,
+   "evenfill_dp": 0,
+   "evenfill_regen": 0,
+   "n_pos_lift_total": 32768,
+   "pos_parents_with_pos_lifts": 0,
+   "dpdim_hist": [
+    0,
+    0,
+    0,
+    4096,
+    0
+   ],
+   "regen_lift_hist": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    4096,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coset_failures": 0,
+   "dirlaw_failures_even": 0,
+   "dirlaw_failures_odd": 0,
+   "topflip_fail": 0,
+   "topflip_fail_ev": 0,
+   "graph_fail": 0,
+   "graph_fail_ev": 0,
+   "filler_fail": 0,
+   "filler_fail_ev": 0,
+   "coset_fail_ev": 0,
+   "unit_dp": 0,
+   "unit_dp_companion": 0,
+   "unit_dp_exceptional": 0,
+   "odddp_rel": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "oddregen_rel": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "oddzero_inorbit": 6291456,
+   "odddp_dl": [
+    [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   ],
+   "oddregen_dl": [
+    [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   ],
+   "link_dp": 0,
+   "link_ok": 0,
+   "link_fail_parent": 0,
+   "link_fail_pattern": 0,
+   "map_sum_popcount": 0,
+   "lxt": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "lxt_poslift": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "n_threads": 8
+  },
+  "4": {
+   "v": 4,
+   "L": 8,
+   "m": 4,
+   "accepted": 14377472,
+   "acc_even": 1794560,
+   "acc_odd": 12582912,
+   "dp": 197120,
+   "dp_even": 512,
+   "dp_odd": 196608,
+   "dp_fill": 196608,
+   "dp_nofill": 512,
+   "regen": 33280,
+   "regen_even": 512,
+   "regen_odd": 32768,
+   "regen_fill": 32768,
+   "regen_nofill": 512,
+   "zero": 14147072,
+   "evenfill_dp": 0,
+   "evenfill_regen": 0,
+   "n_pos_lift_total": 528384,
+   "pos_parents_with_pos_lifts": 32768,
+   "dpdim_hist": [
+    0,
+    0,
+    196608,
+    512,
+    0
+   ],
+   "regen_lift_hist": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    33280,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coset_failures": 0,
+   "dirlaw_failures_even": 0,
+   "dirlaw_failures_odd": 32768,
+   "topflip_fail": 184320,
+   "topflip_fail_ev": 0,
+   "graph_fail": 30720,
+   "graph_fail_ev": 0,
+   "filler_fail": 229376,
+   "filler_fail_ev": 0,
+   "coset_fail_ev": 0,
+   "unit_dp": 0,
+   "unit_dp_companion": 0,
+   "unit_dp_exceptional": 0,
+   "odddp_rel": [
+    [
+     65536,
+     65536,
+     0
+    ],
+    [
+     65536,
+     0,
+     0
+    ]
+   ],
+   "oddregen_rel": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     32768,
+     0,
+     0
+    ]
+   ],
+   "oddzero_inorbit": 1343488,
+   "odddp_dl": [
+    [
+     [
+      65536,
+      0
+     ],
+     [
+      65536,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      65536,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   ],
+   "oddregen_dl": [
+    [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      32768,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   ],
+   "link_dp": 0,
+   "link_ok": 0,
+   "link_fail_parent": 0,
+   "link_fail_pattern": 0,
+   "map_sum_popcount": 0,
+   "lxt": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "lxt_poslift": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "n_threads": 8
+  },
+  "5": {
+   "v": 5,
+   "L": 8,
+   "m": 3,
+   "accepted": 7190080,
+   "acc_even": 898624,
+   "acc_odd": 6291456,
+   "dp": 98368,
+   "dp_even": 64,
+   "dp_odd": 98304,
+   "dp_fill": 98304,
+   "dp_nofill": 64,
+   "regen": 65600,
+   "regen_even": 64,
+   "regen_odd": 65536,
+   "regen_fill": 65536,
+   "regen_nofill": 64,
+   "zero": 7026112,
+   "evenfill_dp": 0,
+   "evenfill_regen": 0,
+   "n_pos_lift_total": 786944,
+   "pos_parents_with_pos_lifts": 32768,
+   "dpdim_hist": [
+    0,
+    0,
+    98304,
+    64,
+    0
+   ],
+   "regen_lift_hist": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    65600,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coset_failures": 0,
+   "dirlaw_failures_even": 0,
+   "dirlaw_failures_odd": 65536,
+   "topflip_fail": 86016,
+   "topflip_fail_ev": 0,
+   "graph_fail": 57344,
+   "graph_fail_ev": 0,
+   "filler_fail": 163840,
+   "filler_fail_ev": 0,
+   "coset_fail_ev": 0,
+   "unit_dp": 0,
+   "unit_dp_companion": 0,
+   "unit_dp_exceptional": 0,
+   "odddp_rel": [
+    [
+     32768,
+     32768,
+     0
+    ],
+    [
+     32768,
+     0,
+     0
+    ]
+   ],
+   "oddregen_rel": [
+    [
+     16384,
+     16384,
+     0
+    ],
+    [
+     32768,
+     0,
+     0
+    ]
+   ],
+   "oddzero_inorbit": 229376,
+   "odddp_dl": [
+    [
+     [
+      32768,
+      0
+     ],
+     [
+      32768,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      32768,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   ],
+   "oddregen_dl": [
+    [
+     [
+      16384,
+      0
+     ],
+     [
+      16384,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      32768,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   ],
+   "link_dp": 0,
+   "link_ok": 0,
+   "link_fail_parent": 0,
+   "link_fail_pattern": 0,
+   "map_sum_popcount": 0,
+   "lxt": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "lxt_poslift": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "n_threads": 4
+  },
+  "6": {
+   "v": 6,
+   "L": 8,
+   "m": 2,
+   "accepted": 3595112,
+   "acc_even": 449384,
+   "acc_odd": 3145728,
+   "dp": 49160,
+   "dp_even": 8,
+   "dp_odd": 49152,
+   "dp_fill": 49152,
+   "dp_nofill": 8,
+   "regen": 32776,
+   "regen_even": 8,
+   "regen_odd": 32768,
+   "regen_fill": 32768,
+   "regen_nofill": 8,
+   "zero": 3513176,
+   "evenfill_dp": 0,
+   "evenfill_regen": 0,
+   "n_pos_lift_total": 393280,
+   "pos_parents_with_pos_lifts": 16384,
+   "dpdim_hist": [
+    0,
+    0,
+    49152,
+    8,
+    0
+   ],
+   "regen_lift_hist": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    32776,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coset_failures": 0,
+   "dirlaw_failures_even": 0,
+   "dirlaw_failures_odd": 32768,
+   "topflip_fail": 36864,
+   "topflip_fail_ev": 0,
+   "graph_fail": 24576,
+   "graph_fail_ev": 0,
+   "filler_fail": 81920,
+   "filler_fail_ev": 0,
+   "coset_fail_ev": 0,
+   "unit_dp": 0,
+   "unit_dp_companion": 0,
+   "unit_dp_exceptional": 0,
+   "odddp_rel": [
+    [
+     16384,
+     16384,
+     0
+    ],
+    [
+     16384,
+     0,
+     0
+    ]
+   ],
+   "oddregen_rel": [
+    [
+     16384,
+     16384,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "oddzero_inorbit": 16384,
+   "odddp_dl": [
+    [
+     [
+      0,
+      16384
+     ],
+     [
+      0,
+      16384
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      16384,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   ],
+   "oddregen_dl": [
+    [
+     [
+      16384,
+      0
+     ],
+     [
+      16384,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   ],
+   "link_dp": 0,
+   "link_ok": 0,
+   "link_fail_parent": 0,
+   "link_fail_pattern": 0,
+   "map_sum_popcount": 0,
+   "lxt": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "lxt_poslift": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "n_threads": 2
+  },
+  "7": {
+   "v": 7,
+   "L": 8,
+   "m": 1,
+   "accepted": 1797559,
+   "acc_even": 224695,
+   "acc_odd": 1572864,
+   "dp": 24578,
+   "dp_even": 2,
+   "dp_odd": 24576,
+   "dp_fill": 24576,
+   "dp_nofill": 2,
+   "regen": 0,
+   "regen_even": 0,
+   "regen_odd": 0,
+   "regen_fill": 0,
+   "regen_nofill": 0,
+   "zero": 1772981,
+   "evenfill_dp": 0,
+   "evenfill_regen": 0,
+   "n_pos_lift_total": 196616,
+   "pos_parents_with_pos_lifts": 24578,
+   "dpdim_hist": [
+    0,
+    0,
+    24578,
+    0,
+    0
+   ],
+   "regen_lift_hist": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coset_failures": 0,
+   "dirlaw_failures_even": 0,
+   "dirlaw_failures_odd": 0,
+   "topflip_fail": 0,
+   "topflip_fail_ev": 0,
+   "graph_fail": 0,
+   "graph_fail_ev": 0,
+   "filler_fail": 24576,
+   "filler_fail_ev": 0,
+   "coset_fail_ev": 0,
+   "unit_dp": 0,
+   "unit_dp_companion": 0,
+   "unit_dp_exceptional": 0,
+   "odddp_rel": [
+    [
+     8192,
+     8192,
+     0
+    ],
+    [
+     8192,
+     0,
+     0
+    ]
+   ],
+   "oddregen_rel": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "oddzero_inorbit": 0,
+   "odddp_dl": [
+    [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   ],
+   "oddregen_dl": [
+    [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   ],
+   "link_dp": 0,
+   "link_ok": 0,
+   "link_fail_parent": 0,
+   "link_fail_pattern": 0,
+   "map_sum_popcount": 0,
+   "lxt": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "lxt_poslift": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "n_threads": 1
+  }
+ },
+ "width8_link_runs_full": {
+  "0": {
+   "v": 0,
+   "L": 8,
+   "m": 8,
+   "accepted": 270532608,
+   "acc_even": 67633152,
+   "acc_odd": 202899456,
+   "dp": 2097152,
+   "dp_even": 524288,
+   "dp_odd": 1572864,
+   "dp_fill": 0,
+   "dp_nofill": 2097152,
+   "regen": 2097152,
+   "regen_even": 524288,
+   "regen_odd": 1572864,
+   "regen_fill": 0,
+   "regen_nofill": 2097152,
+   "zero": 266338304,
+   "evenfill_dp": 0,
+   "evenfill_regen": 0,
+   "n_pos_lift_total": 16777216,
+   "pos_parents_with_pos_lifts": 0,
+   "dpdim_hist": [
+    0,
+    0,
+    0,
+    2097152,
+    0
+   ],
+   "regen_lift_hist": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2097152,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coset_failures": 0,
+   "dirlaw_failures_even": 0,
+   "dirlaw_failures_odd": 0,
+   "topflip_fail": 0,
+   "topflip_fail_ev": 0,
+   "graph_fail": 0,
+   "graph_fail_ev": 0,
+   "filler_fail": 0,
+   "filler_fail_ev": 0,
+   "coset_fail_ev": 0,
+   "unit_dp": 2097152,
+   "unit_dp_companion": 2097152,
+   "unit_dp_exceptional": 0,
+   "odddp_rel": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "oddregen_rel": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "oddzero_inorbit": 0,
+   "odddp_dl": [
+    [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   ],
+   "oddregen_dl": [
+    [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   ],
+   "link_dp": 2097152,
+   "link_ok": 2097152,
+   "link_fail_parent": 0,
+   "link_fail_pattern": 0,
+   "map_sum_popcount": 0,
+   "lxt": [
+    [
+     0,
+     0,
+     134217728
+    ],
+    [
+     0,
+     0,
+     67108864
+    ],
+    [
+     0,
+     0,
+     33554432
+    ],
+    [
+     0,
+     0,
+     16777216
+    ],
+    [
+     0,
+     0,
+     8388608
+    ],
+    [
+     0,
+     0,
+     4194304
+    ],
+    [
+     0,
+     0,
+     2097152
+    ],
+    [
+     2097152,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     2097152,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "lxt_poslift": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2097152,
+    0
+   ],
+   "n_threads": 8
+  },
+  "1": {
+   "v": 1,
+   "L": 8,
+   "m": 7,
+   "accepted": 100925440,
+   "acc_even": 17039360,
+   "acc_odd": 83886080,
+   "dp": 262144,
+   "dp_even": 262144,
+   "dp_odd": 0,
+   "dp_fill": 0,
+   "dp_nofill": 262144,
+   "regen": 262144,
+   "regen_even": 262144,
+   "regen_odd": 0,
+   "regen_fill": 0,
+   "regen_nofill": 262144,
+   "zero": 100401152,
+   "evenfill_dp": 0,
+   "evenfill_regen": 0,
+   "n_pos_lift_total": 2097152,
+   "pos_parents_with_pos_lifts": 0,
+   "dpdim_hist": [
+    0,
+    0,
+    0,
+    262144,
+    0
+   ],
+   "regen_lift_hist": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    262144,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coset_failures": 0,
+   "dirlaw_failures_even": 0,
+   "dirlaw_failures_odd": 0,
+   "topflip_fail": 0,
+   "topflip_fail_ev": 0,
+   "graph_fail": 0,
+   "graph_fail_ev": 0,
+   "filler_fail": 0,
+   "filler_fail_ev": 0,
+   "coset_fail_ev": 0,
+   "unit_dp": 0,
+   "unit_dp_companion": 0,
+   "unit_dp_exceptional": 0,
+   "odddp_rel": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "oddregen_rel": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "oddzero_inorbit": 83886080,
+   "odddp_dl": [
+    [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   ],
+   "oddregen_dl": [
+    [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   ],
+   "link_dp": 262144,
+   "link_ok": 262144,
+   "link_fail_parent": 0,
+   "link_fail_pattern": 0,
+   "map_sum_popcount": 0,
+   "lxt": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "lxt_poslift": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "n_threads": 8
+  },
+  "2": {
+   "v": 2,
+   "L": 8,
+   "m": 6,
+   "accepted": 56655872,
+   "acc_even": 6324224,
+   "acc_odd": 50331648,
+   "dp": 32768,
+   "dp_even": 32768,
+   "dp_odd": 0,
+   "dp_fill": 0,
+   "dp_nofill": 32768,
+   "regen": 32768,
+   "regen_even": 32768,
+   "regen_odd": 0,
+   "regen_fill": 0,
+   "regen_nofill": 32768,
+   "zero": 56590336,
+   "evenfill_dp": 0,
+   "evenfill_regen": 0,
+   "n_pos_lift_total": 262144,
+   "pos_parents_with_pos_lifts": 0,
+   "dpdim_hist": [
+    0,
+    0,
+    0,
+    32768,
+    0
+   ],
+   "regen_lift_hist": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    32768,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coset_failures": 0,
+   "dirlaw_failures_even": 0,
+   "dirlaw_failures_odd": 0,
+   "topflip_fail": 0,
+   "topflip_fail_ev": 0,
+   "graph_fail": 0,
+   "graph_fail_ev": 0,
+   "filler_fail": 0,
+   "filler_fail_ev": 0,
+   "coset_fail_ev": 0,
+   "unit_dp": 0,
+   "unit_dp_companion": 0,
+   "unit_dp_exceptional": 0,
+   "odddp_rel": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "oddregen_rel": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "oddzero_inorbit": 25165824,
+   "odddp_dl": [
+    [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   ],
+   "oddregen_dl": [
+    [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   ],
+   "link_dp": 32768,
+   "link_ok": 32768,
+   "link_fail_parent": 0,
+   "link_fail_pattern": 0,
+   "map_sum_popcount": 0,
+   "lxt": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "lxt_poslift": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "n_threads": 8
+  },
+  "3": {
+   "v": 3,
+   "L": 8,
+   "m": 5,
+   "accepted": 28708864,
+   "acc_even": 3543040,
+   "acc_odd": 25165824,
+   "dp": 4096,
+   "dp_even": 4096,
+   "dp_odd": 0,
+   "dp_fill": 0,
+   "dp_nofill": 4096,
+   "regen": 4096,
+   "regen_even": 4096,
+   "regen_odd": 0,
+   "regen_fill": 0,
+   "regen_nofill": 4096,
+   "zero": 28700672,
+   "evenfill_dp": 0,
+   "evenfill_regen": 0,
+   "n_pos_lift_total": 32768,
+   "pos_parents_with_pos_lifts": 0,
+   "dpdim_hist": [
+    0,
+    0,
+    0,
+    4096,
+    0
+   ],
+   "regen_lift_hist": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    4096,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coset_failures": 0,
+   "dirlaw_failures_even": 0,
+   "dirlaw_failures_odd": 0,
+   "topflip_fail": 0,
+   "topflip_fail_ev": 0,
+   "graph_fail": 0,
+   "graph_fail_ev": 0,
+   "filler_fail": 0,
+   "filler_fail_ev": 0,
+   "coset_fail_ev": 0,
+   "unit_dp": 0,
+   "unit_dp_companion": 0,
+   "unit_dp_exceptional": 0,
+   "odddp_rel": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "oddregen_rel": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "oddzero_inorbit": 6291456,
+   "odddp_dl": [
+    [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   ],
+   "oddregen_dl": [
+    [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   ],
+   "link_dp": 4096,
+   "link_ok": 4096,
+   "link_fail_parent": 0,
+   "link_fail_pattern": 0,
+   "map_sum_popcount": 0,
+   "lxt": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "lxt_poslift": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "n_threads": 8
+  },
+  "4": {
+   "v": 4,
+   "L": 8,
+   "m": 4,
+   "accepted": 14377472,
+   "acc_even": 1794560,
+   "acc_odd": 12582912,
+   "dp": 197120,
+   "dp_even": 512,
+   "dp_odd": 196608,
+   "dp_fill": 196608,
+   "dp_nofill": 512,
+   "regen": 33280,
+   "regen_even": 512,
+   "regen_odd": 32768,
+   "regen_fill": 32768,
+   "regen_nofill": 512,
+   "zero": 14147072,
+   "evenfill_dp": 0,
+   "evenfill_regen": 0,
+   "n_pos_lift_total": 528384,
+   "pos_parents_with_pos_lifts": 32768,
+   "dpdim_hist": [
+    0,
+    0,
+    196608,
+    512,
+    0
+   ],
+   "regen_lift_hist": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    33280,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coset_failures": 0,
+   "dirlaw_failures_even": 0,
+   "dirlaw_failures_odd": 32768,
+   "topflip_fail": 184320,
+   "topflip_fail_ev": 0,
+   "graph_fail": 30720,
+   "graph_fail_ev": 0,
+   "filler_fail": 229376,
+   "filler_fail_ev": 0,
+   "coset_fail_ev": 0,
+   "unit_dp": 0,
+   "unit_dp_companion": 0,
+   "unit_dp_exceptional": 0,
+   "odddp_rel": [
+    [
+     65536,
+     65536,
+     0
+    ],
+    [
+     65536,
+     0,
+     0
+    ]
+   ],
+   "oddregen_rel": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     32768,
+     0,
+     0
+    ]
+   ],
+   "oddzero_inorbit": 1343488,
+   "odddp_dl": [
+    [
+     [
+      65536,
+      0
+     ],
+     [
+      65536,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      65536,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   ],
+   "oddregen_dl": [
+    [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      32768,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   ],
+   "link_dp": 197120,
+   "link_ok": 131584,
+   "link_fail_parent": 65536,
+   "link_fail_pattern": 0,
+   "map_sum_popcount": 0,
+   "lxt": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "lxt_poslift": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "n_threads": 8
+  },
+  "5": {
+   "v": 5,
+   "L": 8,
+   "m": 3,
+   "accepted": 7190080,
+   "acc_even": 898624,
+   "acc_odd": 6291456,
+   "dp": 98368,
+   "dp_even": 64,
+   "dp_odd": 98304,
+   "dp_fill": 98304,
+   "dp_nofill": 64,
+   "regen": 65600,
+   "regen_even": 64,
+   "regen_odd": 65536,
+   "regen_fill": 65536,
+   "regen_nofill": 64,
+   "zero": 7026112,
+   "evenfill_dp": 0,
+   "evenfill_regen": 0,
+   "n_pos_lift_total": 786944,
+   "pos_parents_with_pos_lifts": 32768,
+   "dpdim_hist": [
+    0,
+    0,
+    98304,
+    64,
+    0
+   ],
+   "regen_lift_hist": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    65600,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coset_failures": 0,
+   "dirlaw_failures_even": 0,
+   "dirlaw_failures_odd": 65536,
+   "topflip_fail": 86016,
+   "topflip_fail_ev": 0,
+   "graph_fail": 57344,
+   "graph_fail_ev": 0,
+   "filler_fail": 163840,
+   "filler_fail_ev": 0,
+   "coset_fail_ev": 0,
+   "unit_dp": 0,
+   "unit_dp_companion": 0,
+   "unit_dp_exceptional": 0,
+   "odddp_rel": [
+    [
+     32768,
+     32768,
+     0
+    ],
+    [
+     32768,
+     0,
+     0
+    ]
+   ],
+   "oddregen_rel": [
+    [
+     16384,
+     16384,
+     0
+    ],
+    [
+     32768,
+     0,
+     0
+    ]
+   ],
+   "oddzero_inorbit": 229376,
+   "odddp_dl": [
+    [
+     [
+      32768,
+      0
+     ],
+     [
+      32768,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      32768,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   ],
+   "oddregen_dl": [
+    [
+     [
+      16384,
+      0
+     ],
+     [
+      16384,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      32768,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   ],
+   "link_dp": 98368,
+   "link_ok": 65600,
+   "link_fail_parent": 32768,
+   "link_fail_pattern": 0,
+   "map_sum_popcount": 0,
+   "lxt": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "lxt_poslift": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "n_threads": 4
+  },
+  "6": {
+   "v": 6,
+   "L": 8,
+   "m": 2,
+   "accepted": 3595112,
+   "acc_even": 449384,
+   "acc_odd": 3145728,
+   "dp": 49160,
+   "dp_even": 8,
+   "dp_odd": 49152,
+   "dp_fill": 49152,
+   "dp_nofill": 8,
+   "regen": 32776,
+   "regen_even": 8,
+   "regen_odd": 32768,
+   "regen_fill": 32768,
+   "regen_nofill": 8,
+   "zero": 3513176,
+   "evenfill_dp": 0,
+   "evenfill_regen": 0,
+   "n_pos_lift_total": 393280,
+   "pos_parents_with_pos_lifts": 16384,
+   "dpdim_hist": [
+    0,
+    0,
+    49152,
+    8,
+    0
+   ],
+   "regen_lift_hist": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    32776,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coset_failures": 0,
+   "dirlaw_failures_even": 0,
+   "dirlaw_failures_odd": 32768,
+   "topflip_fail": 36864,
+   "topflip_fail_ev": 0,
+   "graph_fail": 24576,
+   "graph_fail_ev": 0,
+   "filler_fail": 81920,
+   "filler_fail_ev": 0,
+   "coset_fail_ev": 0,
+   "unit_dp": 0,
+   "unit_dp_companion": 0,
+   "unit_dp_exceptional": 0,
+   "odddp_rel": [
+    [
+     16384,
+     16384,
+     0
+    ],
+    [
+     16384,
+     0,
+     0
+    ]
+   ],
+   "oddregen_rel": [
+    [
+     16384,
+     16384,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "oddzero_inorbit": 16384,
+   "odddp_dl": [
+    [
+     [
+      0,
+      16384
+     ],
+     [
+      0,
+      16384
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      16384,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   ],
+   "oddregen_dl": [
+    [
+     [
+      16384,
+      0
+     ],
+     [
+      16384,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   ],
+   "link_dp": 49160,
+   "link_ok": 0,
+   "link_fail_parent": 49160,
+   "link_fail_pattern": 0,
+   "map_sum_popcount": 0,
+   "lxt": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "lxt_poslift": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "n_threads": 2
+  },
+  "7": {
+   "v": 7,
+   "L": 8,
+   "m": 1,
+   "accepted": 1797559,
+   "acc_even": 224695,
+   "acc_odd": 1572864,
+   "dp": 24578,
+   "dp_even": 2,
+   "dp_odd": 24576,
+   "dp_fill": 24576,
+   "dp_nofill": 2,
+   "regen": 0,
+   "regen_even": 0,
+   "regen_odd": 0,
+   "regen_fill": 0,
+   "regen_nofill": 0,
+   "zero": 1772981,
+   "evenfill_dp": 0,
+   "evenfill_regen": 0,
+   "n_pos_lift_total": 196616,
+   "pos_parents_with_pos_lifts": 24578,
+   "dpdim_hist": [
+    0,
+    0,
+    24578,
+    0,
+    0
+   ],
+   "regen_lift_hist": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coset_failures": 0,
+   "dirlaw_failures_even": 0,
+   "dirlaw_failures_odd": 0,
+   "topflip_fail": 0,
+   "topflip_fail_ev": 0,
+   "graph_fail": 0,
+   "graph_fail_ev": 0,
+   "filler_fail": 24576,
+   "filler_fail_ev": 0,
+   "coset_fail_ev": 0,
+   "unit_dp": 0,
+   "unit_dp_companion": 0,
+   "unit_dp_exceptional": 0,
+   "odddp_rel": [
+    [
+     8192,
+     8192,
+     0
+    ],
+    [
+     8192,
+     0,
+     0
+    ]
+   ],
+   "oddregen_rel": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "oddzero_inorbit": 0,
+   "odddp_dl": [
+    [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   ],
+   "oddregen_dl": [
+    [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   ],
+   "link_dp": 0,
+   "link_ok": 0,
+   "link_fail_parent": 0,
+   "link_fail_pattern": 0,
+   "map_sum_popcount": 0,
+   "lxt": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "lxt_poslift": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "n_threads": 1
+  }
+ },
+ "width7_runs_full": {
+  "0": {
+   "v": 0,
+   "L": 7,
+   "m": 7,
+   "accepted": 17039360,
+   "acc_even": 4259840,
+   "acc_odd": 12779520,
+   "dp": 262144,
+   "dp_even": 65536,
+   "dp_odd": 196608,
+   "dp_fill": 0,
+   "dp_nofill": 262144,
+   "regen": 262144,
+   "regen_even": 65536,
+   "regen_odd": 196608,
+   "regen_fill": 0,
+   "regen_nofill": 262144,
+   "zero": 16515072,
+   "evenfill_dp": 0,
+   "evenfill_regen": 0,
+   "n_pos_lift_total": 2097152,
+   "pos_parents_with_pos_lifts": 0,
+   "dpdim_hist": [
+    0,
+    0,
+    0,
+    262144,
+    0
+   ],
+   "regen_lift_hist": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    262144,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coset_failures": 0,
+   "dirlaw_failures_even": 0,
+   "dirlaw_failures_odd": 0,
+   "topflip_fail": 0,
+   "topflip_fail_ev": 0,
+   "graph_fail": 0,
+   "graph_fail_ev": 0,
+   "filler_fail": 0,
+   "filler_fail_ev": 0,
+   "coset_fail_ev": 0,
+   "unit_dp": 262144,
+   "unit_dp_companion": 262144,
+   "unit_dp_exceptional": 0,
+   "odddp_rel": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "oddregen_rel": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "oddzero_inorbit": 0,
+   "odddp_dl": [
+    [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   ],
+   "oddregen_dl": [
+    [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   ],
+   "link_dp": 0,
+   "link_ok": 0,
+   "link_fail_parent": 0,
+   "link_fail_pattern": 0,
+   "map_sum_popcount": 2097152,
+   "lxt": [
+    [
+     0,
+     0,
+     8388608
+    ],
+    [
+     0,
+     0,
+     4194304
+    ],
+    [
+     0,
+     0,
+     2097152
+    ],
+    [
+     0,
+     0,
+     1048576
+    ],
+    [
+     0,
+     0,
+     524288
+    ],
+    [
+     0,
+     0,
+     262144
+    ],
+    [
+     262144,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     262144,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "lxt_poslift": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    262144,
+    0
+   ],
+   "n_threads": 8
+  },
+  "1": {
+   "v": 1,
+   "L": 7,
+   "m": 6,
+   "accepted": 6324224,
+   "acc_even": 1081344,
+   "acc_odd": 5242880,
+   "dp": 32768,
+   "dp_even": 32768,
+   "dp_odd": 0,
+   "dp_fill": 0,
+   "dp_nofill": 32768,
+   "regen": 32768,
+   "regen_even": 32768,
+   "regen_odd": 0,
+   "regen_fill": 0,
+   "regen_nofill": 32768,
+   "zero": 6258688,
+   "evenfill_dp": 0,
+   "evenfill_regen": 0,
+   "n_pos_lift_total": 262144,
+   "pos_parents_with_pos_lifts": 0,
+   "dpdim_hist": [
+    0,
+    0,
+    0,
+    32768,
+    0
+   ],
+   "regen_lift_hist": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    32768,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coset_failures": 0,
+   "dirlaw_failures_even": 0,
+   "dirlaw_failures_odd": 0,
+   "topflip_fail": 0,
+   "topflip_fail_ev": 0,
+   "graph_fail": 0,
+   "graph_fail_ev": 0,
+   "filler_fail": 0,
+   "filler_fail_ev": 0,
+   "coset_fail_ev": 0,
+   "unit_dp": 0,
+   "unit_dp_companion": 0,
+   "unit_dp_exceptional": 0,
+   "odddp_rel": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "oddregen_rel": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "oddzero_inorbit": 5242880,
+   "odddp_dl": [
+    [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   ],
+   "oddregen_dl": [
+    [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   ],
+   "link_dp": 0,
+   "link_ok": 0,
+   "link_fail_parent": 0,
+   "link_fail_pattern": 0,
+   "map_sum_popcount": 262144,
+   "lxt": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "lxt_poslift": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "n_threads": 8
+  },
+  "2": {
+   "v": 2,
+   "L": 7,
+   "m": 5,
+   "accepted": 3543040,
+   "acc_even": 397312,
+   "acc_odd": 3145728,
+   "dp": 4096,
+   "dp_even": 4096,
+   "dp_odd": 0,
+   "dp_fill": 0,
+   "dp_nofill": 4096,
+   "regen": 4096,
+   "regen_even": 4096,
+   "regen_odd": 0,
+   "regen_fill": 0,
+   "regen_nofill": 4096,
+   "zero": 3534848,
+   "evenfill_dp": 0,
+   "evenfill_regen": 0,
+   "n_pos_lift_total": 32768,
+   "pos_parents_with_pos_lifts": 0,
+   "dpdim_hist": [
+    0,
+    0,
+    0,
+    4096,
+    0
+   ],
+   "regen_lift_hist": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    4096,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coset_failures": 0,
+   "dirlaw_failures_even": 0,
+   "dirlaw_failures_odd": 0,
+   "topflip_fail": 0,
+   "topflip_fail_ev": 0,
+   "graph_fail": 0,
+   "graph_fail_ev": 0,
+   "filler_fail": 0,
+   "filler_fail_ev": 0,
+   "coset_fail_ev": 0,
+   "unit_dp": 0,
+   "unit_dp_companion": 0,
+   "unit_dp_exceptional": 0,
+   "odddp_rel": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "oddregen_rel": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "oddzero_inorbit": 1572864,
+   "odddp_dl": [
+    [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   ],
+   "oddregen_dl": [
+    [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   ],
+   "link_dp": 0,
+   "link_ok": 0,
+   "link_fail_parent": 0,
+   "link_fail_pattern": 0,
+   "map_sum_popcount": 32768,
+   "lxt": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "lxt_poslift": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "n_threads": 8
+  },
+  "3": {
+   "v": 3,
+   "L": 7,
+   "m": 4,
+   "accepted": 1794560,
+   "acc_even": 221696,
+   "acc_odd": 1572864,
+   "dp": 16896,
+   "dp_even": 512,
+   "dp_odd": 16384,
+   "dp_fill": 16384,
+   "dp_nofill": 512,
+   "regen": 512,
+   "regen_even": 512,
+   "regen_odd": 0,
+   "regen_fill": 0,
+   "regen_nofill": 512,
+   "zero": 1777152,
+   "evenfill_dp": 0,
+   "evenfill_regen": 0,
+   "n_pos_lift_total": 4096,
+   "pos_parents_with_pos_lifts": 0,
+   "dpdim_hist": [
+    0,
+    0,
+    16384,
+    512,
+    0
+   ],
+   "regen_lift_hist": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    512,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coset_failures": 0,
+   "dirlaw_failures_even": 0,
+   "dirlaw_failures_odd": 0,
+   "topflip_fail": 15360,
+   "topflip_fail_ev": 0,
+   "graph_fail": 0,
+   "graph_fail_ev": 0,
+   "filler_fail": 16384,
+   "filler_fail_ev": 0,
+   "coset_fail_ev": 0,
+   "unit_dp": 0,
+   "unit_dp_companion": 0,
+   "unit_dp_exceptional": 0,
+   "odddp_rel": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     16384,
+     0,
+     0
+    ]
+   ],
+   "oddregen_rel": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "oddzero_inorbit": 376832,
+   "odddp_dl": [
+    [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      16384,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   ],
+   "oddregen_dl": [
+    [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   ],
+   "link_dp": 0,
+   "link_ok": 0,
+   "link_fail_parent": 0,
+   "link_fail_pattern": 0,
+   "map_sum_popcount": 4096,
+   "lxt": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "lxt_poslift": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "n_threads": 8
+  },
+  "4": {
+   "v": 4,
+   "L": 7,
+   "m": 3,
+   "accepted": 898624,
+   "acc_even": 112192,
+   "acc_odd": 786432,
+   "dp": 24640,
+   "dp_even": 64,
+   "dp_odd": 24576,
+   "dp_fill": 24576,
+   "dp_nofill": 64,
+   "regen": 16448,
+   "regen_even": 64,
+   "regen_odd": 16384,
+   "regen_fill": 16384,
+   "regen_nofill": 64,
+   "zero": 857536,
+   "evenfill_dp": 0,
+   "evenfill_regen": 0,
+   "n_pos_lift_total": 197120,
+   "pos_parents_with_pos_lifts": 8192,
+   "dpdim_hist": [
+    0,
+    0,
+    24576,
+    64,
+    0
+   ],
+   "regen_lift_hist": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    16448,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coset_failures": 0,
+   "dirlaw_failures_even": 0,
+   "dirlaw_failures_odd": 16384,
+   "topflip_fail": 21504,
+   "topflip_fail_ev": 0,
+   "graph_fail": 14336,
+   "graph_fail_ev": 0,
+   "filler_fail": 40960,
+   "filler_fail_ev": 0,
+   "coset_fail_ev": 0,
+   "unit_dp": 0,
+   "unit_dp_companion": 0,
+   "unit_dp_exceptional": 0,
+   "odddp_rel": [
+    [
+     8192,
+     8192,
+     0
+    ],
+    [
+     8192,
+     0,
+     0
+    ]
+   ],
+   "oddregen_rel": [
+    [
+     4096,
+     4096,
+     0
+    ],
+    [
+     8192,
+     0,
+     0
+    ]
+   ],
+   "oddzero_inorbit": 57344,
+   "odddp_dl": [
+    [
+     [
+      8192,
+      0
+     ],
+     [
+      8192,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      8192,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   ],
+   "oddregen_dl": [
+    [
+     [
+      4096,
+      0
+     ],
+     [
+      4096,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      8192,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   ],
+   "link_dp": 0,
+   "link_ok": 0,
+   "link_fail_parent": 0,
+   "link_fail_pattern": 0,
+   "map_sum_popcount": 131584,
+   "lxt": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "lxt_poslift": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "n_threads": 4
+  },
+  "5": {
+   "v": 5,
+   "L": 7,
+   "m": 2,
+   "accepted": 449384,
+   "acc_even": 56168,
+   "acc_odd": 393216,
+   "dp": 12296,
+   "dp_even": 8,
+   "dp_odd": 12288,
+   "dp_fill": 12288,
+   "dp_nofill": 8,
+   "regen": 8200,
+   "regen_even": 8,
+   "regen_odd": 8192,
+   "regen_fill": 8192,
+   "regen_nofill": 8,
+   "zero": 428888,
+   "evenfill_dp": 0,
+   "evenfill_regen": 0,
+   "n_pos_lift_total": 98368,
+   "pos_parents_with_pos_lifts": 4096,
+   "dpdim_hist": [
+    0,
+    0,
+    12288,
+    8,
+    0
+   ],
+   "regen_lift_hist": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    8200,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coset_failures": 0,
+   "dirlaw_failures_even": 0,
+   "dirlaw_failures_odd": 8192,
+   "topflip_fail": 9216,
+   "topflip_fail_ev": 0,
+   "graph_fail": 6144,
+   "graph_fail_ev": 0,
+   "filler_fail": 20480,
+   "filler_fail_ev": 0,
+   "coset_fail_ev": 0,
+   "unit_dp": 0,
+   "unit_dp_companion": 0,
+   "unit_dp_exceptional": 0,
+   "odddp_rel": [
+    [
+     4096,
+     4096,
+     0
+    ],
+    [
+     4096,
+     0,
+     0
+    ]
+   ],
+   "oddregen_rel": [
+    [
+     4096,
+     4096,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "oddzero_inorbit": 4096,
+   "odddp_dl": [
+    [
+     [
+      0,
+      4096
+     ],
+     [
+      0,
+      4096
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      4096,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   ],
+   "oddregen_dl": [
+    [
+     [
+      4096,
+      0
+     ],
+     [
+      4096,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   ],
+   "link_dp": 0,
+   "link_ok": 0,
+   "link_fail_parent": 0,
+   "link_fail_pattern": 0,
+   "map_sum_popcount": 65600,
+   "lxt": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "lxt_poslift": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "n_threads": 2
+  },
+  "6": {
+   "v": 6,
+   "L": 7,
+   "m": 1,
+   "accepted": 224695,
+   "acc_even": 28087,
+   "acc_odd": 196608,
+   "dp": 6146,
+   "dp_even": 2,
+   "dp_odd": 6144,
+   "dp_fill": 6144,
+   "dp_nofill": 2,
+   "regen": 0,
+   "regen_even": 0,
+   "regen_odd": 0,
+   "regen_fill": 0,
+   "regen_nofill": 0,
+   "zero": 218549,
+   "evenfill_dp": 0,
+   "evenfill_regen": 0,
+   "n_pos_lift_total": 49160,
+   "pos_parents_with_pos_lifts": 6146,
+   "dpdim_hist": [
+    0,
+    0,
+    6146,
+    0,
+    0
+   ],
+   "regen_lift_hist": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "coset_failures": 0,
+   "dirlaw_failures_even": 0,
+   "dirlaw_failures_odd": 0,
+   "topflip_fail": 0,
+   "topflip_fail_ev": 0,
+   "graph_fail": 0,
+   "graph_fail_ev": 0,
+   "filler_fail": 6144,
+   "filler_fail_ev": 0,
+   "coset_fail_ev": 0,
+   "unit_dp": 0,
+   "unit_dp_companion": 0,
+   "unit_dp_exceptional": 0,
+   "odddp_rel": [
+    [
+     2048,
+     2048,
+     0
+    ],
+    [
+     2048,
+     0,
+     0
+    ]
+   ],
+   "oddregen_rel": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "oddzero_inorbit": 0,
+   "odddp_dl": [
+    [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   ],
+   "oddregen_dl": [
+    [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   ],
+   "link_dp": 0,
+   "link_ok": 0,
+   "link_fail_parent": 0,
+   "link_fail_pattern": 0,
+   "map_sum_popcount": 0,
+   "lxt": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "lxt_poslift": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "n_threads": 1
+  }
+ },
+ "failure_list": [],
+ "all_exact_checks_pass": true
+}
