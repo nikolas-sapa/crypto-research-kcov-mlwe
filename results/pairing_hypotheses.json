@@ -1,0 +1,77 @@
+{
+ "gap": "G9-pairing-chain hypotheses [E], [R], [W3] at general L (PT-1..PT-6 proved-general in PAIRING_THEOREM_G9.md)",
+ "title": "PAIRING_HYPOTHESES \u2014 [W3] proved-general modulo O1; [E] reduced to two explicit identities; [R] plateaued and classified; h0 failure characterized exactly",
+ "note": "notes/kcov3/PAIRING_HYPOTHESES.md",
+ "scope": "depth-k cube, k = L-1; [W2] not attacked (coupled to carrier Open C at boundary depth, section 6)",
+ "formula_P": {
+  "statement": "gamma(d) = h_{d+1} + Psi(d); Psi^(k)(d) = sum_t r_t[(A^2)_{t+k+d} + (AB)_{t+k+d} + (B^2)_{t+k-1+d}]; h0 layer F^(k) = sum_t r_t[(AB)_{t+k-1} + (ADo)_{t+k-1} + (DeB)_{t+k-1}]",
+  "status": "certified-exact at k <= 8; general-L derivation reduces to Open O1 (anti-diagonal collapse lemma, the ALLK-E instrument)",
+  "S4a": "TRUE cube-wide ANF identity k = 3..8",
+  "S4b": "TRUE k = 4..8",
+  "S4c": "FALSE at k = 4..8 (h0 same-index guess), exact diffs recorded"
+ },
+ "theorems": {
+  "W3-top": {
+   "statement": "given Formula P: Psi^(k)(d) = 0 for d >= k-2; Psi(k-3) = beta_{k-2}; Psi(k-4) = alpha_{k-2}(1 XOR beta_{k-2}) XOR delta_{k-1} beta_{k-2}",
+   "status": "proved-general (index arithmetic)"
+  },
+  "W3-rec": {
+   "statement": "Psi^(k)(d) = shift(Psi^(k-1)(d-1)) for all d >= 0; h_i^L = shift(h_{i-1}^{L-1}) for i >= 1 at general L",
+   "status": "proved-general modulo Formula P (O1) and S4a",
+   "lemmas": [
+    "L1 r-shift (verified k=4..6)",
+    "L2 product-shift with AB boundary corrections (verified k=4..7; fails without corrections)",
+    "L3 boundary vanishing"
+   ]
+  },
+  "W3-h0": {
+   "statement": "F^(k) != shift(F^(k-1)) in general: permanent +1 index misalignment, not a boundary effect",
+   "status": "proved-general; exact diffs at k=6 byte-match the pairing agent's independent lists",
+   "answer": "h0 is the layer at index -1, outside the recursion's proved range d >= 0; shift moves product indices +2 while the layer correspondence moves the window -1 per depth+1, misaligning every same-index window by +1"
+  },
+  "E-boundary": {
+   "statement": "at every cube point the maker h* = (h0, Psi(0), ..., Psi(L-3)) with h0 = F^(k) exists and is unique, and E(x,y) identically = delta_{k-1}; Gauss G = (-1)^{delta_{k-1}} 2^{2L}; W_inc = 2^{3L+1} sign (-1)^{d_{L-2}} \u2014 the [W2] boundary value and sign",
+   "status": "proved at boundary modulo O1 + O2 + O3",
+   "parts": {
+    "I gamma-forcing": "proved-general (EXCL Lemma E2)",
+    "II J-family identity": "open O2 (certified k=3..7 cube-wide ANF; 26500 random points k<=12)",
+    "III const-identity": "open O3 (PASS k=3..8 cube-wide; FALSE without the fold at even k)",
+    "iv xx/yy vanishing": "proved-general (S2a)"
+   }
+  }
+ },
+ "R_laws": {
+  "framing": "nu_hat is a Walsh coefficient of the fixed plateaued function G_Hhat at frequency (A,B,D); depends on Hhat only through Hhat mod 2^(L-2)",
+  "R1 value law": "|nu_hat| in {0, 2^(2L-2)} \u2014 exhaustive at L4 (512), L5 (8192), L6 (131072), L7 (2097152 centers), 0 bad",
+  "R2 plateau": "per Hhat-class exactly 2\u00b72^(2L-6) nonzero keys, Parseval-tight \u2014 plateaued with sparse support fraction 2^(-L+1)",
+  "R3 ANF degree": "exactly 2 at L4; exactly 3 at L5-L7; (1,1,1) shape at L4-L6, plus one (0,1,2) monomial at L7; mechanism matches Formula P onset",
+  "R5 polar rank": "exactly 2L-6 on every supported center \u2014 genuinely cubic, not a square in disguise (odd-degree-3 monomials; Frobenius-square argument)",
+  "R4 fibers": "{0, +-2^(L-1)} at L4-L6 full polarization; at L7 sampled {0, +-2^(L-2)} counts 1:2:1 \u2014 the L4-L6 law does NOT extend unchanged; open",
+  "structural theorem": "alpha-linearity of Phi_c given Formula P: nu_hat(c) = 2^(k-1) sum over the zero set Z_c of the explicit gradient map W_c(b,d)"
+ },
+ "open_items": {
+  "O1": "anti-diagonal collapse lemma \u27f9 Formula P at general k (the ALLK-E instrument)",
+  "O2": "J-family identity J_i = 0 for all i >= 0, all k >= 3, as (alpha,beta,delta) identity (Laurent tail-equality attempt FAILED \u2014 recorded)",
+  "O3": "const-identity sum_t r_t (DeDo)_{t+k-1} = delta_{k-1} at general k (folded De/Do essential)",
+  "O4": "[R] general-L: support criterion, R1/R2 proof, R4 fiber law at L >= 7",
+  "W2_coupling": "general depth coupled to carrier Open C (boundary stratum value+sign now proved: W_inc = 2^(2L-k) G, G = (-1)^{delta_{k-1}} 2^(2L), verified at ALL cube points L4-L6 + all 65536 L7 survivors)"
+ },
+ "failure_list": [
+  "reduced_exp_anf h0 double-count (N_0 = x_0 plus separate h0 x0 term) \u2014 fixed, dependents rerun",
+  "survivor pickle field v[0] = signed W not W_inc \u2014 fixed, sign re-derived at L4 and L7",
+  "Laurent tail-expansion fallacy in O2 attempt (chiD(1/z)^-1 at z=0 is not the (1/z)-substituted series) \u2014 discarded, O2 stands on direct certification",
+  "const-identity without folded chiD_k top digit FALSE at even k (k=4,6) \u2014 corrected fold restores PASS k=3..7",
+  "value-level F-shift test is not a test of the ANF-level shift \u2014 replaced by symbolic S4c + monomial-list cross-validation (exact match)",
+  "candidate single-boundary-term correction F^(k) = shift(F^(k-1)) XOR r_{k-1} beta_{k-2} \u2014 FALSE (~50% mismatch) \u2014 superseded by the +1 index-misalignment characterization",
+  "anti-diagonal summing masks Hankel values (even anti-diagonals sum to 0) \u2014 read single cells"
+ ],
+ "all_exact_checks_pass": true,
+ "validation_totals": {
+  "formula_P_vs_brute_gamma": "0 mismatches at L4 (896), L5 (9216), L6 (6600/600 sampled), L7 (2600/200 sampled)",
+  "ANF_identities": "k = 3..8 cube-wide",
+  "E_boundary_G_law": "ALL cube points L4/L5/L6 (0/128, 0/1024, 0/8192 bad)",
+  "sign_law_L7": "all 65536 survivors, 0 bad",
+  "R1_exhaustive": "L4-L7: 512/8192/131072/2097152 centers, 0 bad",
+  "J_family_random": "22000 x-family + 4500 y-family points k = 3..12, 0 bad"
+ }
+}

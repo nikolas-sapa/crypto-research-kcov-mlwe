@@ -1,0 +1,191 @@
+{
+  "session": "wave9_hostile_review",
+  "role": "independent hostile reviewer (adversary): falsify, do not agree",
+  "date": "2026-12-17",
+  "repo": {
+    "path": "/Users/nikolassapalidis/Developer/crypto-research-kcov-mlwe",
+    "branch": "research/kcov-iv-invariance-20261216",
+    "head": "c7a767c",
+    "files_written": [
+      "notes/kcov3/WAVE9_HOSTILE_REVIEW.md",
+      "results/wave9_hostile_review.json"
+    ],
+    "committed": false,
+    "existing_files_modified": false
+  },
+  "method": {
+    "author_checker_reuse": false,
+    "arithmetic": "exact (Python int/fraction; C int32/int64/__int128)",
+    "compilers": ["gcc -O2", "gcc -O2 -fsanitize=address"],
+    "asan_runs": ["l7probe_asan L=4 clean exit 0", "l7probe_asan L=5 clean exit 0"],
+    "p0_derived_not_assumed": true,
+    "linear_parts_derived_not_assumed": true,
+    "double_run_determinism": {
+      "excl_parts_AB": "run1 vs run2 logs identical modulo timestamps (diff)",
+      "excl_parts_CD": "parts_excl_cd1.json vs cd2: criterion-vs-bruteforce violation lists identical",
+      "e2_certificates": "parts_e2_etry.json == parts_e2_etry2.json",
+      "g4_battery": "parts r1 == r2 (modulo seconds)",
+      "crit_census": "parts_crit_c1.json == parts_crit_c2.json",
+      "claim35": "run a == run b (key-value outputs identical)",
+      "l7probe_pair": "probe_L567_run1.log vs probe_L567_run2.log: badcount=0 identical, 0 violations"
+    }
+  },
+  "all_exact_checks_pass": true,
+  "violations": [],
+  "violation_ledger_append_only": {
+    "note": "append-only record of every violation EVER emitted by reviewer harnesses; each root-caused to a reviewer-side bug and re-run to green; none corresponds to a defect in the reviewed notes",
+    "entries": [
+      {"id": 1, "where": "pre-compaction core.py", "what": "polar missing symmetric fill", "root_cause": "reviewer bug", "resolved": true},
+      {"id": 2, "where": "pre-compaction core.py", "what": "y-rows missing h_{i+j+1} digit", "root_cause": "reviewer bug", "resolved": true},
+      {"id": 3, "where": "Bm_inverse k=2 L=4 h=0 al=0 be=1 dl=6", "what": "false counterexample (no back-substitution)", "root_cause": "reviewer bug", "resolved": true},
+      {"id": 4, "where": "l7probe Wmu0 (pre-compaction)", "what": "double sign folding d_{L-2}", "root_cause": "reviewer bug", "resolved": true},
+      {"id": 5, "where": "g4_anchor W_direct 1/24", "what": "spurious single qyv in comp2 (two qyv cancel in pmul composition)", "root_cause": "reviewer bug", "resolved": true},
+      {"id": 6, "where": "g4 oracle conventions ~25k", "what": "interlaced vs concatenated coordinates", "root_cause": "reviewer bug", "resolved": true},
+      {"id": 7, "where": "excl_battery.py Part C", "what": "NameError f0 + witness expectation used bit-0 lin assumed not derived", "root_cause": "reviewer bug", "resolved": true},
+      {"id": 8, "where": "g4_battery law sweep ~18k", "what": "staircase sign polarity inverted ((-1)^{h_{p0-1}} misread)", "root_cause": "reviewer bug", "resolved": true},
+      {"id": 9, "where": "g4_battery ranklaw 1804", "what": "windowed Ix x Iy submatrix instead of full E<->O coupling", "root_cause": "reviewer bug", "resolved": true},
+      {"id": 10, "where": "g4_battery crit census 31", "what": "chiH in {0,1} contaminating p0>=1 cells + value encoding collision (+-2^(2L) encoded as 0)", "root_cause": "reviewer bug", "resolved": true},
+      {"id": 11, "where": "l7probe L7 8193", "what": "int64 overflow in Wk1=W_init*W_inc^2 (|W|=2^(9L+5)=2^68 > 2^63): false PT-5 collapse at L7", "root_cause": "reviewer bug (note's own probe used __int128 guards)", "resolved": true},
+      {"id": 12, "where": "claim35 edge lemma", "what": "2^40 subset DP for det at v=41 (non-terminating)", "root_cause": "reviewer bug", "resolved": true},
+      {"id": 13, "where": "w12.py C71 check", "what": "integer addition instead of XOR for R_L addition", "root_cause": "reviewer bug", "resolved": true}
+    ]
+  },
+  "claims": [
+    {
+      "id": 1,
+      "note": "EXCL_PROMOTION.md",
+      "claim": "EXCL(k) at general k via Lemma E1 (top exclusion, explicit unit column) and Lemma E2 (h-forcing: shift-by-top solution g=e_{top(e)-1} of Cg=e_0); G2 criterion correction ((q2+lin)|_K==0, not lin|_K)",
+      "verdict": "SURVIVES",
+      "checks": [
+        {"name": "core self-validation", "detail": "block==seconddiff 3200 chars L3-L6; kernel criterion vs brute force 600 chars; h0-flip adds x0", "violations": 0},
+        {"name": "Part A exhaustive strata", "scope": "(k,L) in {(1,4),(1,5),(2,4),(2,5),(3,4),(3,5),(4,5)} incl. boundary L=k+1 and L=k+2", "chars": 260096, "onezero_counts": {"k=1": 16, "k=2": 128, "k=3": 1024, "k=4": 8192}, "onezero_law": "exactly 2^(3k+1)", "e1_certificates_verified": "1920+16128+3072+30720+0+49152+0 (count where certificate applies)", "violations": 0},
+        {"name": "Part B sampled", "scope": "k in {1..4} L6 120k each; k in {6,8,10,14,18,20,24,28,30} at L=k+2 (60k) and L=k+3 (30k); boundary k=L-1 at L in {7,8,9,10} (50k)", "chars": 1490000, "violations": 0, "max_k": 30, "max_L": 33},
+        {"name": "Part C criterion-correction witness", "scope": "L=4 k=1 h=q^2 alpha=q beta=0 delta=q, linear part DERIVED (lin_i = f(e_i) xor f(0))", "results": {"W_inc_bruteforce_2^16": 16384, "expect": 16384, "lin_on_K_values": [0, 1], "q2_plus_lin_zero_on_K": true, "q2_equals_lin_on_K_pointwise": true, "kernel_vector_with_u0_1_exists": true, "kernel_vector_with_x0_1_exists": false}, "violations": 0, "artifact": "parts_excl_witness.json"},
+        {"name": "Part D criterion vs brute force", "scope": "900 random chars L3-L5, corrected Gauss criterion vs literal 2^(4L) sums; magnitude law |W|=2^(4L-rank(P)/2) when alive", "violations": 0, "deterministic": true},
+        {"name": "E2 Step-2 certificates", "scope": "k in 1..10,14,20; L in {k+2,k+3,2k+2}; 212 settings with e != 0: e_n=0 for n>=L; Cg=e_0 for g=e_{T-1}; x_0 vanishes on ker(C^T)", "violations": 0, "deterministic": true, "artifact": "parts_e2_etry.json, parts_e2_etry2.json"},
+        {"name": "Bm inverse-Hankel cross-validation", "scope": "720 certificates k<=12 vs exact F2 elimination with back-substitution", "violations": 0},
+        {"name": "analytic Q-polar vs second-difference oracle", "scope": "720 characters, cube window", "violations": 0}
+      ]
+    },
+    {
+      "id": 2,
+      "note": "PAIRING_THEOREM_G9.md",
+      "claim": "PT-1..PT-8 (PT-3 h0-pair cancellation on K1; PT-5 assembly Md = 2^(5L+11) nu_hat; corrected L6 support 1024=2^(3L-8); sigma6c correction load-bearing)",
+      "verdict": "SURVIVES",
+      "checker": "own C probe l7probe.c from note section-0 conventions; gcc -O2; ASan clean L4/L5; double-run identical",
+      "checks": [
+        {"name": "anchors: What_nu vs direct double sums; Nhat^3 vs direct triple-norm convolution; Nhat(0)=2^(2L); What_nu(0)=2^(4L)", "L": [5, 6, 7], "violations": 0},
+        {"name": "K1 zero count = 2^(3L-5)", "values": {"L5": 1024, "L6": 8192, "L7": 65536}, "violations": 0},
+        {"name": "level law |W_inc| = 2^(3L+1-j), counts 2^(3L-5+j), j=0..L-2", "L": [5, 6, 7], "violations": 0},
+        {"name": "PT-3 both-alive h0-pair cancellation (ALL pairs)", "pairs": {"L5": 7168, "L6": 122880, "L7": 2031616}, "violations": 0},
+        {"name": "[E] survivor graph bijective over cube |S| = 2^(3L-5)", "survivors": {"L5": 1024, "L6": 8192, "L7": 65536}, "violations": 0},
+        {"name": "[W2] |W_inc| = 2^(3L+1) on survivors", "L": [5, 6, 7], "violations": 0},
+        {"name": "PT-5 assembly Md = 2^(5L+11) nu_hat over ALL even canonical centers", "centers": {"L5": 8192, "L6": 32768, "L7": 524288}, "violations": 0, "strengthens_note": "note verified L4-L6 exhaustive, L7 only sampled"},
+        {"name": "magnitude |Md| = 2^(7L+9); D == 0 mod 4; d_{L-1} = 0 on support", "L": [5, 6, 7], "violations": 0},
+        {"name": "support digit law 2^(3L-8)", "values": {"L5": 128, "L6": 1024, "L7": 8192}, "violations": 0, "strengthens_note": "L7 is new (note claimed L4-L6)"},
+        {"name": "PT-8 value-exact Hat-invariance over ALL pair classes", "classes": {"L5": 64, "L6": 512, "L7": 4096}, "violations": 0, "strengthens_note": "L7: 4096/4096 exact vs note's 48/48 sampled"},
+        {"name": "PT-6 J closed form, 200 sampled y", "L": [5, 6, 7], "violations": 0},
+        {"name": "cascade d2=a1 (all L), d3 (L>=5), d4=sigma5^h1 (L>=6), d5=sigma6c^h1 (L>=7)", "L7_detail": "d5: 8192 ok 0 bad; OLD sigma6 fails 3072/8192 supported states (correction load-bearing)", "violations": 0},
+        {"name": "direct survivor-set assembly cross-check (l7direct.c)", "scope": "L7: pointwise sign(W(chi)) = (-1)^(h0 xor d_{L-2}), |W(chi)| = 2^(9L+5) = 2^68 on survivors; direct S-sum = 2^(9L+5) nu_hat(c)", "violations": 0}
+      ],
+      "documentation_defect_found": "G9.1(b) d3 law 'L-stable across L4/L5/L6' is vacuous/false at L4 (digit 3 does not exist below 2^(L-1)=8; 8/16 supported L4 states lack digit 3); needs scoping to L >= 5; no mathematical content affected"
+    },
+    {
+      "id": 3,
+      "note": "PILLAR_LINE_REVIEW.md",
+      "claim": "certifications of G16/G17/G18: SM edge lemma (anti-triangular det=1, collapse 2^(v-1)), G1-inessential for SM (only |S(chiD,0)|=2^(2L-top) needed), W12 census reproduction",
+      "verdict": "SURVIVES",
+      "checks": [
+        {"name": "W12 census (own model from definitions; own FWHT pushforward measure; measure totals 2^28 at L2, 2^42 at L3 verified)", "items": {
+          "unaccepted_width1_parents": "exactly {(0,0,0,1),(1,0,0,1)}",
+          "accepted_tail_parents": "exactly {(0,0,0,0)}",
+          "B1": "1/2 (P(H=0)=1/2, P(D=0|H=0)=1/2, independence joint 1/4)",
+          "reaccepted_child_states": 8, "state_witness_pairs": 12, "fiber_sizes": [2,1,2,1,2,1,2,1],
+          "reaccepted_mass": "21/128", "unit_parent_only": true, "tail_parent_contributes_zero": true,
+          "identity_child_witnesses": "exactly {(1,0),(1,1)}",
+          "C71_counterexample": "F_2((1,0,0,1);(1,0)) = 0 in R_2 (XOR arithmetic)",
+          "dead_children_of_0000": "exactly {(0,0,0,2),(2,0,1,2)} each 7/512",
+          "tail_side_flow": "7/128 = d(1,1)",
+          "K1_strip_census": "3 accepted all-even L2 sources; violators exactly {(2,0,0,0),(2,0,0,2)}",
+          "split_identity": "A_{1,2} = A_{2,2} = 57/128",
+          "transitions": {"d(0,2)": "255/2048", "d(1,2)": "127/4096", "d(2,2)": "71/8192"}
+        }, "violations": 0, "artifact": "parts_w12.json"},
+        {"name": "SM edge lemma det=1 anti-triangular A[i][j]=c_{i+j+1}", "scope": "v=2..41 exact F2 elimination + structure on random top words v=3..29", "violations": 0},
+        {"name": "collapse |double Gauss| = 2^(v-1) for full-rank symmetric forms", "scope": "v=2..9 direct sums", "violations": 0},
+        {"name": "G1-inessential for SM: |S(chiD,0)| = 2^(2L-top) for EVERY chiD", "scope": "L=2..8 (all chiD incl. 0 and 1)", "violations": 0, "detail": "lambda0_bad = {2:0,3:0,4:0,5:0,6:0,7:0,8:0}"},
+        {"name": "nhat(c) = S(c mod q^(v-1), 0) identification", "scope": "v=2..7", "violations": 0},
+        {"name": "symbolic Lemma 0/1 identities (own square-free F2 engine)", "scope": "L=1..8 as formal polynomials", "violations": 0},
+        {"name": "symbolic Lemma 2 det=1", "scope": "t=1..12", "violations": 0}
+      ],
+      "documentation_defect_confirmed": "COUNTABLE_ADDITIVITY_G17.md section 6 still reads '12 re-accepted children of unaccepted parents': 12 is the (state,witness)-pair count, the distinct child-state count is 8; mass 21/128 and confinement correct under both readings; the pillar review's recommended one-sentence fix remains unapplied. Minor: the note's tail-parent zero-reacceptance reason covers only the H'=0 children (H'=2 children fail by parity; census-confirmed either way)."
+    },
+    {
+      "id": 4,
+      "note": "G4_SHORT_INTERIOR.md",
+      "claim": "Lemma I4 (rank H_h = p0), Lemma I5 (rank Bt = max(0, r-t)), five-regime Law I3/I6/S2' at the L7-L9 census, off/on-line rank law, critical-line containment+completeness",
+      "verdict": "SURVIVES",
+      "checks": [
+        {"name": "J0 lambda closed form vs composition semantics (own code)", "scope": "53107 (a,chi) pairs exhaustive L2-L4; conventions: a interlaced, lambda interlaced (2j<->u_j, 2j+1<->v_j), c interlaced window 2L-2", "violations": 0},
+        {"name": "anchor: E_oracle (Lmd route) vs raw W_direct double sum", "scope": "24 random characters", "violations": 0},
+        {"name": "Lemma I4 rank H_h = p0", "scope": "p0=1..13 exhaustive over h (122674 settings) + p0 in {16,20,24,30} sampled; in-scope r >= 2*p0 (hypothesis Y >= p0-1)", "violations": 0, "scope_note": "at r=2p0-1 the hypothesis fails and rank p0 is impossible (window has p0-1 columns); out-of-scope probes violate there as the lemma's own proof requires"},
+        {"name": "rho construction vs exact-elimination inverse B", "scope": "600 (t,chiD) pairs: B[i][j] = rho_{i+j} exactly", "violations": 0},
+        {"name": "Lemma I5 rank Bt = max(0, r-t)", "scope": "73200 in-scope settings (r <= 2t, hypothesis Y <= t-1)", "violations": 0, "scope_note": "formula fails for r > 2t (e.g. t=2, r=5: rank != 3) — exact counterexample to the UNQUALIFIED formula; the note's interior setting has r < 2t always and its proof uses Y <= t-1, but the lemma line does not state the hypothesis"},
+        {"name": "Law I3/I6/S2' five-regime value law (magnitudes AND signs), p0 DERIVED", "scope": "L7: 1132 pts, L8: 985 pts, L9: 330 pts (fresh ground truth per point) + 219 spot pts L4-L6", "violations": 0},
+        {"name": "off-line rank law rank K = max(p0, max(0, r-t)) on the FULL E<->O coupling", "scope": "L7-L9, including the r < 2p0 regime (absent from the author's V12b adversarial grid)", "violations": 0, "strengthens_note": "extends the rank-law verification to r < 2p0 via the full-coupling object"},
+        {"name": "on-line bound rank K <= p0-1", "scope": "L7-L9 critical points", "violations": 0},
+        {"name": "critical-line containment (no value outside {0} ∪ {+-2^(2L-s): s <= p0-1})", "scope": "29 cells L5-L7", "violations": 0},
+        {"name": "critical-line completeness (all predicted values occur)", "scope": "29 cells; 24 exhaustive over ALL chi of height r (incl. all L7 cells with r <= 7), 5 stratified; chiH filtered to top0 = p0 exactly", "violations": 0, "artifact": "parts_crit_c1.json == parts_crit_c2.json"},
+        {"name": "chiH=0 (S2') and chiH=1 (Law I6) rows at excluded-from-I3 points", "violations": 0}
+      ]
+    },
+    {
+      "id": 5,
+      "note": "G1_AUDIT_PROMOTION.md",
+      "claim": "symbolic free-variable methodology (formal-polynomial agreement over the square-free multilinear F2 ring equivalent to agreement under all bit evaluations); promotion of Theorems A/B; downstream SM discharge",
+      "verdict": "SURVIVES",
+      "analysis": {
+        "methodology_sound": "the audited engine's ring is the square-free (multilinear) F2 ring: monomials = finite sets of distinct variables, multiplication = set union (v*v = v). This is exactly the ring of Boolean functions F2^n -> F2; by uniqueness of the multilinear (Zhegalkin) representative, formal-polynomial agreement in it IS equivalence to agreement under all 0/1 evaluations.",
+        "non_multilinear_steps_found": "none: the only multiplication is the idempotent set-union; no division; no Frobenius/squaring step that would not match pointwise evaluation (squaring a sum is consistent since (a+b)^2 = a^2+b^2 = a+b pointwise and (a+b) as a monomial set-union matches); truncation bounds are part of each identity (an L-parameterized family, each certified at its own L)",
+        "residual_hypothesis": "H4 (uniformity in L of the restated algebraic proofs) — honestly labeled in the audit's ledger; symbolic certificates cover L<=14 / t<=12; the general-L promotion rests on the restated algebraic chain, so it is PROVED-GENERAL conditional on H4 and PROVED-FINITE (airtight) at L<=8/L<=14 depending on layer",
+        "independent_replication": "own symbolic engine (claim35.py, different code) re-derives Lemma 0/1 identities at L1-8 and Lemma 2 det=1 at t1-12: all pass",
+        "SM_discharge": "SM consumes only |S(chiD,0)| = 2^(2L-top); independently verified for EVERY chiD at L2-8 (claim 3 check); discharge stands"
+      }
+    }
+  ],
+  "documentation_defects": [
+    {"file": "COUNTABLE_ADDITIVITY_G17.md", "section": "6 (W12)", "defect": "'12 re-accepted children' — 12 = (state,witness) pairs, distinct states = 8; one-sentence fix still unapplied (flagged by PILLAR_LINE_REVIEW.md 3.3)", "severity": "documentation-only"},
+    {"file": "DD_BIAS_LAW_G9.md", "section": "G9.1(b)", "defect": "d3 law described as L-stable across L4/L5/L6; at L4 digit 3 does not exist (statement vacuous/false at L4: 8/16 supported states lack digit 3); needs scoping to L >= 5", "severity": "documentation-only"},
+    {"file": "G4_SHORT_INTERIOR.md", "section": "Lemmas I4/I5", "defect": "window hypotheses (p0-1 <= X,Y resp. Y <= t-1) appear in the proofs but not on the lemma lines; formulas fail outside them (exact counterexamples recorded); automatic within the note's interior setting", "severity": "scope remark"}
+  ],
+  "strengthenings_over_note": [
+    "PT-5 assembly at L7 exhaustive: all 524288 even canonical centers (note: sampled)",
+    "PT-8 Hat-invariance at L7: all 4096 pair classes value-exact (note: 48/48 sampled)",
+    "support digit law 2^(3L-8) verified at L7: 8192 (note: L4-L6 only)",
+    "sigma6c load-bearing at L7 exhaustive: old sigma6 fails 3072/8192 supported states; sigma6c 0 bad",
+    "full-coupling rank law verified in the r < 2p0 regime (absent from the author's V12b grid)",
+    "Nhat/SM magnitude law reconfirmed for every chiD at L7-L8"
+  ],
+  "artifacts": {
+    "scratch_dir": "~/scratch/wave9_review/",
+    "parts_files": [
+      "parts_excl_run1.json missing (script crashed at Part C NameError; Parts A/B fully logged in excl_run1.log/excl_run2.log, byte-identical modulo timestamps)",
+      "parts_excl_witness.json (Part C redone, all pass)",
+      "parts_excl_cd1.json / parts_excl_cd2.json (Parts C+D rerun; Part D 900 chars 0 criterion violations, deterministic)",
+      "parts_e2_etry.json / parts_e2_etry2.json (E2 Step-2 certificates, 212 settings, identical)",
+      "parts_g4_r1.json / parts_g4_r2.json (I4/I5/law sweeps/crit; identical; crit section superseded by parts_crit_*)",
+      "parts_crit_c1.json / parts_crit_c2.json (critical-line census, 29 cells, identical)",
+      "parts_claim35.json (symbolic + lambda0 + edge lemma + collapse + nhat)",
+      "parts_w12.json (W12 census)",
+      "probe_L567_run1.log / probe_L567_run2.log (L5/L6/L7 full passes, identical)",
+      "l7direct*.log (direct survivor-set assembly diagnostics at L7)"
+    ]
+  },
+  "verdict_summary": {
+    "EXCL_PROMOTION.md": "SURVIVES",
+    "PAIRING_THEOREM_G9.md": "SURVIVES",
+    "PILLAR_LINE_REVIEW.md": "SURVIVES",
+    "G4_SHORT_INTERIOR.md": "SURVIVES",
+    "G1_AUDIT_PROMOTION.md": "SURVIVES (H4 = labeled residual hypothesis)"
+  },
+  "all_exact_checks_pass": true
+}

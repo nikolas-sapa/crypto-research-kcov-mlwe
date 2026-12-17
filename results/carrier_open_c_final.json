@@ -1,0 +1,151 @@
+{
+  "note": "notes/kcov3/CARRIER_OPEN_C_FINAL.md",
+  "campaign": "kcov3 exact-mechanism cryptanalysis",
+  "branch": "research/kcov-iv-invariance-20261216",
+  "date": "2026-12-16",
+  "task": "Carrier Open C at general (k,L): close S2(b)-linear and CUBE",
+  "arithmetic": "exact only: Python int / frozenset ANF over F2[x]/(x^2=x); no floating point; p0 derived, never assumed",
+  "scratch_dir": "~/scratch/carrier_open_c_final/",
+  "all_exact_checks_pass": true,
+  "headline": {
+    "S2b_linear": "PROVED-GENERAL at all k: lin(Q_0) = F x_0; new decimation lemma r(z^2)c(z) = r(z); directional-derivative proof against the Psi-closed forms; consumes S2(a) + h*-uniqueness (campaign, proved-general)",
+    "CUBE": "PROVED-GENERAL at all k: sum_cube (-1)^Phi = 2^(2k) c_k; new inverse-Hankel collapse T(z) = sigma(z^2) W(z) = sigma(z) gives the explicit affine residual phase psi = phi0 + sigma_1 + sum_i A_i sigma_{k-2i} + sum_j B_j sigma_{k-1-2j} + sum_{i,j} A_i B_j sigma_{k-1-i-j}; L(z) = kappa(z) E(z) mod z^k; psi(0) = H_1 + (kappa E)_k",
+    "consequence": "Carrier Open C CLOSED at general (k,L) for interior strata (both remaining identities proved-general; with campaign EXCL(k), ALLK-D/E, h*-uniqueness the Open C identity set is complete)"
+  },
+  "checks": [
+    {
+      "id": "A_s2b_linear_symbolic",
+      "claim": "lin(Q_0) = F x_0, all-parameter symbolic ANF identity",
+      "kind": "all-parameter symbolic",
+      "scope": "k = 1..20 (battery run; k = 1..32 also passed in a prior run this session)",
+      "bad": 0,
+      "script": "core.py::check_s2b_linear"
+    },
+    {
+      "id": "A_s2b_xval",
+      "claim": "cross-validation vs campaign numeric twoL_anf / hstar_closed",
+      "kind": "numeric cross-validation",
+      "scope": "k = 3..7, 200-512 points per k",
+      "bad": 0,
+      "script": "xval.py"
+    },
+    {
+      "id": "A_yside_pieces",
+      "claim": "y-side raw-piece identity aa+aDo+Dea = Psi(2j)[2j+1<=k]",
+      "kind": "all-parameter symbolic",
+      "scope": "k <= 13",
+      "bad": 0,
+      "script": "yside2.py"
+    },
+    {
+      "id": "B_wform_symbolic",
+      "claim": "Phi (from campaign h*-closed form) equals the W-form sum M'[i][j] a_i b_j + la.a + lb.b + phi0, all parameters symbolic",
+      "kind": "all-parameter symbolic",
+      "scope": "k = 1..7",
+      "bad": 0,
+      "script": "wform_sym.py"
+    },
+    {
+      "id": "C_psi_closed_form",
+      "claim": "explicit psi closed form (proved-general) equals numeric M'-solve (Gaussian elimination on campaign pipeline)",
+      "kind": "numeric",
+      "scope": "k = 1..12, 30 seeded centers each, all 2^k dl per center: 245700 points",
+      "points": 245700,
+      "bad": 0,
+      "script": "psi_closed.py vs psi_test.psi_table"
+    },
+    {
+      "id": "D1_cube_sum_law_psi_level",
+      "claim": "sum_dl (-1)^psi = 2^k (-1)^(H1+Ek) [E_<k = 0] = 2^k c_k",
+      "kind": "numeric, seeded",
+      "scope": "k = 1..14, 120 centers each (1680 centers)",
+      "bad": 0,
+      "script": "battery.py sec_D"
+    },
+    {
+      "id": "D2_psi_affinity_numeric",
+      "claim": "psi has ANF degree <= 1 in dl at every tested center",
+      "kind": "numeric, seeded",
+      "scope": "k = 1..14, 120 centers each",
+      "bad": 0,
+      "script": "battery.py sec_D"
+    },
+    {
+      "id": "D3_psi_constant_law_numeric",
+      "claim": "psi(0) = H_1 + (kappa E)_k unconditionally; = H_1 + E_k on the E-locus",
+      "kind": "numeric, seeded",
+      "scope": "k = 1..14, 120 centers each",
+      "bad": 0,
+      "script": "battery.py sec_D"
+    },
+    {
+      "id": "E_cube_end_to_end_true_Phi",
+      "claim": "sum over cube of (-1)^Phi == 2^(2k) c_k with TRUE Phi (campaign hstar_closed + Phi definition), independent of all psi machinery",
+      "kind": "exact census + seeded sample",
+      "scope": "k=1: 8 center settings (exhaustive); k=2: 128 (exhaustive); k=3: 2048 (full census, all center-digit settings x 512 cube points); k=4: 40 sampled centers; k=5: 12 sampled centers",
+      "bad": 0,
+      "script": "battery.py sec_E (reuses oc_cube12.py conventions read-only)"
+    },
+    {
+      "id": "F_psi_laws_all_parameter_symbolic",
+      "claim": "(i) psi ANF has zero c-degree>=2 monomials; (ii) E = (1+H) L digit-wise for n<k; (iii) const(psi)+H_1+E_k reduces to exactly 0 under D_n -> non-D part of L_n",
+      "kind": "all-parameter symbolic",
+      "scope": "k = 1..10",
+      "bad": 0,
+      "script": "psi_sym.py, psi_law.py, psi_law_910.py"
+    },
+    {
+      "id": "F_collapse_numeric",
+      "claim": "W, sigma series and T_1(3) = sigma_3 sample identities vs independent series inversion",
+      "kind": "numeric, seeded",
+      "scope": "k = 5,6,7, 60 centers each",
+      "bad": 0,
+      "script": "inline checks (session log)"
+    }
+  ],
+  "determinism": {
+    "protocol": "full battery run twice (battery_run1.json, battery_run2.json), fixed seeds",
+    "identical_modulo_elapsed": true
+  },
+  "proved_general": [
+    "Lemma 1.1 (star): r(z^2) c(z) = r(z); digit form sum_s r_s c_{2s+gamma} = r_{k-gamma}",
+    "Theorem 1.2: S2(b)-linear, lin(Q_0) = F x_0 (x-side both regimes, y-side regrouping via symmetric Bm + star lemma)",
+    "Lemma 2.1: W-form quadratic part of the cube phase (coefficient extraction at general k); full W-form with the §1 linear/constant extraction",
+    "Theorem 2.2: M'^{-1}[i][j] = sigma_{k-1-i-j} (full two-sided inverse); T(N) = sigma_N; (M'^{-1}E)_i = sigma_{k-2i}; (M'^{-1}O)_j = sigma_{k-1-2j}; <O, M'^{-1}E> = sigma_1",
+    "psi-formula (boxed, §2.3) and claim (a): psi affine in dl",
+    "claim (b): L(z) = kappa(z) E(z) mod z^k, hence psi_lin = 0 iff E_<k = 0",
+    "claim (c): psi(0) = H_1 + (kappa E)_k unconditionally; = H_1 + E_k on the locus",
+    "claim (d): CUBE: sum_cube (-1)^Phi = 2^(2k) c_k at all k",
+    "consequence: carrier Open C closed at general (k,L), interior strata"
+  ],
+  "proved_finite": [
+    "all-parameter symbolic certificates: S2(b) k<=32 (cumulative), W-form k<=7, psi-claims k<=10, y-side pieces k<=13",
+    "exhaustive true-Phi census k<=3 (all center-digit settings)",
+    "numeric sample certificates: psi closed form k<=12 (245700 points), psi-law k<=14 (1680 centers), true-Phi sampled k=4,5",
+    "prior-session: oc_cube12 k=1,2 exhaustive (re-confirmed 0 bad)"
+  ],
+  "open": [
+    "boundary sign of the measured stratum law Z at k = L-1 (campaign open; NOT claimed here). Consistency established: boundary support condition E = 0 mod 2^(L-1) is digit-for-digit the same condition (E_j = 0, j<k) as CUBE's support; the exhaustive k<=3 census covers every center setting arising at the boundary for those depths. The psi-machinery applied to the in-stratum sub-cube (tops <= k-2) is the natural route to the boundary sign; not executed.",
+    "Open A / Open B: unchanged, outside scope"
+  ],
+  "boundary_k_eq_L_minus_1": {
+    "status": "consistent; sign not claimed",
+    "support_law_match": "E_j = 0 for j < k (width k+3 E) coincides digit-for-digit with the boundary support E = 0 mod 2^(L-1) at k = L-1",
+    "note": "CUBE is a pure depth-k identity; the measured boundary sign is a different Gauss sum (in-stratum sub-cube)"
+  },
+  "hypotheses_used": [
+    "h* closed form (CARRIER_OPEN_AB, campaign proved-general)",
+    "S2(a) (campaign proved-general)",
+    "uniqueness of h* (CARRIER_ALLK §3.2, proved-general)",
+    "Lemma 7 / anti-triangular Bm and r(z)c(z)=1 mod z^k (INNER_PROMOTION_G1G2, proved-general)",
+    "Theorem EXCL (EXCL_PROMOTION, proved-general)",
+    "c_k law at width k+3 (CARRIER_OPEN_AB)"
+  ],
+  "failures": [],
+  "bugs_found_and_fixed_during_session": [
+    "psi-piece monomial parsing (var-list vs joined-string) causing false E-law mismatch",
+    "E-theory parity: digit n of N(A,B) carries (B^2)_{n-1} = B_{(n-1)/2} for n odd (not n even)",
+    "missing D_k (delta top digit) on the Phi-definition side of the W-form check",
+    "off-by-one in a hand-rolled numeric cpoly (cl[k-1-j] vs cl[k-j]) that produced a false contradiction; machine values were correct"
+  ]
+}

@@ -1,0 +1,425 @@
+{
+ "layer": "G4",
+ "title": "The critical line of the G4 short-character interior (r = t + p0): Hankel profile law, resonance, proved-general range law, exact evaluation, open composition problem",
+ "note": "notes/kcov3/G4_CRITICAL_LINE.md",
+ "branch": "research/kcov-iv-invariance-20261216",
+ "date": "2026-12-17",
+ "arithmetic": "exact integer (Python ints, XOR/parity); no floating point; no C used anywhere in this attack (no C sources exist); determinism established by seeded double runs instead of compilation/ASan",
+ "conventions": "identical to notes/kcov3/JOINT_LAYER_G4.md section 0, notes/kcov3/G4_OPEN_CLASSES.md sections 0/5 and notes/kcov3/G4_SHORT_INTERIOR.md section 0; additionally w = r - t, chiA/chiB = even/odd deinterlace of the chi window, X = floor((r-1)/2), Y = floor((r-2)/2), star = F2 convolution",
+ "all_exact_checks_pass": true,
+ "failures": [],
+ "checks": {
+  "r1a_closed_form_vs_engine": {
+   "description": "e4 rerun: Hankel profile identity vs engine K_matrix; linear parts vs ell_vector; zero criterion; sign formula sig = f0 ^ par((M^-1 e).o)",
+   "points": 500,
+   "seed": 2027,
+   "bad": {
+    "tried": 500,
+    "bad_g": 0,
+    "bad_e": 0,
+    "bad_sig": 0,
+    "bad_zero": 0
+   },
+   "pass": true
+  },
+  "r1b_online_official_sweep": {
+   "description": "critical-line-only sweep (harness inherits r := t+p0 from predecessor e10_official.py; off-line counters dead, see note section 8 item 4)",
+   "points": 3000,
+   "seed": 20261216,
+   "double_run_deterministic": true,
+   "counters_run1": {
+    "profile_ok": 3000,
+    "profile_bad": 0,
+    "rank_ok": 2072,
+    "rank_bad": 0,
+    "zero_ok": 3000,
+    "zero_bad": 0,
+    "sign_ok": 2072,
+    "sign_bad": 0,
+    "stair_sig_ok": 0,
+    "stair_sig_bad": 0,
+    "f_sig_ok": 0,
+    "f_sig_bad": 0,
+    "gt_ok": 149,
+    "gt_bad": 0,
+    "mono_ok": 241,
+    "mono_bad": 0,
+    "crit_res_ok": 2072,
+    "crit_res_bad": 0,
+    "offline_rank_ok": 0,
+    "offline_rank_bad": 0,
+    "crit_range_ok": 2072,
+    "crit_range_bad": 0
+   },
+   "all_bad_zero": true,
+   "pass": true
+  },
+  "r4_offline_all_regime_sweep": {
+   "description": "OFF-line sweep over all regimes (the e7/e8-partB/e10 harnesses hard-set r = t+p0 so their off-line branches were dead code): rank composition law, sign displacements, top laws, zero criterion, head invertibility, never-zero-off-line, GT at L<=7",
+   "points": 3000,
+   "seed": 20261217,
+   "double_run_deterministic": true,
+   "regime_counts": {
+    "stair": 2346,
+    "crit": 421,
+    "fside": 233,
+    "gt": 190,
+    "gtbad": 0,
+    "pts": 3000,
+    "zero_offline": 0
+   },
+   "bad": {},
+   "pass": true
+  },
+  "r1c_critical_cells_recensus": {
+   "description": "fresh critical-line cell censuses; values via the eval_point path (itself engine-validated per point in R1-A/R1-B/R4); value-set completeness {0} u {+-2^(2L-s): 0<=s<=p0-1} per cell",
+   "cells": [
+    {
+     "cell": "L5_t5_p0_2",
+     "npts": 8192,
+     "vals": {
+      "(0, 0)": 2048,
+      "Z": 2048,
+      "(1, 0)": 2048,
+      "(1, 1)": 2048
+     },
+     "gt_mode": "full",
+     "gt_checked": 8192,
+     "gt_bad": 0,
+     "rank_bad": 0,
+     "zero_bad": 0,
+     "sign_bad": 0,
+     "value_set_complete": true,
+     "mags": [
+      0,
+      9,
+      10
+     ]
+    },
+    {
+     "cell": "L5_t5_p0_3",
+     "npts": 32768,
+     "vals": {
+      "(0, 0)": 4096,
+      "Z": 4096,
+      "(1, 0)": 4096,
+      "(1, 1)": 4096,
+      "(2, 0)": 8192,
+      "(2, 1)": 8192
+     },
+     "gt_mode": "full",
+     "gt_checked": 32768,
+     "gt_bad": 0,
+     "rank_bad": 0,
+     "zero_bad": 0,
+     "sign_bad": 0,
+     "value_set_complete": true,
+     "mags": [
+      0,
+      8,
+      9,
+      10
+     ]
+    },
+    {
+     "cell": "L6_t6_p0_3",
+     "npts": 16384,
+     "vals": {
+      "(0, 0)": 2048,
+      "Z": 2048,
+      "(1, 0)": 2048,
+      "(1, 1)": 2048,
+      "(2, 0)": 4096,
+      "(2, 1)": 4096
+     },
+     "gt_mode": "1/16 spot",
+     "gt_checked": 1018,
+     "gt_bad": 0,
+     "rank_bad": 0,
+     "zero_bad": 0,
+     "sign_bad": 0,
+     "value_set_complete": true,
+     "mags": [
+      0,
+      10,
+      11,
+      12
+     ]
+    },
+    {
+     "cell": "L7_t7_p0_4",
+     "npts": 49152,
+     "vals": {
+      "(0, 0)": 3072,
+      "Z": 3072,
+      "(1, 0)": 3072,
+      "(1, 1)": 3072,
+      "(2, 0)": 6144,
+      "(2, 1)": 6144,
+      "(3, 0)": 12288,
+      "(3, 1)": 12288
+     },
+     "gt_mode": "1/16 spot",
+     "gt_checked": 3059,
+     "gt_bad": 0,
+     "rank_bad": 0,
+     "zero_bad": 0,
+     "sign_bad": 0,
+     "value_set_complete": true,
+     "mags": [
+      0,
+      11,
+      12,
+      13,
+      14
+     ]
+    }
+   ],
+   "pass": true
+  },
+  "r1d_t7_continuation": {
+   "description": "t=7 sampled critical cells (continuation of predecessor e8 part A, fresh seed)",
+   "cells": [
+    {
+     "cell": "L6_t7_p0_2",
+     "npts": 12288,
+     "vals": {
+      "(0, 0)": 3072,
+      "Z": 3072,
+      "(1, 0)": 3072,
+      "(1, 1)": 3072
+     },
+     "gt_checked": 805,
+     "gt_bad": 0,
+     "value_set_complete": true
+    },
+    {
+     "cell": "L7_t7_p0_4",
+     "npts": 49152,
+     "vals": {
+      "(1, 0)": 3072,
+      "(1, 1)": 3072,
+      "(0, 0)": 3072,
+      "Z": 3072,
+      "(2, 1)": 6144,
+      "(2, 0)": 6144,
+      "(3, 0)": 12288,
+      "(3, 1)": 12288
+     },
+     "gt_checked": 3084,
+     "gt_bad": 0,
+     "value_set_complete": true
+    }
+   ],
+   "pass": true
+  },
+  "r3_smallest_multiscale_cell": {
+   "description": "full re-census of (L,t,p0) = (5,4,3), r=7: exhaustive chiD x c x chiH, per-point engine checks, FULL ground truth; tau distribution recorded",
+   "cell": {
+    "cell": "L5_t4_p0_3",
+    "npts": 8192,
+    "vals": {
+     "(0, 0)": 1024,
+     "Z": 1024,
+     "(1, 0)": 1024,
+     "(1, 1)": 1024,
+     "(2, 0)": 2048,
+     "(2, 1)": 2048
+    },
+    "tau_distribution": {
+     "-1": 2048,
+     "0": 2048,
+     "1": 4096
+    },
+    "gt_mode": "full",
+    "gt_checked": 8192,
+    "gt_bad": 0,
+    "res_bad": 0,
+    "rank_bad": 0,
+    "zero_bad": 0,
+    "sign_bad": 0,
+    "value_set_complete": true,
+    "mags": [
+     0,
+     8,
+     9,
+     10
+    ]
+   },
+   "pass": true
+  },
+  "r2_top_law_sweep": {
+   "description": "seeded sweep asserting Theorem C2 top laws in all regimes + monomial-window profile law + p0=1 profile-zero",
+   "points": 1200,
+   "seed": 424242,
+   "regime_counts": {
+    "stair": 975,
+    "crit": 152,
+    "fside": 73,
+    "mono_window_cells": 495,
+    "p0_1_crit": 102
+   },
+   "bad": {},
+   "note": "first run flagged 437 'mono' failures off the critical line: the asserted form was valid only on the line (w = p0); corrected law g_m = h_{m+1} ^ r_{w-1-m}[0<=w-1-m<=t-1] verified separately on 20,812 profile entries, 0 bad (see note section 8 item 3)",
+   "pass": true
+  },
+  "r2b_exhaustive_small_cell_proof_steps": {
+   "description": "every critical point of (t,p0), t=2..5, p0<t, L in {(r+3)/2, (r+3)/2+1} (rounded up), all chiD/c/chiH: f-sheet band Psi_m = 0 for m >= w; resonance g_{p0-1} = 0; p0=1 profile identically zero; rank K <= p0-1 by direct F2 rank",
+   "critical_points": 34720,
+   "rank_evaluations": 371008,
+   "bad": {
+    "band": 0,
+    "res": 0,
+    "rankrange": 0,
+    "p1zero": 0
+   },
+   "pass": true
+  },
+  "mono_corrected_law": {
+   "description": "corrected monomial-window profile law, all anti-diagonals m in [0, 2L-2]",
+   "profile_entries": 20812,
+   "bad": 0,
+   "seed": 999,
+   "pass": true
+  },
+  "f0_observation": {
+   "description": "machine observation f0 = chiD_{t-1} (algebra open, carried from G4_SHORT_INTERIOR.md item 12)",
+   "tried": 400,
+   "bad": 0,
+   "seed": 31415,
+   "pass": true
+  },
+  "salvaged_e6_census": {
+   "description": "predecessor's exhaustive critical-line census t=2..6 (re-checked for internal consistency; not re-run)",
+   "cells": 48,
+   "points": 2134656,
+   "value_set_complete_cells": 48,
+   "gt_spot_checks_cumulative": 133910,
+   "gt_bad": 0,
+   "pass": true
+  },
+  "salvaged_e8_partA_t7": {
+   "description": "predecessor's t=7 census (log lines only; value dicts lost when the session died)",
+   "cells": 6,
+   "gt_spot_checks": 54102,
+   "gt_bad": 0,
+   "value_dicts_lost": true,
+   "pass": true
+  },
+  "salvaged_v12b_v12c_logs": {
+   "description": "interior-session adversarial off-line rank/value law logs (largest surviving off-line evidence before R4)",
+   "v12b": {
+    "tried": 217536,
+    "law_bad": 0,
+    "rank_bad": 0,
+    "gt": 13689,
+    "gt_bad": 0
+   },
+   "v12c": {
+    "tried": 58880,
+    "law_bad": 0,
+    "rank_bad": 0,
+    "gt": 3659,
+    "gt_bad": 0
+   },
+   "pass": true
+  }
+ },
+ "laws": {
+  "theorem_C1_hankel_profile_law": "PROVED-GENERAL: K[i][j] = g_{i+j} with g_m = h_{m+1} ^ Psi_m, Psi_m = XOR_{k=t-1..2t-2} rho_k [(chiA*chiA)_{m+k+1} ^ (chiB*chiB)_{m+k} ^ (chiA*chiB)_{m+k+1}]; rank K <= tau+1",
+  "corollary_C1_1_f_sheet_band": "PROVED-GENERAL: Psi_m = 0 for m >= w (w = r-t); Psi = 0 identically at r <= t",
+  "theorem_C2_top_antidiagonal_laws": "PROVED-GENERAL: on-line g_{p0-1} = 0 (resonance); stair side g_{p0-1} = 1 and g_{p0-2} = h_{p0-1} ^ [r = t+p0-1]; f side g_{w-1} = 1; monomial window c = 2^(r-1): g_m = h_{m+1} ^ r_{w-1-m} for 0 <= w-1-m <= t-1, else g_m = h_{m+1}",
+  "theorem_C3_critical_line_range_law": "PROVED-GENERAL (upgrade of the machine law in G4_SHORT_INTERIOR.md section 5): on the line tau <= p0-2, rank K <= p0-1, SJ in {0} u {(-1)^sig 2^(2L-s): 0 <= s <= p0-1}; the rigid scales 2^(2L-p0) = 2^(2L-w) are never attained",
+  "theorem_C4_exact_evaluation": "PROVED-GENERAL reduction: SJ = 0 iff a live linear coefficient beyond tau is nonzero; else SJ = (-1)^(f0 ^ par((M^-1 e).o)) 2^(2L-s), s = rank K; head-invertibility instance s = tau+1 is machine-only (open)",
+  "theorem_C5_p0_1_collapse": "PROVED-GENERAL: at p0 = 1 on the line g = 0 identically; SJ = (-1)^f0 2^(2L) iff the f-linear part vanishes (e = o = 0), else 0",
+  "offline_rank_composition": "PROVED-FINITE (machine): rank K = max(p0, max(0, r-t)) off the line; never zero off the line",
+  "sign_displacements": "PROVED-FINITE (machine): stair side dp = h_{p0-1} ^ [r = t+p0-1]; f side dp = f0 ^ [r = t+p0+1]; hence SJ = (-1)^f0 SS (stair deep), (-1)^(f0+1) SS (precritical), -S2v (postcritical), +S2v (f deep)",
+  "critical_line_value_set_completeness": "PROVED-FINITE (machine, exhaustively censused cells only): {0} u {+-2^(2L-s): 0 <= s <= p0-1} fully attained"
+ },
+ "negative_knowledge": [
+  "the e7/e8-partB/e10 harnesses hard-set r = t+p0: all their off-line assertion branches were dead code; R4 is the fresh all-regime verification",
+  "the monomial-window law with the r_{p0-1-m} term for all m < p0 is valid only on the critical line; off-line the r-term stops at m = w-1 (437 observed failures of the wrong form, corrected law 20,812 entries 0 bad)",
+  "e5's surviving f-side check (dp = f0 at all f-side points) contradicts the verified e8/e10 law (dp = f0 ^ [postcritical]); R4 confirms e8/e10; e5's script is a pre-correction variant and has no surviving log",
+  "the predecessor's e8 part B, e10 official run and degprobe never completed; e8_t7_census.json and e10 counters were never written; degprobe_log.txt is empty; final_sweep.py is an import stub",
+  "the 47-byte logs (e7_log.txt, e10_log.txt) contain only e4_sign.py's import-time self-test line ('tried 500 bad_g 0 ...'), which is printed by every script importing e4_sign and is NOT evidence about the importing script"
+ ],
+ "ledger": {
+  "proved_general": [
+   "Theorem C1 (Hankel profile law + rank ceiling rank K <= tau+1)",
+   "Corollary C1.1 (f-sheet band supp Psi <= [0, w-1])",
+   "Theorem C2 (top anti-diagonal laws: resonance, stair top+second, f top, monomial-window law)",
+   "Theorem C3 (critical-line range law; rigid scales never attained) - upgrade of a machine law",
+   "Theorem C4 as a reduction (exact evaluation; zero criterion; sign via head when invertible)",
+   "Theorem C5 (p0 = 1 collapse)"
+  ],
+  "proved_finite": [
+   "off-line rank-composition law rank K = max(p0, max(0, r-t)) and never-zero off-line",
+   "off-line sign-displacement laws (stair/f side); on-line head invertibility s = tau+1",
+   "critical-line value-set completeness {0} u {+-2^(2L-s), 0 <= s <= p0-1} at every exhaustively censused cell (48 e6 cells + 6 e8 t7 cells + committed censuses + fresh R1-C/R3 cells)",
+   "f0 = chiD_{t-1} (machine)"
+  ],
+  "open": [
+   "algebraic composition step: rank(H_h + K_f) = max(p0, max(0, r-t)) off the line and head invertibility s = tau+1 on it; obstruction localized: nested anti-diagonal bands corrupt the deeper sheet's anti-triangular corner (dirty iff w >= 1 and p0 >= 2 on the stair side; iff 2w >= t+1 or p0+w >= t+1 on the f side)",
+   "non-algorithmic closed form for (s, sig) on the line (exact algorithmic evaluation available via C4; s is an explicit one-bit formula at p0 <= 2; from p0 = 3 the bits g_0..g_{p0-2} have no hand characterization); degprobe (ANF degree of the value map c -> (s,sig) at fixed (chiD,chiH)) designed but never completed",
+   "sign-displacement proofs and the f0 = chiD_{t-1} identity",
+   "items carried from G4_SHORT_INTERIOR.md section 7 items 12-13"
+  ]
+ },
+ "smallest_open_cases": {
+  "composition_stair_side": "(t, p0, r) = (3, 2, 4), L = 3: f-band reaches anti-diagonal 0 under the h-corner; rank = 2 = max(p0, w) verified at all points, no proof",
+  "composition_f_side": "(t, p0, r) = (3, 1, 5), L = 4: Psi-junk meets the B-sheet corner (2w = 4 >= t+1 = 4)",
+  "closed_form_first_data_dependent_rank": "(t, p0, r) = (3, 2, 5), L = 4: s in {0,1} decided by the single bit g_0 = h_1 ^ Psi_0; no hand characterization of Psi_0",
+  "closed_form_smallest_multiscale": "(t, p0, r) = (4, 3, 7), L = 5 (e6 cell L5_t4_p0_3, re-censused in R3): value set {0, +-2^8, +-2^9, +-2^10} complete, tau in {-1,0,1} with multiplicities {2048, 2048, 4096}",
+  "p0_1_zero_locus": "(t, p0, r) = (2, 1, 3), L = 3: characterize {(chiD, c) : (e, o) = (0, 0)}; exhaustively censused 16 zero / 16 (-1)^f0 2^(2L)"
+ },
+ "reproducibility": {
+  "scratch": "~/scratch/g4crit/",
+  "predecessor_scripts": [
+   "e1_verify.py",
+   "e2_explore.py",
+   "e3_hankel.py",
+   "e4_sign.py",
+   "e5_offline_law.py",
+   "e6_crit_census.py",
+   "e6b_crit_census.py",
+   "e6blib.py",
+   "e7_validate.py",
+   "e8_final.py",
+   "e10_official.py",
+   "degprobe.py",
+   "final_sweep.py",
+   "e6_census.json",
+   "*.log"
+  ],
+  "salvage_scripts": [
+   "r1_salvage_validate.py",
+   "r1_salvage_results.json",
+   "r2_topcheck.py",
+   "r3_cell_L5_t4_p0_3.py",
+   "r3_cell_L5_t4_p0_3.json",
+   "r4_offline_sweep.py",
+   "r4_offline_results.json"
+  ],
+  "engines": [
+   "~/scratch/g4int/engine.py",
+   "~/scratch/g4open/lib.py"
+  ],
+  "seeds": {
+   "r1a_import_selftest_and_A": 2027,
+   "r1b": 20261216,
+   "r1c": 7,
+   "r1d": 88,
+   "r2": 424242,
+   "r2b_inline": "range-based exhaustive",
+   "mono_corrected": 999,
+   "r3": "exhaustive",
+   "r4": 20261217,
+   "f0_check": 31415
+  },
+  "double_run_determinism": {
+   "r1b": true,
+   "r4": true
+  },
+  "ground_truth": "lib.direct_SJ: direct enumeration over F2^(2L), exact; GT capped at L <= 7 in sweeps, full at 2L <= 11 in cell censuses, 1/16 spot above"
+ }
+}
