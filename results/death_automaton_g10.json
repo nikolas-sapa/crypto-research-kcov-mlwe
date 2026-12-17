@@ -1,0 +1,283 @@
+{
+ "experiment": "G10: six-bit/death-rank automaton closed at general precision",
+ "date": "2026-12-16",
+ "branch": "research/kcov-iv-invariance-20261216",
+ "note": "notes/kcov3/DEATH_AUTOMATON_G10.md",
+ "gap_target": "G10 of UNIFIED_PROOF_DRAFT.md section 5",
+ "arithmetic": "exact integer only: C (uint64 carryless F2[q]/q^L arithmetic) and Python int; no floating point anywhere",
+ "scratch_sources": [
+  "~/scratch/g10/g10_sweep.c (full sweep, this artifact)",
+  "~/scratch/g10/g10_py_check.py (independent Python implementation, cross-check at L=2,3)"
+ ],
+ "definitions": {
+  "ring": "R_L = F2[q]/(q^L), q = 2, carryless",
+  "state": "S = (H,A,B,D), H,D in R_L, A,B in R_{L-1}",
+  "norm": "N(x,y) = x^2 XOR q(xy) XOR q(y^2); ANF: N_n = v_n XOR XOR_{i+j=2n-1,i<j} v_i v_j, v_{2k}=x_k, v_{2k+1}=y_k",
+  "residual": "F_L(S;z) = D XOR H N(z) XOR q(Ay XOR Bx) in R_L, witness z=(x,y) in R_{L-1}^2",
+  "accepted": "witness fiber W_L(S) nonempty",
+  "child": "S' = (H XOR h q^L, A XOR a q^{L-1}, B XOR b q^{L-1}, D XOR d q^L), lift digits w=(h,a,b,d) in F2^4; extended witness z^e = (x XOR e0 q^{L-1}, y XOR e1 q^{L-1})",
+  "obs": "obs(z) = [F_{L+1}(S; z)]_L (bit L of the zero-extended residual); closed form obs(z) = XOR_{i=0}^{L-1} H_i N(z)_{L-i} XOR [Ay]_{L-1} XOR [Bx]_{L-1}",
+  "death_probability": "fraction of the 16 lift patterns w whose child fiber is empty (uniform-lift reading; the exact-measure weighted loss = this times (1 + tracked digit-correlation atoms), G11/G13 debt)"
+ },
+ "theorems_proved_general": {
+  "A_sixbit_law": "for every L>=2, every accepted S, every z in W_L(S), every (e0,e1,h,a,b,d): bit_L(F_{L+1}(S';z^e)) = obs(z) XOR d XOR a y0 XOR b x0 XOR h n0(z) XOR e0 Cx(z) XOR e1 Cy(z), with n0(z)=N(z) mod q = x0, Cx = B0 XOR H0 y0 (L>=3) / B0 XOR H0(1 XOR y0) (L=2, K=2 correction), Cy = A0 XOR H0 x0; and F_{L+1}(S';z^e) = F_L(S;z) mod q^L (inheritance). H=0 included: no step uses H!=0.",
+  "B_resolution": "W_{L+1}(S') = {z^e : z in W_L(S), e in F2^2, six-bit equation = 0} exactly; child accepted iff some parent witness solves the affine e-resolution; six new binary digits are the only new degrees of freedom, so the refinement automaton closes.",
+  "C_death_rank": "for every L>=2 and every accepted state with H even (H=0 included or not), A0=B0=0: all witnesses aligned; Death(S) = {w : w.u(z) = obs(z) XOR 1 for all z in W}, u(z) = (1, y0, x0, n0(z)) = (1, y0, x0, x0); death probability over the 16 uniform lifts = 2^(dim-4) if the system is consistent (dim = 4 - rank of {u(z)}), else 0. The b and h columns coincide, so rank <= 3 and death probability is in {1/8, 1/4, 1/2} when positive.",
+  "C2_immortality": "for every L>=2 and every accepted even-H state with (A0,B0) != (0,0): death probability exactly 0 (all children accepted).",
+  "D_deep_boundary": "H=0 is included in A-C verbatim; for H=0 acceptance is the linear system Ay XOR Bx = D>>1 in R_{L-1} (needs D even), the fiber is the affine coset of ker((x,y) -> Ay XOR Bx), and obs and u are affine functions on it; deep state (0,0,0,0): W = full witness space, obs = 0, Death = {d=1, a=0, b XOR h = 0} (exactly 2 dead lifts, probability 1/8) at every L>=2; scaling map (A,B,D) -> (qA,qB,qD) bijects accepted H=0 states at L onto accepted even-AB H=0 states at L+1 (proved; h0_accepted(L) = h0_even_ab(L+1) confirmed 7=7, 55=55, 439=439).",
+  "birth_deep_masks": "birth states (q^{L-1},0,0,D): Death = {d=1,a=1} for D=0 and {a=0, d XOR b XOR h = 1} for D=q^{L-1}, exactly 4 dead lifts each, at every L>=2 (re-derivation of DEATH_BOUNDARY_CLASSIFICATION Theorem 3, verified L=2..5)"
+ },
+ "sweeps_L2_to_L5": [
+  {
+   "L": 2,
+   "accepted": 38,
+   "witness_rows": 64,
+   "law_rows": 4096,
+   "law_fail": 0,
+   "obs_fail": 0,
+   "inherit_fail": 0,
+   "resolution_comparisons": 608,
+   "resolution_mismatches": 0,
+   "mortal_states": 2,
+   "rank_law_mismatches": 0,
+   "hist_inconsistent": 0,
+   "hist_dim1": 0,
+   "hist_dim2": 2,
+   "hist_dim3": 0,
+   "hist_other": 0,
+   "h0_accepted": 7,
+   "h0_even_ab_accepted": 1,
+   "h0_rank_law_mismatches": 0,
+   "h0_affine_failures": 0,
+   "h0_hist_inconsistent": 0,
+   "h0_hist_dim1": 1,
+   "h0_hist_dim2": 0,
+   "h0_hist_dim3": 0,
+   "deep_state_checks": 1,
+   "deep_state_failures": 0,
+   "birth_mask_failures": 0,
+   "ctl_swapped_ecoef_failures": 512,
+   "ctl_l3coef_at_L2_failures": 1024,
+   "ctl_dropped_constant_mismatches": 2,
+   "ctl_n0_equals_y0_failures": 1024
+  },
+  {
+   "L": 3,
+   "accepted": 534,
+   "witness_rows": 2048,
+   "law_rows": 131072,
+   "law_fail": 0,
+   "obs_fail": 0,
+   "inherit_fail": 0,
+   "resolution_comparisons": 8544,
+   "resolution_mismatches": 0,
+   "mortal_states": 31,
+   "rank_law_mismatches": 0,
+   "hist_inconsistent": 21,
+   "hist_dim1": 0,
+   "hist_dim2": 2,
+   "hist_dim3": 8,
+   "hist_other": 0,
+   "h0_accepted": 55,
+   "h0_even_ab_accepted": 7,
+   "h0_rank_law_mismatches": 0,
+   "h0_affine_failures": 0,
+   "h0_hist_inconsistent": 6,
+   "h0_hist_dim1": 1,
+   "h0_hist_dim2": 0,
+   "h0_hist_dim3": 0,
+   "deep_state_checks": 1,
+   "deep_state_failures": 0,
+   "birth_mask_failures": 0,
+   "ctl_swapped_ecoef_failures": 16384,
+   "ctl_l3coef_at_L2_failures": 0,
+   "ctl_dropped_constant_mismatches": 4,
+   "ctl_n0_equals_y0_failures": 32768
+  },
+  {
+   "L": 4,
+   "accepted": 7958,
+   "witness_rows": 65536,
+   "law_rows": 4194304,
+   "law_fail": 0,
+   "obs_fail": 0,
+   "inherit_fail": 0,
+   "resolution_comparisons": 127328,
+   "resolution_mismatches": 0,
+   "mortal_states": 479,
+   "rank_law_mismatches": 0,
+   "hist_inconsistent": 405,
+   "hist_dim1": 0,
+   "hist_dim2": 2,
+   "hist_dim3": 72,
+   "hist_other": 0,
+   "h0_accepted": 439,
+   "h0_even_ab_accepted": 55,
+   "h0_rank_law_mismatches": 0,
+   "h0_affine_failures": 0,
+   "h0_hist_inconsistent": 54,
+   "h0_hist_dim1": 1,
+   "h0_hist_dim2": 0,
+   "h0_hist_dim3": 0,
+   "deep_state_checks": 1,
+   "deep_state_failures": 0,
+   "birth_mask_failures": 0,
+   "ctl_swapped_ecoef_failures": 524288,
+   "ctl_l3coef_at_L2_failures": 0,
+   "ctl_dropped_constant_mismatches": 20,
+   "ctl_n0_equals_y0_failures": 1048576
+  },
+  {
+   "L": 5,
+   "accepted": 122646,
+   "witness_rows": 2097152,
+   "law_rows": 134217728,
+   "law_fail": 0,
+   "obs_fail": 0,
+   "inherit_fail": 0,
+   "resolution_comparisons": 1962336,
+   "resolution_mismatches": 0,
+   "mortal_states": 7519,
+   "rank_law_mismatches": 0,
+   "hist_inconsistent": 6933,
+   "hist_dim1": 0,
+   "hist_dim2": 2,
+   "hist_dim3": 584,
+   "hist_other": 0,
+   "h0_accepted": 3511,
+   "h0_even_ab_accepted": 439,
+   "h0_rank_law_mismatches": 0,
+   "h0_affine_failures": 0,
+   "h0_hist_inconsistent": 438,
+   "h0_hist_dim1": 1,
+   "h0_hist_dim2": 0,
+   "h0_hist_dim3": 0,
+   "deep_state_checks": 1,
+   "deep_state_failures": 0,
+   "birth_mask_failures": 0,
+   "ctl_swapped_ecoef_failures": 16777216,
+   "ctl_l3coef_at_L2_failures": 0,
+   "ctl_dropped_constant_mismatches": 148,
+   "ctl_n0_equals_y0_failures": 33554432
+  }
+ ],
+ "cross_checks": {
+  "independent_python_implementation_L2_L3": [
+   {
+    "L": 2,
+    "accepted": 38,
+    "witness_rows": 64,
+    "law_rows": 4096,
+    "law_fail": 0,
+    "obs_fail": 0,
+    "inherit_fail": 0,
+    "res_comp": 608,
+    "res_fail": 0,
+    "mortal_states": 2,
+    "rank_fail": 0,
+    "rank_hist": {
+     "(True, 2)": 2
+    },
+    "h0_accepted": 7,
+    "h0_rank_fail": 0,
+    "h0_affine_fail": 0,
+    "deep_checked": 1,
+    "deep_fail": 0
+   },
+   {
+    "L": 3,
+    "accepted": 534,
+    "witness_rows": 2048,
+    "law_rows": 131072,
+    "law_fail": 0,
+    "obs_fail": 0,
+    "inherit_fail": 0,
+    "res_comp": 8544,
+    "res_fail": 0,
+    "mortal_states": 31,
+    "rank_fail": 0,
+    "rank_hist": {
+     "(False, None)": 21,
+     "(True, 3)": 8,
+     "(True, 2)": 2
+    },
+    "h0_accepted": 55,
+    "h0_rank_fail": 0,
+    "h0_affine_fail": 0,
+    "deep_checked": 1,
+    "deep_fail": 0
+   }
+  ],
+  "python_matches_C_counts": true,
+  "prior_artifacts_reproduced": {
+   "sixbit_refinement_L3": {
+    "accepted": 534,
+    "coefficient_rows": 2048,
+    "acceptance_comparisons": 8544,
+    "control_row_failures": 512
+   },
+   "death_rank_histograms": {
+    "L3": {
+     "inconsistent": 21,
+     "dim3_prob_1_2": 8,
+     "dim2_prob_1_4": 2
+    },
+    "L4": {
+     "inconsistent": 405,
+     "dim3_prob_1_2": 72,
+     "dim2_prob_1_4": 2
+    }
+   },
+   "accepted_censuses": {
+    "L2": 38,
+    "L3": 534,
+    "L4": 7958
+   },
+   "deep_h0_even_class": {
+    "L2": 1,
+    "L3": 7,
+    "L4": 55,
+    "L5_new": 439
+   }
+  },
+  "prior_artifacts_reproduced_pass": true
+ },
+ "negative_controls": {
+  "swapped_e_coefficients": "fails (must fail): per-s failure counts 512/16384/524288/16777216 at L=2/3/4/5 (row-level 16/512/... matching the original sixbit control's 512 rows at L3)",
+  "L3_Cx_used_at_L2": "fails exactly at L=2 (1024 s-rows) and nowhere else (0 at L=3,4,5): the K=2 correction is real and correctly scoped",
+  "dropped_constant_column": "rank-law prediction mismatches 2/4/20/148 states at L=2/3/4/5 (20 at L4 = 19 mortal + 1 H=0, consistent with the prior artifact's 19 on mortal states alone)",
+  "n0_replaced_by_y0": "fails (must fail): 1024/32768/1048576/33554432 s-rows",
+  "all_negative_controls_effective": true
+ },
+ "new_exact_values": {
+  "L5": {
+   "accepted_states": 122646,
+   "witness_rows": 2097152,
+   "law_rows": 134217728,
+   "mortal_states": 7519,
+   "mortal_hist": {
+    "inconsistent": 6933,
+    "dim3_prob_1_2": 584,
+    "dim2_prob_1_4": 2
+   },
+   "h0_accepted": 3511,
+   "h0_even_ab": 439,
+   "h0_death_positive": {
+    "count": 1,
+    "identity": "deep state only, prob 1/8"
+   }
+  },
+  "chain_count_consistency": "consistent death-prob-1/2 mortal counts 8 (L3) -> 72 (L4) -> 584 (L5) = 512+64+8 match the regeneration chain counts 8->64->512 (v1), 8->64 (v2), 8 (v3) of the six-bit note",
+  "h0_scaling_identity": "h0_accepted(L) = h0_even_ab_accepted(L+1) proved and confirmed 7=7, 55=55, 439=439"
+ },
+ "validation_scope": {
+  "exhaustive": "L=2,3,4,5: every accepted state, every witness, all 64 six-bit assignments (law), all 16 children with literal full witness sweeps over R_L^2 (resolution), all mortal and H=0 states (rank law)",
+  "totals": {
+   "law_rows": 138547200,
+   "witness_rows": 2164800,
+   "resolution_comparisons": 2098816,
+   "states_swept": "all 2^6 + 2^10 + 2^14 + 2^18 states at L=2..5"
+  }
+ },
+ "all_exact_checks_pass": true
+}

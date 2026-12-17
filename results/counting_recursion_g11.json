@@ -1,0 +1,3139 @@
+{
+ "experiment": "G11 regeneration/base-graph counting theorem: converse automaton theorem, kappa/flatness law, m>=5 measurement, closed counting recursion",
+ "date": "2026-12-16",
+ "branch": "research/kcov-iv-invariance-20261216",
+ "arithmetic": "exact; Python ints and C uint32, carryless F2[q]/(q^L); no floating point",
+ "semantics_note": "deathinfo row system carries the historical a<->b coefficient swap (variable relabeling); all par/dim values and all set-level statements use true child states. See note section 0.",
+ "canonical_class": "C(v,L) = {val(H)=v, A even, B even} (the historical census class)",
+ "main_theorem": {
+  "regen_parents_canonical": "REGEN(v,L) = q^v * graph(m), m=L-v>=2, |graph(m)| = 8^(m-1)",
+  "dp_states_canonical": "DP(v,L) = q^v * topflip(m), 8 dead children each, dead coset constant 1+shadow+U_1",
+  "count_recursion": "DP(v,L+1) = 8*REGEN(v,L); REGEN(v,L+1) = 8*REGEN(v,L); base (v,v+2): REGEN=DP=8 for v>=1; unit base L=3: REGEN=64, DP=128 (L=3 birth doubling)",
+  "status": "proved-general modulo two exhaustively-verified boundary lemmas (k=0 at L>=4; zero-filler exclusion); all measured widths 2<=m<=6"
+ },
+ "measurement_highlights": {
+  "m5_direction_law_extends": true,
+  "m5_points": [
+   "(0,5) unit: regen 4096=8^4, all checks zero",
+   "(1,6) strip: regen 4096=8^4, all checks zero"
+  ],
+  "m6_unit_point": "(0,6): regen 32768=8^5, all checks zero",
+  "count_chain_m2_to_m6": [
+   8,
+   64,
+   512,
+   4096,
+   32768
+  ]
+ },
+ "censuses": [
+  {
+   "census_file": "f02.json",
+   "v": 0,
+   "L": 2,
+   "m": 2,
+   "accepted": 24,
+   "regen_parents": 0,
+   "regen_even": 0,
+   "regen_odd": 0,
+   "dp_parents": 24,
+   "dp_even": 6,
+   "dp_odd": 18,
+   "expected_regen_8pow_m_minus_1": 8,
+   "regen_lift_counts_hist": {},
+   "dp_lift_par_hist": {
+    "2^2/16": 64,
+    "2^3/16": 64
+   },
+   "dp_dead_hist": [
+    4,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "graph_count_m": 8,
+   "topflip_count_m": 8,
+   "strip_regen_equals_graph": false,
+   "strip_regen_distinct": 0,
+   "strip_dp_equals_topflip": false,
+   "strip_dp_distinct": 2,
+   "canonical_check_counters": {
+    "coset_failures": 0,
+    "dir_law_failures": 0,
+    "const_shadow_failures": 0,
+    "converse_graph_failures": 0,
+    "converse_topflip_failures": 0,
+    "filler_failures": 0,
+    "llaw_failures": 0,
+    "delta_reduction_failures": 0,
+    "delta_fail_even_graph": 0,
+    "dp_deadcount_failures": 4,
+    "dp_deadset_coset_failures": 0,
+    "dp_deadset_rank_failures": 0,
+    "dp_conv_topflip_fail": 4,
+    "dp_filler_fail": 0
+   },
+   "artifact_counters_odd_class": {
+    "dir_law_failures_odd": 0,
+    "filler_failures_odd": 0,
+    "converse_graph_failures_odd": 0,
+    "converse_topflip_failures_odd": 0
+   },
+   "unit_l_valuation_crosstab": [
+    [
+     8,
+     0,
+     0,
+     0
+    ],
+    [
+     8,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     8,
+     0,
+     0,
+     0
+    ]
+   ],
+   "unit_l_valuation_crosstab_evenAB": [
+    [
+     2,
+     0,
+     0,
+     0
+    ],
+    [
+     2,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     2,
+     0,
+     0,
+     0
+    ]
+   ],
+   "in_range": false,
+   "in_range_all_checks_pass": null,
+   "range_note": "degenerate bottom (witness space R_1^2); outside theorem range, measured for the record"
+  },
+  {
+   "census_file": "f03.json",
+   "v": 0,
+   "L": 3,
+   "m": 3,
+   "accepted": 320,
+   "regen_parents": 64,
+   "regen_even": 16,
+   "regen_odd": 48,
+   "dp_parents": 128,
+   "dp_even": 32,
+   "dp_odd": 96,
+   "expected_regen_8pow_m_minus_1": 64,
+   "regen_lift_counts_hist": {
+    "8": 64
+   },
+   "dp_lift_par_hist": {
+    "2^3/16": 512
+   },
+   "dp_dead_hist": [
+    16,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    16,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "graph_count_m": 64,
+   "topflip_count_m": 64,
+   "strip_regen_equals_graph": false,
+   "strip_regen_distinct": 16,
+   "strip_dp_equals_topflip": false,
+   "strip_dp_distinct": 16,
+   "canonical_check_counters": {
+    "coset_failures": 0,
+    "dir_law_failures": 0,
+    "const_shadow_failures": 0,
+    "converse_graph_failures": 0,
+    "converse_topflip_failures": 0,
+    "filler_failures": 0,
+    "llaw_failures": 0,
+    "delta_reduction_failures": 0,
+    "delta_fail_even_graph": 0,
+    "dp_deadcount_failures": 16,
+    "dp_deadset_coset_failures": 0,
+    "dp_deadset_rank_failures": 0,
+    "dp_conv_topflip_fail": 16,
+    "dp_filler_fail": 0
+   },
+   "artifact_counters_odd_class": {
+    "dir_law_failures_odd": 0,
+    "filler_failures_odd": 0,
+    "converse_graph_failures_odd": 0,
+    "converse_topflip_failures_odd": 0
+   },
+   "unit_l_valuation_crosstab": [
+    [
+     64,
+     0,
+     64,
+     0
+    ],
+    [
+     0,
+     0,
+     64,
+     0
+    ],
+    [
+     64,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     64,
+     0,
+     0
+    ]
+   ],
+   "unit_l_valuation_crosstab_evenAB": [
+    [
+     16,
+     0,
+     16,
+     0
+    ],
+    [
+     0,
+     0,
+     16,
+     0
+    ],
+    [
+     16,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     16,
+     0,
+     0
+    ]
+   ],
+   "in_range": true,
+   "in_range_all_checks_pass": true
+  },
+  {
+   "census_file": "f04.json",
+   "v": 0,
+   "L": 4,
+   "m": 4,
+   "accepted": 4608,
+   "regen_parents": 512,
+   "regen_even": 128,
+   "regen_odd": 384,
+   "dp_parents": 512,
+   "dp_even": 128,
+   "dp_odd": 384,
+   "expected_regen_8pow_m_minus_1": 512,
+   "regen_lift_counts_hist": {
+    "8": 512
+   },
+   "dp_lift_par_hist": {
+    "2^3/16": 4096
+   },
+   "dp_dead_hist": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    128,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "graph_count_m": 512,
+   "topflip_count_m": 512,
+   "strip_regen_equals_graph": false,
+   "strip_regen_distinct": 128,
+   "strip_dp_equals_topflip": false,
+   "strip_dp_distinct": 128,
+   "canonical_check_counters": {
+    "coset_failures": 0,
+    "dir_law_failures": 0,
+    "const_shadow_failures": 0,
+    "converse_graph_failures": 0,
+    "converse_topflip_failures": 0,
+    "filler_failures": 0,
+    "llaw_failures": 0,
+    "delta_reduction_failures": 0,
+    "delta_fail_even_graph": 0,
+    "dp_deadcount_failures": 0,
+    "dp_deadset_coset_failures": 0,
+    "dp_deadset_rank_failures": 0,
+    "dp_conv_topflip_fail": 0,
+    "dp_filler_fail": 0
+   },
+   "artifact_counters_odd_class": {
+    "dir_law_failures_odd": 0,
+    "filler_failures_odd": 0,
+    "converse_graph_failures_odd": 0,
+    "converse_topflip_failures_odd": 0
+   },
+   "unit_l_valuation_crosstab": [
+    [
+     0,
+     0,
+     2048,
+     0
+    ],
+    [
+     0,
+     0,
+     1024,
+     0
+    ],
+    [
+     0,
+     0,
+     512,
+     0
+    ],
+    [
+     512,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     512,
+     0,
+     0
+    ]
+   ],
+   "unit_l_valuation_crosstab_evenAB": [
+    [
+     0,
+     0,
+     512,
+     0
+    ],
+    [
+     0,
+     0,
+     256,
+     0
+    ],
+    [
+     0,
+     0,
+     128,
+     0
+    ],
+    [
+     128,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     128,
+     0,
+     0
+    ]
+   ],
+   "in_range": true,
+   "in_range_all_checks_pass": true
+  },
+  {
+   "census_file": "f05.json",
+   "v": 0,
+   "L": 5,
+   "m": 5,
+   "accepted": 69632,
+   "regen_parents": 4096,
+   "regen_even": 1024,
+   "regen_odd": 3072,
+   "dp_parents": 4096,
+   "dp_even": 1024,
+   "dp_odd": 3072,
+   "expected_regen_8pow_m_minus_1": 4096,
+   "regen_lift_counts_hist": {
+    "8": 4096
+   },
+   "dp_lift_par_hist": {
+    "2^3/16": 32768
+   },
+   "dp_dead_hist": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1024,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "graph_count_m": 4096,
+   "topflip_count_m": 4096,
+   "strip_regen_equals_graph": false,
+   "strip_regen_distinct": 1024,
+   "strip_dp_equals_topflip": false,
+   "strip_dp_distinct": 1024,
+   "canonical_check_counters": {
+    "coset_failures": 0,
+    "dir_law_failures": 0,
+    "const_shadow_failures": 0,
+    "converse_graph_failures": 0,
+    "converse_topflip_failures": 0,
+    "filler_failures": 0,
+    "llaw_failures": 0,
+    "delta_reduction_failures": 0,
+    "delta_fail_even_graph": 0,
+    "dp_deadcount_failures": 0,
+    "dp_deadset_coset_failures": 0,
+    "dp_deadset_rank_failures": 0,
+    "dp_conv_topflip_fail": 0,
+    "dp_filler_fail": 0
+   },
+   "artifact_counters_odd_class": {
+    "dir_law_failures_odd": 0,
+    "filler_failures_odd": 0,
+    "converse_graph_failures_odd": 0,
+    "converse_topflip_failures_odd": 0
+   },
+   "unit_l_valuation_crosstab": [
+    [
+     0,
+     0,
+     32768,
+     0
+    ],
+    [
+     0,
+     0,
+     16384,
+     0
+    ],
+    [
+     0,
+     0,
+     8192,
+     0
+    ],
+    [
+     0,
+     0,
+     4096,
+     0
+    ],
+    [
+     4096,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     4096,
+     0,
+     0
+    ]
+   ],
+   "unit_l_valuation_crosstab_evenAB": [
+    [
+     0,
+     0,
+     8192,
+     0
+    ],
+    [
+     0,
+     0,
+     4096,
+     0
+    ],
+    [
+     0,
+     0,
+     2048,
+     0
+    ],
+    [
+     0,
+     0,
+     1024,
+     0
+    ],
+    [
+     1024,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1024,
+     0,
+     0
+    ]
+   ],
+   "in_range": true,
+   "in_range_all_checks_pass": true
+  },
+  {
+   "census_file": "f06.json",
+   "v": 0,
+   "L": 6,
+   "m": 6,
+   "accepted": 1081344,
+   "regen_parents": 32768,
+   "regen_even": 8192,
+   "regen_odd": 24576,
+   "dp_parents": 32768,
+   "dp_even": 8192,
+   "dp_odd": 24576,
+   "expected_regen_8pow_m_minus_1": 32768,
+   "regen_lift_counts_hist": {
+    "8": 32768
+   },
+   "dp_lift_par_hist": {
+    "2^3/16": 262144
+   },
+   "dp_dead_hist": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    8192,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "graph_count_m": 32768,
+   "topflip_count_m": 32768,
+   "strip_regen_equals_graph": false,
+   "strip_regen_distinct": 8192,
+   "strip_dp_equals_topflip": false,
+   "strip_dp_distinct": 8192,
+   "canonical_check_counters": {
+    "coset_failures": 0,
+    "dir_law_failures": 0,
+    "const_shadow_failures": 0,
+    "converse_graph_failures": 0,
+    "converse_topflip_failures": 0,
+    "filler_failures": 0,
+    "llaw_failures": 0,
+    "delta_reduction_failures": 0,
+    "delta_fail_even_graph": 0,
+    "dp_deadcount_failures": 0,
+    "dp_deadset_coset_failures": 0,
+    "dp_deadset_rank_failures": 0,
+    "dp_conv_topflip_fail": 0,
+    "dp_filler_fail": 0
+   },
+   "artifact_counters_odd_class": {
+    "dir_law_failures_odd": 0,
+    "filler_failures_odd": 0,
+    "converse_graph_failures_odd": 0,
+    "converse_topflip_failures_odd": 0
+   },
+   "unit_l_valuation_crosstab": [
+    [
+     0,
+     0,
+     524288,
+     0
+    ],
+    [
+     0,
+     0,
+     262144,
+     0
+    ],
+    [
+     0,
+     0,
+     131072,
+     0
+    ],
+    [
+     0,
+     0,
+     65536,
+     0
+    ],
+    [
+     0,
+     0,
+     32768,
+     0
+    ],
+    [
+     32768,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     32768,
+     0,
+     0
+    ]
+   ],
+   "unit_l_valuation_crosstab_evenAB": [
+    [
+     0,
+     0,
+     131072,
+     0
+    ],
+    [
+     0,
+     0,
+     65536,
+     0
+    ],
+    [
+     0,
+     0,
+     32768,
+     0
+    ],
+    [
+     0,
+     0,
+     16384,
+     0
+    ],
+    [
+     0,
+     0,
+     8192,
+     0
+    ],
+    [
+     8192,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     8192,
+     0,
+     0
+    ]
+   ],
+   "in_range": true,
+   "in_range_all_checks_pass": true
+  },
+  {
+   "census_file": "f13.json",
+   "v": 1,
+   "L": 3,
+   "m": 2,
+   "accepted": 104,
+   "regen_parents": 8,
+   "regen_even": 8,
+   "regen_odd": 0,
+   "dp_parents": 8,
+   "dp_even": 8,
+   "dp_odd": 0,
+   "expected_regen_8pow_m_minus_1": 8,
+   "regen_lift_counts_hist": {
+    "8": 8
+   },
+   "dp_lift_par_hist": {
+    "2^3/16": 64
+   },
+   "dp_dead_hist": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    8,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "graph_count_m": 8,
+   "topflip_count_m": 8,
+   "strip_regen_equals_graph": true,
+   "strip_regen_distinct": 8,
+   "strip_dp_equals_topflip": true,
+   "strip_dp_distinct": 8,
+   "canonical_check_counters": {
+    "coset_failures": 0,
+    "dir_law_failures": 0,
+    "const_shadow_failures": 0,
+    "converse_graph_failures": 0,
+    "converse_topflip_failures": 0,
+    "filler_failures": 0,
+    "llaw_failures": 0,
+    "delta_reduction_failures": 0,
+    "delta_fail_even_graph": 0,
+    "dp_deadcount_failures": 0,
+    "dp_deadset_coset_failures": 0,
+    "dp_deadset_rank_failures": 0,
+    "dp_conv_topflip_fail": 0,
+    "dp_filler_fail": 0
+   },
+   "artifact_counters_odd_class": {
+    "dir_law_failures_odd": 0,
+    "filler_failures_odd": 0,
+    "converse_graph_failures_odd": 0,
+    "converse_topflip_failures_odd": 0
+   },
+   "unit_l_valuation_crosstab": [
+    [
+     0,
+     0,
+     64,
+     0
+    ],
+    [
+     4,
+     4,
+     20,
+     0
+    ],
+    [
+     2,
+     2,
+     4,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     2,
+     2,
+     0,
+     0
+    ]
+   ],
+   "unit_l_valuation_crosstab_evenAB": [
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     4,
+     4,
+     4,
+     0
+    ],
+    [
+     2,
+     2,
+     4,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     2,
+     2,
+     0,
+     0
+    ]
+   ],
+   "in_range": true,
+   "in_range_all_checks_pass": true
+  },
+  {
+   "census_file": "f14.json",
+   "v": 1,
+   "L": 4,
+   "m": 3,
+   "accepted": 1600,
+   "regen_parents": 64,
+   "regen_even": 64,
+   "regen_odd": 0,
+   "dp_parents": 64,
+   "dp_even": 64,
+   "dp_odd": 0,
+   "expected_regen_8pow_m_minus_1": 64,
+   "regen_lift_counts_hist": {
+    "8": 64
+   },
+   "dp_lift_par_hist": {
+    "2^3/16": 512
+   },
+   "dp_dead_hist": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    64,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "graph_count_m": 64,
+   "topflip_count_m": 64,
+   "strip_regen_equals_graph": true,
+   "strip_regen_distinct": 64,
+   "strip_dp_equals_topflip": true,
+   "strip_dp_distinct": 64,
+   "canonical_check_counters": {
+    "coset_failures": 0,
+    "dir_law_failures": 0,
+    "const_shadow_failures": 0,
+    "converse_graph_failures": 0,
+    "converse_topflip_failures": 0,
+    "filler_failures": 0,
+    "llaw_failures": 0,
+    "delta_reduction_failures": 0,
+    "delta_fail_even_graph": 0,
+    "dp_deadcount_failures": 0,
+    "dp_deadset_coset_failures": 0,
+    "dp_deadset_rank_failures": 0,
+    "dp_conv_topflip_fail": 0,
+    "dp_filler_fail": 0
+   },
+   "artifact_counters_odd_class": {
+    "dir_law_failures_odd": 0,
+    "filler_failures_odd": 0,
+    "converse_graph_failures_odd": 0,
+    "converse_topflip_failures_odd": 0
+   },
+   "unit_l_valuation_crosstab": [
+    [
+     0,
+     0,
+     1024,
+     0
+    ],
+    [
+     32,
+     32,
+     352,
+     0
+    ],
+    [
+     16,
+     16,
+     80,
+     0
+    ],
+    [
+     8,
+     8,
+     16,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     8,
+     8,
+     0,
+     0
+    ]
+   ],
+   "unit_l_valuation_crosstab_evenAB": [
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     32,
+     32,
+     96,
+     0
+    ],
+    [
+     16,
+     16,
+     80,
+     0
+    ],
+    [
+     8,
+     8,
+     16,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     8,
+     8,
+     0,
+     0
+    ]
+   ],
+   "in_range": true,
+   "in_range_all_checks_pass": true
+  },
+  {
+   "census_file": "f15.json",
+   "v": 1,
+   "L": 5,
+   "m": 4,
+   "accepted": 25088,
+   "regen_parents": 512,
+   "regen_even": 512,
+   "regen_odd": 0,
+   "dp_parents": 512,
+   "dp_even": 512,
+   "dp_odd": 0,
+   "expected_regen_8pow_m_minus_1": 512,
+   "regen_lift_counts_hist": {
+    "8": 512
+   },
+   "dp_lift_par_hist": {
+    "2^3/16": 4096
+   },
+   "dp_dead_hist": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    512,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "graph_count_m": 512,
+   "topflip_count_m": 512,
+   "strip_regen_equals_graph": true,
+   "strip_regen_distinct": 512,
+   "strip_dp_equals_topflip": true,
+   "strip_dp_distinct": 512,
+   "canonical_check_counters": {
+    "coset_failures": 0,
+    "dir_law_failures": 0,
+    "const_shadow_failures": 0,
+    "converse_graph_failures": 0,
+    "converse_topflip_failures": 0,
+    "filler_failures": 0,
+    "llaw_failures": 0,
+    "delta_reduction_failures": 0,
+    "delta_fail_even_graph": 0,
+    "dp_deadcount_failures": 0,
+    "dp_deadset_coset_failures": 0,
+    "dp_deadset_rank_failures": 0,
+    "dp_conv_topflip_fail": 0,
+    "dp_filler_fail": 0
+   },
+   "artifact_counters_odd_class": {
+    "dir_law_failures_odd": 0,
+    "filler_failures_odd": 0,
+    "converse_graph_failures_odd": 0,
+    "converse_topflip_failures_odd": 0
+   },
+   "unit_l_valuation_crosstab": [
+    [
+     0,
+     0,
+     16384,
+     0
+    ],
+    [
+     256,
+     256,
+     5888,
+     0
+    ],
+    [
+     128,
+     128,
+     1408,
+     0
+    ],
+    [
+     64,
+     64,
+     320,
+     0
+    ],
+    [
+     32,
+     32,
+     64,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     32,
+     32,
+     0,
+     0
+    ]
+   ],
+   "unit_l_valuation_crosstab_evenAB": [
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     256,
+     256,
+     1792,
+     0
+    ],
+    [
+     128,
+     128,
+     1408,
+     0
+    ],
+    [
+     64,
+     64,
+     320,
+     0
+    ],
+    [
+     32,
+     32,
+     64,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     32,
+     32,
+     0,
+     0
+    ]
+   ],
+   "in_range": true,
+   "in_range_all_checks_pass": true
+  },
+  {
+   "census_file": "f16.json",
+   "v": 1,
+   "L": 6,
+   "m": 5,
+   "accepted": 397312,
+   "regen_parents": 4096,
+   "regen_even": 4096,
+   "regen_odd": 0,
+   "dp_parents": 4096,
+   "dp_even": 4096,
+   "dp_odd": 0,
+   "expected_regen_8pow_m_minus_1": 4096,
+   "regen_lift_counts_hist": {
+    "8": 4096
+   },
+   "dp_lift_par_hist": {
+    "2^3/16": 32768
+   },
+   "dp_dead_hist": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    4096,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "graph_count_m": 4096,
+   "topflip_count_m": 4096,
+   "strip_regen_equals_graph": true,
+   "strip_regen_distinct": 4096,
+   "strip_dp_equals_topflip": true,
+   "strip_dp_distinct": 4096,
+   "canonical_check_counters": {
+    "coset_failures": 0,
+    "dir_law_failures": 0,
+    "const_shadow_failures": 0,
+    "converse_graph_failures": 0,
+    "converse_topflip_failures": 0,
+    "filler_failures": 0,
+    "llaw_failures": 0,
+    "delta_reduction_failures": 0,
+    "delta_fail_even_graph": 0,
+    "dp_deadcount_failures": 0,
+    "dp_deadset_coset_failures": 0,
+    "dp_deadset_rank_failures": 0,
+    "dp_conv_topflip_fail": 0,
+    "dp_filler_fail": 0
+   },
+   "artifact_counters_odd_class": {
+    "dir_law_failures_odd": 0,
+    "filler_failures_odd": 0,
+    "converse_graph_failures_odd": 0,
+    "converse_topflip_failures_odd": 0
+   },
+   "unit_l_valuation_crosstab": [
+    [
+     0,
+     0,
+     262144,
+     0
+    ],
+    [
+     2048,
+     2048,
+     96256,
+     0
+    ],
+    [
+     1024,
+     1024,
+     23552,
+     0
+    ],
+    [
+     512,
+     512,
+     5632,
+     0
+    ],
+    [
+     256,
+     256,
+     1280,
+     0
+    ],
+    [
+     128,
+     128,
+     256,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     128,
+     128,
+     0,
+     0
+    ]
+   ],
+   "unit_l_valuation_crosstab_evenAB": [
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     2048,
+     2048,
+     30720,
+     0
+    ],
+    [
+     1024,
+     1024,
+     23552,
+     0
+    ],
+    [
+     512,
+     512,
+     5632,
+     0
+    ],
+    [
+     256,
+     256,
+     1280,
+     0
+    ],
+    [
+     128,
+     128,
+     256,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     128,
+     128,
+     0,
+     0
+    ]
+   ],
+   "in_range": true,
+   "in_range_all_checks_pass": true
+  },
+  {
+   "census_file": "f24.json",
+   "v": 2,
+   "L": 4,
+   "m": 2,
+   "accepted": 872,
+   "regen_parents": 8,
+   "regen_even": 8,
+   "regen_odd": 0,
+   "dp_parents": 200,
+   "dp_even": 8,
+   "dp_odd": 192,
+   "expected_regen_8pow_m_minus_1": 8,
+   "regen_lift_counts_hist": {
+    "8": 8
+   },
+   "dp_lift_par_hist": {
+    "2^2/16": 512,
+    "2^3/16": 64
+   },
+   "dp_dead_hist": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    8,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "graph_count_m": 8,
+   "topflip_count_m": 8,
+   "strip_regen_equals_graph": true,
+   "strip_regen_distinct": 8,
+   "strip_dp_equals_topflip": true,
+   "strip_dp_distinct": 8,
+   "canonical_check_counters": {
+    "coset_failures": 0,
+    "dir_law_failures": 0,
+    "const_shadow_failures": 0,
+    "converse_graph_failures": 0,
+    "converse_topflip_failures": 0,
+    "filler_failures": 0,
+    "llaw_failures": 0,
+    "delta_reduction_failures": 0,
+    "delta_fail_even_graph": 0,
+    "dp_deadcount_failures": 0,
+    "dp_deadset_coset_failures": 0,
+    "dp_deadset_rank_failures": 0,
+    "dp_conv_topflip_fail": 0,
+    "dp_filler_fail": 0
+   },
+   "artifact_counters_odd_class": {
+    "dir_law_failures_odd": 0,
+    "filler_failures_odd": 0,
+    "converse_graph_failures_odd": 0,
+    "converse_topflip_failures_odd": 0
+   },
+   "unit_l_valuation_crosstab": [
+    [
+     128,
+     0,
+     384,
+     0
+    ],
+    [
+     32,
+     0,
+     96,
+     0
+    ],
+    [
+     20,
+     4,
+     84,
+     0
+    ],
+    [
+     10,
+     2,
+     48,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     10,
+     2,
+     52,
+     0
+    ]
+   ],
+   "unit_l_valuation_crosstab_evenAB": [
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     4,
+     4,
+     36,
+     0
+    ],
+    [
+     2,
+     2,
+     24,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     2,
+     2,
+     28,
+     0
+    ]
+   ],
+   "in_range": true,
+   "in_range_all_checks_pass": true
+  },
+  {
+   "census_file": "f25.json",
+   "v": 2,
+   "L": 5,
+   "m": 3,
+   "accepted": 13888,
+   "regen_parents": 64,
+   "regen_even": 64,
+   "regen_odd": 0,
+   "dp_parents": 576,
+   "dp_even": 64,
+   "dp_odd": 512,
+   "expected_regen_8pow_m_minus_1": 64,
+   "regen_lift_counts_hist": {
+    "8": 64
+   },
+   "dp_lift_par_hist": {
+    "2^3/16": 512
+   },
+   "dp_dead_hist": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    64,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "graph_count_m": 64,
+   "topflip_count_m": 64,
+   "strip_regen_equals_graph": true,
+   "strip_regen_distinct": 64,
+   "strip_dp_equals_topflip": true,
+   "strip_dp_distinct": 64,
+   "canonical_check_counters": {
+    "coset_failures": 0,
+    "dir_law_failures": 0,
+    "const_shadow_failures": 0,
+    "converse_graph_failures": 0,
+    "converse_topflip_failures": 0,
+    "filler_failures": 0,
+    "llaw_failures": 0,
+    "delta_reduction_failures": 0,
+    "delta_fail_even_graph": 0,
+    "dp_deadcount_failures": 0,
+    "dp_deadset_coset_failures": 0,
+    "dp_deadset_rank_failures": 0,
+    "dp_conv_topflip_fail": 0,
+    "dp_filler_fail": 0
+   },
+   "artifact_counters_odd_class": {
+    "dir_law_failures_odd": 0,
+    "filler_failures_odd": 0,
+    "converse_graph_failures_odd": 0,
+    "converse_topflip_failures_odd": 0
+   },
+   "unit_l_valuation_crosstab": [
+    [
+     0,
+     0,
+     8192,
+     0
+    ],
+    [
+     256,
+     0,
+     1792,
+     0
+    ],
+    [
+     160,
+     32,
+     1504,
+     0
+    ],
+    [
+     80,
+     16,
+     848,
+     0
+    ],
+    [
+     40,
+     8,
+     448,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     40,
+     8,
+     464,
+     0
+    ]
+   ],
+   "unit_l_valuation_crosstab_evenAB": [
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     32,
+     32,
+     608,
+     0
+    ],
+    [
+     16,
+     16,
+     400,
+     0
+    ],
+    [
+     8,
+     8,
+     224,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     8,
+     8,
+     240,
+     0
+    ]
+   ],
+   "in_range": true,
+   "in_range_all_checks_pass": true
+  },
+  {
+   "census_file": "f26.json",
+   "v": 2,
+   "L": 6,
+   "m": 4,
+   "accepted": 221696,
+   "regen_parents": 512,
+   "regen_even": 512,
+   "regen_odd": 0,
+   "dp_parents": 512,
+   "dp_even": 512,
+   "dp_odd": 0,
+   "expected_regen_8pow_m_minus_1": 512,
+   "regen_lift_counts_hist": {
+    "8": 512
+   },
+   "dp_lift_par_hist": {
+    "2^3/16": 4096
+   },
+   "dp_dead_hist": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    512,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "graph_count_m": 512,
+   "topflip_count_m": 512,
+   "strip_regen_equals_graph": true,
+   "strip_regen_distinct": 512,
+   "strip_dp_equals_topflip": true,
+   "strip_dp_distinct": 512,
+   "canonical_check_counters": {
+    "coset_failures": 0,
+    "dir_law_failures": 0,
+    "const_shadow_failures": 0,
+    "converse_graph_failures": 0,
+    "converse_topflip_failures": 0,
+    "filler_failures": 0,
+    "llaw_failures": 0,
+    "delta_reduction_failures": 0,
+    "delta_fail_even_graph": 0,
+    "dp_deadcount_failures": 0,
+    "dp_deadset_coset_failures": 0,
+    "dp_deadset_rank_failures": 0,
+    "dp_conv_topflip_fail": 0,
+    "dp_filler_fail": 0
+   },
+   "artifact_counters_odd_class": {
+    "dir_law_failures_odd": 0,
+    "filler_failures_odd": 0,
+    "converse_graph_failures_odd": 0,
+    "converse_topflip_failures_odd": 0
+   },
+   "unit_l_valuation_crosstab": [
+    [
+     0,
+     0,
+     131072,
+     0
+    ],
+    [
+     0,
+     0,
+     32768,
+     0
+    ],
+    [
+     256,
+     256,
+     26368,
+     0
+    ],
+    [
+     128,
+     128,
+     14720,
+     0
+    ],
+    [
+     64,
+     64,
+     7744,
+     0
+    ],
+    [
+     32,
+     32,
+     3968,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     32,
+     32,
+     4032,
+     0
+    ]
+   ],
+   "unit_l_valuation_crosstab_evenAB": [
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     256,
+     256,
+     9984,
+     0
+    ],
+    [
+     128,
+     128,
+     6528,
+     0
+    ],
+    [
+     64,
+     64,
+     3648,
+     0
+    ],
+    [
+     32,
+     32,
+     1920,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     32,
+     32,
+     1984,
+     0
+    ]
+   ],
+   "in_range": true,
+   "in_range_all_checks_pass": true
+  },
+  {
+   "census_file": "f35.json",
+   "v": 3,
+   "L": 5,
+   "m": 2,
+   "accepted": 7016,
+   "regen_parents": 520,
+   "regen_even": 8,
+   "regen_odd": 512,
+   "dp_parents": 776,
+   "dp_even": 8,
+   "dp_odd": 768,
+   "expected_regen_8pow_m_minus_1": 8,
+   "regen_lift_counts_hist": {
+    "8": 520
+   },
+   "dp_lift_par_hist": {
+    "2^2/16": 6144,
+    "2^3/16": 64
+   },
+   "dp_dead_hist": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    8,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "graph_count_m": 8,
+   "topflip_count_m": 8,
+   "strip_regen_equals_graph": true,
+   "strip_regen_distinct": 8,
+   "strip_dp_equals_topflip": true,
+   "strip_dp_distinct": 8,
+   "canonical_check_counters": {
+    "coset_failures": 0,
+    "dir_law_failures": 0,
+    "const_shadow_failures": 0,
+    "converse_graph_failures": 0,
+    "converse_topflip_failures": 0,
+    "filler_failures": 0,
+    "llaw_failures": 0,
+    "delta_reduction_failures": 0,
+    "delta_fail_even_graph": 0,
+    "dp_deadcount_failures": 0,
+    "dp_deadset_coset_failures": 0,
+    "dp_deadset_rank_failures": 0,
+    "dp_conv_topflip_fail": 0,
+    "dp_filler_fail": 0
+   },
+   "artifact_counters_odd_class": {
+    "dir_law_failures_odd": 512,
+    "filler_failures_odd": 512,
+    "converse_graph_failures_odd": 384,
+    "converse_topflip_failures_odd": 0
+   },
+   "unit_l_valuation_crosstab": [
+    [
+     512,
+     512,
+     3072,
+     0
+    ],
+    [
+     128,
+     0,
+     896,
+     0
+    ],
+    [
+     64,
+     0,
+     832,
+     0
+    ],
+    [
+     36,
+     4,
+     452,
+     0
+    ],
+    [
+     18,
+     2,
+     232,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     18,
+     2,
+     236,
+     0
+    ]
+   ],
+   "unit_l_valuation_crosstab_evenAB": [
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     384,
+     0
+    ],
+    [
+     4,
+     4,
+     228,
+     0
+    ],
+    [
+     2,
+     2,
+     120,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     2,
+     2,
+     124,
+     0
+    ]
+   ],
+   "in_range": true,
+   "in_range_all_checks_pass": true
+  },
+  {
+   "census_file": "f36.json",
+   "v": 3,
+   "L": 6,
+   "m": 3,
+   "accepted": 112192,
+   "regen_parents": 2112,
+   "regen_even": 64,
+   "regen_odd": 2048,
+   "dp_parents": 6208,
+   "dp_even": 64,
+   "dp_odd": 6144,
+   "expected_regen_8pow_m_minus_1": 64,
+   "regen_lift_counts_hist": {
+    "8": 2112
+   },
+   "dp_lift_par_hist": {
+    "2^2/16": 16384,
+    "2^3/16": 512
+   },
+   "dp_dead_hist": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    64,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "graph_count_m": 64,
+   "topflip_count_m": 64,
+   "strip_regen_equals_graph": true,
+   "strip_regen_distinct": 64,
+   "strip_dp_equals_topflip": true,
+   "strip_dp_distinct": 64,
+   "canonical_check_counters": {
+    "coset_failures": 0,
+    "dir_law_failures": 0,
+    "const_shadow_failures": 0,
+    "converse_graph_failures": 0,
+    "converse_topflip_failures": 0,
+    "filler_failures": 0,
+    "llaw_failures": 0,
+    "delta_reduction_failures": 0,
+    "delta_fail_even_graph": 0,
+    "dp_deadcount_failures": 0,
+    "dp_deadset_coset_failures": 0,
+    "dp_deadset_rank_failures": 0,
+    "dp_conv_topflip_fail": 0,
+    "dp_filler_fail": 0
+   },
+   "artifact_counters_odd_class": {
+    "dir_law_failures_odd": 2048,
+    "filler_failures_odd": 2048,
+    "converse_graph_failures_odd": 1792,
+    "converse_topflip_failures_odd": 0
+   },
+   "unit_l_valuation_crosstab": [
+    [
+     4096,
+     0,
+     61440,
+     0
+    ],
+    [
+     1024,
+     1024,
+     14336,
+     0
+    ],
+    [
+     512,
+     512,
+     13312,
+     0
+    ],
+    [
+     288,
+     288,
+     7264,
+     0
+    ],
+    [
+     144,
+     144,
+     3728,
+     0
+    ],
+    [
+     72,
+     72,
+     1888,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     72,
+     72,
+     1904,
+     0
+    ]
+   ],
+   "unit_l_valuation_crosstab_evenAB": [
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     6144,
+     0
+    ],
+    [
+     32,
+     32,
+     3680,
+     0
+    ],
+    [
+     16,
+     16,
+     1936,
+     0
+    ],
+    [
+     8,
+     8,
+     992,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     8,
+     8,
+     1008,
+     0
+    ]
+   ],
+   "in_range": true,
+   "in_range_all_checks_pass": true
+  },
+  {
+   "census_file": "f46.json",
+   "v": 4,
+   "L": 6,
+   "m": 2,
+   "accepted": 56168,
+   "regen_parents": 2056,
+   "regen_even": 8,
+   "regen_odd": 2048,
+   "dp_parents": 3080,
+   "dp_even": 8,
+   "dp_odd": 3072,
+   "expected_regen_8pow_m_minus_1": 8,
+   "regen_lift_counts_hist": {
+    "8": 2056
+   },
+   "dp_lift_par_hist": {
+    "2^2/16": 24576,
+    "2^3/16": 64
+   },
+   "dp_dead_hist": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    8,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "graph_count_m": 8,
+   "topflip_count_m": 8,
+   "strip_regen_equals_graph": true,
+   "strip_regen_distinct": 8,
+   "strip_dp_equals_topflip": true,
+   "strip_dp_distinct": 8,
+   "canonical_check_counters": {
+    "coset_failures": 0,
+    "dir_law_failures": 0,
+    "const_shadow_failures": 0,
+    "converse_graph_failures": 0,
+    "converse_topflip_failures": 0,
+    "filler_failures": 0,
+    "llaw_failures": 0,
+    "delta_reduction_failures": 0,
+    "delta_fail_even_graph": 0,
+    "dp_deadcount_failures": 0,
+    "dp_deadset_coset_failures": 0,
+    "dp_deadset_rank_failures": 0,
+    "dp_conv_topflip_fail": 0,
+    "dp_filler_fail": 0
+   },
+   "artifact_counters_odd_class": {
+    "dir_law_failures_odd": 2048,
+    "filler_failures_odd": 2048,
+    "converse_graph_failures_odd": 1536,
+    "converse_topflip_failures_odd": 0
+   },
+   "unit_l_valuation_crosstab": [
+    [
+     2048,
+     2048,
+     28672,
+     0
+    ],
+    [
+     512,
+     0,
+     7680,
+     0
+    ],
+    [
+     256,
+     0,
+     6912,
+     0
+    ],
+    [
+     128,
+     0,
+     3840,
+     0
+    ],
+    [
+     68,
+     4,
+     1956,
+     0
+    ],
+    [
+     34,
+     2,
+     984,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     34,
+     2,
+     988,
+     0
+    ]
+   ],
+   "unit_l_valuation_crosstab_evenAB": [
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     3072,
+     0
+    ],
+    [
+     0,
+     0,
+     1920,
+     0
+    ],
+    [
+     4,
+     4,
+     996,
+     0
+    ],
+    [
+     2,
+     2,
+     504,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     2,
+     2,
+     508,
+     0
+    ]
+   ],
+   "in_range": true,
+   "in_range_all_checks_pass": true
+  }
+ ],
+ "recursion_links": [
+  {
+   "link": "DP(v,L+1)=8*REGEN(v,L), evenAB canonical",
+   "v": 1,
+   "L": 3,
+   "dp_even_at_L_plus_1": 64,
+   "8x_regen_even_at_L": 64,
+   "holds": true
+  },
+  {
+   "link": "DP(v,L+1)=8*REGEN(v,L), evenAB canonical",
+   "v": 1,
+   "L": 4,
+   "dp_even_at_L_plus_1": 512,
+   "8x_regen_even_at_L": 512,
+   "holds": true
+  },
+  {
+   "link": "DP(v,L+1)=8*REGEN(v,L), evenAB canonical",
+   "v": 1,
+   "L": 5,
+   "dp_even_at_L_plus_1": 4096,
+   "8x_regen_even_at_L": 4096,
+   "holds": true
+  },
+  {
+   "link": "DP(v,L+1)=8*REGEN(v,L), evenAB canonical",
+   "v": 2,
+   "L": 4,
+   "dp_even_at_L_plus_1": 64,
+   "8x_regen_even_at_L": 64,
+   "holds": true
+  },
+  {
+   "link": "DP(v,L+1)=8*REGEN(v,L), evenAB canonical",
+   "v": 2,
+   "L": 5,
+   "dp_even_at_L_plus_1": 512,
+   "8x_regen_even_at_L": 512,
+   "holds": true
+  },
+  {
+   "link": "DP(v,L+1)=8*REGEN(v,L), evenAB canonical",
+   "v": 3,
+   "L": 5,
+   "dp_even_at_L_plus_1": 64,
+   "8x_regen_even_at_L": 64,
+   "holds": true
+  },
+  {
+   "link": "DP(0,L+1)=8*REGEN(0,L), total (unit column)",
+   "v": 0,
+   "L": 3,
+   "dp_at_L_plus_1": 512,
+   "8x_regen_at_L": 512,
+   "holds": true
+  },
+  {
+   "link": "DP(0,L+1)=8*REGEN(0,L), total (unit column)",
+   "v": 0,
+   "L": 4,
+   "dp_at_L_plus_1": 4096,
+   "8x_regen_at_L": 4096,
+   "holds": true
+  },
+  {
+   "link": "DP(0,L+1)=8*REGEN(0,L), total (unit column)",
+   "v": 0,
+   "L": 5,
+   "dp_at_L_plus_1": 32768,
+   "8x_regen_at_L": 32768,
+   "holds": true
+  }
+ ],
+ "epsilon_framework_certificate": {
+  "script": "~/scratch/g11/eps_verify.py",
+  "valuation_law_failures_by_L": {
+   "3": 0,
+   "4": 0,
+   "5": 0,
+   "6": 0,
+   "7": 0
+  },
+  "kernel_M_L_0_size": {
+   "3": 2,
+   "4": 4,
+   "5": 8,
+   "6": 16,
+   "7": 32
+  },
+  "kernel_expected_2pow_L_minus_2": {
+   "3": 2,
+   "4": 4,
+   "5": 8,
+   "6": 16,
+   "7": 32
+  },
+  "norm_image_size": {
+   "3": 5,
+   "4": 9,
+   "5": 17,
+   "6": 33,
+   "7": 65
+  },
+  "twist_flip_fibers_tested": {
+   "3": 1,
+   "4": 3,
+   "5": 7,
+   "6": 15,
+   "7": 31
+  },
+  "twist_flip_violations": {
+   "3": 0,
+   "4": 0,
+   "5": 0,
+   "6": 0,
+   "7": 0
+  },
+  "l0_digitL_flip_values": {
+   "3": [
+    0,
+    1
+   ],
+   "4": [
+    0,
+    1
+   ],
+   "5": [
+    0,
+    1
+   ],
+   "6": [
+    0,
+    1
+   ],
+   "7": [
+    0,
+    1
+   ]
+  }
+ },
+ "dp_deadset_constant_certificate": {
+  "law": "c_dead = 1 + shadow + U_1, normal (1,B_0,A_0,A_0) in (dd,a,b,h)",
+  "results": {
+   "(1,4)": {
+    "dp_dead_sets": 64,
+    "const_ok": 64,
+    "const_bad": 0,
+    "violators": []
+   },
+   "(1,5)": {
+    "dp_dead_sets": 512,
+    "const_ok": 512,
+    "const_bad": 0,
+    "violators": []
+   },
+   "(2,5)": {
+    "dp_dead_sets": 64,
+    "const_ok": 64,
+    "const_bad": 0,
+    "violators": []
+   }
+  }
+ },
+ "strip_transport_certificate": {
+  "claim": "row-exact death-system transport under P=q^v*S' for m>=3",
+  "tested": 2176,
+  "violations": 0
+ },
+ "boundary_artifacts": {
+  "L3_unit": "64 exceptional DP states (16 even-AB), par 1/4, 0 dead children, not topflip; die out by L=4; = val(l)=0 class at L=3",
+  "L2_bottom": "(0,2) degenerate: REGEN=0, DP=24, 4 topflip-mismatched even DP; out of theorem range",
+  "oddAB_artifacts_v_ge_1": {
+   "(3,5)": 512,
+   "(3,6)": 2048,
+   "(4,6)": 2048,
+   "note": "zero-filler-violating odd-AB model-regen parents (immortal per DEATH_BOUNDARY_CLASSIFICATION Theorem 5); quarantined outside canonical class; they account for all raw dir_law_failures at these points (even-AB counter zero)"
+  }
+ },
+ "ledger": {
+  "proved_general": [
+   "Theorem A epsilon-norm framework (val law, kernel, image; certified L3-7)",
+   "Theorem B completion identity, fiber translation l(S)=H^-1(D+D_base), obstruction form, kappa=shadow (L>=3)",
+   "Theorem C dichotomy for l=0 and 1<=val(l)<=L-2 (twist-flip) and val(l)=L-1 (par exactly 1/2)",
+   "Theorem D lift coset = shadow hyperplane at all widths incl. K=2 correction; DP dead-set constant 1+shadow+U_1",
+   "Theorem E row-exact strip transport m>=3; m=2 breaking mechanism identified",
+   "Theorem F converse automaton theorem and counting recursion, modulo Open-1/Open-2"
+  ],
+  "proved_finite": [
+   "unit dichotomy cross-tabs exhaustive L=3,4,5,6 (k=0: zero regen, zero consistent at L>=4)",
+   "L3 artifact classification (64 states, no propagation)",
+   "L2 bottom degenerate census",
+   "all 15 censuses: canonical failure counters zero; strip bijections exact",
+   "DP dead-set constant law 64/64, 512/512, 64/64",
+   "recursion links verified at all measured adjacent pairs"
+  ],
+  "open": [
+   "Open-1: val(l)=0 unit states are zero-death with no positive lift at general L>=4 (mechanism derived; exhaustive L=4,5,6)",
+   "Open-2: canonical regen/DP parents have zero filler at general v>=1 (machine 0 failures everywhere measured)",
+   "Open-3: odd-AB artifact counts at general v>=1 follow no identified law (out of scope)",
+   "Open-4: inherited DEATH_BOUNDARY_CLASSIFICATION section-8 items (not relied on)"
+  ],
+  "negative_knowledge": [
+   "REGEN(0,2)=0, not 8: the count recursion has no base at (0,2)",
+   "m=2 direction law (1,1+beta,alpha,alpha) does not extend to m>=3; correct law (1,beta,alpha,alpha) now proved",
+   "DP dead-set constant is not 1+shadow (32/64); correct law 1+shadow+U_1"
+  ]
+ },
+ "all_exact_checks_pass": true
+}

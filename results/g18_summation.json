@@ -1,0 +1,675 @@
+{
+ "experiment": "G18 final summation: end-to-end conditional assembly of the nonunit inverse-limit ladder at m=2",
+ "date": "2026-12-16",
+ "branch": "research/kcov-iv-invariance-20261216",
+ "companion_note": "notes/kcov3/G18_SUMMATION.md",
+ "harness": "~/scratch/g18/g18_derive.py (exact Python fractions/int; no floating point; failure list single and never reassigned)",
+ "all_exact_checks_pass": true,
+ "statement": {
+  "kind": "conditional derivation (G18)",
+  "conditional_on": [
+   "LAW: closed-form ladder law d(v,L) = c_v*2^(-L-5v+2) - 2^(-(5L+v+1)), c_v=(8^v-1)/7, at general (v,L) [OPEN: G10/G11/G13-shaped debt]",
+   "G16 collapsed-birth theorem at general v [proved-general, draft grade]",
+   "G17 RC/SM/PA/FL/W12/DS at general (v,L) [proved-general, draft grade; SM leans on G1 Theorem A, audit promotion pending]",
+   "unit row A_{0,inf} = 16/31 [proved]"
+  ],
+  "conclusion": "invlim(2) = 9088/19685; A_{v,inf} = 64/147 - (24/49)*8^(-v) + (2600/4557)*64^(-v) for every v >= 1",
+  "unconditional_content": "summation algebra (telescope, geometric closed forms, Tonelli exchange, aggregation B_2/4 - Dsum - Tsum) proved-general given G16+G17; all numerical evaluations conditional on LAW"
+ },
+ "closed_forms": {
+  "c_v": "(8^v - 1)/7",
+  "d_vv": "(8^(v+1) - 15)/(7*2^(6v+1))",
+  "B_v": "64/147 + (32/49)*8^(-v) - (160/147)*64^(-v)",
+  "B_v_coeffs": {
+   "beta0": "64/147",
+   "beta1": "32/49",
+   "beta2": "-160/147"
+  },
+  "Sig_d_v": "(8/7)*8^(-v) - (360/217)*64^(-v)",
+  "A_v_inf": "64/147 - (24/49)*8^(-v) + (2600/4557)*64^(-v)",
+  "A_v_inf_coeffs": {
+   "alpha": "64/147",
+   "beta": "-24/49",
+   "gamma": "2600/4557"
+  },
+  "Dsum": "1129/975360",
+  "Dsum_closed": "(1/7)(1/120 - 15/65024)",
+  "Tsum": "4403/1889760",
+  "Tsum_closed": "(1/7)(1/60 - 1/4064) - (2/31)(1/4064) = 143/60960 - 1/62992",
+  "master_identity": "(1/2)(16/31) + (1/4)(95/248) + B_2/4 - Dsum - Tsum = 9088/19685",
+  "diagonal_double_entry_weight": "d(j,j) enters the total with exact weight 2^-j",
+  "deep_stratum_limit": "A_{v,inf} -> 64/147 as v -> inf (equals B_infty)"
+ },
+ "exact_values": {
+  "B_rows_v1_7": {
+   "1": "1/2",
+   "2": "57/128",
+   "3": "3577/8192",
+   "4": "228345/524288",
+   "5": "14609401/33554432",
+   "6": "934964217/2147483648",
+   "7": "59837410297/137438953472"
+  },
+  "A_inf_candidates_v0_7": {
+   "0": "16/31",
+   "1": "95/248",
+   "2": "6791/15872",
+   "3": "441287/1015808",
+   "4": "28296647/65011712",
+   "5": "1811420615/4160749568",
+   "6": "115934401991/266287972352",
+   "7": "7419829589447/17042430230528"
+  },
+  "A_v_7_finite_ladder_rows": {
+   "1": "1653638177/4294967296",
+   "2": "3680011297/8589934592",
+   "3": "7465665569/17179869184",
+   "4": "14956432417/34359738368",
+   "5": "29918255777/68719476736",
+   "6": "59837410297/137438953472"
+  },
+  "candidate_value": "9088/19685",
+  "decimal": 0.4616713233426467,
+  "separation_from_9_over_20": "919/78740"
+ },
+ "validation": {
+  "n_checks": 97,
+  "n_failed": 0,
+  "failures": [],
+  "checks": [
+   {
+    "check": "transition_check_v0_L2",
+    "pass": true,
+    "detail": "255/2048"
+   },
+   {
+    "check": "transition_check_v1_L2",
+    "pass": true,
+    "detail": "127/4096"
+   },
+   {
+    "check": "transition_check_v2_L2",
+    "pass": true,
+    "detail": "71/8192"
+   },
+   {
+    "check": "transition_check_v0_L3",
+    "pass": true,
+    "detail": "4095/65536"
+   },
+   {
+    "check": "transition_check_v1_L3",
+    "pass": true,
+    "detail": "2047/131072"
+   },
+   {
+    "check": "transition_check_v2_L3",
+    "pass": true,
+    "detail": "1151/262144"
+   },
+   {
+    "check": "transition_check_v3_L3",
+    "pass": true,
+    "detail": "583/524288"
+   },
+   {
+    "check": "transition_check_v0_L4",
+    "pass": true,
+    "detail": "65535/2097152"
+   },
+   {
+    "check": "transition_check_v1_L4",
+    "pass": true,
+    "detail": "32767/4194304"
+   },
+   {
+    "check": "transition_check_v2_L4",
+    "pass": true,
+    "detail": "18431/8388608"
+   },
+   {
+    "check": "transition_check_v3_L4",
+    "pass": true,
+    "detail": "9343/16777216"
+   },
+   {
+    "check": "transition_check_v4_L4",
+    "pass": true,
+    "detail": "4679/33554432"
+   },
+   {
+    "check": "transition_check_v0_L5",
+    "pass": true,
+    "detail": "1048575/67108864"
+   },
+   {
+    "check": "transition_check_v1_L5",
+    "pass": true,
+    "detail": "524287/134217728"
+   },
+   {
+    "check": "transition_check_v2_L5",
+    "pass": true,
+    "detail": "294911/268435456"
+   },
+   {
+    "check": "transition_check_v3_L5",
+    "pass": true,
+    "detail": "149503/536870912"
+   },
+   {
+    "check": "transition_check_v4_L5",
+    "pass": true,
+    "detail": "74879/1073741824"
+   },
+   {
+    "check": "transition_check_v5_L5",
+    "pass": true,
+    "detail": "37447/2147483648"
+   },
+   {
+    "check": "transition_check_v0_L6",
+    "pass": true,
+    "detail": "16777215/2147483648"
+   },
+   {
+    "check": "transition_check_v1_L6",
+    "pass": true,
+    "detail": "8388607/4294967296"
+   },
+   {
+    "check": "transition_check_v2_L6",
+    "pass": true,
+    "detail": "4718591/8589934592"
+   },
+   {
+    "check": "transition_check_v3_L6",
+    "pass": true,
+    "detail": "2392063/17179869184"
+   },
+   {
+    "check": "transition_check_v4_L6",
+    "pass": true,
+    "detail": "1198079/34359738368"
+   },
+   {
+    "check": "transition_check_v5_L6",
+    "pass": true,
+    "detail": "599167/68719476736"
+   },
+   {
+    "check": "transition_check_v6_L6",
+    "pass": true,
+    "detail": "299591/137438953472"
+   },
+   {
+    "check": "collapsed_birth_v2",
+    "pass": true,
+    "detail": "71/8192"
+   },
+   {
+    "check": "collapsed_birth_v3",
+    "pass": true,
+    "detail": "583/524288"
+   },
+   {
+    "check": "collapsed_birth_v4",
+    "pass": true,
+    "detail": "4679/33554432"
+   },
+   {
+    "check": "collapsed_birth_v5",
+    "pass": true,
+    "detail": "37447/2147483648"
+   },
+   {
+    "check": "collapsed_birth_v6",
+    "pass": true,
+    "detail": "299591/137438953472"
+   },
+   {
+    "check": "B_closed_form_vs_G16_chain_v1_200",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "check": "B_1_known_row",
+    "pass": true,
+    "detail": "1/2"
+   },
+   {
+    "check": "B_2_known_row",
+    "pass": true,
+    "detail": "57/128"
+   },
+   {
+    "check": "B_3_known_row",
+    "pass": true,
+    "detail": "3577/8192"
+   },
+   {
+    "check": "B_4_known_row",
+    "pass": true,
+    "detail": "228345/524288"
+   },
+   {
+    "check": "B_5_known_row",
+    "pass": true,
+    "detail": "14609401/33554432"
+   },
+   {
+    "check": "B_6_known_row",
+    "pass": true,
+    "detail": "934964217/2147483648"
+   },
+   {
+    "check": "B_7_known_row",
+    "pass": true,
+    "detail": "59837410297/137438953472"
+   },
+   {
+    "check": "split_identity_A_1_2_eq_B_2",
+    "pass": true,
+    "detail": "57/128 vs 57/128"
+   },
+   {
+    "check": "split_identity_A_2_3_eq_B_3",
+    "pass": true,
+    "detail": "3577/8192 vs 3577/8192"
+   },
+   {
+    "check": "split_identity_A_3_4_eq_B_4",
+    "pass": true,
+    "detail": "228345/524288 vs 228345/524288"
+   },
+   {
+    "check": "split_identity_A_4_5_eq_B_5",
+    "pass": true,
+    "detail": "14609401/33554432 vs 14609401/33554432"
+   },
+   {
+    "check": "split_identity_A_5_6_eq_B_6",
+    "pass": true,
+    "detail": "934964217/2147483648 vs 934964217/2147483648"
+   },
+   {
+    "check": "split_identity_A_6_7_eq_B_7",
+    "pass": true,
+    "detail": "59837410297/137438953472 vs 59837410297/137438953472"
+   },
+   {
+    "check": "A_finite_1_2_vs_G17_rebuild",
+    "pass": true,
+    "detail": "57/128"
+   },
+   {
+    "check": "A_finite_1_3_vs_G17_rebuild",
+    "pass": true,
+    "detail": "1697/4096"
+   },
+   {
+    "check": "A_finite_1_4_vs_G17_rebuild",
+    "pass": true,
+    "detail": "52257/131072"
+   },
+   {
+    "check": "A_finite_1_5_vs_G17_rebuild",
+    "pass": true,
+    "detail": "1639457/4194304"
+   },
+   {
+    "check": "A_finite_2_2_vs_G17_rebuild",
+    "pass": true,
+    "detail": "57/128"
+   },
+   {
+    "check": "A_finite_2_3_vs_G17_rebuild",
+    "pass": true,
+    "detail": "3577/8192"
+   },
+   {
+    "check": "A_finite_2_4_vs_G17_rebuild",
+    "pass": true,
+    "detail": "113313/262144"
+   },
+   {
+    "check": "A_finite_2_5_vs_G17_rebuild",
+    "pass": true,
+    "detail": "3607585/8388608"
+   },
+   {
+    "check": "A_finite_3_3_vs_G17_rebuild",
+    "pass": true,
+    "detail": "3577/8192"
+   },
+   {
+    "check": "A_finite_3_4_vs_G17_rebuild",
+    "pass": true,
+    "detail": "228345/524288"
+   },
+   {
+    "check": "A_finite_3_5_vs_G17_rebuild",
+    "pass": true,
+    "detail": "7297697/16777216"
+   },
+   {
+    "check": "A_finite_4_4_vs_G17_rebuild",
+    "pass": true,
+    "detail": "228345/524288"
+   },
+   {
+    "check": "A_finite_4_5_vs_G17_rebuild",
+    "pass": true,
+    "detail": "14609401/33554432"
+   },
+   {
+    "check": "A_finite_5_5_vs_G17_rebuild",
+    "pass": true,
+    "detail": "14609401/33554432"
+   },
+   {
+    "check": "A_0_2_vs_G17_rebuild",
+    "pass": true,
+    "detail": "49/64"
+   },
+   {
+    "check": "A_0_3_vs_G17_rebuild",
+    "pass": true,
+    "detail": "1313/2048"
+   },
+   {
+    "check": "A_0_4_vs_G17_rebuild",
+    "pass": true,
+    "detail": "37921/65536"
+   },
+   {
+    "check": "A_0_5_vs_G17_rebuild",
+    "pass": true,
+    "detail": "1147937/2097152"
+   },
+   {
+    "check": "unit_flow_2_3",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "check": "unit_flow_3_4",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "check": "unit_flow_4_5",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "check": "A_inf_1_vs_candidate",
+    "pass": true,
+    "detail": "sym=95/248 cand=95/248"
+   },
+   {
+    "check": "A_inf_2_vs_candidate",
+    "pass": true,
+    "detail": "sym=6791/15872 cand=6791/15872"
+   },
+   {
+    "check": "A_inf_3_vs_candidate",
+    "pass": true,
+    "detail": "sym=441287/1015808 cand=441287/1015808"
+   },
+   {
+    "check": "A_inf_4_vs_candidate",
+    "pass": true,
+    "detail": "sym=28296647/65011712 cand=28296647/65011712"
+   },
+   {
+    "check": "A_inf_5_vs_candidate",
+    "pass": true,
+    "detail": "sym=1811420615/4160749568 cand=1811420615/4160749568"
+   },
+   {
+    "check": "A_inf_6_vs_candidate",
+    "pass": true,
+    "detail": "sym=115934401991/266287972352 cand=115934401991/266287972352"
+   },
+   {
+    "check": "A_inf_7_vs_candidate",
+    "pass": true,
+    "detail": "sym=7419829589447/17042430230528 cand=7419829589447/17042430230528"
+   },
+   {
+    "check": "A_inf_0_unit_row",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "check": "telescope_tail_v1_N7",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "check": "telescope_tail_v2_N7",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "check": "telescope_tail_v3_N7",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "check": "telescope_tail_v4_N7",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "check": "telescope_tail_v5_N7",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "check": "telescope_tail_v6_N7",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "check": "telescope_tail_v7_N7",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "check": "Dsum_closed_form",
+    "pass": true,
+    "detail": "1129/975360"
+   },
+   {
+    "check": "Dsum_partial_plus_exact_tail_N10",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "check": "Dsum_partial_plus_exact_tail_N30",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "check": "Dsum_partial_plus_exact_tail_N60",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "check": "Tsum_closed_form",
+    "pass": true,
+    "detail": "4403/1889760"
+   },
+   {
+    "check": "Tsum_partial_plus_exact_tail_V10",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "check": "Tsum_partial_plus_exact_tail_V30",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "check": "Tsum_partial_plus_exact_tail_V60",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "check": "master_identity",
+    "pass": true,
+    "detail": "9088/19685"
+   },
+   {
+    "check": "A_inf_single_closed_form_v1_300",
+    "pass": true,
+    "detail": "alpha=64/147 beta=-24/49 gamma=2600/4557"
+   },
+   {
+    "check": "master_identity_route2_closed_three_term",
+    "pass": true,
+    "detail": "9088/19685"
+   },
+   {
+    "check": "B_single_closed_form_v1_300",
+    "pass": true,
+    "detail": "beta0=64/147 beta1=32/49 beta2=-160/147"
+   },
+   {
+    "check": "master_identity_route3_finite_plus_exact_tails",
+    "pass": true,
+    "detail": "9088/19685"
+   },
+   {
+    "check": "Sig_d_single_closed_form_v1_300",
+    "pass": true,
+    "detail": "s1=8/7 s2=-360/217"
+   },
+   {
+    "check": "negative_control_mutant_coefficient_changes_A2",
+    "pass": true,
+    "detail": "3411/7936 vs 6791/15872"
+   },
+   {
+    "check": "negative_control_drop_correction_atom",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "check": "negative_control_drop_Dsum",
+    "pass": true,
+    "detail": ""
+   }
+  ],
+  "scopes": {
+   "law_vs_artifact_transition_rows": "all 25 rows, v=0..6, transitions 2->3 .. 6->7: exact",
+   "law_vs_collapsed_birth_rows": "d(v,v), v=2..6: exact",
+   "B_closed_vs_G16_chain": "v=1..200: exact identity",
+   "B_rows": "v=1..7 measured rows: exact",
+   "split_identity_A_v_v+1_eq_B_v+1": "v=1..6 (law side): exact",
+   "finite_ladder_rows_vs_G17_rebuild": "13 cells v=1..5, L<=5: exact",
+   "unit_row": "A_{0,L} L=2..5 vs G17 rebuild; unit flow d(0,L) L=2..4: exact (telescoping starts at base fact A_{0,2}=49/64; monotonicity fails at 1->2 per G17 W12)",
+   "A_inf_vs_candidates": "v=1..7: exact",
+   "telescope_A_v7_minus_tail": "v=1..7: exact",
+   "Dsum_Tsum_partial_plus_exact_tails": "N,V in {10,30,60}: exact",
+   "master_identity_routes": "route1 aggregation / route2 closed three-term / route3 finite+exact tails: all 9088/19685",
+   "single_closed_forms": "B_v, Sig_d(v), A_{v,inf} vs direct sums v=1..300: exact",
+   "negative_controls": "mutant coefficient 8^(v-1) changes A_{2,inf}; dropping correction atom changes A_{v,inf}; dropping Dsum changes total: all fail as required"
+  }
+ },
+ "blockers": {
+  "expected_three": {
+   "G4_intermediate_offsets": {
+    "verdict": "CONFIRMED as blocker, upstream/transitive only",
+    "detail": "G18 never quotes G4 directly; G4 (joint chiD!=0 rank/sign layer) enters through piece-coefficient/annihilator-orbit machinery (G5/G6/G7) feeding the carrier Lemmas 3-4 and G15's L4 measure factorization. It blocks the chain-mass main term, not the atom term and not the telescoping."
+   },
+   "carrier_all_k_lift": {
+    "verdict": "CONFIRMED, sharpened into Open A/B/C/D of AGENT_CARRIER_GENERAL_PROOF.md",
+    "detail": "Chain-mass stratum identity Z_k = c_k*2^(14L-3k) needs Open A (h0/cross-flip magnitude-invariance) or Open C (master counting theorem), plus Open D (all-k backbone magnitude; Lemma 4 proved only k<=10); Open B needed on the spectrum route."
+   },
+   "G9_class_dd_bias_law": {
+    "verdict": "CONFIRMED as G15 hypothesis H3; atom additionally blocked by H2 (G8 support on DP cylinders) and H1 (census weight law, itself resting on G11 Open-1/Open-2)",
+    "detail": "Correction atom -2^-(5L+v+1) = G15 aggregation, conditional on labeled hypotheses H1+H2+H3; H3 is the G9-refined digit-bias mass law at general (v,L)."
+   }
+  },
+  "additional_blockers_found_by_assembly": [
+   "G1 audit promotion: G17 Theorem SM leans on G1 Theorem A (stratum-mass weights 2^-(v+1) inherit its audit status; law machine-exact through L=12)",
+   "independent hostile line review of G16 (P1/P2/Lemma A), G17 (C1-C3, SM edge case), and boundary B1: all general statuses are draft grade",
+   "G15 deep-stratum doubling proved-finite widths 2-6 (measure transport; would shift only the v=L conditional reading, not the telescoping)",
+   "diagonal closed form d(v,v) at general v: subsumed by LAW; proved-finite v=2..6 plus base d(1,1)=7/128"
+  ],
+  "not_blockers": [
+   "unit row: A_{0,inf}=16/31 proved; no general d(0,L) needed",
+   "K=1 strip boundary and unit 1->2 re-acceptance: excluded and confined (G17 W12)",
+   "H=0 hidden residue: exactly zero mass (G17 PA/SM)",
+   "countable additivity and Dsum/Tsum telescoping at general (v,L): closed by G17 DS (draft grade)"
+  ]
+ },
+ "ledger": {
+  "proved_general_this_note": [
+   "closed birth column B_v (three-term form), v>=1",
+   "closed tail series Sig_d(v), v>=1",
+   "closed stratum limit A_{v,inf} (three-term form), v>=1",
+   "closed aggregates Dsum=1129/975360, Tsum=4403/1889760",
+   "master identity via three independent exact routes to 9088/19685",
+   "diagonal double-entry weight 2^-j made explicit"
+  ],
+  "inherited_proved_general_draft_grade": [
+   "G16 split identity + B_{v+1}=B_v-d(v,v) + B_1=1/2",
+   "G17 RC/SM/PA/FL/W12/DS",
+   "boundary control Theorem B1 + Corollary B1.1",
+   "G10 Theorems A-D",
+   "G11 Theorems A-F modulo Open-1/Open-2",
+   "carrier Lemmas 1/3/5 (Lemma 4 only k<=10)"
+  ],
+  "inherited_proved": [
+   "unit row A_{0,inf} = 16/31"
+  ],
+  "proved_finite": [
+   "25 artifact transition rows + 5 collapsed-birth rows (law coincidence through q-length 7)",
+   "B_v rows v=1..7; G17 rebuilt A_{v,L} table v<=4/L<=5 (+A_{5,5})",
+   "stratum masses L<=12; d(1,1)=7/128; A_{0,2}=49/64; deep-ledger masses L=2..5",
+   "all 97 checks of this run at their stated scopes"
+  ],
+  "open_labeled": [
+   "LAW (closed-form ladder law at general (v,L)) with the blocker decomposition above",
+   "G15 hypotheses H1/H2/H3 at general (v,L)",
+   "carrier Open A/B/C/D",
+   "G11 Open-1/Open-2/Open-3",
+   "G1 audit promotion",
+   "independent hostile line reviews (G16/G17 digit lemmas, B1)",
+   "G15 deep-stratum doubling at general width",
+   "unit-side v=0 aggregation as a theorem (not needed for the total)"
+  ]
+ },
+ "hostile_notes": [
+  "candidate agreement (A_{v,inf} v=1..7) is a consistency check of two computations from the same law, not independent evidence for the law; the independent anchors are the measured transition/birth/B/G17-table rows, all checked",
+  "harness bugs found and fixed this run: unit telescope start (must be A_{0,2}=49/64, monotonicity fails at 1->2), telescope sign, inverted fractions + coefficient sign in Tsum tail (1/7+2/31=45/217), route3 tail off-by-one (39->40) and missing B-column tail; all caught by exact failures; final run 97/97 with a single append-only failure list",
+  "three-term closed forms verified v=1..300 exactly plus algebraic derivation; v>=8 has no finite reconstruction (q-length>=9) and rests on G16 draft-grade + LAW",
+  "no unconditional inverse-limit theorem claimed; draft section-7 checklist items 1-10 remain the promotion gate; item 11 performed here conditionally",
+  "no cryptographic implication of any kind"
+ ],
+ "provenance": {
+  "inputs_read": [
+   "notes/kcov3/UNIFIED_PROOF_DRAFT.md (sections 0-2, 5, 6, 7)",
+   "notes/kcov3/COLLAPSED_BIRTH_LEMMA.md",
+   "results/collapsed_birth_lemma.json",
+   "notes/kcov3/COUNTABLE_ADDITIVITY_G17.md",
+   "results/countable_additivity_g17.json",
+   "notes/kcov3/AGENT_BOUNDARY_CONTROL.md",
+   "results/agent_boundary_control.json",
+   "notes/kcov3/COUNTING_RECURSION_G11.md",
+   "results/counting_recursion_g11.json",
+   "notes/kcov3/DEATH_AUTOMATON_G10.md",
+   "results/death_automaton_g10.json",
+   "notes/kcov3/ATOM_AGGREGATION_G15.md",
+   "results/atom_aggregation_g15.json",
+   "notes/kcov3/AGENT_CARRIER_GENERAL_PROOF.md",
+   "results/agent_carrier_general.json",
+   "results/invlim2_critical_ladder.json"
+  ],
+  "ladder_artifact_sha256": "6e4fdd1f60884207f35bfb5ab5812abb2c7c092c0ad808fa40bc21763ebeb523"
+ }
+}

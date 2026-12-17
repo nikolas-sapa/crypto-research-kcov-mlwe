@@ -1,0 +1,569 @@
+{
+ "task": "G8: single-character support of digit marginals (mixed digit Walsh coefficients vanish on relevant even fiber-active cylinders)",
+ "date": "2026-12-16",
+ "branch": "research/kcov-iv-invariance-20261216",
+ "note": "notes/kcov3/SINGLE_CHAR_SUPPORT_G8.md",
+ "arithmetic": "exact (Python ints; numpy int64 with split-exact handling where |W| exceeds int64; overflow audit in note section 6)",
+ "all_exact_checks_pass": true,
+ "all_exact_checks_pass_meaning": "every exact check executed in this session's validation program passed (fresh checks F1-F4 below plus anchors); the general-L status is carried by 'ledger' and 'open_items', not by this boolean",
+ "conventions": {
+  "child_precision_L": "transition (L-1) -> L",
+  "group": "G_L = R_L(H) x R_{L-1}(A) x R_{L-1}(B) x R_L(D), |G_L| = 2^(4L-2)",
+  "pack": "pack(H,A,B,D) = H | A<<L | B<<(2L-1) | D<<(3L-2)",
+  "measure": "M = mu0 * inc * inc (XOR convolution), W = W_init * W_inc^2, W_inc = What_inc",
+  "cylinder_U": "span{e_{h_{L-1}}, e_{a_{L-2}}, e_{b_{L-2}}, e_{d_{L-1}}}, |U| = 16",
+  "digit_index": "k = d + 2a + 4b + 8h; mixed = 2..15; kappa_1 = chi_d (wanted signal)",
+  "route_identity": "M_kappa(c) = 2^(6-4L) * sum_{eta in U^perp} (-1)^{(kappa+eta).c} W(kappa+eta)",
+  "fiber": "F_L = D xor H*N xor q(Ay+Bx); fiber-active = witness fiber nonempty at parent precision L-1"
+ },
+ "relevant_class": {
+  "definition": "all-even (h0=a0=b0=0 at canonical center) AND fiber-active, minus Bdry(L)",
+  "Bdry_3": [
+   [
+    "deep",
+    [
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   [
+    "collapsed_birth",
+    [
+     2,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  "Bdry_L_ge4": "empty",
+  "status": "definition (not theorem); excision justified by AGENT_BOUNDARY_CONTROL deep_h0_even / birth_doubled and DEATH_BOUNDARY_CLASSIFICATION normal forms; at L>=4 the same center tuples satisfy the full vanishing"
+ },
+ "fresh_checks": {
+  "F1_L3_direct": {
+   "count": 8,
+   "mixed_violation_count": 2,
+   "violator_states": [
+    [
+     0,
+     0,
+     0,
+     0,
+     [
+      3
+     ]
+    ],
+    [
+     2,
+     0,
+     0,
+     0,
+     [
+      3
+     ]
+    ]
+   ],
+   "violator_set_matches_boundary_classes": true,
+   "violator_spec_index3_only_pm_2pow30": true,
+   "Md_zero_everywhere": true,
+   "C7_route_mismatches_Whatroute": null,
+   "fiber_active": 3,
+   "fiber_active_mixed_violations": 2,
+   "non_violator_mixed_violations": 0
+  },
+  "F2_L4_numpy_direct": {
+   "count": 128,
+   "numpy_vs_python_measure_mismatches": 0,
+   "What_roundtrip_mismatches": 0,
+   "C7_route_mismatches": 0,
+   "mixed_violations": 0,
+   "fiber_active": 38,
+   "fiber_active_mixed_violations": 0,
+   "Md_nonzero_states": [
+    [
+     0,
+     0,
+     0,
+     0,
+     137438953472
+    ],
+    [
+     0,
+     0,
+     2,
+     0,
+     -137438953472
+    ],
+    [
+     0,
+     2,
+     0,
+     4,
+     137438953472
+    ],
+    [
+     0,
+     2,
+     2,
+     4,
+     137438953472
+    ],
+    [
+     2,
+     0,
+     0,
+     0,
+     -137438953472
+    ],
+    [
+     2,
+     0,
+     2,
+     0,
+     137438953472
+    ],
+    [
+     2,
+     2,
+     0,
+     4,
+     137438953472
+    ],
+    [
+     2,
+     2,
+     2,
+     4,
+     137438953472
+    ],
+    [
+     4,
+     0,
+     0,
+     0,
+     137438953472
+    ],
+    [
+     4,
+     0,
+     2,
+     0,
+     -137438953472
+    ],
+    [
+     4,
+     2,
+     0,
+     4,
+     137438953472
+    ],
+    [
+     4,
+     2,
+     2,
+     4,
+     137438953472
+    ],
+    [
+     6,
+     0,
+     0,
+     0,
+     -137438953472
+    ],
+    [
+     6,
+     0,
+     2,
+     0,
+     137438953472
+    ],
+    [
+     6,
+     2,
+     0,
+     4,
+     137438953472
+    ],
+    [
+     6,
+     2,
+     2,
+     4,
+     137438953472
+    ]
+   ],
+   "Md_backbone_law_pm_2pow37": true
+  },
+  "F3_L5_numpy_direct": {
+   "count": 2048,
+   "What_roundtrip_mismatches": 0,
+   "C7_route_mismatches": 0,
+   "mixed_violations": 0,
+   "fiber_active": 534,
+   "fiber_active_mixed_violations": 0,
+   "Md_nonzero_count": 128,
+   "Md_backbone_law_pm_2pow44": true
+  },
+  "F4_pairing_census": {
+   "L3": {
+    "C2": {
+     "rho>=1": {
+      "chars": 48,
+      "invariant": 48,
+      "one_zero": 0
+     },
+     "rho==0": {
+      "chars": 80,
+      "invariant": 61,
+      "one_zero": 19
+     }
+    },
+    "C3_onezero_by_pattern": {
+     "(0, 0, 0, 0)": 3,
+     "(0, 0, 0, 1)": 4,
+     "(0, 1, 0, 1)": 4,
+     "(1, 0, 1, 1)": 4,
+     "(1, 1, 1, 1)": 4
+    }
+   },
+   "L4": {
+    "C2": {
+     "rho>=1": {
+      "chars": 864,
+      "invariant": 864,
+      "one_zero": 0
+     },
+     "rho==0": {
+      "chars": 1184,
+      "invariant": 1037,
+      "one_zero": 147
+     }
+    },
+    "C3_onezero_by_pattern": {
+     "(0, 0, 0, 0)": 19,
+     "(0, 0, 0, 1)": 32,
+     "(0, 1, 0, 1)": 32,
+     "(1, 0, 1, 1)": 32,
+     "(1, 1, 1, 1)": 32
+    }
+   }
+  }
+ },
+ "recorded_artifacts": {
+  "l5_direct_l5.json": {
+   "L": 5,
+   "mass_total": 1048576,
+   "ed_entries": 32,
+   "M_vs_WhatRoundtrip_mismatches": 0,
+   "time_s": 11.7
+  },
+  "cross_repair_V1": {
+   "L4": {
+    "3": {
+     "members": 1024,
+     "cross_invariant": 1024
+    },
+    "13": {
+     "members": 1024,
+     "cross_invariant": 1024
+    },
+    "15": {
+     "members": 1024,
+     "cross_invariant": 1024
+    }
+   },
+   "L5": {
+    "3": {
+     "members": 16384,
+     "cross_invariant": 16384
+    },
+    "13": {
+     "members": 16384,
+     "cross_invariant": 16384
+    },
+    "15": {
+     "members": 16384,
+     "cross_invariant": 16384
+    }
+   },
+   "L6": {
+    "3": {
+     "members": 262144,
+     "cross_invariant": 262144
+    },
+    "13": {
+     "members": 262144,
+     "cross_invariant": 262144
+    },
+    "15": {
+     "members": 262144,
+     "cross_invariant": 262144
+    }
+   }
+  },
+  "onezero_affine_V2": {
+   "L4": {
+    "(0, 0, 0, 0)": {
+     "onezero": 146,
+     "codim_of_hull": 1,
+     "affine_hull_equals_set_sample": false
+    },
+    "(0, 0, 0, 1)": {
+     "onezero": 256,
+     "codim_of_hull": 2,
+     "affine_hull_equals_set_sample": true
+    },
+    "(0, 1, 0, 1)": {
+     "onezero": 256,
+     "codim_of_hull": 1,
+     "affine_hull_equals_set_sample": true
+    },
+    "(1, 0, 1, 1)": {
+     "onezero": 256,
+     "codim_of_hull": 2,
+     "affine_hull_equals_set_sample": true
+    },
+    "(1, 1, 1, 1)": {
+     "onezero": 256,
+     "codim_of_hull": 2,
+     "affine_hull_equals_set_sample": true
+    }
+   },
+   "L5": {
+    "(0, 0, 0, 0)": {
+     "onezero": 1170,
+     "codim_of_hull": 1,
+     "affine_hull_equals_set_sample": false
+    },
+    "(0, 0, 0, 1)": {
+     "onezero": 2048,
+     "codim_of_hull": 2,
+     "affine_hull_equals_set_sample": true
+    },
+    "(0, 1, 0, 1)": {
+     "onezero": 2048,
+     "codim_of_hull": 1,
+     "affine_hull_equals_set_sample": true
+    },
+    "(1, 0, 1, 1)": {
+     "onezero": 2048,
+     "codim_of_hull": 2,
+     "affine_hull_equals_set_sample": true
+    },
+    "(1, 1, 1, 1)": {
+     "onezero": 2048,
+     "codim_of_hull": 2,
+     "affine_hull_equals_set_sample": true
+    }
+   }
+  },
+  "coset_regime_census_l4": {
+   "(0, 0, 0, 0)": {
+    "gap(rho=0,tauD>=1)": 80,
+    "gap(rho=0,tauD>=1)_onezero": 19,
+    "rho>=1": 48
+   },
+   "(1, 0, 0, 0)": {
+    "gap(rho=0,tauD>=1)": 80,
+    "rho>=1": 48
+   },
+   "(0, 1, 0, 0)": {
+    "rho>=1": 128
+   },
+   "(1, 1, 0, 0)": {
+    "rho>=1": 128
+   },
+   "(0, 0, 1, 0)": {
+    "rho>=1": 128
+   },
+   "(1, 0, 1, 0)": {
+    "rho>=1": 128
+   },
+   "(0, 1, 1, 0)": {
+    "rho>=1": 128
+   },
+   "(1, 1, 1, 0)": {
+    "rho>=1": 128
+   },
+   "(0, 0, 0, 1)": {
+    "gap(rho=0,tauD>=1)": 128,
+    "gap(rho=0,tauD>=1)_onezero": 32
+   },
+   "(1, 0, 0, 1)": {
+    "gap(rho=0,tauD>=1)": 128
+   },
+   "(0, 1, 0, 1)": {
+    "gap(rho=0,tauD>=1)": 128,
+    "gap(rho=0,tauD>=1)_onezero": 32
+   },
+   "(1, 1, 0, 1)": {
+    "gap(rho=0,tauD>=1)": 128
+   },
+   "(0, 0, 1, 1)": {
+    "gap(rho=0,tauD>=1)": 128
+   },
+   "(1, 0, 1, 1)": {
+    "gap(rho=0,tauD>=1)": 128,
+    "gap(rho=0,tauD>=1)_onezero": 32
+   },
+   "(0, 1, 1, 1)": {
+    "gap(rho=0,tauD>=1)": 128
+   },
+   "(1, 1, 1, 1)": {
+    "gap(rho=0,tauD>=1)": 128,
+    "gap(rho=0,tauD>=1)_onezero": 32
+   }
+  },
+  "pairing_census_recorded": {
+   "L3": "48/48",
+   "L4": "864/864",
+   "L5": "14016/14016",
+   "L6": "224640/224640"
+  },
+  "onezero_census_recorded": {
+   "L4": 147,
+   "L5": 1171,
+   "L6": 9363,
+   "patterns": [
+    "(0,0,0,0)",
+    "(0,0,0,1)",
+    "(0,1,0,1)",
+    "(1,0,1,1)",
+    "(1,1,1,1)"
+   ]
+  },
+  "box_lemma": "exhaustive (chiA, chiB, tau) at L3/L4, 0 violations; rho-table identical L3-L5 (box_test.py, rho_fit.py)",
+  "aform_tinc_factorization": "L4 exact 1024/1024 at tau_D = L-1: Tinc = 2^(2L+6) * A * B (aform_l4.py)",
+  "coset9_A_zero": "128/128 L4 reps; fixed-coordinate slice flips 128/128 negative (probe9.py, inv_test.py)"
+ },
+ "theorem_status": {
+  "headline": "Theorem G8 proved-finite, exhaustive at L in {3,4,5}: every relevant cylinder's digit marginal Walsh transform is supported on {0, chi_d}",
+  "L3": "all 8 all-even cylinders clean except deep (0,0,0,0): M_{chi_d chi_a} = +2^30 and collapsed birth (2,0,0,0): M_{chi_d chi_a} = -2^30; M_{chi_d} = 0 everywhere at L3",
+  "L4": "128/128 all-even clean (38 fiber-active); Md backbone 16 states at +-2^37",
+  "L5": "2048/2048 all-even clean (534 fiber-active); Md backbone 128 states at +-2^44",
+  "backbone_law_proved_finite_L4_L5": "M_{chi_d} = +-2^(7L+9) on 2^(3L-8) all-even cylinders, 0 elsewhere",
+  "general_L": "reduction proved-general (route identity, W factorization, W_init odd under e_{h0}, pairing-cancellation algebra); mechanisms per coset see per_coset_status; full general-L proof open pending O1-O5"
+ },
+ "per_coset_status": {
+  "index_convention": "k = d + 2a + 4b + 8h; top-pattern (kh,ka,kb,kd)",
+  "argcomplete_general": {
+   "cosets": [
+    2,
+    4,
+    6,
+    10,
+    12,
+    14
+   ],
+   "mechanism": "rho>=1 pairing (Box Lemma + carrier backbone + AGENT_SINGLE_CHAR pairing argument); Box Lemma general transcription open (O5)"
+  },
+  "open_O1": {
+   "cosets": [
+    5,
+    7,
+    11
+   ],
+   "regime": "rho=0, tau_D>=1, zero one-zero members; observed pairing invariance (L4: 1037/1184 of rho==0 chars pair, failures exactly the one-zero set); needs polar-rank stability of h0-flip"
+  },
+  "open_O2": {
+   "cosets": [
+    9
+   ],
+   "mechanism": "factorization Tinc = 2^(2L+6) A B with A = sum_{x0=1} (-1)^{Q0}; A == 0 observed 128/128 at L4 via radical vector with odd (Q+l)|_rad; radical moves with eta; fixed flips provably insufficient"
+  },
+  "open_O3": {
+   "cosets": [
+    8
+   ],
+   "note": "chi_D in {0,1} layer covered (SS^2/Nhat^2 h0-invariance); tau_D >= 1 part needs A*B=0 analogue"
+  },
+  "cross_repair_proved_finite_L4_L6": {
+   "cosets": [
+    3,
+    13,
+    15
+   ],
+   "flips": {
+    "3": "h0 xor b0",
+    "13": "h0 xor a0",
+    "15": "h0 xor a0"
+   }
+  },
+  "pure_d_survivors": {
+   "coset": 1,
+   "role": "one-zero set = Md backbone (wanted signal); not mixed"
+  },
+  "zero_coset": {
+   "coset": 0,
+   "role": "not mixed (M0 only)"
+  }
+ },
+ "ledger": {
+  "proved_general": [
+   "route identity M_kappa(c) = 2^(6-4L) sum_{eta in U^perp} (-1)^{(kappa+eta).c} W(kappa+eta)",
+   "W = W_init * W_inc^2, W_inc independent of boundary layer",
+   "W_init(chi xor e_{h0}) = -W_init(chi) for all chi",
+   "pairing-cancellation algebra: |W_inc| invariance + W_init oddness => M_kappa = 0",
+   "digit marginal decomposition over U (16 cosets)",
+   "L3 boundary atoms (+-2^30 on kappa_3 for deep / collapsed birth) as instances of the boundary normal forms"
+  ],
+  "proved_finite": [
+   "Theorem G8 exhaustive at L in {3,4,5} over all all-even cylinders (fresh: F1-F3)",
+   "backbone law Md = +-2^(7L+9), 2^(3L-8) states, at L in {4,5} (fresh: F2-F3)",
+   "pairing census rho>=1: L3 48/48, L4 864/864 (fresh F4); L5 14016/14016, L6 224640/224640 (recorded)",
+   "one-zero classification: 5 top-pattern cosets; kd=1 sets affine codim 2/1/2/2; kappa_0 non-affine (recorded V2, L3-L6)",
+   "cross-repair V1: cosets 3/13/15 complete orbits L4 1024/1024, L5 16384/16384, L6 262144/262144 (recorded)",
+   "a-form identity + Tinc = 2^(2L+6) A B at L4, tau_D = L-1, 1024/1024 (recorded)",
+   "coset-9 A == 0 at L4: 128/128; fixed-flip impossibility sample 128/128 (recorded)",
+   "Box Lemma exhaustive at L3/L4; rho-table identical L3-L5 (recorded)"
+  ],
+  "open": [
+   "O1 polar-rank stability of the h0-flip at general L (rho=0, tau_D>=1 regime; closes cosets 5,7,11 and gap parts of 8,9)",
+   "O2 coset 9 A == 0 at general L (radical vector with odd (Q+l)|_rad; moves with eta)",
+   "O3 coset 8 tau_D >= 1 part (A*B = 0 analogue)",
+   "O4 general-L transcription of cross-repair V1",
+   "O5 Box Lemma at general L",
+   "consequently: Theorem G8 at general L"
+  ]
+ },
+ "hostile_self_critique": [
+  "headline theorem is proved-finite at L in {3,4,5}, NOT proved-general; O1-O5 open",
+  "relevant-class excision at L3 is a definition justified by the boundary program; including the deep/birth classes would make G8 false at L3 (+-2^30 on kappa_3)",
+  "gap-regime pairing (rho=0, tau_D>=1) is observed (C2 counts), not proved; 147 one-zero exceptions show invariance genuinely fails somewhere",
+  "C6/C7 share the inc construction (route circularity); mitigated by L3 bit-identity with cached measure3.pkl, L4 numpy-vs-Python anchor, and match with AGENT_SINGLE_CHAR's independent 31-row artifact",
+  "two silent int64 overflow failures found and fixed this session (missing W_mu0 factor; W(0) = 2^(14L) wraparound with two wrong routes agreeing mod 2^64); all L5 checks now split-exact",
+  "backbone law fitted at L in {4,5} only; do not extrapolate",
+  "L5 run exhaustive (2048/2048), stronger than the required sampling"
+ ],
+ "scratch_provenance": {
+  "dir": "~/scratch/g8/",
+  "fresh_backing": "g8_final_check.json",
+  "scripts": [
+   "g8lib.py",
+   "g8box.py",
+   "run_all.py",
+   "run_l5_direct.py",
+   "g8_final_check.py",
+   "box_test.py",
+   "aform_l4.py",
+   "probe9.py",
+   "inv_test.py",
+   "v12.py",
+   "rho_fit.py"
+  ],
+  "outputs": [
+   "g8_results_l3.json",
+   "g8_results_l4.json",
+   "g8_results_l5.json",
+   "g8_results_l6.json",
+   "l5_direct_l4.json",
+   "l5_direct_l5.json",
+   "l4_census.json",
+   "v12_results.json",
+   "coset_regime_census_l4.json"
+  ]
+ }
+}

@@ -1,0 +1,102 @@
+{
+ "what": "Open C (master counting theorem T_k) and Open D (all-k backbone magnitude law) from notes/kcov3/AGENT_CARRIER_GENERAL_PROOF.md: reduction, per-k all-parameter symbolic certificates, and exact two-route validation at L4-L7.",
+ "campaign": "kcov3 exact-mechanism cryptanalysis",
+ "branch": "research/kcov-iv-invariance-20261216",
+ "date": "2026-12-16",
+ "note": "notes/kcov3/CARRIER_OPEN_CD.md",
+ "all_exact_checks_pass": true,
+ "arithmetic": "exact integer only: Python int / F2 ANF monomial algebra (no evaluation), C int64/__int128 FWHT and bitmask elimination; no floating point",
+ "open_d": {
+  "statement": "backbone magnitude law for all k: |W_inc(chi)| = 2^(4L-k) on the 2^(2k) backbone characters of S_k, with closed sign",
+  "reduction_proved_general": true,
+  "reduction": "Theorem CD1: for all k>=1, all L>=k+2, all parameters: |W_inc(chi)|=2^(4L-k) iff the exponent E(a) = chiH.N(a) + (lx+alphaD)^T Hinv (ly+betaD) is constant in a over the active (x,y)-digits, and then W_inc(chi) = (-1)^(alphaD^T Hinv betaD) * 2^(4L-k); uses Theorem B of INNER_PROMOTION_G1G2.md (proved-general) and Lemma 3 active-set (proved-general)",
+  "master_identity": "E(a) constant with value alphaD^T Hinv betaD, H[s][t]=c_{s+t+1} Hankel over chiD digits (anti-triangular, det 1), L-independent per k",
+  "symbolic_certificates": {
+   "method": "joint ANF over F2[h0, delta_0..delta_{k-2}, alpha', beta', active x/y digits]; certificate = no ANF monomial contains an (x,y) variable (constant in a), plus constant term assembled and cross-validated",
+   "kmax": 16,
+   "all_pass": true,
+   "artifact": "~/scratch/carrier_open_cd/symbolic_master2.json",
+   "script": "~/scratch/carrier_open_cd/symbolic_master2.py",
+   "scope": "per-k all-parameter polynomial identity: proves Open D at each k<=16 for every L>=k+2 and every parameter value"
+  },
+  "constant_cross_validation": {
+   "what": "symbolic constant monomial set evaluated at random parameter points vs numeric alphaD^T Hinv betaD from od_core.hankel_and_inverse",
+   "kmax": 12,
+   "points": 360,
+   "mismatches": 0
+  },
+  "numeric_master_identity": {
+   "what": "independent numeric ANF implementation of the master identity",
+   "kmax": 8,
+   "settings": 87380,
+   "mismatches": 0,
+   "script": "~/scratch/carrier_open_cd/master_anf.py"
+  },
+  "rank_cross_validation": {
+   "what": "od_core.gauss_rank vs existing step7_gauss.gauss_rank on backbone forms",
+   "kmax": 8,
+   "mismatches": 0
+  },
+  "closed_form_vs_measured": {
+   "what": "W_inc = (-1)^(alphaD^T Hinv betaD) * 2^(4L-k) vs measured exact FWHT of the nu-pushforward, all backbone characters",
+   "L4": {"tested": 20, "mismatches": 0},
+   "L5": {"tested": 84, "mismatches": 0},
+   "L6": {"tested": 340, "mismatches": 0},
+   "total": 444,
+   "artifact": "~/scratch/carrier_open_cd/closed_sign_vs_measured.json"
+  },
+  "all_k_status": "open: proved for k<=16 by all-parameter symbolic certificates; inductive lift (Bezout/Gohberg-Semencul structure of the Hankel inverse, one symplectic pair per chiD digit) recorded in the note but not transcribed"
+ },
+ "open_c": {
+  "statement": "T_k(c) = 2^(5L-k+5) * (-1)^(h1+E_k) * prod_{j<k}[E_j=0], E = (1+H)D + N(A,B) in R_{L-1}; T_k = signed quadrilateral count under the four coordinate-cut conditions (H1)(A1)(B1)(D1) with phase digit k of D+N(b)+N(b')",
+  "checker": "~/scratch/carrier_open_cd/oc_check.c (exact int64/__int128; two independent routes compared with the closed form and with each other)",
+  "routeA": {
+   "method": "fresh nu*nu difference measure on G' (|G'|=2^(4L-2)), exact integer FWHT to P^=W_inc^2, masked Fourier inversion over the height-k stratum S_k with e = e_{h0} + e_{d,k-1}",
+   "L4": {"checks": 256, "mismatches": 0, "coverage": "all centers"},
+   "L5": {"checks": 6144, "mismatches": 0, "coverage": "all centers"},
+   "L6": {"checks": 131072, "mismatches": 0, "coverage": "all centers"},
+   "L7": {"checks": 2621440, "mismatches": 0, "coverage": "all even-orbit centers", "log": "~/scratch/carrier_open_cd/l7_run.log"},
+   "total_checks": 2758912,
+   "total_mismatches": 0
+  },
+  "routeB": {
+   "method": "Lemma RED counting route: per xor-difference affine digit systems, bitmask elimination with target-carrying pivots and syzygy tracking, phase flatness via pc reduction; no Fourier transform",
+   "L4": {"checks": 256, "mismatches": 0, "coverage": "all centers"},
+   "L5": {"checks": 6144, "mismatches": 0, "coverage": "all centers"},
+   "L6": {"checks": 8192, "mismatches": 0, "coverage": "2048 stride-16 sampled centers", "log": "~/scratch/carrier_open_cd/l6_run.log"},
+   "total_checks": 14592,
+   "total_mismatches": 0,
+   "note": "L7 Route B not run (out of session budget); recorded as not-tested"
+  },
+  "general_proof_status": "open: closed form confirmed as exact finite fact at L4-L7; general-(k,L) proof equivalent to SVL via Lemma 1 (gap source) and not claimed here"
+ },
+ "bugs_found_and_fixed": [
+  "C z-decode bug in Route A measure construction (x = z>>2L instead of splitting a into x,y)",
+  "C syzygy over-recording from while-else semantics (fixed with became-pivot flag)",
+  "symbolic variable-layout collisions in the superseded first symbolic script (h0/delta_0 sharing var 0; alpha'/beta' colliding with x/y)",
+  "square-monomial classification bug in numeric master check",
+  "missing {v1,v2} xy-variables in symbolic monomial products; missing doubled sy*v term in C Y-coordinate (cancels only in characteristic 2)",
+  "symbolic certificate missing the constant term alphaD^T Hinv betaD (found by this session's constant cross-validation; fixed, certificates re-run, still pass k=1..16)"
+ ],
+ "ledger": {
+  "proved_general": [
+   "Theorem CD1: Open D iff master identity, with closed form W_inc = (-1)^(alphaD^T Hinv betaD) 2^(4L-k) (conditional on the master identity), all k, all L>=k+2, all parameters",
+   "Route A masked-Fourier identity as exact restatement of Lemma RED's count (proof sketch: convolution + cut inclusion-exclusion; operationally pinned by Route B agreement at the 14592 center-depth combos where both routes ran)"
+  ],
+  "proved_finite": [
+   "Theorem CD2: master identity at k=1..16 as all-parameter polynomial identities (every L>=k+2, every parameter value)",
+   "Theorem CD3: closed-form W_inc sign/magnitude vs measured spectra, L4-L6, 444 backbone characters",
+   "Theorem CD4: Open C closed form vs both exact routes at L4-L7 (table in the note)"
+  ],
+  "open": [
+   "master identity at unbounded k (Open D proper; induction strategy recorded, not transcribed)",
+   "Open C at general (k,L)",
+   "Open A and Open B (untouched by this note)"
+  ]
+ },
+ "scratch_artifacts": {
+  "dir": "~/scratch/carrier_open_cd/",
+  "scripts": ["symbolic_master2.py", "master_anf.py", "od_core.py", "sign_check.py", "oc_check.c"],
+  "results": ["symbolic_master2.json", "closed_sign_vs_measured.json", "l6_run.log", "l7_run.log"]
+ }
+}

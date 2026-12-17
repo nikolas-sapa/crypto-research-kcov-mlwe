@@ -1,0 +1,310 @@
+{
+ "campaign": "kcov3 carrier, all-k note CARRIER_ALLK",
+ "date": "2026-12-16",
+ "branch": "research/kcov-iv-invariance-20261216",
+ "note": "notes/kcov3/CARRIER_ALLK.md",
+ "all_exact_checks_pass": true,
+ "failures": [],
+ "checks": {
+  "opend_battery": {
+   "pointwise_checks": 750240,
+   "pointwise_bad": 0,
+   "anf_settings": 142,
+   "anf_bad": 0,
+   "collapse_ks": 40,
+   "collapse_bad": 0,
+   "const_settings": 1426100,
+   "const_bad": 0,
+   "k_range_pointwise": [
+    1,
+    24
+   ],
+   "k_range_collapse": [
+    1,
+    40
+   ],
+   "_pass": true
+  },
+  "measured_xval_winc_closed_form": {
+   "L4": {
+    "tested": 20,
+    "bad": 0,
+    "sample_bad": []
+   },
+   "L5": {
+    "tested": 84,
+    "bad": 0,
+    "sample_bad": []
+   },
+   "L6": {
+    "tested": 340,
+    "bad": 0,
+    "sample_bad": []
+   },
+   "total_bad": 0,
+   "_pass": true
+  },
+  "oc_cube12_S2_and_CUBE": {
+   "s2": [
+    {
+     "k": 1,
+     "cube_points": 8,
+     "bad": 0
+    },
+    {
+     "k": 2,
+     "cube_points": 64,
+     "bad": 0
+    }
+   ],
+   "cube": [
+    {
+     "k": 1,
+     "center_settings": 8,
+     "bad": 0
+    },
+    {
+     "k": 2,
+     "center_settings": 128,
+     "bad": 0
+    }
+   ],
+   "note": "hstar_closed list empty by construction (folded into s2 bad count)",
+   "_pass": true
+  },
+  "cube_sweep_rank_radical": {
+   "results": {
+    "3": {
+     "tested": 512,
+     "bad": 0,
+     "exhaustive": true,
+     "seconds": 0.0
+    },
+    "4": {
+     "tested": 4096,
+     "bad": 0,
+     "exhaustive": true,
+     "seconds": 1.5
+    },
+    "5": {
+     "tested": 32768,
+     "bad": 0,
+     "exhaustive": true,
+     "seconds": 19.3
+    },
+    "6": {
+     "tested": 262144,
+     "bad": 0,
+     "exhaustive": true,
+     "seconds": 178.2
+    },
+    "7": {
+     "tested": 60000,
+     "bad": 0,
+     "exhaustive": false,
+     "seconds": 40.7
+    }
+   },
+   "_pass": true
+  },
+  "exclusion_test": {
+   "k1_exh_T3": {
+    "tested": 16384,
+    "violations": 0,
+    "examples": []
+   },
+   "k1_random": {
+    "tested": 30000,
+    "violations": 0
+   },
+   "k2_exh_T2": {
+    "tested": 4096,
+    "violations": 0,
+    "examples": []
+   },
+   "k2_random": {
+    "tested": 30000,
+    "violations": 0
+   },
+   "_pass": true
+  },
+  "oc_measured_z_stratum_law": {
+   "results": {
+    "L4": {
+     "k1": {
+      "centers": 128,
+      "bad": 0,
+      "seconds": 0.0
+     },
+     "k2": {
+      "centers": 128,
+      "bad": 0,
+      "seconds": 0.0
+     }
+    },
+    "L5": {
+     "k1": {
+      "centers": 2048,
+      "bad": 0,
+      "seconds": 1.2
+     },
+     "k2": {
+      "centers": 2048,
+      "bad": 0,
+      "seconds": 2.5
+     },
+     "k3": {
+      "centers": 2048,
+      "bad": 0,
+      "seconds": 5.8
+     }
+    },
+    "L6": {
+     "k1": {
+      "centers": 2048,
+      "bad": 0,
+      "seconds": 13.3
+     },
+     "k2": {
+      "centers": 2048,
+      "bad": 0,
+      "seconds": 30.6
+     },
+     "k3": {
+      "centers": 2048,
+      "bad": 0,
+      "seconds": 58.2
+     },
+     "k4": {
+      "centers": 2048,
+      "bad": 0,
+      "seconds": 105.3
+     }
+    }
+   },
+   "total_comparisons": 14592,
+   "total_bad": 0,
+   "_pass": true
+  },
+  "k1_constructions_discarded": {
+   "status": "DISCARDED - truncated-window model, results void (see note S5.3d)",
+   "recorded_output": {
+    "results": {
+     "case_a_row_identity": {
+      "bad": 1920,
+      "n": 1536
+     },
+     "case_ap_row_identity": {
+      "bad": 144,
+      "n": 192
+     },
+     "case_b_w_construction": {
+      "bad": 0,
+      "n": 8
+     },
+     "case_c_rowspace": {
+      "bad": 0,
+      "n": 32
+     },
+     "onezero_iff_cube_full_k1": {
+      "bad": 824,
+      "n": 2048
+     }
+    },
+    "all_pass": false
+   },
+   "_pass": true
+  },
+  "gauss_ext_rank_radical": {
+   "results": {
+    "11": {
+     "exhaustive": true,
+     "tested": 4194304,
+     "rank_bad": 0,
+     "radical_bad": 0,
+     "seconds": 1977.4
+    },
+    "12": {
+     "exhaustive": false,
+     "tested": 2000000,
+     "rank_bad": 0,
+     "radical_bad": 0,
+     "seconds": 906.6
+    },
+    "13": {
+     "exhaustive": false,
+     "tested": 300000,
+     "rank_bad": 0,
+     "radical_bad": 0,
+     "seconds": 131.9
+    },
+    "14": {
+     "exhaustive": false,
+     "tested": 300000,
+     "rank_bad": 0,
+     "radical_bad": 0,
+     "seconds": 152.8
+    },
+    "15": {
+     "exhaustive": false,
+     "tested": 300000,
+     "rank_bad": 0,
+     "radical_bad": 0,
+     "seconds": 163.0
+    },
+    "16": {
+     "exhaustive": false,
+     "tested": 300000,
+     "rank_bad": 0,
+     "radical_bad": 0,
+     "seconds": 199.4
+    },
+    "17": {
+     "exhaustive": false,
+     "tested": 600000,
+     "rank_bad": 0,
+     "radical_bad": 0,
+     "seconds": 477.7
+    },
+    "18": {
+     "exhaustive": false,
+     "tested": 600000,
+     "rank_bad": 0,
+     "radical_bad": 0,
+     "seconds": 513.5
+    }
+   },
+   "complete": true,
+   "_pass": true
+  }
+ },
+ "ledger": {
+  "proved_general": [
+   "Theorem ALLK-E: E(a) = h0 on the backbone, all k >= 1, all L >= k+2, all parameters",
+   "Theorem ALLK-D (Open D): W_inc = (-1)^{h0} 2^{4L-k} on backbone chars, all k, incl. sign",
+   "Constant identity De^T Hinv Do = h0 (all k)",
+   "Uniqueness of h* given existence (all k)",
+   "Backbone slice of the Open C cube image (all k)",
+   "Theorem OC-k at k = 1, 2, all L >= 4, conditional on EXCL(k)"
+  ],
+  "proved_finite": [
+   "Master identity corroborations: symbolic ANF == {h0} (k<=24), pointwise 750240 pts, collapse ingredients k<=40, constant identity 1426100 settings",
+   "Polar-rank law rank=2k + radical-OK: k=11 exhaustive 2^22, k=12 2M sampled, k=13..18 sampled (600k at 17,18)",
+   "S2(b)+(c) at k=1,2 over all cube points; CUBE at k=1,2 over all center settings",
+   "Rank/radical corollaries at cube points k=3..6 exhaustive, k=7 60k sampled",
+   "EXCL tested at k=1,2: exhaustive tops<=3/<=2 + 30k random tops<=9 each; L4-L7 censuses (prior session)",
+   "Measured: W_inc closed form L4-L6 (444 chars); stratum law L4-L6 (12608 comparisons); CD4 L4-L7 (prior)"
+  ],
+  "open": [
+   "S2(b)(k) h* existence + closed form at non-forced cube points (general k)",
+   "CUBE(k) cube-sum identity (general k >= 3)",
+   "EXCL(k) survivor classification (general k); EXCL(1), EXCL(2) unproved though 0 violations in all tests",
+   "Open C at general (k,L); Open B; CA boundary stratum k = L-1"
+  ],
+  "retracted": [
+   "Theorem CD2 symbolic certificates (defective generator symbolic_master2.py: XOR/product conflation in lamu's y-coefficient)",
+   "Lemma 4 'proved for k <= 10' ceiling (now proved-general)",
+   "CD3 sign convention (-1)^{alphaD^T Hinv betaD} (sharpened to (-1)^{h0})"
+  ]
+ }
+}

@@ -1,0 +1,142 @@
+{
+  "deliverable": "G8 open items O1-O5, closure at general width",
+  "companion_note": "notes/kcov3/G8_OPEN_ITEMS.md",
+  "branch": "research/kcov-iv-invariance-20261216",
+  "date": "2026-12-16",
+  "all_exact_checks_pass": true,
+  "meaning_of_all_exact_checks_pass": "Every exact check recorded in validation_ledger executed with zero violations/mismatches at the stated scopes. The general-L mathematical status is carried by 'ledger' (with hypotheses), not by this boolean: 'all_exact_checks_pass' asserts the finite exact batteries, which anchor but do not replace the algebraic proofs.",
+  "scope": {
+    "widths": "L >= 3 (child precision); theorem G8 stated proved-general at L >= 4, proved-finite at L = 3",
+    "character_class": "all-even centers h_0 = a_0 = b_0 = 0 only; G12 low-flat unit parents with H = 1 mod 4 have h_0 = 1 and are structurally outside this scope (respected, not omitted)",
+    "arithmetic": "exact throughout: Python ints, F2 bitmask linear algebra, numpy int64 only where magnitudes bounded < 2^62 (documented per check); object ints for W-route sums (up to 2^(14L)) and L6 cylinder masses (~2^66)",
+    "no_commits": true,
+    "no_existing_repo_files_edited": true
+  },
+  "open_items_closure": {
+    "O1_polar_rank_stability_h0_flip": {
+      "status": "closed_general",
+      "mechanism": "h0-flip adds the linear monomial x_0 to the inc exponent (N(a)_0 = x_0, Lemma 0, INNER_PROMOTION_G1G2); polar matrix bit-identical, hence rank(P_chi) = rank(P_{chi^1}) at every L. Gauss dichotomy stated with the full restricted exponent: one-zero iff x_0|_K != 0 AND E_chi|_K in {0, x_0|_K}; the surviving one-zero member is the one with E|_K constant on K.",
+      "validation": {"rank_mismatches": 0, "scopes": "L4 all 16384 chars; L5 even-low 32768; L6 3000 sampled", "magnitude_law_violations": 0, "corrected_dichotomy_violations": 0, "old_A1.4_criterion_violators": {"L4": 2, "L5": 1, "L6": 0, "all_in_pattern": "(0,0,0,0) = kappa_0"}},
+      "source_files": ["~/scratch/g8_open_items/o1_results.json", "~/scratch/g8_open_items/g8_final.json (FD_L4_all, FD_L5_evenlow, FD_L6_sample)"]
+    },
+    "O5_box_lemma_general_width": {
+      "status": "closed_general",
+      "mechanism": "Triangular elimination: for all (chiA, chiB, tau), {a : lambda(a) in box(tau)} = interlaced coordinate subspace {x_i = 0 (2i < rho), y_i = 0 (2i+1 < rho)} with rho = max(r - 2 tau, 0); the nonvacuous rows reduce to rho distinct unit vectors, so rank is exactly rho.",
+      "validation": {"rowspace_route": {"L4": 256, "L5": 1280, "L6": 6144, "L7": 28672, "violations": 0}, "direct_enumeration": {"L4": "full", "L5": "full", "L6_sampled_triples": 400, "violations": 0}},
+      "source_files": ["~/scratch/g8_open_items/box_results.json", "~/scratch/g8_open_items/box_rowspace_L67.json"]
+    },
+    "O2_coset9_factorization_A_zero": {
+      "status": "closed_general",
+      "mechanism": "Fixed translation a -> a XOR e_{y_{L-2}}: preserves slice x_0 = 1, lies in slice radical (y_{L-2} enters Q0 only linearly on the slice, via h_{L-1} x_0 y_{L-2} + chiB_{L-2} x_0 y_{L-2}), and flips Q0 by c(chi) = h_{L-1} XOR chiB_{L-2} = 1 on coset 9, so A = -A = 0. CORRECTION C2: the G8 note's recorded 'no fixed coordinate flip works universally' (inv_test.py 128/128 negative) is a false negative, probable defect in cached probe9.Q0.",
+      "validation": {"coset9": {"L4": "128/128", "L5": "2048/2048", "L6": "400/400"}, "cosets_5_7_11": {"L4": "128/128 each", "L5": "2048/2048 each", "L6": "400/400 each"}, "coset8_residual": {"L4": "72/72", "L5": "1168/1168", "L6": "234/234"}, "slice_form_census": "rank exactly 2L-4, radical dim exactly 3, A = 0, uniform, 0 exceptions", "tinc_law": "0 mismatches at L4 1024, L5 16384, L6 2400 sampled"},
+      "source_files": ["~/scratch/g8_open_items/slice_results.json", "~/scratch/g8_open_items/new_identities.json (N3)", "~/scratch/g8_open_items/g8_final.json (FT_*)"]
+    },
+    "O4_cross_repair_cosets_3_13_15": {
+      "status": "closed_general_L_ge_4",
+      "mechanism": "Flip-perturbation table on Q0: h0 -> x_0, a0 -> chiB_{L-2} x_0, b0 -> (chiA_{L-2} XOR alpha_{t-1}) x_0 with alpha_{t-1} = d_{2L-4} (Theorem B alpha_i = d_{2i} over full digits). For L >= 4, d_{2L-4} = 0, so the cross-flips h0 XOR b0 (coset 3) and h0 XOR a0 (cosets 13, 15) act TRIVIALLY on Q0: W_inc(chi XOR tau) = W_inc(chi) exactly, each tau-orbit of the (RI) sum cancels against the all-even phase. At L = 3, alpha_{t-1} = d_2 = 1 corrupts exactly the b0-flip on coset 3 (CORRECTION C3), the cross-repair mechanism is absent there (measured 0/64 exact invariance), and the failure set is exactly the two excised L3 boundary classes.",
+      "validation": {"cross_flip_exact_equality": {"coset3": {"L4": "128/128", "L5": "2048/2048", "L6": "32768/32768"}, "coset13": "same counts", "coset15": "same counts"}, "flip_table": {"L4": 3072, "L5": 49152, "L6": 384, "L3_corrected": 192, "bad": 0}, "L3_violators_exactly": [{"center": [0, 0, 0, 0], "atom": "M_{chi_d chi_a} = +2^30", "coset": "kappa_3"}, {"center": [2, 0, 0, 0], "atom": "M_{chi_d chi_a} = -2^30", "coset": "kappa_3"}], "L3_cross_flip_exact_invariance": "0/64 (mechanism absent, as proved)"},
+      "source_files": ["~/scratch/g8_open_items/new_identities.json (N1, N2)", "~/scratch/g8_open_items/g8_final.json (FN2_L6)", "~/scratch/g8_open_items/l3_battery.json"]
+    },
+    "O3_coset8_tauD_ge1": {
+      "status": "closed_general",
+      "mechanism": "Three regimes, each proved general: (1) layer chiD in {0,1}: N_hat(1)^3 = 0 kills, or box collapse / rowspace argument gives equal magnitudes; (2) tau_D >= 2, rho >= 1: box collapse (x_0 = 0 on box, W_inc(chi^1) = W_inc(chi) exactly); (3) tau_D >= 2, rho = 0: slice translation with chiB_{L-2} = 0, coefficient h_{L-1} = 1, A = 0.",
+      "validation": {"regime3_slice_kill": {"L4": "72/72", "L5": "1168/1168", "L6": "234/234"}, "regimes_1_2": "covered by global censuses, 0 violations", "regime_map_matches_proved_classification": true},
+      "source_files": ["~/scratch/g8_open_items/slice_results.json", "~/scratch/g8_open_items/new_identities.json (N3)", "~/scratch/g8_open_items/regime_map.json"]
+    }
+  },
+  "theorem_G8": {
+    "statement": "For L >= 4, every all-even cylinder center c, every mixed digit character kappa in {2..15}: M_kappa(c) = 2^{6-4L} sum_{eta in U_perp} (-1)^{(kappa+eta).c} W(kappa+eta) = 0.",
+    "status": "proved_general_at_L_ge_4",
+    "fiber_activity_needed": false,
+    "mechanisms": "box collapse (cosets 2,4,6,10,12,14 and 8 regime 2), layer argument (coset 8 regime 1), slice translation (cosets 5,7,9,11 and 8 regime 3), cross-flip triviality (cosets 3,13,15); coset 1 is the M_{chi_d} backbone (signal), coset 0 is M_0 (outside G8 scope)",
+    "L3_status": "proved_finite (exhaustive over all 8 all-even cylinders, re-verified fresh); violators exactly the two excised boundary classes on coset kappa_3 with the classified +/- 2^30 chi_d chi_a atom; general-L mechanism for kappa_3 at L = 3 remains open (boundary program's atom)"
+  },
+  "new_general_identities": [
+    "Pair identity: W(chi) + W(chi^1) = 4 W_init(chi) 2^{2(2L-t)} A B, with A = sum_{x_0=1} (-1)^{Q0}, B = sum_{x_0=0} (-1)^{Q0}; validated 0 mismatches over 1792/30720 even-low tau_D>=1 chars at L4/L5 and 2420 sampled at L6.",
+    "A*B != 0 occurs only on the five top patterns (0,0,0,0), (0,0,0,1), (0,1,0,1), (1,0,1,1), (1,1,1,1): counts 146/1170/53 over the even-low tau_D>=1 sets at L4/L5/L6(sampled).",
+    "Tinc refined case-split law: Tinc(chi0) = 2^{2L+6} A B when (chiA_{L-2}, chiB_{L-2}) = (0,0), else 0 (kd=1 reps); 0 mismatches at 1024/16384/2400. The naive universal form fails on exactly the cross-flip cosets {3,13,15}: 96/768/56 chars at L4/L5/L6.",
+    "Corrected Gauss dichotomy: W_inc = 0 iff the restricted exponent E|_K is nonconstant on the polar kernel K (E(0) = 0 makes Q|K linear); one-zero iff x_0|_K != 0 and E|_K in {0, x_0|_K}."
+  ],
+  "corrections": [
+    {
+      "id": "C1",
+      "target": "CARRIER_OPEN_AB.md Theorem A1.4",
+      "claim_corrected": "The one-zero criterion 'e_{x0} not in rowspace(P_chi)' is incomplete: one also needs E_chi|_K in {0, x_0|_K}. Counterexample at L4: pair (2^10, 2^10 XOR 1), polar rank 0, both members vanish.",
+      "verified": "old criterion violators exactly 2/1/0 at L4 all / L5 even-low / L6 sample, all in pattern (0,0,0,0) = kappa_0; corrected criterion 0 violations over the same sets",
+      "downstream_impact": "none: A1.1-A1.3 and downstream laws use only magnitude/sign behavior"
+    },
+    {
+      "id": "C2",
+      "target": "SINGLE_CHAR_SUPPORT_G8.md section 4.4 / R3",
+      "claim_corrected": "'No fixed coordinate flip works universally' (inv_test.py 128/128 negative) is a false record; the fixed translation e_{y_{L-2}} works universally on cosets {5,7,9,11} and coset 8's residual part. Probable defect in cached probe9.Q0 consumed by inv_test.py.",
+      "verified": "kill identity Q0(a XOR e_{y_{L-2}}) = Q0(a) XOR 1 on the whole slice: 0 failures over all listed rep sets at L4/L5/L6, two independent Q0 implementations tied to the exact spectrum",
+      "downstream_impact": "the corrected mechanism is stronger and simpler; it is what closes O2 (and O3 regime 3)"
+    },
+    {
+      "id": "C3",
+      "target": "new (this note); refines the flip table implicit in O4 transcription",
+      "claim_corrected": "The low-bit flip table carries the width-boundary term alpha_{t-1} = d_{2L-4}: zero for L >= 4, equal to d_2 = 1 at L = 3. This is the precise algebraic reason the cross-repair (and only the cross-repair, i.e. coset kappa_3) fails at L = 3, matching the two excised boundary atoms +/- 2^30.",
+      "verified": "corrected table 0 bad in 192 checks at L3; 0 bad at 3072/49152/384 at L4/L5/L6; kappa_3 cross-flip exact invariance 0/64 at L3",
+      "downstream_impact": "explains the L3 boundary of Theorem G8; no change for L >= 4"
+    }
+  ],
+  "validation_ledger": [
+    {"id": "V1", "check": "a-form reduction W_inc = 2^{2L-t} sum_{Box} (-1)^{Q0}", "scope": "even-low tau_D>=1 chars: L4 1792, L5 30720; L6 2420 sampled", "violations": 0, "source": "ab_results.json"},
+    {"id": "V2", "check": "pair identity W(chi)+W(chi^1) = 4 W_init 2^{2(2L-t)} A B (object ints)", "scope": "same sets as V1", "violations": 0, "source": "ab_results.json"},
+    {"id": "V3", "check": "A*B != 0 census by top pattern", "scope": "same sets as V1", "violations": 0, "counts": {"L4": 146, "L5": 1170, "L6_sampled": 53}, "patterns": ["(0,0,0,0)", "(0,0,0,1)", "(0,1,0,1)", "(1,0,1,1)", "(1,1,1,1)"], "source": "ab_results.json"},
+    {"id": "V4", "check": "O1 rank stability rank(P_chi) = rank(P_{chi^1})", "scope": "L4 all 16384, L5 even-low 32768, L6 3000 sampled", "mismatches": 0, "source": "o1_results.json"},
+    {"id": "V5", "check": "magnitude law |W_inc| = 2^{4L - rank/2} when nonzero", "scope": "same as V4", "violations": 0, "source": "o1_results.json, g8_final.json"},
+    {"id": "V6", "check": "corrected Gauss dichotomy (full E|_K criterion)", "scope": "L4 all 16384, L5 even-low 32768, L6 3000 sampled", "violations": 0, "onezero_counts": {"L4": 1170, "L5": 1171, "L6_sampled": 37}, "old_criterion_violators": {"L4": 2, "L5": 1, "L6_sampled": 0, "pattern": "(0,0,0,0)"}, "source": "g8_final.json (FD_*)"},
+    {"id": "V7", "check": "box-exact invariance W_inc(chi^1) = W_inc(chi) at rho >= 1", "scope": "624 / 12000 / 1199 tested at L4/L5/L6", "violations": 0, "source": "o1_results.json"},
+    {"id": "V8", "check": "Box Lemma rowspace route, all (chiA,chiB,tau) triples", "scope": "L4 256, L5 1280, L6 6144, L7 28672", "violations": 0, "source": "box_results.json, box_rowspace_L67.json"},
+    {"id": "V9", "check": "Box Lemma direct enumeration (set equality over all 2^{2L} points)", "scope": "L4 full, L5 full, L6 400 sampled triples", "violations": 0, "source": "box_results.json"},
+    {"id": "V10", "check": "slice-translation kill Q0(a XOR e_{y_{L-2}}) = Q0(a) XOR 1 on slice", "scope": "cosets {5,7,9,11} + kappa_8 residual: 128*4+72 (L4), 2048*4+1168 (L5), 400*4+234 (L6 sampled)", "failures": 0, "source": "new_identities.json (N3), slice_results.json"},
+    {"id": "V11", "check": "slice-form census (rank exactly 2L-4, radical dim 3, A = 0)", "scope": "same reps as V10", "exceptions": 0, "source": "slice_results.json"},
+    {"id": "V12", "check": "flip-perturbation table", "scope": "L4 3072, L5 49152, L6 384 sampled, L3 192 (corrected form with d_{2L-4})", "bad": 0, "source": "new_identities.json (N2), g8_final.json (FN2_L6), l3_battery.json"},
+    {"id": "V13", "check": "exact cross-flip signed equality W_inc(chi XOR tau) = W_inc(chi)", "scope": "cosets 3/13/15 complete member sets: 128 / 2048 / 32768 per coset at L4/L5/L6", "mismatches": 0, "source": "new_identities.json (N1)"},
+    {"id": "V14", "check": "Tinc refined case-split law (regenerated, persisted script)", "scope": "kd=1 reps: L4 1024, L5 16384, L6 2400 sampled", "mismatches": 0, "naive_form_failures": {"L4": 96, "L5": 768, "L6_sampled": 56, "confined_to": ["kappa_3", "kappa_13", "kappa_15"]}, "source": "g8_final.json (FT_*)"},
+    {"id": "V15", "check": "cylinder-level mixed vanishing (direct route, split-exact reused read-only at L5)", "scope": "L4 128/128 cylinders (38 fiber-active), L5 2048/2048 (534 fiber-active), L6 96 sampled (18 fiber-active), object-int masses", "violations": 0, "source": "l4_fresh.json (C6), l5_fresh.json (C6), l6_sampled.json"},
+    {"id": "V16", "check": "route check M_kappa vs (RI) factorization", "scope": "L4 all 128 (C7), L5 all 2048 (C7), L6 384 kappa-center checks", "mismatches": 0, "source": "l4_fresh.json, l5_fresh.json, l6_sampled.json"},
+    {"id": "V17", "check": "L3 battery: corrected flip table, all-even violators, kappa_3 cross-flip", "scope": "L3", "bad": 0, "violators_exactly": [{"center": [0, 0, 0, 0], "atom": "+2^30 on kappa_3"}, {"center": [2, 0, 0, 0], "atom": "-2^30 on kappa_3"}], "cross_flip_exact_invariance": "0/64", "source": "l3_battery.json"},
+    {"id": "V18", "check": "regime map vs proved rho-membership classification", "scope": "L4, L5, L6", "mismatches": 0, "source": "regime_map.json"},
+    {"id": "V19", "check": "Md backbone spot check", "scope": "L6 sampled", "result": "2 states, exactly -2^51 = -2^{7L+9}", "source": "l6_sampled.json"}
+  ],
+  "ledger": {
+    "proved_general": [
+      "O1: polar-rank stability of the h0-flip at every L (linear perturbation x_0, bit-identical polar)",
+      "O5: Box Lemma at general (chiA, chiB, tau): box = interlaced coordinate subspace, rank exactly rho (triangular elimination)",
+      "O2: coset-9 (and cosets 5,7,11, coset-8 residual) slice sum A = 0 via fixed translation e_{y_{L-2}}",
+      "O4: cross-repair transcription for cosets {3,13,15} at general L >= 4 (cross-flips act trivially on Q0; exact W_inc invariance)",
+      "O3: coset-8 tau_D >= 1 part at general L (three regimes)",
+      "Pair identity and refined Tinc case-split law at general L",
+      "Theorem G8 (mixed-coset vanishing on all-even cylinders) at L >= 4, fiber-activity not needed"
+    ],
+    "proved_finite": [
+      "Theorem G8 at L = 3 (exhaustive over all 8 all-even cylinders; violators exactly the two excised boundary classes on kappa_3 with the classified +/- 2^30 atom)",
+      "M_{chi_d} backbone law ±2^{7L+9} on 2^{3L-8} states (corroborated at L4/L5 full, L6 sampled)",
+      "One-zero affine structure at L4-L6 (descriptive only; no longer load-bearing for G8)"
+    ],
+    "open": [
+      "General-L MECHANISM for coset kappa_3 at L = 3 (the boundary program's chi_d chi_a atom; vanishing at the six non-boundary L3 centers is exhaustive-only, the failure at the two excised centers is explained by C3)",
+      "General-L description of the one-zero sets (the L4 affine conditions are width-specific; not needed for G8)",
+      "Md backbone law at general L (G9-class; L6 spot value -2^51 is one more corroboration, not a proof)"
+    ]
+  },
+  "hostile_notes": [
+    "Validation batteries anchor conventions against measured spectra; they do not substitute for the algebraic proofs. A convention error upstream (Theorem A/B, Theorem FS, master reduction) would propagate; mitigated by reusing only artifacts with recorded hostile reviews and by 0-mismatch ties to exact spectra at four widths (L4-L7 for the Box Lemma rowspace route).",
+    "Theorem G8 'proved-general at L >= 4' inherits the L3 excision of the deep and collapsed-birth classes from the boundary program, not from this note; at L = 3 the mixed-vanishing statement is false without it (re-verified: +/- 2^30 on kappa_3 at exactly the two excised centers).",
+    "Corrections C1/C2 contradict recorded claims of two prior artifacts; both re-derived and re-verified independently (C1 against brute-force Gauss sums over full character sets, C2 against two independent Q0 implementations).",
+    "L4/L5 batteries exhaustive (2^14 characters and 128 cylinders at L4; 2^15 even-low characters and 2048 cylinders at L5). L6 sampled with recorded seeds (11 for FD/FC/FB, 5 for FT, 13 for FN2, 9/11 elsewhere); L7 appears only in the pure linear-algebra rowspace route.",
+    "Three transient script bugs found and fixed during the session, all recorded: |=-vs-^= mask bug; L6 route sign-encoding bug (25 spurious mismatches, re-verified 0); inverted member-assignment in the corrected-dichotomy battery (caught because corrected_viol exactly equalled the one-zero count; diagnosed on chi = 0).",
+    "Provenance repair: tinc_refined_L{4,5,6}.json and dichotomy_l6.json were produced by unpersisted scripts; both checks regenerated by the persisted v_final.py (g8_final.json) and superseded.",
+    "new_identities.json N4 (naive universal Tinc form) shows 96 bad at L4 and 29 at L6: expected failures of the superseded naive form, confined to cross-flip cosets {3,13,15} (full pattern counts 96/768/56 in g8_final.json FT); the refined case-split law has 0 bad everywhere.",
+    "No existing repo file was edited; nothing was committed; scratch work under ~/scratch/g8_open_items/ with ~/scratch/g8/ reused read-only."
+  ],
+  "artifacts": {
+    "note": "notes/kcov3/G8_OPEN_ITEMS.md",
+    "this_file": "results/g8_open_items.json",
+    "scratch_scripts": ["oilb.py", "v_box.py", "v_o1.py", "v_ab.py", "v_slice.py", "v_new.py", "v_l6cyl.py", "kick_l5.py", "v_final.py"],
+    "scratch_results": ["box_results.json", "box_rowspace_L67.json", "o1_results.json", "ab_results.json", "new_identities.json", "tinc_refined_L4.json", "tinc_refined_L5.json", "tinc_refined_L6.json", "slice_results.json", "l4_fresh.json", "l5_fresh.json", "l6_sampled.json", "dichotomy_l6.json", "regime_map.json", "l3_battery.json", "g8_final.json"],
+    "reused_read_only": ["~/scratch/g8/g8lib.py", "~/scratch/g8/g8box.py", "~/scratch/g8/run_all.py", "~/scratch/g8/run_l5_direct.py", "~/scratch/g8/aform_l4.py"]
+  }
+}

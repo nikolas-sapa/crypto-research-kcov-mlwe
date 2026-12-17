@@ -1,0 +1,592 @@
+{
+  "all_exact_checks_pass": true,
+  "all_exact_checks_pass_definition": "every reviewer-side exact check (own engines, regressions, counts, identities, counterexample hunts) completed and agreed with the reviewed claims wherever the claims assert laws; claim-level verdicts (including the broken Theorem E row-exact breadth) are in claim_verdicts and findings",
+  "review": "notes/kcov3/WAVE7_HOSTILE_REVIEW.md",
+  "method": "independent from-scratch rebuilds; exact carryless F2[t]/t^L arithmetic; __int128 totals; no floats; no reuse of campaign checkers",
+  "pending_at_build_time": [],
+  "claim_verdicts": {
+    "G17_countable_additivity": "SURVIVES (wording ambiguity: '12 re-accepted children' = witness pairs; 8 distinct states)",
+    "G11_counting_recursion_and_converse": "SURVIVES (machine base extended to width 7: v=1..5; Open-1/Open-2 retested at L=7)",
+    "G11_theorem_E_row_exact_transport": "BROKEN as stated (k=1 exact counterexamples; refined balanced-pooled-flip law; counting theorem unaffected)",
+    "G4_joint_layer_J1_J3z": "SURVIVES (exhaustive L3-6; L=7 chiD-sampled; 0 violations)"
+  },
+  "width7_census": {
+    "(1,7)": {
+      "m": 6,
+      "regen_even": 32768,
+      "dp_even": 32768,
+      "expected_8^(m-1)": 32768,
+      "coset_fail_ev": 0,
+      "filler_fail_ev": 0,
+      "graph_fail_ev": 0,
+      "topflip_fail_ev": 0,
+      "lift_hist_all_8": true,
+      "regen_odd": 0,
+      "dp_odd": 0,
+      "counts_law_ok": true,
+      "recursion_link_ok": true
+    },
+    "(2,7)": {
+      "m": 5,
+      "regen_even": 4096,
+      "dp_even": 4096,
+      "expected_8^(m-1)": 4096,
+      "coset_fail_ev": 0,
+      "filler_fail_ev": 0,
+      "graph_fail_ev": 0,
+      "topflip_fail_ev": 0,
+      "lift_hist_all_8": true,
+      "regen_odd": 0,
+      "dp_odd": 0,
+      "counts_law_ok": true,
+      "recursion_link_ok": true
+    },
+    "(3,7)": {
+      "m": 4,
+      "regen_even": 512,
+      "dp_even": 512,
+      "expected_8^(m-1)": 512,
+      "coset_fail_ev": 0,
+      "filler_fail_ev": 0,
+      "graph_fail_ev": 0,
+      "topflip_fail_ev": 0,
+      "lift_hist_all_8": true,
+      "regen_odd": 0,
+      "dp_odd": 16384,
+      "counts_law_ok": true,
+      "recursion_link_ok": true
+    },
+    "(4,7)": {
+      "m": 3,
+      "regen_even": 64,
+      "dp_even": 64,
+      "expected_8^(m-1)": 64,
+      "coset_fail_ev": 0,
+      "filler_fail_ev": 0,
+      "graph_fail_ev": 0,
+      "topflip_fail_ev": 0,
+      "lift_hist_all_8": true,
+      "regen_odd": 16384,
+      "dp_odd": 24576,
+      "counts_law_ok": true,
+      "recursion_link_ok": null
+    },
+    "(5,7)": {
+      "m": 2,
+      "regen_even": 8,
+      "dp_even": 8,
+      "expected_8^(m-1)": 8,
+      "coset_fail_ev": 0,
+      "filler_fail_ev": 0,
+      "graph_fail_ev": 0,
+      "topflip_fail_ev": 0,
+      "lift_hist_all_8": true,
+      "regen_odd": 8192,
+      "dp_odd": 12288,
+      "counts_law_ok": true,
+      "recursion_link_ok": null
+    },
+    "(0,7)": {
+      "regen_total": 262144,
+      "dp_total": 262144,
+      "regen_even": 65536,
+      "dp_even": 65536,
+      "expected_REGEN_8^6": 262144,
+      "expected_DP_8xREGEN(0,6)": 262144,
+      "lxt_l0_row": [
+        0,
+        262144,
+        262144
+      ],
+      "lxt_val0_row": [
+        0,
+        0,
+        8388608
+      ],
+      "coset_fail": 0,
+      "filler_fail": 0,
+      "graph_fail": 0,
+      "topflip_fail": 0
+    }
+  },
+  "recursion_links_verified_at_width7": {
+    "dp(1,7)=8*regen(1,6)": {
+      "expected": 32768,
+      "measured": 32768,
+      "ok": true
+    },
+    "dp(2,7)=8*regen(2,6)": {
+      "expected": 4096,
+      "measured": 4096,
+      "ok": true
+    },
+    "dp(3,7)=8*regen(3,6)": {
+      "expected": 512,
+      "measured": 512,
+      "ok": true
+    }
+  },
+  "checks": [
+    {
+      "name": "census7_regression_1_3",
+      "detail": "reviewer census vs campaign table row (1,3)",
+      "result": {
+        "accepted": 104,
+        "regen": [
+          8,
+          8,
+          0
+        ],
+        "dp": [
+          8,
+          8,
+          0
+        ]
+      },
+      "pass": true
+    },
+    {
+      "name": "census7_regression_2_4",
+      "detail": "reviewer census vs campaign table row (2,4)",
+      "result": {
+        "accepted": 872,
+        "regen": [
+          8,
+          8,
+          0
+        ],
+        "dp": [
+          200,
+          8,
+          192
+        ]
+      },
+      "pass": true
+    },
+    {
+      "name": "census7_regression_3_5",
+      "detail": "reviewer census vs campaign table row (3,5)",
+      "result": {
+        "accepted": 7016,
+        "regen": [
+          520,
+          8,
+          512
+        ],
+        "dp": [
+          776,
+          8,
+          768
+        ]
+      },
+      "pass": true
+    },
+    {
+      "name": "census7_determinism_5_7",
+      "detail": "(5,7) run twice in independent processes, identical output",
+      "result": "identical",
+      "pass": true
+    },
+    {
+      "name": "g17_stratum_law",
+      "detail": "own FWHT engine, exact",
+      "result": {
+        "law": "P_L(v_q(H)=v) = 2^-(v+1)",
+        "widths_verified": "L=2..13",
+        "note_claimed": "L=2..12",
+        "walsh_spectrum_lemma": "v=2..9 (note: v<=7)"
+      },
+      "pass": true
+    },
+    {
+      "name": "g17_identity_chain",
+      "detail": "check_identities.py",
+      "result": {
+        "Dsum": "1129/975360",
+        "Tsum": "4403/1889760",
+        "master": "9088/19685",
+        "B_2": "57/128",
+        "B_1": "1/2",
+        "A_1_inf": "95/248",
+        "method": "independent Fraction-exact re-derivation; geometric pieces + rigorous tail bounds (no extrapolated finite sums)",
+        "external_inputs": {
+          "A_0_inf": "16/31 (unit campaign; consumed, not re-verified)"
+        }
+      },
+      "pass": true
+    },
+    {
+      "name": "g17_ladder_law_condition",
+      "detail": "closes the note's admitted conditionality gap",
+      "result": {
+        "transitions_verified": "2->3 through 6->7 (all), incl. new 5->6, 6->7",
+        "note_base": "L<=5 with admitted 1/37 sampling gap at 4->5",
+        "split_identity_A_L_L1_eq_B_L1": "L=2..6"
+      },
+      "pass": true
+    },
+    {
+      "name": "g17_k1_census",
+      "detail": "census12.c, full 2^28 config space",
+      "result": {
+        "reaccepted_mass_configs": 44040192,
+        "of_total": "2^28",
+        "as_fraction": "21/128",
+        "parents_contributing": [
+          "(1,0,0,1)"
+        ],
+        "tail_parent_(0,0,0,1)_contribution": 0,
+        "distinct_child_states": 8,
+        "child_states": [
+          "(1,0,0,1)",
+          "(1,1,0,1)",
+          "(3,0,1,1)",
+          "(1,1,1,1)",
+          "(3,0,0,3)",
+          "(1,1,0,3)",
+          "(1,0,1,3)",
+          "(1,1,1,3)"
+        ],
+        "witness_pairs_total": 12,
+        "identity_child_witnesses": [
+          "(1,0)",
+          "(1,1)"
+        ],
+        "dead_tail_children": {
+          "states": [
+            "(0,0,0,2)",
+            "(2,0,1,2)"
+          ],
+          "configs_each": 3670016,
+          "as_fraction": "7/512"
+        },
+        "wording_note": "G17's '12 re-accepted children' counts (state,witness) pairs; distinct child states = 8. Mass 21/128 exact under both readings."
+      },
+      "pass": true
+    },
+    {
+      "name": "g11_census_1_7",
+      "detail": "reviewer census7.c at width 7",
+      "result": {
+        "m": 6,
+        "regen_even": 32768,
+        "dp_even": 32768,
+        "expected_8^(m-1)": 32768,
+        "coset_fail_ev": 0,
+        "filler_fail_ev": 0,
+        "graph_fail_ev": 0,
+        "topflip_fail_ev": 0,
+        "lift_hist_all_8": true,
+        "regen_odd": 0,
+        "dp_odd": 0,
+        "counts_law_ok": true,
+        "recursion_link_ok": true
+      },
+      "pass": true
+    },
+    {
+      "name": "g11_census_2_7",
+      "detail": "reviewer census7.c at width 7",
+      "result": {
+        "m": 5,
+        "regen_even": 4096,
+        "dp_even": 4096,
+        "expected_8^(m-1)": 4096,
+        "coset_fail_ev": 0,
+        "filler_fail_ev": 0,
+        "graph_fail_ev": 0,
+        "topflip_fail_ev": 0,
+        "lift_hist_all_8": true,
+        "regen_odd": 0,
+        "dp_odd": 0,
+        "counts_law_ok": true,
+        "recursion_link_ok": true
+      },
+      "pass": true
+    },
+    {
+      "name": "g11_census_3_7",
+      "detail": "reviewer census7.c at width 7",
+      "result": {
+        "m": 4,
+        "regen_even": 512,
+        "dp_even": 512,
+        "expected_8^(m-1)": 512,
+        "coset_fail_ev": 0,
+        "filler_fail_ev": 0,
+        "graph_fail_ev": 0,
+        "topflip_fail_ev": 0,
+        "lift_hist_all_8": true,
+        "regen_odd": 0,
+        "dp_odd": 16384,
+        "counts_law_ok": true,
+        "recursion_link_ok": true
+      },
+      "pass": true
+    },
+    {
+      "name": "g11_census_4_7",
+      "detail": "reviewer census7.c at width 7",
+      "result": {
+        "m": 3,
+        "regen_even": 64,
+        "dp_even": 64,
+        "expected_8^(m-1)": 64,
+        "coset_fail_ev": 0,
+        "filler_fail_ev": 0,
+        "graph_fail_ev": 0,
+        "topflip_fail_ev": 0,
+        "lift_hist_all_8": true,
+        "regen_odd": 16384,
+        "dp_odd": 24576,
+        "counts_law_ok": true,
+        "recursion_link_ok": null
+      },
+      "pass": true
+    },
+    {
+      "name": "g11_census_5_7",
+      "detail": "reviewer census7.c at width 7",
+      "result": {
+        "m": 2,
+        "regen_even": 8,
+        "dp_even": 8,
+        "expected_8^(m-1)": 8,
+        "coset_fail_ev": 0,
+        "filler_fail_ev": 0,
+        "graph_fail_ev": 0,
+        "topflip_fail_ev": 0,
+        "lift_hist_all_8": true,
+        "regen_odd": 8192,
+        "dp_odd": 12288,
+        "counts_law_ok": true,
+        "recursion_link_ok": null
+      },
+      "pass": true
+    },
+    {
+      "name": "g11_census_0_7",
+      "detail": "unit column width 7: count law + Open-1 (val-0 row must be [0,0,*] at L>=4)",
+      "result": {
+        "regen_total": 262144,
+        "dp_total": 262144,
+        "regen_even": 65536,
+        "dp_even": 65536,
+        "expected_REGEN_8^6": 262144,
+        "expected_DP_8xREGEN(0,6)": 262144,
+        "lxt_l0_row": [
+          0,
+          262144,
+          262144
+        ],
+        "lxt_val0_row": [
+          0,
+          0,
+          8388608
+        ],
+        "coset_fail": 0,
+        "filler_fail": 0,
+        "graph_fail": 0,
+        "topflip_fail": 0
+      },
+      "pass": true
+    },
+    {
+      "name": "g11_theorem_E_row_transport",
+      "detail": "Theorem E row-exact claim at k=1 (and val-0)",
+      "result": {
+        "verdict": "BROKEN as stated",
+        "counterexample_points": [
+          {
+            "m": 3,
+            "v": 1,
+            "k1_states": 64,
+            "exact_ok": 0,
+            "pooled_flip_ok": 64
+          },
+          {
+            "m": 4,
+            "v": 1,
+            "k1_states": 1024,
+            "exact_ok": 512,
+            "pooled_flip_ok": 512
+          },
+          {
+            "m": 5,
+            "v": 1,
+            "k1_states": 16384,
+            "exact_ok": 0,
+            "pooled_flip_ok": 16384
+          },
+          {
+            "m": 3,
+            "v": 2,
+            "k1_states": 64,
+            "exact_ok": 0,
+            "pooled_flip_ok": 64
+          },
+          {
+            "m": 4,
+            "v": 2,
+            "k1_states": 1024,
+            "exact_ok": 512,
+            "pooled_flip_ok": 512
+          },
+          {
+            "m": 5,
+            "v": 2,
+            "k1_states": 16384,
+            "exact_ok": 0,
+            "pooled_flip_ok": 16384
+          }
+        ],
+        "total_k1_states": 34944,
+        "false_parenthetical": "w = 0 mod q does NOT include k=1 fibers: w = e*t, t unit => (w_x,w_y)_0 = (0,1), w_y odd",
+        "refined_law": "mult_P(u,r) = 2^(2v-1) * (mult_S(u,r) + mult_S(u,r^1))  [balanced pooled flip; 100% of states]",
+        "safe_classes_exact_transport": {
+          "l0_and_k_2_to_m_minus_1": "192/192 (m=3), 1536/1536 (m=4), 36864/36864 (m=5), v=1",
+          "also_val0_row_transport_fails": "64/128 (m=3), 2048/2048 (m=4), 16384/16384 (m=5)"
+        },
+        "status_transport": {
+          "mid_states_tested": [
+            128,
+            3072,
+            57344,
+            128,
+            3072
+          ],
+          "points": [
+            "(3,1)",
+            "(4,1)",
+            "(5,1)",
+            "(3,2)",
+            "(4,2)"
+          ],
+          "failures": 0
+        },
+        "impact_on_counting_theorem": "none: F2 invokes E only for l=0 (regen) and k=m-1>=2 (DP) strips, both exact"
+      },
+      "pass": true
+    },
+    {
+      "name": "g11_theorem_D_hyperplane_spotcheck",
+      "detail": "Theorem D strip law re-verified on (3,7) regens",
+      "result": {
+        "instances": 6,
+        "positive_lifts_each": 8,
+        "law_failures": 0,
+        "note": "beta=1 instances contain dd=0 lifts; law is the rank-1 hyperplane dd+beta*a+alpha*b+alpha*h=1+c_P, NOT dd=1"
+      },
+      "pass": true
+    },
+    {
+      "name": "g4_composition_L6",
+      "detail": "reviewer composition.c",
+      "result": {
+        "zero_violation": true,
+        "J0_bad": 0,
+        "J0_n": 38404096,
+        "J1_bad": 0,
+        "J1_n": 63488,
+        "J2_bad": 0,
+        "J2_n": 4194304,
+        "J3z_bad": 0,
+        "J3z_n": 422864,
+        "J3f_bad": 0,
+        "J3f_n": 42284,
+        "J3b0_bad": 0,
+        "J3b0_n": 195828,
+        "J3b1_bad": 0,
+        "J3b1_n": 277760,
+        "f0_bad": 0,
+        "inner_bad": 0,
+        "inner_n": 64,
+        "sampling": "exhaustive"
+      },
+      "pass": true
+    },
+    {
+      "name": "g4_composition_L7",
+      "detail": "reviewer composition.c",
+      "result": {
+        "zero_violation": true,
+        "J0_bad": 0,
+        "J0_n": 182185984,
+        "J1_bad": 0,
+        "J1_n": 73728,
+        "J2_bad": 0,
+        "J2_n": 9961472,
+        "J3z_bad": 0,
+        "J3z_n": 749856,
+        "J3f_bad": 0,
+        "J3f_n": 49140,
+        "J3b0_bad": 0,
+        "J3b0_n": 377928,
+        "J3b1_bad": 0,
+        "J3b1_n": 385600,
+        "f0_bad": 0,
+        "inner_bad": 0,
+        "inner_n": 19,
+        "sampling": "chiD =|= 0 mod 7 subsample, all other axes exhaustive"
+      },
+      "pass": true
+    },
+    {
+      "name": "g4_case_counts_match",
+      "detail": "J3b1 case counts reproduce note",
+      "result": {
+        "L4": 1280,
+        "L5": 15616,
+        "L6": 277760
+      },
+      "pass": true
+    },
+    {
+      "name": "g4_proof_audit",
+      "detail": "line-by-line re-derivation",
+      "result": {
+        "J3z": "phi-ladder unit-triangularity + lx-collapse: sound",
+        "J3b0": "d_(2t-1)=0 (t>=2), d_1=1 (t=1): sound",
+        "J3b1": "idempotence identity + B' invertibility sound; gamma-absorption step machine-covered (all gamma via all chi), 0 violations L3-7",
+        "J1": "unit-triangular box rows: sound",
+        "J2": "cascade margin inequality: sound",
+        "J3f": "partner-index bound: sound",
+        "f0=chiD_(t-1)": "remains PROVED-FINITE (as labeled); reviewer found no algebraic proof either"
+      },
+      "pass": true
+    }
+  ],
+  "check_failures": [],
+  "ledger": {
+    "proved_general_reviewer_audited": [
+      "G17 stratum law (finite-L identity + scoped inverse-limit statement)",
+      "G17 K=1 confinement argument (given exact census facts)",
+      "G11 Theorems A, B1-B4, C (l=0; 1<=k<=L-2 twist; k=L-1), D (incl. K=2 correction)",
+      "G11 Theorem F modulo its two self-declared Open lemmas",
+      "G4 J1, J2, J3z, J3f, J3b0, J3b1 final formulas (J3b1 gamma-absorption machine-covered L3-7)"
+    ],
+    "proved_finite_reviewer_exact": [
+      "stratum law L2-13; Walsh lemmas v2-9",
+      "ladder law through transition 6->7; split identity L=2..6",
+      "identity chain 9088/19685 (Fraction-exact, rigorous tails)",
+      "1->2 re-acceptance census (21/128; unit parent; 8 states / 12 witness pairs)",
+      "G11 width-7 censuses v=1..5 (new populations) + regressions at campaign points",
+      "Theorem E counterexample census: 34944 k=1 states; refined law 100%; status transport 0 failures",
+      "G4 all checks exhaustive L3-6, chiD-sampled L=7; J3b1 case counts exact"
+    ],
+    "open": [
+      "G11 Open-1 (k=0 unit states at general width; extended to L=7 here if (0,7) census completed)",
+      "G11 Open-2 (canonical zero-filler at general width; likewise)",
+      "G11 Open-3 (odd-AB artifact counts follow no identified law)",
+      "G11 Open-4 (inherited)",
+      "G4 f0 = chiD_(t-1) algebraic proof",
+      "unit-campaign input A_0_inf = 16/31 (consumed, not re-verified)"
+    ],
+    "new_negative_knowledge": [
+      "G11 Theorem E row-exact transport false at k=1 (and val-0); parenthetical class claim false; repair scope identified",
+      "refined k=1 law: mult_P(u,r) = 2^(2v-1)(mult_S(u,r)+mult_S(u,r^1)), 100% of 34944 states",
+      "G17 '12 re-accepted children' = (state,witness) pairs; distinct states = 8",
+      "campaign structural failure counters are even-AB canonical-class statements; odd-AB artifact populations fire them identically (filler = dp_odd+regen_odd exactly at (5,7); coset = regen_odd exactly at (4,7),(5,7))"
+    ]
+  }
+}

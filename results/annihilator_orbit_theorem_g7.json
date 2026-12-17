@@ -1,0 +1,345 @@
+{
+ "experiment": "G7 general annihilator orbit/backbone theorem (top-depth digit-bias coset)",
+ "date": "2026-12-16",
+ "branch": "research/kcov-iv-invariance-20261216",
+ "companion_document": "notes/kcov3/ANNIHILATOR_ORBIT_THEOREM_G7.md",
+ "arithmetic": "exact (Python int / XOR); no floating point; no sampling in any load-bearing check",
+ "all_exact_checks_pass": true,
+ "theorem_summary": {
+  "normalization": "O_d(c) = 2^(4L-6) M_d(c) at every parent center (Poisson/coset inversion), proved general L",
+  "cancellation": "h0-pair cancellation at even centers; survivors = one-sided set = backbone + obstructed residual; proved general L (W_init h0-antiosis + polar-rank h0-invariance + Gauss magnitude law)",
+  "backbone": "carrier template at k = L-1: 2^(2L-2) chars, |W_inc| = 2^(3L+1) (rank 2(L-1)), W_init = +2^(3L+3), W = +2^(9L+5) uniform; BB(c) = 2^(11L+3) (-1)^(H1+sel) [D_(0..L-2)=0][A_j=0 j in Afree][B_j=0 j in Bfree]; proved for L <= 12 (carrier Lemma 4 k<=10 + new k=11), conditional on carrier Open D beyond",
+  "residual": "R(L): one-sided live off-template chars, backbone-class magnitude; classified exactly at L4 (1 class, 64) / L5 (6 classes, 768, two non-affine) / L6 (7168); count pattern |R| = (2^(L-3)-1) 2^(2L-2); general-L classification open (top-depth analog of carrier Open B)",
+  "L3_degeneracy": "template selector digit A_m = a_(L-2) collides with the annihilated digit; template disjoint from orbit; O_d = 0 at all 8 even L3 centers (proved)"
+ },
+ "scaling_table": {
+  "comment": "verified exactly at L4, L5, L6",
+  "orbit_size_2^(4L-6)": {
+   "L4": 1024,
+   "L5": 65536,
+   "L6": 262144
+  },
+  "backbone_count_2^(2L-2)": {
+   "L4": 64,
+   "L5": 256,
+   "L6": 1024
+  },
+  "absWinc_2^(3L+1)": {
+   "L4": 8192,
+   "L5": 65536,
+   "L6": 524288
+  },
+  "Winit_2^(3L+3)": {
+   "L4": 32768,
+   "L5": 262144,
+   "L6": 2097152
+  },
+  "absW_2^(9L+5)": {
+   "L4": 2199023255552,
+   "L5": 1125899906842624,
+   "L6": 576460752303423488
+  },
+  "BB_magnitude_2^(11L+3)": {
+   "L4": 140737488355328,
+   "L5": 288230376151711744,
+   "L6": 590295810358705651712
+  },
+  "residual_size_(2^(L-3)-1)*2^(2L-2)": {
+   "L4": 64,
+   "L5": 768,
+   "L6": 7168
+  }
+ },
+ "checks": {
+  "L2_exhaustive_theoremN_and_count_reduction_4_raw": true,
+  "L3_exhaustive_theoremN_and_count_reduction_64_raw": true,
+  "L3_degeneracy_template_disjoint_from_orbit": true,
+  "L3_orbit_sum_zero_all_8_even_centers": true,
+  "L4_stage1_backbone_64x_plus_2^41": true,
+  "L4_stage1_unphased_orbit_2^47": true,
+  "L4_stage1_charform_vs_spectra_0_mismatch_1024": true,
+  "L4_stage2_full_law_BB_plus_SB_128_even": true,
+  "L4_stage2_backbone_closed_form_128": true,
+  "L4_stage2_secondary_closed_form_128": true,
+  "L4_stage2_normalization_128": true,
+  "L4_stage2_count_reduction_128_even": true,
+  "L4_stage2_zero_mode_SVL_128": true,
+  "L4_stage2_mixed_characters_vanish_128x14": true,
+  "L4_raw_theoremN_all_1024": true,
+  "L4_raw_count_reduction_all_1024": true,
+  "L4_hostile_accidentals_match_unphased_and_even": true,
+  "L4_hostile_accidentals_fail_raw_identity": true,
+  "L4_hostile_count_reduction_discriminates_accidentals": true,
+  "L5_stage1_backbone_256x_plus_2^50": true,
+  "L5_stage1_unphased_orbit_2^58": true,
+  "L5_stage2_secondary_six_classes_closed_forms_2048": true,
+  "L5_stage2_secondary_assembled_closed_form_2048": true,
+  "L5_stage2_backbone_closed_form_2048": true,
+  "L5_stage2_full_law_closed_forms_2048": true,
+  "L5_stage2_orbit_enumeration_crosscheck_45": true,
+  "L5_stage2_count_reduction_40_sampled": true,
+  "L5_stage2_zero_mode_SVL_2048": true,
+  "L5_stage2_mixed_characters_vanish_2048x14": true,
+  "L5_stage2_pair_census_clean_65536": true,
+  "L5_stage2_Winit_h0_antiosis_all_pairs": true,
+  "L6_backbone_1024x_plus_2^59": true,
+  "L6_backbone_S5_table_sign_included_0_mismatch": true,
+  "L6_pair_census_clean_262144": true,
+  "L6_secondary_7168_backbone_class_magnitude": true,
+  "L6_backbone_closed_form_32768_even": true,
+  "L6_theoremN_2048_sampled_raw": true,
+  "L6_zero_mode_SVL_sample": true,
+  "L4L5_sign_included_Sk_table_vs_spectra": true,
+  "depth_k_magnitude_law_all_settings_k1_to_k11": true
+ },
+ "hostile_controls": {
+  "accidental_position_sets_L4": {
+   "swap_bit2_to_bit3": {
+    "unphased_sum": 140737488355328,
+    "unphased_is_2^47": true,
+    "even_center_mismatches_128": 0,
+    "raw_center_failures_1024": 2,
+    "raw_center_failures_sample": [
+     [
+      1,
+      0,
+      0,
+      4
+     ],
+     [
+      5,
+      0,
+      0,
+      4
+     ]
+    ]
+   },
+   "swap_bit2_to_bit6": {
+    "unphased_sum": 140737488355328,
+    "unphased_is_2^47": true,
+    "even_center_mismatches_128": 0,
+    "raw_center_failures_1024": 1,
+    "raw_center_failures_sample": [
+     [
+      5,
+      0,
+      0,
+      4
+     ]
+    ]
+   },
+   "swap_bit2_to_bit9": {
+    "unphased_sum": 140737488355328,
+    "unphased_is_2^47": true,
+    "even_center_mismatches_128": 0,
+    "raw_center_failures_1024": 2,
+    "raw_center_failures_sample": [
+     [
+      1,
+      0,
+      0,
+      4
+     ],
+     [
+      5,
+      0,
+      0,
+      4
+     ]
+    ]
+   }
+  },
+  "accidental_sets_fail_raw_identity_as_required": true,
+  "true_orbit_passes_raw_identity_1024": true,
+  "count_reduction_discriminating_centers_sample": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    2,
+    0
+   ],
+   [
+    0,
+    2,
+    0,
+    4
+   ],
+   [
+    0,
+    2,
+    2,
+    4
+   ],
+   [
+    1,
+    0,
+    0,
+    4
+   ],
+   [
+    2,
+    0,
+    0,
+    0
+   ],
+   [
+    2,
+    0,
+    2,
+    0
+   ],
+   [
+    2,
+    2,
+    0,
+    4
+   ]
+  ],
+  "note": "Four size-10 free-position sets (true FREE set and three single-bit swaps) reproduce the unphased sum 2^47 and all 128 even-center phased sums at L4, but fail the raw-center identity O_d = 2^10 M_d and the count-reduction identity; the true annihilator passes both at all 1024 raw centers. Numerical orbit matching therefore cannot identify the annihilator; the structural identification (carrier template + h0-pair law) is certified by the sign-included L-independent S_k table, the pair census, the closed forms, and the raw-center identities."
+ },
+ "depth_k_magnitude_certificates": {
+  "6": {
+   "k": 6,
+   "settings": 4096,
+   "active_bits": 19,
+   "bad_rank": 0,
+   "bad_radical": 0,
+   "pass": true,
+   "secs": 0.5
+  },
+  "7": {
+   "k": 7,
+   "settings": 16384,
+   "active_bits": 22,
+   "bad_rank": 0,
+   "bad_radical": 0,
+   "pass": true,
+   "secs": 3.0
+  },
+  "8": {
+   "k": 8,
+   "settings": 65536,
+   "active_bits": 25,
+   "bad_rank": 0,
+   "bad_radical": 0,
+   "pass": true,
+   "secs": 15.9
+  },
+  "9": {
+   "k": 9,
+   "settings": 262144,
+   "active_bits": 28,
+   "bad_rank": 0,
+   "bad_radical": 0,
+   "pass": true,
+   "secs": 92.0
+  },
+  "10": {
+   "k": 10,
+   "settings": 1048576,
+   "active_bits": 31,
+   "bad_rank": 0,
+   "bad_radical": 0,
+   "pass": true,
+   "secs": 380.5
+  },
+  "11": {
+   "k": 11,
+   "settings": 4194304,
+   "active_bits": 34,
+   "bad_rank": 0,
+   "bad_radical": 0,
+   "pass": true,
+   "secs": 2036.6
+  },
+  "1": {
+   "k": 1,
+   "settings": 4,
+   "active_bits": 4,
+   "bad_rank": 0,
+   "bad_radical": 0,
+   "pass": true,
+   "secs": 0.0
+  },
+  "2": {
+   "k": 2,
+   "settings": 16,
+   "active_bits": 7,
+   "bad_rank": 0,
+   "bad_radical": 0,
+   "pass": true,
+   "secs": 0.0
+  },
+  "3": {
+   "k": 3,
+   "settings": 64,
+   "active_bits": 10,
+   "bad_rank": 0,
+   "bad_radical": 0,
+   "pass": true,
+   "secs": 0.0
+  },
+  "4": {
+   "k": 4,
+   "settings": 256,
+   "active_bits": 13,
+   "bad_rank": 0,
+   "bad_radical": 0,
+   "pass": true,
+   "secs": 0.0
+  },
+  "5": {
+   "k": 5,
+   "settings": 1024,
+   "active_bits": 16,
+   "bad_rank": 0,
+   "bad_radical": 0,
+   "pass": true,
+   "secs": 0.0
+  }
+ },
+ "sign_included_Sk_checks": {
+  "L4_k3": {
+   "n_bb": 64,
+   "mismatches": 0,
+   "secs": 0.0
+  },
+  "L5_k4": {
+   "n_bb": 256,
+   "mismatches": 0,
+   "secs": 0.1
+  }
+ },
+ "proved_general": [
+  "Theorem N: O_d(c) = 2^(4L-6) M_d(c) at every parent center, every L (Poisson on the cylinder coset)",
+  "Theorem C: h0-pair cancellation at every even center, every L >= 4; survivors exactly the one-sided set",
+  "W_init h0-antiosis W_init(chi xor e_(h,0)) = -W_init(chi) for every character, every L",
+  "polar-rank h0-invariance (N_0(a) = x_0 linear)",
+  "Theorem B (a,b,d,e): top-depth active-set lemma (W_inc = 2^(L+2) S_(L-1), L-independent form), in-orbitness for L >= 4, uniform positive sign +2^(9L+5), closed form BB(c) \u2014 all L",
+  "Theorem B (c) magnitude for L <= 12 (carrier Lemma 4 k <= 10 plus new exhaustive k = 11 certificate); for L >= 13 conditional on carrier Open D",
+  "count reduction O_d(c) = 2^(7L-3) T_d(c) at the top depth (carrier Lemma 1 extension), proof complete",
+  "L3 degeneracy (template/orbit disjointness; O_d = 0 on even centers)"
+ ],
+ "proved_finite": [
+  "L2 exhaustive: N + RED at all 4 raw centers",
+  "L3 exhaustive: N + RED at all 64 raw centers; census; orbit sums at 8 even centers",
+  "L4 exhaustive: closed forms + full law + normalization + RED at 128/128 even centers; N + RED at all 1024 raw centers; accidental-set discrimination; census; spectra cross-checks",
+  "L5: closed forms + full law at 2048/2048 even centers; 6-class residual with per-class and assembled closed forms (two classes non-affine); census over 65536 chars; RED at 40 sampled centers; SVL 2048/2048",
+  "L6: backbone magnitudes/signs; S_5 sign-included table (0/1024 mismatches); census over 262144 chars; BB closed form 32768/32768; N at 2048 sampled raw centers; residual size 7168",
+  "residual count pattern |R| = (2^(L-3)-1) 2^(2L-2) at L4/L5/L6",
+  "depth-k magnitude law (rank 2k + radical vanishing) for all 2^(2k) settings at k = 1..11 (L-independent)"
+ ],
+ "open": [
+  "Open G7-A: general-L classification of the obstructed residual R(L) (one-sided live off-template characters) and its phased sum; known nonlinear already at L5 (two non-affine classes); top-depth sibling of AGENT_CARRIER_GENERAL_PROOF.md Open B",
+  "Inherited carrier Open D: all-k backbone magnitude (rank 2k + radical vanishing for every k) \u2014 needed to lift Theorem B(c) from L <= 12 to all L",
+  "Inherited carrier Opens A/C: interior-depth stratum law and master counting theorem (unchanged; not touched here)",
+  "Closed forms outside the even scope (H_0 = 1 centers: h0-pair phases separate) and for non-embedded centers"
+ ],
+ "bottom_line": "The digit-bias annihilator orbit theorem is proved at general L: exact normalization 2^(4L-6) (all centers), an unconditional h0-pair cancellation law (even scope), and the carrier-template backbone at k = L-1 with uniform coefficient +2^(9L+5) and closed phased form 2^(11L+3)(-1)^(H1+sel) \u2014 the magnitude component proved for L <= 12 and conditional on carrier Open D beyond. Everything else in the orbit cancels identically; the obstructed residual is classified exactly at L4/L5/L6 and its general-L law is the precise open remainder. The identification is structural (template + pair law + L-independent signed table + raw-center identities), certified against the draft's negative knowledge: accidental position sets matching all even-center data fail the raw-center identities the true annihilator passes exhaustively."
+}

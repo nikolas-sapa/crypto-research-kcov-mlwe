@@ -1,0 +1,165 @@
+{
+  "all_exact_checks_pass": true,
+  "artifact": "results/carrier_open_ab.json",
+  "companion_note": "notes/kcov3/CARRIER_OPEN_AB.md",
+  "date": "2026-12-16",
+  "branch": "research/kcov-iv-invariance-20261216",
+  "scratch_dir": "~/scratch/carrier_open_ab/",
+  "arithmetic": "exact (Python int / F2), no floating point",
+  "scope": "Open A and Open B of AGENT_CARRIER_GENERAL_PROOF.md (SPECTRUM route to the general-L carrier valuation law)",
+  "conventions": {
+    "ring": "R_L = F2[q]/(q^L), carryless",
+    "character": "chi = chiH | chiA<<L | chiB<<(L+w) | chiD<<(L+2w), w = L-1",
+    "W": "W(chi) = W_init(chi) * W_inc(chi)^2, W_init = (-1)^{h0} * Nhat(chiD)^3",
+    "stratum": "S_k = Udeg chars with top(chiD) = k, |S_k| = 2^(3L-5+k)",
+    "survivor": "nonzero member of a onezero h0-pair",
+    "law_interior": "Z_k(c) = 2^(14L-3k) * c_k, c_k = sig if k<r, -sig if k==r, 0 if k>r; E = (1+H)D + N(A,B) at width w; sig = (-1)^{bit(H,1)}"
+  },
+  "open_a": {
+    "status": "h0-classification settled (proved general); cross-flips: general bounds + exact survivor criterion; CA proved finite L4-L7 k<=5",
+    "theorems_proved_general": [
+      "G1: h0-flip is the linear perturbation f -> f + x_0 (N(a)_0 = x_0^2 = x_0); polar form unchanged",
+      "G2: quadratic Gauss sum over F2^n is 0 or ±2^(n-rho/2); zero iff the linear part is nonconstant on the polar kernel",
+      "A1: h0-pair law: rank invariance; equal |W_inc| on nonzero members; W(chi^1) = -W(chi); onezero iff e_{x0} not in rowspace of the polar matrix",
+      "A2: at every even center Z_k(c) = SelSum_k(c) exactly (anti pairs cancel, bothzero vanish); survivors carry the FULL law term (no (1-Lambda) factor)",
+      "A3: cross-flips h0+a0 / h0+b0 / h0+a0+b0 add x_0(1+u_0) / x_0(1+v_0) / x_0(1+u_0+v_0): rank-<=2 polar perturbations, |Delta rho| <= 2",
+      "A5: survivor cross-flip criterion: chi (+)e_{h0}(+)e_{a0} is a survivor iff h*(alpha+1,beta,delta) = h*(alpha,beta,delta) + 1 (and likewise for b0 / both)",
+      "exclusion: onezero implies top(alpha),top(beta) < k (via CA + backbone magnitude + box automaticity)"
+    ],
+    "CA": {
+      "statement": "onezero iff polar rank == 2k (equivalently e_{x0} not in rowspace(P_chi) iff rank == 2k)",
+      "status": "proved-finite; general open",
+      "exact_full_censuses": {
+        "L4": {"k": [1, 2, 3], "violations": 0},
+        "L5": {"k": [1, 2, 3], "violations": 0},
+        "L6": {"k": [1, 2, 3, 4], "violations": 0},
+        "L7": {"k": [1, 2, 3, 4, 5], "violations": 0,
+               "stratum_sizes": [131072, 262144, 524288, 1048576, 2097152],
+               "kinds": {
+                 "1": {"onezero": 16, "anti": 129696, "bothzero": 1360},
+                 "2": {"onezero": 128, "anti": 259328, "bothzero": 2688},
+                 "3": {"onezero": 1024, "anti": 518144, "bothzero": 5120},
+                 "4": {"onezero": 8192, "anti": 1032192, "bothzero": 8192},
+                 "5": {"onezero": 65536, "anti": 2031616, "bothzero": 0}
+               },
+               "survivors": [8, 64, 512, 4096, 32768],
+               "survivor_counts_equal_2^{3k}": true,
+               "cube_bijection_failures": 0,
+               "param_violations": 0}
+      }
+    },
+    "cross_flip_explicit_rules": {
+      "k1": "comp = (beta_0 + 1, 0, 0) over (h0+a0, h0+b0, h0+a0+b0)",
+      "k_ge2": "comp = (beta_{k-1}, alpha_{k-1} + delta_{2k-2}, beta_{k-1} + alpha_{k-1} + delta_{2k-2})",
+      "validated": "L4 k=1,2; L5 k=1,2,3; L6 k=1,2,3,4: 5344 survivor checks, 0 mismatches",
+      "open": "general closed form for the (1,0,0)-classes among anti/bothzero characters (data only; not needed for the law)"
+    }
+  },
+  "open_b": {
+    "status": "correct algebraic object identified (cube phase identity); survivor structure proved; identity validated exactly; general proof open",
+    "theorems_proved_general": [
+      "S1: for top(alpha),top(beta) < k the Theorem-B box condition holds for all a; W_inc = 2^(2L-k) * Gauss(Q), Q(a) = <h,N(a)> + phi(lambda(a))",
+      "S2(a): the quadratic part of phi o lambda is Hankel (function of i+j), supported on anti-diagonals d < k; x-x and y-y pairs vanish identically; vanishing above the band from B's anti-triangularity (B_jj' = r_{j+j'-k+1} = 0 for j+j' < k-1)",
+      "S2(c): given the h* closed forms, Q is constant (= Delta_e^T B Delta_o), so W_inc = (-1)^C 2^(4L-k), W = (-1)^{h0+delta_{k-1}} 2^(14L-5k); h* unique per cube point (full-range h-scan at L7 k<=4)",
+      "S3+CA chain: onezero => rho = 2k => |W_inc| = 2^(4L-k) => box automatic => top(alpha),top(beta) < k"
+    ],
+    "hstar_closed_form": {
+      "h0_F": "F = sum_{i,j<k, i+j>=k-1} r_{i+j-k+1} (alpha_i beta_j + delta_{2j+1} alpha_i + delta_{2i} beta_j)",
+      "h_{d+1}_Psi": "Psi(d) = sum_{t=k-1}^{2k-2} r_{t-k+1} [ (alpha*conv*abar)_{d+t} + (alpha*conv*beta)_{d+1+t} + (beta*conv*beta)_{d+t} ], abar_m = alpha_{m+1}",
+      "validation": "exact vs full-range h-scan at k=1..4 (4680 cube points, 0 mismatches) and vs the full L7 k=5 census (32768 survivors, 0 mismatches)",
+      "open_input": "the vanishing of the remaining linear coefficients (x_i, i>=1; y_i, i>=0) given h_{1..k}: verified at k<=6 (Q-constancy spot checks 12 points x 120 a at k=5,6; full cubes k<=4 via onezero+rank and backbone) but not proved k-uniform"
+    },
+    "cube_phase_identity": {
+      "statement": "sum over the (alpha,beta,dl) cube of (-1)^Phi = 2^(2k) * c_k, Phi = h*.cH + alpha.cA + beta.cB + delta.cD + h0 + delta_{k-1} (full phase, sign terms included)",
+      "status": "proved-finite; general open (cubic Gauss sum: cubic terms via r_m(delta), e.g. r_4 = d_{k-1} + d_{k-2} + d_{k-4} + d_{k-1}d_{k-2})",
+      "validation_L7": {
+        "k1": {"centers": 524288, "coverage": "all even centers", "mismatches": 0},
+        "k2": {"centers": 20000, "coverage": "sampled", "mismatches": 0},
+        "k3": {"centers": 1500, "coverage": "sampled", "mismatches": 0},
+        "k4": {"centers": 500, "coverage": "sampled", "mismatches": 0},
+        "k5": {"centers": 300, "coverage": "sampled (full census survivor set)", "mismatches": 0}
+      },
+      "equivalent_selsum_validation": {
+        "L4": {"k": [1, 2], "centers": "all 128", "mismatches": 0},
+        "L5": {"k": [1, 2, 3], "centers": "all 2048", "mismatches": 0},
+        "L6": {"k1_all": 32768, "k2_all": 32768, "k3_sampled": 2000, "k4_sampled": 2000, "mismatches": 0}
+      }
+    },
+    "full_stratum_law_direct": {
+      "description": "Z_k(c) = 2^(14L-3k) c_k computed over the FULL stratum from measured spectra",
+      "L4": {"k": [1, 2, 3], "centers": 128, "mismatches": 0},
+      "L5": {"k": [1, 2, 3], "centers": 2048, "mismatches": 0}
+    },
+    "backbone_on_survivors": {
+      "claim": "|W_inc| = 2^(4L-k) and sign = (-1)^C with C = Delta_e^T B Delta_o",
+      "validated": "L7 k=1 (8/8 survivors), k=2 (64/64), k=3 (60 sampled): 0 bad"
+    }
+  },
+  "boundary_k_eq_L_minus_1": {
+    "discovery": "the interior law fails in sign at the boundary stratum k = L-1 (the factor (-1)^{E_k} is ill-defined: E computed at width L-1 = k has no digit k)",
+    "settled": [
+      "Z_{L-1}(c) != 0 iff E == 0 (mod 2^(L-1))",
+      "|Z| = 2^(14L-3k) exactly on the E=0 centers",
+      "survivor set = the FULL in-stratum cube (top(alpha),top(beta) <= k-2 automatic); |Surv| = 2^(2L-4+k)",
+      "A2 and S2 still hold at the boundary (Z = SelSum, 0/128 mismatches at L4 k=3)"
+    ],
+    "validated": {
+      "L4_k3": {"centers": 128, "E0_centers": 16, "support_magnitude_exact": true},
+      "L5_k4": {"centers": 2048, "E0_centers": 128, "support_magnitude_exact": true}
+    },
+    "open": "closed form for the boundary sign (data: L4 k=3 16 rows; L5 k=4 128 rows; interior-sign guesses and E_full/overflow-digit guesses refuted, e.g. L4 row (0,2,0,4) has sign +1 with E_full digit L-1 = 1)"
+  },
+  "ledger": {
+    "proved_general": [
+      "G1 (h0 = linear perturbation x_0)",
+      "G2 (quadratic Gauss sum structure)",
+      "A1 (h0-pair law incl. onezero iff e_{x0} not in polar rowspace)",
+      "A2 (even-center collapse; full law term on survivors)",
+      "A3 (cross-flip rank bounds |Delta rho| <= 2)",
+      "S1 (box automaticity; W_inc = 2^(2L-k) G(Q))",
+      "S2(a) (Hankel structure and band support of the quadratic part)",
+      "S2(c) (Q constant, |W_inc| = 2^(4L-k), sign (-1)^C, h* uniqueness, given closed forms)",
+      "A5 (survivor cross-flip criterion)",
+      "exclusion direction (onezero => top(alpha),top(beta) < k, via CA)"
+    ],
+    "proved_finite": [
+      "CA at L4 k1-3, L5 k1-3, L6 k1-4, L7 k1-5 (full strata, 0 violations)",
+      "survivor SelSum law at L4-L6 (full + sampled centers, 0 mismatches)",
+      "full-stratum interior law at L4 k1-3, L5 k1-3 (all centers, 0 mismatches)",
+      "cube phase identity at L7 k1 (all centers), k2-k5 (sampled)",
+      "h* closed forms at k <= 5 (full cubes / full census)",
+      "backbone magnitude + sign on survivors at L7 k <= 3",
+      "boundary support/magnitude law at L4 k3, L5 k4 (full center sweeps)"
+    ],
+    "open": [
+      "CA general (equivalently: e_{x0} not in rowspace(P_chi) iff rho = 2k)",
+      "cube phase identity (CUBE) at general (L,k): cubic Gauss sum; with CA it closes the interior valuation law",
+      "linear-part identity in S2(b) at general k (verified k <= 6)",
+      "boundary sign at k = L-1",
+      "cross-flip (1,0,0)-classes among anti/bothzero characters (general closed form)"
+    ],
+    "valuation_law_status_after_this_work": "At every even center and every interior stratum k <= L-2, the general-L stratum law Z_k(c) = 2^(14L-3k) c_k is now REDUCED, with proved-general reductions, to exactly two finite-looking statements: (1) CA's general case, (2) the cube phase identity. Depths 1-2 were already proved general in AGENT_CARRIER_GENERAL_PROOF.md; depths >= 3 carry the two open items above. The boundary stratum k = L-1 has a modified law (support and magnitude settled here, sign open)."
+  },
+  "validation_log_summary": {
+    "master_reduction_L4_full": {"chars": 16384, "mismatches": 0},
+    "L7_census_k1_to_k5_full": {"chars_total": 4194304, "CA_violations": 0, "param_violations": 0},
+    "hstar_scan_L7_k1_to_k4_full_range": {"cube_points": 4680, "nonunique": 0, "formula_mismatches": 0},
+    "hstar_k5_census": {"survivors": 32768, "mismatches": 0},
+    "selsum_law": {"mismatches": 0},
+    "full_stratum_law_interior": {"mismatches": 0},
+    "cube_identity": {"mismatches": 0},
+    "cross_flip_criterion": {"survivor_checks": 5344, "mismatches": 0},
+    "backbone_survivors_L7": {"bad": 0},
+    "q_constancy_spots_k5_k6": {"points": 24, "a_per_point": 120, "failures": 0, "box_violations": 0},
+    "boundary_sweeps": {"L4_k3": 128, "L5_k4": 2048, "support_magnitude_mismatches": 0},
+    "OA2_boundary_crosscheck": {"centers": 128, "mismatches": 0},
+    "pipeline_vs_direct_full_space_L6": {"a_points": 4096, "mismatches": 0}
+  },
+  "hostile_self_critique": [
+    "S2(b)'s linear-part identity is verified (k <= 6), not proved k-uniform; if it failed at some k >= 7 the survivor-structure theorem weakens accordingly",
+    "the cube identity is validated, not proved at general (L,k); the note claims reduction, not closure, of the valuation law",
+    "the boundary sign has no closed form; two natural guesses were refuted by exact data",
+    "dependency on prior-wave artifacts (master reduction, Theorem B, polar law) re-validated here only at L4 full + spots; cross-checks (three independent survivor routes, two independent Z routes) make common-mode failure unlikely but not impossible",
+    "an intermediate k=5 cube-identity check that omitted the h0 + delta_{k-1} sign terms produced 11/300 spurious failures; the failure was in the check, not the law - re-run with the full phase passes"
+  ]
+}

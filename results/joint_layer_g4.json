@@ -1,0 +1,463 @@
+{
+ "layer": "G4",
+ "title": "Joint chiD != 0 composition layer: rank law, unified staircase, far regime, half-sum law, branch ladder",
+ "note": "notes/kcov3/JOINT_LAYER_G4.md",
+ "branch": "research/kcov-iv-invariance-20261216",
+ "date": "2026-12-16",
+ "arithmetic": "exact (Python ints, XOR/parity; exact Gauss engine on explicit ANFs; no floating point)",
+ "conventions": {
+  "r": "interlaced height of chi = chiA + chiB w (r=0 for chi=0)",
+  "t": "top(chiD) (top digit d_t = 1)",
+  "rp": "max(0, r-2t)",
+  "Box(s)": "{v: v_0=...=v_(s-1)=0}, |Box(s)| = 2^(2L-s)",
+  "p0": "top0(chiH), top0(0) = -1",
+  "D'": "p0 - rp",
+  "SJ": "sum over a in Box(rp) of (-1)^{chiH.N(a) + f(lambda(a))}",
+  "W": "2^(2L-t) * SJ (exact reduction, proved-general)"
+ },
+ "proved_general": {
+  "J0_lambda_closed_form": "lambda(a)_n = XOR_i v_i (c_(i+n) + [i odd][n even] c_(i+n+1))",
+  "J1_rank_box": "K = Box(max(0, r-2t)); rank rho = max(0, r-2t)",
+  "J2_staircase": "SS(chiH; Box(rp)) = +2^(2L-rp) [chiH=0 or p0<rp]; 0 [p0=rp]; (-1)^{chiH_(p0-1)} 2^(2L-p0) [p0>rp]",
+  "J3s_f_support": "on Box(rp), f(lambda)+f0 has ANF supported on u_0..u_(2t-1)",
+  "J3f_far": "chiH != 0, p0 > r: SJ = (-1)^{f0} SS(chiH; Box(rp)), f0 = alpha^T B beta",
+  "J3z_halfsum": "chiH = 0 or p0 < rp, rp >= 1: SJ = +2^(2L-rp-t) (sign +, independent of chiD, chi, f0)",
+  "phi_ladder": "u_(0..2t-1) -> (lx,ly) unit-triangular bijection at r >= 2t",
+  "J3b0_D0": "p0 = rp (r >= 2t): SJ = (-1)^{chiH_rp d_(2t-1)} 2^(2L-rp-t) = +2^(2L-rp-t) [t>=2], -2^(2L-rp-1) [t=1]",
+  "J3b1_D1": "p0 = rp+1, t >= 2, rp >= 1: SJ = (-1)^{f0 + q^T B'^{-1} p} 2^(2L-rp-t), B' = B + e_(t-1)e_(t-1)^T, p = B beta + e_(t-1), q = B^T alpha + chiH_rp e_(t-1)",
+  "W_reduction": "W = 2^(2L-t) * SJ",
+  "t1_five_branch_law": "complete t=1 law incl. rp=0 sub-cases (r=1 re-instantiates S_inner(chiH,1,L))",
+  "chiD1_coset": "solution set of lambda(a)=e0 is a0 + Box(r), a0 = e_(r-1) + [r even] e_r, sigma(a0) = e_(r-1)"
+ },
+ "proved_finite": {
+  "f0_identity": "f0 = alpha^T B beta = chiD_(t-1): exhaustive 494 characters L2-L8, 0 violations",
+  "chiD1_CS_value_law": "CS(chiH,r) = 0 [chiH digit at position >= r+1]; (-1)^{chiH_(r-1)} 2^(2L-r) else: exhaustive L2-L4, stratified L5-L6"
+ },
+ "checks": {
+  "J0_lambda_vs_semantics": {
+   "range": "L2-L5",
+   "points": 262624,
+   "violations": 0
+  },
+  "J1_rank_law": {
+   "range": "L2-L8",
+   "triples": 4749800,
+   "violations": 0
+  },
+  "J2_staircase": {
+   "L3": 768,
+   "L4": 14336,
+   "L5": 48960,
+   "L6": 814336,
+   "violations": 0
+  },
+  "J3f_far_chiH_ne_0": {
+   "L3": 60,
+   "L4": 588,
+   "L5": 5100,
+   "L6": 7786,
+   "L7": 51190,
+   "violations": 0
+  },
+  "J3z_halfsum_cells": {
+   "L3": 2,
+   "L4": 6,
+   "L5": 12,
+   "L6": 20,
+   "L7": 29,
+   "violations": 0,
+   "detail_L3_L5": {
+    "halfsum_values_L3": {
+     "t=1_rp=1": [
+      16
+     ],
+     "t=1_rp=2": [
+      8
+     ]
+    },
+    "halfsum_law_L3": {
+     "cells": 2,
+     "violations": 0
+    },
+    "halfsum_values_L4": {
+     "t=1_rp=1": [
+      64
+     ],
+     "t=1_rp=2": [
+      32
+     ],
+     "t=1_rp=3": [
+      16
+     ],
+     "t=1_rp=4": [
+      8
+     ],
+     "t=2_rp=1": [
+      32
+     ],
+     "t=2_rp=2": [
+      16
+     ]
+    },
+    "halfsum_law_L4": {
+     "cells": 6,
+     "violations": 0
+    },
+    "halfsum_values_L5": {
+     "t=1_rp=1": [
+      256
+     ],
+     "t=1_rp=2": [
+      128
+     ],
+     "t=1_rp=3": [
+      64
+     ],
+     "t=1_rp=4": [
+      32
+     ],
+     "t=1_rp=5": [
+      16
+     ],
+     "t=1_rp=6": [
+      8
+     ],
+     "t=2_rp=1": [
+      128
+     ],
+     "t=2_rp=2": [
+      64
+     ],
+     "t=2_rp=3": [
+      32
+     ],
+     "t=2_rp=4": [
+      16
+     ],
+     "t=3_rp=1": [
+      64
+     ],
+     "t=3_rp=2": [
+      32
+     ]
+    },
+    "halfsum_law_L5": {
+     "cells": 12,
+     "violations": 0
+    }
+   }
+  },
+  "J3b0_D0": {
+   "L3": 80,
+   "L4": 976,
+   "L5": 17360,
+   "violations": 0,
+   "detail": {
+    "D0_L3": {
+     "points": 80,
+     "violations": 0
+    },
+    "D1_t_ge2_L3": {
+     "points": 0,
+     "violations": 0
+    },
+    "census_D2_2t_L3": {},
+    "D0_L4": {
+     "points": 976,
+     "violations": 0
+    },
+    "D1_t_ge2_L4": {
+     "points": 1280,
+     "violations": 0
+    },
+    "census_D2_2t_L4": {
+     "t=1_rp=1_D=2": [
+      -32,
+      32
+     ],
+     "t=2_rp=1_D=2": [
+      -128,
+      -64,
+      0,
+      64,
+      128
+     ]
+    },
+    "D0_L5": {
+     "points": 17360,
+     "violations": 0
+    },
+    "D1_t_ge2_L5": {
+     "points": 15616,
+     "violations": 0
+    },
+    "census_D2_2t_L5": {
+     "t=1_rp=1_D=2": [
+      -128,
+      128
+     ],
+     "t=1_rp=2_D=2": [
+      -64,
+      64
+     ],
+     "t=2_rp=1_D=2": [
+      -512,
+      -256,
+      0,
+      256,
+      512
+     ],
+     "t=2_rp=1_D=3": [
+      -64,
+      64
+     ],
+     "t=2_rp=2_D=2": [
+      -256,
+      -128,
+      0,
+      128,
+      256
+     ],
+     "t=3_rp=1_D=2": [
+      -64
+     ],
+     "t=3_rp=1_D=3": [
+      -512,
+      -256,
+      -128,
+      0,
+      128,
+      256,
+      512
+     ],
+     "t=3_rp=2_D=2": [
+      -32
+     ]
+    }
+   }
+  },
+  "J3b0_r2t_boundary": {
+   "L4": 616,
+   "L5": 1154,
+   "violations": 0,
+   "detail": {
+    "r2t_L4": {
+     "points": 616,
+     "violations": 0
+    },
+    "r2t_L5": {
+     "points": 1154,
+     "violations": 0
+    }
+   }
+  },
+  "J3b1_D1_t_ge_2": {
+   "L4": 1280,
+   "L5": 15616,
+   "violations": 0
+  },
+  "t1_five_branch": {
+   "t1_law_L3": {
+    "points": 256,
+    "violations": 0
+   },
+   "t1_law_L4": {
+    "points": 2048,
+    "violations": 0
+   },
+   "t1_law_L5": {
+    "points": 16384,
+    "violations": 0
+   },
+   "t1_law_L6": {
+    "points": 131072,
+    "violations": 0
+   },
+   "t1_law_L7": {
+    "points": 52608,
+    "violations": 0
+   },
+   "t1_law_L8": {
+    "points": 410624,
+    "violations": 0
+   }
+  },
+  "W_reduction_vs_FWHT": {
+   "L3": 768,
+   "L4": 2500,
+   "L5": 3000,
+   "L6": 400,
+   "violations": 0
+  },
+  "chiD1_layer": {
+   "exhaustive": "L2-L4 all characters",
+   "L5": 1184,
+   "L6": 4320,
+   "violations": 0,
+   "detail_L5_L6": {
+    "chiD1_CS_L5": {
+     "points": 1184,
+     "violations": 0
+    },
+    "chiD1_CS_L6": {
+     "points": 4320,
+     "violations": 0
+    }
+   }
+  },
+  "f0_identity": {
+   "characters": 494,
+   "range": "L2-L8",
+   "violations": 0
+  },
+  "f_anf_degree_le_2": {
+   "cases": 88,
+   "range": "L4-L5",
+   "mismatches": 0
+  },
+  "path_gauss_vs_direct": {
+   "violations": 0,
+   "note": "per-stage; Gauss engine also validated on 35600 random quadratic ANFs"
+  }
+ },
+ "open": {
+  "OPEN1_intermediate_offsets_D2_2t": {
+   "status": "open; structural prediction: D' <= t => values in {0} u {+-2^(2L-rp-2t+s)}; D' > t => w-block engages",
+   "census_L4_L5": {
+    "census_D2_2t_L3": {},
+    "census_D2_2t_L4": {
+     "t=1_rp=1_D=2": [
+      -32,
+      32
+     ],
+     "t=2_rp=1_D=2": [
+      -128,
+      -64,
+      0,
+      64,
+      128
+     ]
+    },
+    "census_D2_2t_L5": {
+     "t=1_rp=1_D=2": [
+      -128,
+      128
+     ],
+     "t=1_rp=2_D=2": [
+      -64,
+      64
+     ],
+     "t=2_rp=1_D=2": [
+      -512,
+      -256,
+      0,
+      256,
+      512
+     ],
+     "t=2_rp=1_D=3": [
+      -64,
+      64
+     ],
+     "t=2_rp=2_D=2": [
+      -256,
+      -128,
+      0,
+      128,
+      256
+     ],
+     "t=3_rp=1_D=2": [
+      -64
+     ],
+     "t=3_rp=1_D=3": [
+      -512,
+      -256,
+      -128,
+      0,
+      128,
+      256,
+      512
+     ],
+     "t=3_rp=2_D=2": [
+      -32
+     ]
+    }
+   }
+  },
+  "OPEN2_short_characters_rp0_r_lt_2t": {
+   "status": "open for t >= 2 (t=1 fully solved)",
+   "census_L3_L4": {
+    "rp0_census_L3": {
+     "t=1_r=1": [
+      0
+     ],
+     "t=2_r=1": [
+      -64,
+      64
+     ],
+     "t=2_r=2": [
+      0
+     ],
+     "t=2_r=3": [
+      32
+     ]
+    },
+    "rp0_census_L4": {
+     "t=1_r=1": [
+      0
+     ],
+     "t=2_r=1": [
+      -256,
+      256
+     ],
+     "t=2_r=2": [
+      0
+     ],
+     "t=2_r=3": [
+      128
+     ],
+     "t=3_r=1": [
+      -256,
+      256
+     ],
+     "t=3_r=2": [
+      -256,
+      256
+     ],
+     "t=3_r=3": [
+      0
+     ],
+     "t=3_r=4": [
+      128
+     ],
+     "t=3_r=5": [
+      64
+     ]
+    }
+   }
+  },
+  "OPEN3_f0_algebraic_proof": "generate identity via r(z)c(z)=1 mod z^t not yet written",
+  "OPEN4_chiD1_CS_algebraic_proof": "value law machine-verified only",
+  "OPEN5_J3b1_at_r2t": "expected to hold; boundary cells inside OPEN2 census"
+ },
+ "negative_knowledge": [
+  {
+   "fact": "draft's partial L3/top1 rank rule wrong in 6/15 cases (e.g. chiB_0-only: exact rho = 0, draft claims 1)"
+  },
+  {
+   "fact": "global-twist law (-1)^{f0} SS valid only in the far regime; fails in every boundary regime"
+  },
+  {
+   "fact": "chiH=0 is NOT a far case: SJ(0) = 2^(2L-rp-t), not (-1)^{f0} 2^(2L-rp); the v2 master far check failed 86/156 (L3), 854/1484 (L4), 7510/12780 (L5), 9507/17417 (L6), all at chiH=0"
+  },
+  {
+   "fact": "half-sum sign is NOT (-1)^{f0}: always + ; wrong hypothesis failed 12/24 (L3), 156/312 (L4), 1500/3000 (L5), 13020/26040 (L6)"
+  },
+  {
+   "fact": "half-sum magnitude is 2^(2L-rp-t), not the t=1 value 2^(2L-rp-1): refuted by all t=2 cells"
+  },
+  {
+   "fact": "bugs found and fixed in session scratch code: inverse_hankel_B augmented-matrix layout bug (fixed, certified A.B=I L3-L8), FWHT norm-table index layout (bx | by<<L), two ANF/Mobius extraction bugs incl. our own parity-vs-AND evaluation confusion, and wrong first coset generator a0 = e_(r-1)+[r odd]e_(r-2) (correct: [r even] e_r)"
+  }
+ ],
+ "all_exact_checks_pass": true
+}

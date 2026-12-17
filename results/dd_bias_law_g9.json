@@ -1,0 +1,613 @@
+{
+ "task": "G9 (general digit-bias zero/sign law) - also serves G12's open general dd-bias law",
+ "gap": "G9",
+ "branch": "research/kcov-iv-invariance-20261216",
+ "note": "notes/kcov3/DD_BIAS_LAW_G9.md",
+ "conventions": {
+  "ring": "R_L = F2[q]/q^L, q=2",
+  "state": "S=(H,A,B,D), H,D in R_L, A,B in R_{L-1}",
+  "pack": "pack(H,A,B,D,L) = H | A<<L | B<<(2L-1) | D<<(3L-2); |G|=2^(4L-2)",
+  "measure": "M = mu0*nu*nu, W = W_init*W_inc^2, W_init = (-1)^{h0} * Nhat(chiD)^3",
+  "cylinder_chars": "kappa indexed by bits (d,a,b,h)=(0,1,2,3); kappa=1 is chi_d (dd digit bias); Md = M_kappa=1(c)",
+  "digit_indexing": "x = sum x_i 2^i; x_i is digit i; h1 = (H>>1)&1 etc.",
+  "v": "v = v2(H) (2-valuation; v=L for H=0)",
+  "fiber_active": "fa(S) <=> exists z in R_{L-2}^2: D xor H*N(z) xor q(Ay xor Bx) = 0 at precision L-1",
+  "arithmetic": "exact Python ints throughout; L6 measure built in C with __int128 (certified)"
+ },
+ "all_exact_checks_pass": true,
+ "failure_lists": {
+  "fail_fa_law_L4": [],
+  "fail_fa_law_L5": [],
+  "fail_fa_law_L6": [],
+  "fail_mag_even_L4": [],
+  "fail_mag_even_L5": [],
+  "fail_mag_even_L6": [],
+  "fail_support_digits_L4": [],
+  "fail_support_digits_L5": [],
+  "fail_support_digits_L6": [],
+  "fail_hfunct_L4": [],
+  "fail_hfunct_L5": [],
+  "fail_hfunct_L6": [],
+  "fail_recursion_L5": [],
+  "fail_recursion_L6": [],
+  "fail_v1_law_L4": [],
+  "fail_unit_parent_L4": [],
+  "fail_unit_parent_L5": [],
+  "fail_unit_parent_L6": [],
+  "fail_profile_level_L4": [],
+  "fail_profile_level_L5": [],
+  "fail_profile_level_L6": [],
+  "fail_symmetry_L4": [],
+  "fail_symmetry_L5": [],
+  "fail_symmetry_L6": []
+ },
+ "failure_counts_by_list": {
+  "fail_fa_law_L4": 0,
+  "fail_fa_law_L5": 0,
+  "fail_fa_law_L6": 0,
+  "fail_mag_even_L4": 0,
+  "fail_mag_even_L5": 0,
+  "fail_mag_even_L6": 0,
+  "fail_support_digits_L4": 0,
+  "fail_support_digits_L5": 0,
+  "fail_support_digits_L6": 0,
+  "fail_hfunct_L4": 0,
+  "fail_hfunct_L5": 0,
+  "fail_hfunct_L6": 0,
+  "fail_recursion_L5": 0,
+  "fail_recursion_L6": 0,
+  "fail_v1_law_L4": 0,
+  "fail_unit_parent_L4": 0,
+  "fail_unit_parent_L5": 0,
+  "fail_unit_parent_L6": 0,
+  "fail_profile_level_L4": 0,
+  "fail_profile_level_L5": 0,
+  "fail_profile_level_L6": 0,
+  "fail_symmetry_L4": 0,
+  "fail_symmetry_L5": 0,
+  "fail_symmetry_L6": 0
+ },
+ "check_status": {
+  "measure_certification": {
+   "L4": "entry-exact match vs repo cached work/dist4_measure.pkl (0/16384 mismatches), total 2^56",
+   "L5": "entry-exact match vs ~/scratch/g12_regen/measure5.pkl (0/262144), total 2^70; 4-way certified per REGEN_ORTHOGONALITY_G12.md sec 9",
+   "L6": "fresh C build (__int128): total exactly 2^84, div_ok, 0 negatives, projection 6->5 exact over all 2^18 states (uniform ratio 2^14), 40 random-char W checks, route identity 25 trials 0 mismatches",
+   "L3": "measure3.pkl total exactly 2^42 (verified this session)"
+  },
+  "census_status": {
+   "L3": "exhaustive full census (1024 states)",
+   "L4": "exhaustive full census (1024 states)",
+   "L5": "exhaustive full census (16384 states)",
+   "L6": "exhaustive over all 65536 canonical centers (H<2^5, A,B<2^3, D<2^5); full-L6 coverage conditional on the digit-support law, which is exactly verified at L4/L5 (full censuses) and within L6-canonical"
+  }
+ },
+ "laws": {
+  "G9.1_even_H_support": {
+   "scope": "H even, L>=4, canonical centers",
+   "status": "proved_finite_L4_L5_L6 (zero violations); conjectured-general",
+   "zero_law": "Md(S) != 0 requires A,B in {0,2,4,6} (digit support only at positions 1,2) and D = 4D' (D' in R_{L-2}, top digit d_{L-1}=0)",
+   "magnitude_law": "|Md| = 2^(7L+9) for EVERY even-H support state, no dependence on H,A,B,D (exact at L=3,4,5,6)",
+   "Hhat_function_property": "the (A,B,D) -> (sign,|Md|) table is a function of Hhat = H mod 2^(L-2) alone (verified L4/L5/L6, 0 violations)",
+   "D_cascade": {
+    "d2": "a1",
+    "d3": "h1*a1 + b1 + a1*b1 (ANF, L-stable across L4/L5/L6)",
+    "d4_L6": "h1*a1 + h2*a1 + a2 + h1*b1 + h1*a1*b1 + a2*b1 + a1*b2",
+    "general_d_i_for_i>=5": "OPEN"
+   },
+   "sign_law": {
+    "status": "ANFs recorded exactly at L4/L5/L6; closed general form OPEN",
+    "L4_anf_vars_h1_a1_b1": "h1 + h1*a1 + b1 + a1*b1",
+    "L5_anf_vars_h1_h2_a1_a2_b1_b2": "h1 + h1*a1 + h2*a1 + a2 + h1*b1 + h1*a1*b1 + a2*b1 + a1*b2",
+    "L6_anf_vars_h1_h2_h3_a1_a2_b1_b2": "h1 + h1*a1 + h3*a1 + h1*a2 + h1*b1 + h2*b1 + h1*a1*b1 + h2*a1*b1 + h1*a2*b1 + b2 + h1*a1*b2 + a2*b2",
+    "factorizations": "sigma4 = (1+a1)(h1+b1); sigma5 = a2(1+b1) + h1(1+a1)(1+b1) + h2*a1 + a1*b2"
+   },
+   "cascade_recursion": {
+    "law": "top D-cascade digit at width L equals the (L-1) sign law flipped by h1: f_L = sigma_{L-1} + h1",
+    "R1_at_L5": {
+     "violations": 0,
+     "verified": true
+    },
+    "R2_at_L6": {
+     "violations": 0,
+     "verified": true
+    },
+    "general_proof": "OPEN (verified at L5, L6)"
+   },
+   "fiber_active_refinement": {
+    "law": "on the even-H support: fa(S) <=> (D == 0 or v >= 2)",
+    "status": "proved_finite_L4_L5_L6, 0 violations",
+    "counts_fa_D0_faDne0_nonfa": {
+     "L4": [
+      8,
+      4,
+      4
+     ],
+     "L5": [
+      32,
+      48,
+      48
+     ],
+     "L6": [
+      32,
+      112,
+      112
+     ]
+    },
+    "note": "fa(D!=0) supported states are the session's 'phantoms' incl. the G8 raw (A,D)=(2,4) survivor; L3 violates this law (32 violations) - L>=4 scope is real"
+   }
+  },
+  "G9.2_W_profile_level_law": {
+   "scope": "W on chi_d + U^perp (boundary stratum), all L tested",
+   "status": "proved_finite_L4_L5_L6",
+   "zeros": "exactly 2^(3L-5)",
+   "levels": "nonzero levels j=0..L-2: |W| = 2^(9L+5-2j) with exactly 2^(3L-5+j) states at level j",
+   "symmetries": "profile exactly EVEN under a0,b0,d0,d1 flips (0 exceptions); exactly ODD under h0 flip wherever the anti-partner exists (absent partners = the onezero set); no value-changing partners at any tested digit",
+   "per_L": {
+    "L4": {
+     "nonzero": 896,
+     "zeros": 128,
+     "zeros_pred": 128,
+     "levels": {
+      "37": 512,
+      "39": 256,
+      "41": 128
+     },
+     "levels_expected": {
+      "37": 512,
+      "39": 256,
+      "41": 128
+     },
+     "match": true
+    },
+    "L5": {
+     "nonzero": 15360,
+     "zeros": 1024,
+     "zeros_pred": 1024,
+     "levels": {
+      "44": 8192,
+      "46": 4096,
+      "48": 2048,
+      "50": 1024
+     },
+     "levels_expected": {
+      "44": 8192,
+      "46": 4096,
+      "48": 2048,
+      "50": 1024
+     },
+     "match": true
+    },
+    "L6": {
+     "nonzero": 253952,
+     "zeros": 8192,
+     "zeros_pred": 8192,
+     "levels": {
+      "0": 8192,
+      "1": 16384,
+      "2": 32768,
+      "3": 65536,
+      "4": 131072
+     },
+     "levels_expected": {
+      "0": 8192,
+      "1": 16384,
+      "2": 32768,
+      "3": 65536,
+      "4": 131072
+     },
+     "match": true
+    }
+   }
+  },
+  "G9.3_odd_H_exceptional_tables": {
+   "scope": "H odd support states; NO closed general law - exact tables recorded",
+   "status": "proved_finite_tables_L3_L4_L5_L6; general form OPEN",
+   "clean_subsequences": [
+    "H=1 unit parent (1,0,0,2^(L-2)): |Md| = (2^(L-1)-1)*2^(7L+8), sign + (exact L=3,4,5,6)",
+    "H = 1+2^(L-2) unit parent (H,0,0,2^(L-2)): |Md| = (2^(L-1)-3)*2^(7L+8), sign + (exact L=4,5,6; at L3 the two unit parents merge to the (2^(L-1)-1) value)",
+    "H=5 mod 8 (H,0,B,.) family at L5/L6: |Md| = 5*2^(7L+9); L6 sign = (-1)^((H-5)/8) at B=D=0; L5 both + at B=4,D=8"
+   ],
+   "tables": {
+    "L4": [
+     {
+      "H": 1,
+      "A": 0,
+      "B": 0,
+      "D": 4,
+      "Md": 481036337152,
+      "form": "(2^(L-1)-1)*2^(7L+8)"
+     },
+     {
+      "H": 5,
+      "A": 0,
+      "B": 0,
+      "D": 4,
+      "Md": 343597383680,
+      "form": "(2^(L-1)-3)*2^(7L+8)"
+     }
+    ],
+    "L5": [
+     {
+      "H": 1,
+      "A": 0,
+      "B": 0,
+      "D": 8,
+      "Md": 131941395333120,
+      "form": "(2^(L-1)-1)*2^(7L+8)"
+     },
+     {
+      "H": 9,
+      "A": 0,
+      "B": 0,
+      "D": 8,
+      "Md": 114349209288704,
+      "form": "(2^(L-1)-3)*2^(7L+8)"
+     },
+     {
+      "H": 5,
+      "A": 0,
+      "B": 4,
+      "D": 8,
+      "Md": 87960930222080,
+      "form": "5*2^(7L+9), sign +"
+     },
+     {
+      "H": 13,
+      "A": 0,
+      "B": 4,
+      "D": 8,
+      "Md": 87960930222080,
+      "form": "5*2^(7L+9), sign +"
+     }
+    ],
+    "L6": [
+     {
+      "H": 1,
+      "A": 0,
+      "B": 0,
+      "D": 16,
+      "Md": 34902897112121344,
+      "form": "(2^(L-1)-1)*2^(7L+8)"
+     },
+     {
+      "H": 17,
+      "A": 0,
+      "B": 0,
+      "D": 16,
+      "Md": 32651097298436096,
+      "form": "(2^(L-1)-3)*2^(7L+8)"
+     },
+     {
+      "H": 5,
+      "A": 0,
+      "B": 0,
+      "D": 0,
+      "Md": 11258999068426240,
+      "form": "(-1)^((H-5)/8)*5*2^(7L+9)"
+     },
+     {
+      "H": 13,
+      "A": 0,
+      "B": 0,
+      "D": 0,
+      "Md": -11258999068426240,
+      "form": "(-1)^((H-5)/8)*5*2^(7L+9)"
+     },
+     {
+      "H": 21,
+      "A": 0,
+      "B": 0,
+      "D": 0,
+      "Md": 11258999068426240,
+      "form": "(-1)^((H-5)/8)*5*2^(7L+9)"
+     },
+     {
+      "H": 29,
+      "A": 0,
+      "B": 0,
+      "D": 0,
+      "Md": -11258999068426240,
+      "form": "(-1)^((H-5)/8)*5*2^(7L+9)"
+     }
+    ]
+   },
+   "fiber_activity": "odd-H support is NOT uniformly fiber-active: at L6 exactly 8 non-fa states (H in {7,15,23,31}, A=4, B in {0,4}, D=24); at L4/L5 all odd-H support states are fa"
+  },
+  "G9.4_L3_degenerate_regime": {
+   "status": "proved_finite_L3 (full census)",
+   "law": "support: A in {0,2}, B in {1,3}, D in {2,6}; Md = (-1)^{d2} * c(H mod 4) with c = 2^30 (H even), 3*2^29 (H=1 mod 4), 2^29 (H=3 mod 4); sign carries NO h-dependence at L3",
+   "why_excluded": "fa law fails at L3 (32 violations), support digits sit one position lower, sigma-recursion base not testable: the L>=4 digit architecture does not separate yet"
+  }
+ },
+ "v1_special_case": {
+  "statement": "v(H)=1 fiber-active states: nonzero requires A=0,D=0; Md = -(-1)^(B/2)*2^37",
+  "fa_v1_nonzero_count": 4,
+  "states": [
+   [
+    2,
+    0,
+    0,
+    0,
+    -137438953472
+   ],
+   [
+    2,
+    0,
+    2,
+    0,
+    137438953472
+   ],
+   [
+    6,
+    0,
+    0,
+    0,
+    -137438953472
+   ],
+   [
+    6,
+    0,
+    2,
+    0,
+    137438953472
+   ]
+  ],
+  "violations": 0,
+  "note": "at L5+ the A=0 clause weakens (L5 v=1 support includes A in {2,4,6}, all non-fa; and L5 fa v=1 A=2 D=0 states are phantoms) - v1 law is L4-finite in this clause"
+ },
+ "g12_handoff": {
+  "L5_16row_anatomy": {
+   "v1_rows_all_minus_2^44": true,
+   "v0_rows_sign_(H2 xor B2)": true,
+   "rows": [
+    [
+     2,
+     0,
+     -17592186044416
+    ],
+    [
+     2,
+     4,
+     -17592186044416
+    ],
+    [
+     6,
+     0,
+     -17592186044416
+    ],
+    [
+     6,
+     4,
+     -17592186044416
+    ],
+    [
+     10,
+     0,
+     -17592186044416
+    ],
+    [
+     10,
+     4,
+     -17592186044416
+    ],
+    [
+     14,
+     0,
+     -17592186044416
+    ],
+    [
+     14,
+     4,
+     -17592186044416
+    ],
+    [
+     3,
+     0,
+     17592186044416
+    ],
+    [
+     3,
+     4,
+     -17592186044416
+    ],
+    [
+     7,
+     0,
+     -17592186044416
+    ],
+    [
+     7,
+     4,
+     17592186044416
+    ],
+    [
+     11,
+     0,
+     17592186044416
+    ],
+    [
+     11,
+     4,
+     -17592186044416
+    ],
+    [
+     15,
+     0,
+     -17592186044416
+    ],
+    [
+     15,
+     4,
+     17592186044416
+    ]
+   ]
+  },
+  "NK4_reconciliation": {
+   "L5_(5,0,0,0)": {
+    "k1_Md": 0,
+    "k3": 87960930222080,
+    "k8": 0
+   },
+   "L5_(13,0,0,0)": {
+    "k1_Md": 0,
+    "k3": -87960930222080,
+    "k8": 0
+   },
+   "L6_(5,0,0,0)": {
+    "k1_Md": 11258999068426240,
+    "k3": 0,
+    "k8": 0
+   },
+   "L6_(13,0,0,0)": {
+    "k1_Md": -11258999068426240,
+    "k3": 0,
+    "k8": 0
+   },
+   "L6_(21,0,0,0)": {
+    "k1_Md": 11258999068426240,
+    "k3": 0,
+    "k8": 0
+   },
+   "L6_(29,0,0,0)": {
+    "k1_Md": -11258999068426240,
+    "k3": 0,
+    "k8": 0
+   },
+   "L6_(1,0,0,16)": {
+    "k1_Md": 34902897112121344,
+    "k3": 34902897112121344,
+    "k8": 69175290276410818560
+   },
+   "L6_(17,0,0,16)": {
+    "k1_Md": 32651097298436096,
+    "k3": -32651097298436096,
+    "k8": 11096869481840902144
+   },
+   "reading": "G12 NK4's chi_dd+chi_a at (5,0,0,0)/(13,0,0,0) is the kappa=3 marginal (verified exactly, signs +,-); the kappa=1 chi_d vanishes there at L5. At L6 the SAME centers carry kappa=1 = +/-5*2^51 with kappa=3 = 0: the biased character migrates. G8's H1 scope must exclude H=1 mod 4 low-flat unit parents (or weaken chi_d to 'the unique biased digit character'), exactly as G12 demands.",
+   "k8_normalization_caveat": "raw kappa=8 marginals at L6 D=2^(L-2) parents are ~2^62-2^66, larger than NK4's quoted 2^50..2^55 range; likely a normalization or per-coset-vs-raw difference - flagged, not resolved"
+  },
+  "scope_exclusion_honored": true
+ },
+ "g8_backbone_status": {
+  "claimed_states_2pow(3L-8)": {
+   "L4": 16,
+   "L5": 128,
+   "L6": 1024
+  },
+  "observed_even_support": {
+   "L4": 16,
+   "L5": 128,
+   "L6": 256
+  },
+  "holds_L4_L5": true,
+  "holds_L6": false,
+  "resolution": "state the law via profile-level decomposition + fiber-active refinement; G8 sec 8.6 critique anticipated this"
+ },
+ "proved_general": [
+  "INHERITED ONLY: G12 Theorem A (transversality), G12 Theorem C (under its hypotheses), the route identity and measure existence/normalization machinery of UNIFIED_PROOF_DRAFT sec 2.4-2.5 - cited, not reproved",
+  "NOTHING in G9.1-G9.4 is proved-general; every G9 rule is exact-exhaustion-verified at finite width"
+ ],
+ "proved_finite": [
+  "G9.1 zero/magnitude/Hhat-function laws at L4, L5 (full 2^(4L-2) censuses) and L6 (canonical census)",
+  "G9.1 fiber-active refinement fa <=> (D=0 or v>=2) on even-H support at L4/L5/L6 (0 violations)",
+  "G9.2 profile zero law 2^(3L-5) and level law at L4/L5/L6",
+  "G9.2 symmetry laws (a0,b0,d0,d1 even; h0 odd) at L4/L5/L6",
+  "G9.1 sign ANFs sigma_L at L4/L5/L6 and cascade recursion R1 (L5), R2 (L6)",
+  "G9.3 exact odd-H tables at L3/L4/L5/L6 with unit-parent values direct-verified against the certified measures",
+  "G9.4 L3 regime law (full census)",
+  "precision-4 v1 law as special case (4 fa v=1 states, 0 violations)",
+  "G12 L5 16-row failure anatomy reproduced exactly (Theorem D rows)"
+ ],
+ "open_items": [
+  "O1: general pairing theorem - WHY the even-H transport pairing forces |Md| = 2^(7L+9) uniformly and the profile level law at all L (the core missing proof)",
+  "O2: closed form for the sign law sigma_L at general L (sigma_4..sigma_6 recorded; the L5->L6 sign increment has ANF degree 4 and depends on all 7 low digits, so no low-complexity recursion for sigma_L itself)",
+  "O3: general cascade digits d_i for i >= 5 (d2, d3, d4 known exactly)",
+  "O4: algebraic proof of the cascade recursion f_L = sigma_{L-1} + h1 (verified L5, L6 only)",
+  "O5: general odd-H law (unit parents + H=3 mod 4 rows); only subsequences and finite tables known",
+  "O6: digit-support conjecture at general L (positions {1,2} for A,B; D = 4D' with d_{L-1}=0) - exactly verified L4/L5/L6-canonical only",
+  "O7: kappa=8 normalization reconciliation with G12 NK4's 2^50..2^55 range"
+ ],
+ "hostile_self_critique": [
+  "The L6 'sampled' requirement was exceeded (full canonical census), but full-L6 generality still rides on the digit-support conjecture (O6); a non-canonical-L6 surprise is possible in principle",
+  "The even-H magnitude law |Md| = 2^(7L+9) has 4 supporting widths (L3..L6) but no mechanism; a pairing-theorem proof (O1) is the only path to general",
+  "The h3-alternating sign at L6 (H=5 mod 8 family) vs constant + at L5 shows sign patterns are NOT width-stable; do not extrapolate sign subsequences beyond their verified widths",
+  "Session-internal correction: an earlier working-memory claim (unit parents at L6 magnitudes 2^53/2^54 with mixed signs) was WRONG; all unit-parent values in this file were re-derived directly from the certified measures this session",
+  "The fiber-active law is a support-refinement, not an implication: supported-but-not-fa states exist (e.g. the G8 (A,D)=(2,4) survivor) and fa-but-zero states exist; conflating fa with nonzero would be an error",
+  "kappa=1 (chi_d) is one of 16 digit characters; the law says nothing about kappa=2,3,4 marginals beyond the handoff spot checks"
+ ],
+ "artifacts": {
+  "scratch_dir": "~/scratch/g9/",
+  "law_data": "~/scratch/g9/g9_law_data.json",
+  "generator": "~/scratch/g9/deliverable_data.py",
+  "library": "~/scratch/g9/g9lib.py",
+  "measures": "measure4.pkl (certified vs repo), measure5.pkl (certified vs G12), measure6.pkl (C __int128 build, certified), measure3.pkl",
+  "censuses": "census_l4.pkl, census_l5.pkl (full), census_l6_canonical.pkl (canonical)"
+ },
+ "recorded_not_laws": {
+  "odd_H_nonfa_states": {
+   "L6_count": 8,
+   "states": null,
+   "note": "recorded exact data (8 states at L6: H in {7,15,23,31}, A=4, B in {0,4}, D=24), NOT a claimed law and NOT a check failure",
+   "L4_states": [],
+   "L5_states": [],
+   "L6_states": [
+    [
+     7,
+     4,
+     0,
+     24,
+     2251799813685248
+    ],
+    [
+     7,
+     4,
+     4,
+     24,
+     2251799813685248
+    ],
+    [
+     15,
+     4,
+     0,
+     24,
+     -2251799813685248
+    ],
+    [
+     15,
+     4,
+     4,
+     24,
+     -2251799813685248
+    ],
+    [
+     23,
+     4,
+     0,
+     24,
+     2251799813685248
+    ],
+    [
+     23,
+     4,
+     4,
+     24,
+     2251799813685248
+    ],
+    [
+     31,
+     4,
+     0,
+     24,
+     -2251799813685248
+    ],
+    [
+     31,
+     4,
+     4,
+     24,
+     -2251799813685248
+    ]
+   ]
+  }
+ }
+}

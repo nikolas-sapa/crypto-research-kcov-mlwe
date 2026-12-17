@@ -1,0 +1,172 @@
+{
+  "experiment": "G17 countable additivity: reduction compatibility, strata partition, no hidden H=0 residue, width-1/2 degeneracy control, Dsum telescoping at general (v,L)",
+  "gap_target": "G17 (countable-additivity half) of notes/kcov3/UNIFIED_PROOF_DRAFT.md section 5; boundary control proper is AGENT_BOUNDARY_CONTROL.md and is NOT redone here",
+  "date": "2026-12-16",
+  "branch": "research/kcov-iv-invariance-20261216",
+  "note": "notes/kcov3/COUNTABLE_ADDITIVITY_G17.md",
+  "arithmetic": "exact: Python int/fractions only; no floating point in any check",
+  "harness": "~/scratch/countable_additivity_g17/ (independent re-implementation; g17lib.py, v1..v8 scripts)",
+  "all_exact_checks_pass": true,
+  "conditional_inputs": {
+    "closed_form_ladder_law": "d(v,L) = [c_v 2^(4L-4v+3) - 1]/2^(5L+v+1), c_v=(8^v-1)/7; campaign debt G10/G11/G13 - used ONLY for (a) cross-checking measured losses and (b) evaluating converged sums; G17's own identities are law-independent",
+    "unit_row": "A_{0,inf} = 16/31 (unit campaign)",
+    "split_identity_and_transport": "COLLAPSED_BIRTH_LEMMA.md Theorem G16, Corollary E, Lemma A (proved-general there)",
+    "death_regions": "DEATH_BOUNDARY_CLASSIFICATION.md Theorems 2, 3, 5 (general width)",
+    "inner_support_theorem": "Theorem A of INNER_PROMOTION_G1G2.md (G1, proved-general; audit promotion pending) - used only in Theorem SM for top <= v-2"
+  },
+  "controls": {
+    "dist4_measure_sha256": "cb4988be82f8bda97f12059f38dde651eff4c40f21b4f687b605b3ea5b9b4256",
+    "measure_rebuilds_bit_identical": {"L2": "measure2.pkl", "L3": "measure3.pkl", "L4": "work/dist4_measure.pkl"},
+    "fresh_rebuilds": {"L5": "total 2^70 exact", "L6": "total 2^84 exact"},
+    "totals": {"L2": "2^28", "L3": "2^42", "L4": "2^56", "L5": "2^70", "L6": "2^84"}
+  },
+  "reduction_compatibility": {
+    "C1_norm_truncation": {"statement": "N_{L+1}(z) mod q^L = N_L(z mod q^{L-1}), all L>=2", "machine": "exhaustive L=2..5 (64/256/1024/4096 pairs)", "mismatches": 0},
+    "C2_polar_truncation": {"statement": "q(A'y+B'x) mod q^L depends only on inputs mod q^{L-1}, L>=2", "machine": "exhaustive L=2..5 (256/4096/65536/1048576 tuples)", "mismatches": 0},
+    "C3_sigma_product_truncation": {"statement": "[sigma_{L+1}(a)b] mod q^{L-1} = [sigma_L(a mod q^{L-1})(b mod q^{L-1})] mod q^{L-1}", "machine": "exhaustive L=2..5 (4096/65536/1048576/16777216 pairs)", "mismatches": 0},
+    "C4_state_commutation": {"machine": "320000 random configs (upper widths 3..7) + exhaustive 1->2 edge (16384 configs)", "mismatches": 0},
+    "C5_pushforward": {"statement": "pi_*(mu_{L+1}) = mu_L; the 16 state-children masses sum to the parent mass; 2^14 config preimages per config", "machine": "ALL states at 2->3 (64), 3->4 (1024), 4->5 (16384), 5->6 (262144)", "mismatches": 0},
+    "C6_stratum_fibration": {"statement": "v<L: v_q(H')=v iff v_q(pi H')=v; pi^{-1}{H=0} = {H'=0 mod q^L} = {H'=q^L} disjoint-union {H'=0}", "machine": "structural + C5", "mismatches": 0},
+    "C7_all_z_congruence": {"statement": "F_{L+1}(S';z) mod q^L = F_L(pi S'; z mod q^{L-1}) for ALL states and witnesses, L>=2", "machine": {"width3": "16384 pairs exhaustive", "width4": "1048576 pairs exhaustive", "width5": "15360000 sampled", "width6": "8192000 sampled"}, "mismatches": 0},
+    "C7_1_monotonicity": {"statement": "accepted child implies accepted parent; no re-acceptance at L>=2", "machine": {"2->3": "1024 children (534 accepted), 0 violations", "3->4": "16384 children (7958 accepted), 0 violations", "4->5": "127328 children of accepted parents tested (122646 accepted) + sampled children of unaccepted parents, 0 violations"}}
+  },
+  "stratum_mass_law": {
+    "statement": "P_L(v_q(H)=v) = 2^-(v+1) for v<L; P_L(H=0) = 2^-L; on the inverse limit P(H=0) = 0",
+    "proof": "Walsh: #{X=1 mod q^v} = 2^{4L-v} via |nhat(c)| = 2^{2(v-1)-top(c)} (G1 Theorem A for top<=v-2; new full-rank anti-triangular lemma for top=v-1; nhat(1)=0) and the exact cancellation sum_{top(c)=k} (-1)^{c_0} = 0",
+    "machine_strata_L2_to_L12": "exact at every L (independent FWHT of the H-marginal)",
+    "machine_state_tables_L2_to_L5": "exact",
+    "walsh_spectrum_lemma": {"scope": "every c in R_v, v = 2..7", "violations": 0, "cancellation_check": "exact for every k in 1..v-1"}
+  },
+  "partition_additivity": {
+    "strata_partition": "disjoint union over v>=0 of {v_q(H)=v} plus {H=0}; masses 2^-(v+1); sum = 1 = P(H!=0)",
+    "infinite_valuation_boundary_mass": "0 (continuity from above: P(H=0) = lim_L 2^-L)",
+    "acceptance_events_decreasing": "acc_{L+1} subseteq acc_L on the inverse-limit space for L>=2 (C7.1)",
+    "konig": "intersection of the finite acceptance events = infinite-witness acceptance acc_inf = {exists z in F2[[q]]^2: D + H N(z) + q(Ay+Bx) = 0}; witnesses form a finitely-branching (<=4) tree under truncation",
+    "countable_additivity": "P(acc_inf) = sum_{v>=0} 2^-(v+1) A_{v,inf} + 0; the H=0 term is bounded by P({H=0}) = 0 exactly - no hidden residue",
+    "deep_state_general_ledger": {
+      "regeneration": "deep state (0,0,0,0) accepted at every width (residual identically 0); child (0,0,0,0) accepted at every width",
+      "death_region": "{dd=1, a=0, b+h=0} at every L>=2 (Theorem 2 of DEATH_BOUNDARY_CLASSIFICATION.md); exactly 2 dead children per transition",
+      "dead_children": {"L=2": ["(0,0,0,4)", "(4,0,2,4)"], "L=3": ["(0,0,0,8)", "(8,0,4,8)"], "L=4": ["(0,0,0,16)", "(16,0,8,16)"]},
+      "dead_child_masses": {"L=2_to_3": [4764729344, 4764729344], "L=3_to_4": [5007931867136, 5007931867136], "L=4_to_5": [5144614906363904, 5144614906363904]},
+      "mass_consistency": "each child count = config-count of the absolute branch mass 2^-(L+1) d(L,L) (71*2^26, 583*2^33, 4679*2^40)",
+      "interior_to_d_LL": "both deaths are interior to d(L,L): all children in either newborn branch have collapsed-tail parents; counted exactly once; no double count with Tsum; no separate summation term",
+      "ledger_repeats_at_every_width": true
+    }
+  },
+  "flow_identities": {
+    "pure_form": "A_{v,L+1} = A_{v,L} - d(v,L), d(v,L) = dead-children-of-accepted-stratum-v-parents mass / 2^-(v+1) >= 0, general L>=2, v<L",
+    "diagonal_form": "B_{L+1} = B_L - d(L,L), d(L,L) = dead-children-of-accepted-tail-parents mass / 2^-L >= 0, uses the split identity A_{L,L+1} = A_{L+1,L+1}",
+    "branch_halving": "the involution T(H,A,B,D) = (H+q^L, A, B+q^{L-1}, D) at width L+1 (Corollary E transport = Lemma A flip of COLLAPSED_BIRTH_LEMMA.md) preserves mass, fibers, and the pi-fiber, and swaps the branches: each branch carries exactly 2^-(L+1) d(L,L); per-branch conditional dead-children mass = d(L,L)",
+    "measured_transitions": {
+      "2->3": {"d(0,2)": "255/2048", "d(1,2)": "127/4096", "d(2,2)": "71/8192"},
+      "3->4": {"d(0,3)": "4095/65536", "d(1,3)": "2047/131072", "d(2,3)": "1151/262144", "d(3,3)": "583/524288"},
+      "4->5": {"d(0,4)": "65535/2097152", "d(1,4)": "32767/4194304", "d(2,4)": "18431/8388608", "d(3,4)": "9343/16777216", "d(4,4)": "4679/33554432"}
+    },
+    "all_measured_d_equal_closed_form_law": true,
+    "all_d_nonnegative": true,
+    "mismatches": 0
+  },
+  "exact_acceptance_table": {
+    "A_0_2": "49/64", "A_0_3": "1313/2048", "A_0_4": "37921/65536", "A_0_5": "1147937/2097152",
+    "A_1_2": "57/128", "A_1_3": "1697/4096", "A_1_4": "52257/131072", "A_1_5": "1639457/4194304",
+    "A_2_2": "57/128", "A_2_3": "3577/8192", "A_2_4": "113313/262144", "A_2_5": "3607585/8388608",
+    "A_3_3": "3577/8192", "A_3_4": "228345/524288", "A_3_5": "7297697/16777216",
+    "A_4_4": "228345/524288", "A_4_5": "14609401/33554432",
+    "A_5_5": "14609401/33554432",
+    "split_identity_visible": "A_{v,v} = A_{v-1,v} in every measured column"
+  },
+  "width_degeneracies": {
+    "K1_exclusion": {
+      "structural_failure": "N_1 = y_0 + x_0 y_0 nonlinear in the removed digits; the fourfold fiber law fails at target K=1",
+      "census": "3 accepted all-even L2 sources ((0,0,0,0), (2,0,0,0), (2,0,0,2)); exactly 2 violations of the fiber law: (2,0,0,0) -> (1,0,0,0) and (2,0,0,2) -> (1,0,0,1)",
+      "documentation_note": "AGENT_BOUNDARY_CONTROL.md section 6 says '2 of the 4 accepted'; the exact accepted count is 3 ((0,0,0,2) is unaccepted); the violating pair is exactly as claimed there",
+      "exclusion": "the G17 framework contains NO strip reduction with target width 1; the only width-1 inputs to the summation are B_1 = 1/2 (exhaustive 2^14 enumeration; H,D independent at L=1) and d(1,1) = 7/128 (exact width-2 enumeration, equal to the law value)",
+      "tail_side_flow_holds_at_1_to_2": "the only accepted tail parent (0,0,0,0) has dead children (0,0,0,2), (2,0,1,2) with masses 7/512 each; conditional 7/128 = d(1,1) exactly; the tail's unaccepted parent (0,0,0,1) has no re-accepted children",
+      "the_failing_strip_instances_are_births": "their death regions are the Theorem-3 regions at every width ({dd=1,a=1}: patterns {3,7,11,15}; {a=0,dd+b+h=1}: patterns {1,4,8,13}; verified at L=2), so their mass is inside the accounted d(1,2) = 127/4096"
+    },
+    "new_negative_knowledge_reacceptance": {
+      "monotonicity_fails_at_L_equals_1": true,
+      "counterexample": "parent (1,0,0,1) at width 1 unaccepted; child (1,0,0,1) at width 2 accepted with witnesses (1,0),(1,1); F_2((1,0,0,1);(1,0)) = 1 + 1*N_2(1,0) = 1+1 = 0",
+      "census": "12 re-accepted children of unaccepted parents at 1->2, all children of the single unaccepted UNIT parent (1,0,0,1); 10 with positive mass; total re-accepted mass 21/128 of the width-2 total",
+      "confinement": "the degeneracy is confined to the unit row's first step; the unit row enters the total only through the external input A_{0,inf} = 16/31; the tail-side flow at 1->2 is exact"
+    },
+    "K2_absorption": {
+      "degeneracy": "corrected alignment coefficient C_x = H_0(1+y_0) + B_0 at L=2 affects only the DESCRIPTION of width-2 death boundaries",
+      "no_effect_on_summation": "state commutation, congruence, split identity (A_{1,2} = B_2 = 57/128 exact), and stratum masses all hold at L=2; transitions d(1,2) = 127/4096, d(2,2) = 71/8192 law-exact and flow-exact"
+    },
+    "positive_precision_conclusion": "every summation transition with target width >= 3 is governed by the general L>=2 machinery; width-1/2 objects enter only as fixed exact base values (B_1 = 1/2, d(1,1) = 7/128, stratum masses)"
+  },
+  "dsum_telescoping": {
+    "T1_finite_telescope": "A_{v,N} = B_v - sum_{L=v}^{N-1} d(v,L), all reachable (v,N): exact measures v=0..4, L<=5, plus artifact B rows; all d >= 0",
+    "T2_limit": "A_{v,inf} = B_v - sum_{L=v}^{infinity} d(v,L) (continuity from above; nonnegative series bounded by B_v)",
+    "T3_aggregation": "sum_{v>=2} 2^-(v+1) A_{v,inf} = B_2/4 - Dsum - Tsum; Dsum = sum_{j>=2} 2^-(j+1) d(j,j); Tsum = sum_{v>=2} 2^-(v+1) sum_{L>=v} d(v,L); Tonelli for nonnegative series; both convergent (<= 1/4)",
+    "T4_diagonal_double_entry": "d(j,j) enters the total with exact weight 2^-j = 2^-(j+1) (own stratum) + 2^-(j+1) (births of all deeper strata w>=j+1), matching the tail identification 2^-j = sum_{w>=j} 2^-(w+1)",
+    "T5_newborn_deep_ledger": "closed at every width: the deep state's two deaths per transition are interior to d(L,L), counted once, no extra term, no omission; deep regeneration makes the ledger identical at every L; the H=0 residue carries exactly 0",
+    "closed_forms": {
+      "Sig_d(v)": "sum_{L>=v} d(v,L) = c_v 2^(-6v+3) - 2^(-6v-1) * 32/31",
+      "Dsum": "(1/7)(1/120 - 15/65024) = 1129/975360",
+      "Tsum": "143/60960 - 1/62992 = 4403/1889760",
+      "partial_sum_identity": "sum_{L=v}^{N} d(v,L) = Sig_d(v) - tail(v,N) verified exactly at v in {1,2,3,7}, N in {10,30}"
+    },
+    "finite_tonelli_exchange": "sum_{v=2}^{V} 2^-(v+1) B_v = B_2 (1/4 - 2^-(V+1)) - sum_{j=2}^{V-1} d(j,j) (2^-(j+1) - 2^-(V+1)) verified exactly at V = 3..7 with artifact B rows",
+    "master_identity": "(1/2)(16/31) + (1/4)(95/248) + B_2/4 - Dsum - Tsum = 9088/19685 EXACTLY (conditional on the law inputs)",
+    "A_v_inf_checks": {
+      "A_1_inf": "95/248", "A_2_inf": "6791/15872", "A_3_inf": "441287/1015808",
+      "A_4_inf": "28296647/65011712", "A_5_inf": "1811420615/4160749568",
+      "A_6_inf": "115934401991/266287972352", "A_7_inf": "7419829589447/17042430230528",
+      "all_equal_artifact_candidates": true
+    }
+  },
+  "validation_summary": {
+    "all_checks_exact": true,
+    "total_mismatches_across_all_checks": 0,
+    "checks_run": [
+      "C1 exhaustive L2-5", "C2 exhaustive L2-5", "C3 exhaustive L2-5",
+      "C4 320k random + exhaustive 1->2", "C5 all states 2->3, 3->4, 4->5, 5->6",
+      "C6 structural", "C7 exhaustive widths 3-4, 23.6M sampled widths 5-6",
+      "monotonicity 2->3, 3->4 exhaustive; 4->5 accepted-parent exhaustive + sampled",
+      "stratum masses L2-12 exact + state tables L2-5",
+      "Walsh spectrum lemma v2-7 every c + cancellation",
+      "flow identities (pure+diagonal) mass-exact at 2->3, 3->4, 4->5",
+      "branch halving at L=2,3,4", "d-law coincidence at every measured (v,L), L<=5",
+      "B_1, d(1,1) exhaustive", "re-acceptance census 1->2 exhaustive",
+      "K=1 census exhaustive", "K=2 split identity exact",
+      "finite telescopes all reachable (v,N)", "closed-form sums + master identity exact",
+      "finite Tonelli exchange V=3..7", "A_{v,inf} vs artifact v=1..7"
+    ]
+  },
+  "negative_knowledge": [
+    "acceptance monotonicity FAILS at the 1->2 transition (re-acceptance); exact counterexample and full census recorded; confined to the unit row",
+    "K=1 strip boundary remains structurally uncontrolled (confirmed); excluded explicitly, not repaired",
+    "the boundary-control note's '4 accepted all-even L2 sources' is 3 in the exact census (documentation hazard only; the 2 violating states are exactly as claimed)",
+    "per-parent h-splitting of lift fibers is NOT 50/50 (h is constant on each single config's lift-fiber for L>=3); the equal branch masses live at the stratum level (Theorem SM), not the fiber level"
+  ],
+  "ledger": {
+    "proved_general": [
+      "Lemmas C1, C2, C3 (digit truncation); Theorem C4 (state commutation, L>=2, plus exact L=1 edge)",
+      "Theorem C5 (pushforward pi_*(mu_{L+1}) = mu_L, all L>=1)",
+      "Lemma C6 (stratum fibration); Theorem C7 + Corollary C7.1 (all-z congruence, monotonicity, no re-acceptance, L>=2)",
+      "Theorem SM (stratum-mass law, P(H=0)=0; leans on G1 Theorem A for top<=v-2; edge cases direct)",
+      "Theorem PA (partition, measurability, A_{v,inf} as limit, Konig, countable additivity with exactly-zero boundary term, deep-state general ledger)",
+      "Theorem FL (pure and diagonal flow, d>=0, general L>=2; branch halving)",
+      "Theorem W12 (K=1 exclusion with exact census; K=2 absorption; positive-precision conclusion)",
+      "Theorem DS (T1)-(T5): finite telescope, limit, aggregation B_2/4 - Dsum - Tsum, diagonal double-entry 2^-j, newborn deep-stratum ledger closure"
+    ],
+    "proved_finite": [
+      "all machine checks at their stated scopes (see validation_summary)",
+      "d-law coincidences at every measured (v,L), L<=5 (this run) and through q-length 7 (campaign artifact)",
+      "B_v values v=1..7 (B_1 exhaustive; others from the campaign artifact, re-exact through v=4 here)",
+      "exact rational evaluations: Dsum = 1129/975360, Tsum = 4403/1889760, master = 9088/19685, A_{v,inf} artifact candidates v=1..7 (conditional on the law)",
+      "the 1->2 re-acceptance census and the K=1 strip census"
+    ],
+    "open": [
+      "the closed-form ladder law d(v,L) at general (v,L) (G10/G11/G13)",
+      "general census classification of death-positive classes; unit-exceptional width cutoff (Lemma L1 converse)",
+      "terminality law at all widths",
+      "whether every even-A,B accepted H=0 state other than the deep state is immortal at general width (needed only for per-class attribution of d(L,L), not for the additivity framework)",
+      "independent hostile line review of C1-C3 and Theorem SM's edge lemma",
+      "G1 audit promotion"
+    ]
+  },
+  "integrity_boundary": "This artifact closes the countable-additivity half of G17: reduction compatibility, strata partition with zero-mass infinite-valuation boundary, no hidden H=0 residue, width-1/2 degeneracy control with explicit K=1 exclusion, and the general (v,L) Dsum telescoping. It adds no inverse-limit theorem beyond the conditional summation identity, no claim about 9088/19685 beyond exact conditional re-derivation, and no cryptographic implication."
+}

@@ -1,0 +1,209 @@
+{
+  "note": "notes/kcov3/PIECE_COEFFICIENT_THEOREM_G5G6.md",
+  "branch": "research/kcov-iv-invariance-20261216",
+  "date": "2026-12-16",
+  "arithmetic": "exact integer (Python int), no floating point",
+  "scratch": "~/scratch/g5g6/ (core.py, reduced.py, val1-val7, vallambda.py)",
+  "gaps_closed": {
+    "G5": {
+      "status": "proved-general",
+      "statement": "For every L>=3, every witness block (A or B), every digit mask S with highest position p*, the inc-piece coefficient on the chiD-top layer (chiH=0) is: raw = wl-2d-1 (A) / wl-2d (B), d=(wl-1)-p*; raw<0 -> +2^(3L+1); raw=0 -> 0; raw>0 -> +2^(3L+1-raw). Depends only on p* (highest-digit dominance); sign always +; zero contours: B at odd L, p=(L-3)/2; A at even L, p=(L-2)/2.",
+      "proof_ingredients": [
+        "Theorem R: reduction to 2L-variable Gauss sum (on INNER_PROMOTION_G1G2 Theorems A+B [PG], vacuous box, digit identities [PF])",
+        "Lemma 3.1: single-digit form = perfect x-y matching + anti-diagonal y-y collapse to at most one square",
+        "Lemma 4.1: same-block cross-term cancellation (polynomial xor identity)",
+        "Hankel nonsingularity lemma via Laurent-polynomial injectivity (no parity assumption needed)",
+        "Sign analysis: eps-Y cancels the square term digitwise at even L (A); eps is one-sided in all other cases -> sign always +"
+      ],
+      "where_single_block_intuition_fails": "Cross terms cancel only within one block (symmetric reindexing with the witness-position clamp p<=L-2). Across blocks (A with B) a new anti-diagonal pA+pB+1-L appears and does not cancel; with chiH != 0 the norm-digit form adds further structure, lower-digit dependence appears, and the sign can be negative."
+    },
+    "G6": {
+      "status": "mechanization proved-general; closed forms proved-general on strata; mixed closed form open",
+      "mechanization_theorem": "Theorem M: W_inc(chi) = 2^(L+1) * GaussValue(Q_chi) with Q_chi built in O(L^3) exact bit ops from (chiH, chiA, chiB, chiD-top); exact support/magnitude/sign at every L, polynomial time, width-correct (no fixed-L constants).",
+      "closed_forms_proved_general": [
+        "W_initial = (-1)^(chi_h0 xor chiD_(k-1)) 2^(6L-3k), k=top(chiD) (Theorem FS, cited [PG]); on the orbit layer: (-1)^(h0 xor d_(L-2)) 2^(3L+3)",
+        "empty mask: W_inc = +2^(3L+1)",
+        "single H digit at p: p=0 -> 0, p>=1 -> +2^(3L+1-p) (Theorem H)",
+        "single-block masks: Theorem G5 (raw-score law, dominance, sign +)"
+      ],
+      "open": [
+        "compact closed form for arbitrary mixed (chiH with chiA/chiB) characters (mechanization computes them exactly; mixed census shows lower-digit dependence and negative signs)",
+        "general-L proof of the joint A+B law (exhaustive L4-L10, no counterexample)"
+      ]
+    }
+  },
+  "validation": {
+    "all_exact_checks_pass": true,
+    "reduction_vs_direct_enumeration": [
+      {
+        "L": 3,
+        "chars": 64,
+        "mismatches": 0,
+        "script": "val1.py"
+      },
+      {
+        "L": 4,
+        "chars": 1024,
+        "mismatches": 0,
+        "script": "val1.py"
+      },
+      {
+        "L": 5,
+        "chars": 19,
+        "mismatches": 0,
+        "script": "val7b.py",
+        "note": "sample: H-only, A-only, B-only, joint, mixed; full 2^20 enumeration per char"
+      }
+    ],
+    "lambda_digit_identities": [
+      {
+        "range": "L3-L6",
+        "checks": 2400,
+        "mismatches": 0,
+        "script": "vallambda.py",
+        "note": "600 random (chiA,chiB,a) triples x 4 random b; vs direct pmul evaluation of <(chiA,chiB),(X,Y)> mod q^(L-1)"
+      },
+      {
+        "range": "L3-L6 exhaustive supported pairs",
+        "checks": 1360,
+        "mismatches": 0,
+        "source": "AGENT_WIDTH_ANCHOR.md"
+      }
+    ],
+    "single_block_law": [
+      {
+        "range": "L3-L9 all masks",
+        "checks": 1016,
+        "mismatches": 0,
+        "script": "val3.py"
+      },
+      {
+        "range": "L10-L11 all masks",
+        "checks": 3072,
+        "mismatches": 0,
+        "script": "val7.py"
+      }
+    ],
+    "h_layer_law": [
+      {
+        "range": "L3-L10 all digits",
+        "checks": 52,
+        "mismatches": 0,
+        "script": "val7.py"
+      }
+    ],
+    "joint_ab_law": [
+      {
+        "range": "L4-L8 all joint masks",
+        "checks": 21333,
+        "mismatches": 0,
+        "script": "val5.py"
+      },
+      {
+        "range": "L4-L10 exhaustive census (value+rank+structure)",
+        "checks": 347479,
+        "mismatches": 0,
+        "script": "val6.py"
+      }
+    ],
+    "l4_orbit_closed_forms": [
+      {
+        "what": "initial coefficient vs Theorem FS form",
+        "checks": 1024,
+        "mismatches": 0,
+        "script": "val2.py"
+      },
+      {
+        "what": "inc coefficient vs Theorem M evaluator",
+        "checks": 1024,
+        "mismatches": 0,
+        "script": "val2.py"
+      },
+      {
+        "what": "measure coefficient = initial * inc^2 vs results/agent_orbit.json",
+        "checks": 1024,
+        "mismatches": 0,
+        "script": "val2.py"
+      },
+      {
+        "what": "five-case |W_inc| rule incl. two conditional zero cases (magnitude rule; mixed chiH!=0 signs can be negative)",
+        "checks": 1024,
+        "mismatches": 0,
+        "script": "val2.py"
+      }
+    ],
+    "structure_census": [
+      {
+        "what": "cross-term cancellation within a block (form/point checks)",
+        "checks": 187584,
+        "mismatches": 0,
+        "script": "val4.py"
+      },
+      {
+        "what": "polynomial-level xor identity, 2-digit A masks",
+        "checks": 31,
+        "mismatches": 0,
+        "script": "val4-adjacent (this session)"
+      },
+      {
+        "what": "polar assembly + rank=2*raw, single-block masks L4-L10",
+        "checks": 910,
+        "mismatches": 0,
+        "script": "val4.py"
+      },
+      {
+        "what": "sum-free support / A-block even-L sign identity, odd Theta sets max<=21",
+        "checks": 2047,
+        "mismatches": 0,
+        "script": "val4.py"
+      },
+      {
+        "what": "Hankel nonsingularity, all same-parity Theta sets max<=15",
+        "checks": 131054,
+        "mismatches": 0,
+        "script": "val3.py"
+      },
+      {
+        "what": "single-block rank=2*raw L4-L10",
+        "checks": 2018,
+        "mismatches": 0,
+        "script": "val6.py"
+      },
+      {
+        "what": "mixed H x block census L5-L6 (lower-digit dependence in 3/64 keys; negative signs occur)",
+        "checks": 148,
+        "mismatches": 0,
+        "script": "val7b.py"
+      }
+    ]
+  },
+  "ledger": {
+    "proved_general": [
+      "Theorem R (reduction; on [PG] Theorems A+B + vacuous box)",
+      "Lemma 3.1 (single-digit form)",
+      "Lemma 4.1 (same-block cross-term cancellation)",
+      "Theorem G5 (single-block piece coefficient law, all L)",
+      "Hankel nonsingularity lemma (general, no parity needed)",
+      "Theorem H (H-layer single-digit law, all L)",
+      "Theorem M (G6 mechanization, all L, width-correct)",
+      "cited [PG]: Theorems A, B (INNER_PROMOTION_G1G2.md); Theorem FS (AGENT_CARRIER_GENERAL_PROOF.md / NORM_FOURIER_SPECTRUM.md); measure identity W_measure = W_initial * W_inc^2"
+    ],
+    "proved_finite": [
+      "digit identities L3-L6 (2400 + 1360 checks)",
+      "Theorem R vs direct enumeration L3 (64), L4 (1024), L5 sample (19)",
+      "single-block law L3-L11 (4088 checks)",
+      "H-law L3-L10 (52 checks)",
+      "joint A+B law exhaustive L4-L10 (347479 census + 21333 val5 checks)",
+      "L4 closed forms and five-case rule on all 1024 orbit coefficients",
+      "mixed H x block census L5-L6 (148 entries)",
+      "Hankel nonsingularity exhaustive max<=15 (131054); A even-L sign identity exhaustive max<=21 (2047)",
+      "cross-term cancellation L4 exhaustive + L5-L6 samples (187584) and polynomial level L5-L7 (31)"
+    ],
+    "open": [
+      "general-L proof of the joint A+B law (value/rank/sign exhaustive L4-L10; A-B cross anti-diagonal pA+pB+1-L breaks the matching structure)",
+      "compact closed form for arbitrary mixed (chiH, chiA, chiB) characters",
+      "independent hostile review of the lambda digit identities [PG-draft] and of this note",
+      "non-orbit characters (chiD without top digit): box non-vacuous, Theorem R does not apply as stated"
+    ]
+  }
+}

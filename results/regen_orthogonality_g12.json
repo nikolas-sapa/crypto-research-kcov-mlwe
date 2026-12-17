@@ -1,0 +1,186 @@
+{
+  "experiment": "G12: general regeneration orthogonality and mass transport",
+  "date": "2026-12-16",
+  "branch": "research/kcov-iv-invariance-20261216",
+  "note": "notes/kcov3/REGEN_ORTHOGONALITY_G12.md",
+  "scratch_harness": "~/scratch/g12_regen/",
+  "arithmetic": "exact integer/fraction only (Python int, fractions, exact F2/FWHT); no floating point",
+  "summary": {
+    "literal_G12_statement": "REFUTED at general width: 16 exact per-coset transport failures at transition 4->5, each by exactly +-2^43",
+    "replacement": "criterion theorem (transport <=> C_normal = 0 at codim 1) proved general; census-level transport proved exact at both audited transitions via exact partner pairing; chain ratios r_1=1, r_2=9/8, r_3=73/64 continue exactly at width 5",
+    "selection_rule": "automaton death-positivity (death-positive lift set), strip-pullback form; NOT kernel-membership, NOT equal-dd"
+  },
+  "inputs": {
+    "l4_measure": "work/dist4_measure.pkl",
+    "l4_measure_sha256": "cb4988be82f8bda97f12059f38dde651eff4c40f21b4f687b605b3ea5b9b4256",
+    "l5_measure": "built exactly by character route W=W_init*W_inc^2 (exact integer FWHT over 2^18 chars), scratch measure5.pkl",
+    "concurrent_hypotheses": {
+      "H1_G8": "biased digit-marginal support subset of {0, chi_d} for transport-scope cylinders; CONCURRENT (another agent); used only as labeled hypothesis",
+      "H2_direction_law_m_ge_5": "canonical normal (1,beta,alpha,alpha) at m>=5; proved-inherited at m=2, verified m=3,4, hypothesis m>=5"
+    }
+  },
+  "conventions": {
+    "lift_tuple": "t = dd + 2a + 4b + 8h, physical order (dd,a,b,h)",
+    "character_pairing": "parity of bitwise AND, same indexing",
+    "deep_lift_convention": "deep parent (0,0,0,0): the death-positive lift t=0 (deep continuation) belongs to the deeper stratum ledger; selected set = rest; forced by the 11-row artifact",
+    "transport_scope": "v>=1 parents with even A,B; unit stratum (v=0) all; births (v=L-1, A=B=0); deep (H=0)"
+  },
+  "theorem_A_transport_criterion": {
+    "status": "PROVED-GENERAL",
+    "statement": "sel(t0+V) = (|V|/16)*cyl + (|V|/16)*sum_{phi in Vperp\\{0}} C_phi*(-1)^{<phi,t0>}; transport iff that sum vanishes; transversality (Vperp inter supp = empty) sufficient always, necessary iff |Vperp|=2",
+    "codim1_reduction": "Vperp={0,N}: sel = cyl/2 + (C_N/2)*(-1)^{<N,t0>}; transport <=> C_N = 0; the constraint normal is the UNIQUE character that can break transport",
+    "numeric_certification": {"rows_3to4": 123, "rows_4to5": 843, "formula_vs_direct_mismatches": 0},
+    "possible_normals": ["(1,0,0,0)", "(1,1,0,0)", "(1,0,1,1)", "(1,1,1,1)"],
+    "refuted_rules": {
+      "kernel_membership": "constant-on-coset iff chi in Vperp iff non-cancelling when C_chi != 0; NC1 below",
+      "equal_dd": "sufficient (chi_d notin Vperp) but not necessary: dd-constant cosets transport whenever C_dd=0, and for normal (1,0,0,0) no equal-dd coset exists at all"
+    }
+  },
+  "proposition_B_selection_rule": {
+    "status": "selected set = death-positive lifts (automaton only); affine coset; strip-pullback of the shadow's positive-lift hyperplane for m>=2",
+    "strip_pullback_reverification": {"at_3to4_m_ge2": "72/72 exact", "at_4to5_m_ge3": "576/576 exact", "inherited": "664/664 (prior audit)", "total": "1312/1312 re-verified rows, 0 mismatches, m in {2,3,4}"},
+    "direction_law": {
+      "m2": "dd XOR (1 XOR beta)a XOR alpha b XOR alpha h = 1 XOR u(alpha XOR beta XOR alpha beta) [inherited proof, Boolean elimination]",
+      "m_ge3": "dd XOR beta a XOR alpha b XOR alpha h = c(S,m) [verified m=3,4; hypothesis m>=5]",
+      "alpha_beta": "(X_0, Y_0) of the stripped shadow = (A_v, B_v) of the parent"
+    }
+  },
+  "theorem_C_transversality": {
+    "status": "PROVED-GENERAL as a reduction; corollary under H1+H2 labeled",
+    "exceptional_classes": {"Exc(2)": "[[0,1]]", "Exc(m_ge3)": "[[0,0]]"},
+    "statement": "chi_d in Vperp <=> N_m(alpha,beta) = chi_d <=> (alpha,beta) in Exc(m); unconditionally transport <=> C_{N_m(alpha,beta)} = 0; under H1: failure iff (alpha,beta) in Exc(m) and C_dd != 0, with excess exactly (1/2)*C_dd*(-1)^c",
+    "codim_ge2_births_deep": "Vperp never contains chi_d at audited widths (direct span computations); unconditionally transverse under H1; general-lift coset laws ledgered open"
+  },
+  "theorem_D_width5_anatomy": {
+    "status": "PROVED-FINITE (exhaustive over all parents at both transitions)",
+    "l4_reproduction": {
+      "accepted_parents": 534,
+      "rows_with_positive_lifts": 123,
+      "transport_failures": 0,
+      "transversality_failures": 0,
+      "curated_11_rows_reproduced": true,
+      "curated_rows": [
+        {"P": [2,0,0,0], "v": 1, "par": "0", "cyl": 60473139527680, "support": [1], "support_coef": [-137438953472], "sel": [1,2,5,6,9,10,13,14], "sel_mass": 30236569763840, "density": "8/16", "ratio": "55/64", "transport": true},
+        {"P": [2,0,2,4], "v": 1, "par": "0", "cyl": 62672162783232, "support": [], "support_coef": [], "sel": [1,3,5,7,9,11,13,15], "sel_mass": 31336081391616, "density": "8/16", "ratio": "57/64", "transport": true},
+        {"P": [2,2,0,2], "v": 1, "par": "0", "cyl": 79164837199872, "support": [], "support_coef": [], "sel": [1,2,4,7,8,11,13,14], "sel_mass": 39582418599936, "density": "8/16", "ratio": "9/8", "transport": true},
+        {"P": [2,2,2,2], "v": 1, "par": "0", "cyl": 79164837199872, "support": [], "support_coef": [], "sel": [1,3,4,6,8,10,13,15], "sel_mass": 39582418599936, "density": "8/16", "ratio": "9/8", "transport": true},
+        {"P": [6,0,0,0], "v": 1, "par": "0", "cyl": 60473139527680, "support": [1], "support_coef": [-137438953472], "sel": [1,2,5,6,9,10,13,14], "sel_mass": 30236569763840, "density": "8/16", "ratio": "55/64", "transport": true},
+        {"P": [6,0,2,4], "v": 1, "par": "0", "cyl": 62672162783232, "support": [], "support_coef": [], "sel": [0,2,4,6,8,10,12,14], "sel_mass": 31336081391616, "density": "8/16", "ratio": "57/64", "transport": true},
+        {"P": [6,2,0,6], "v": 1, "par": "0", "cyl": 79164837199872, "support": [], "support_coef": [], "sel": [0,3,5,6,9,10,12,15], "sel_mass": 39582418599936, "density": "8/16", "ratio": "9/8", "transport": true},
+        {"P": [6,2,2,6], "v": 1, "par": "0", "cyl": 79164837199872, "support": [], "support_coef": [], "sel": [0,2,5,7,9,11,12,14], "sel_mass": 39582418599936, "density": "8/16", "ratio": "9/8", "transport": true},
+        {"P": [4,0,0,0], "v": 2, "par": "1/4", "cyl": 80264348827648, "support": [1], "support_coef": [137438953472], "sel": [1,4,9,12], "sel_mass": 20066087206912, "density": "4/16", "ratio": "73/64", "transport": true},
+        {"P": [4,0,0,4], "v": 2, "par": "1/4", "cyl": 78065325572096, "support": [], "support_coef": [], "sel": [3,7,10,14], "sel_mass": 19516331393024, "density": "4/16", "ratio": "71/64", "transport": true},
+        {"P": [0,0,0,0], "v": 3, "par": "1/8", "cyl": 80264348827648, "support": [1], "support_coef": [137438953472], "sel": [8,9], "sel_mass": 10033043603456, "density": "2/16", "ratio": "73/64", "transport": true, "excluded_deep_lifts": [0]}
+      ]
+    },
+    "l5_exhaustive": {
+      "accepted_parents": 7958,
+      "rows_with_positive_lifts": 843,
+      "in_scope_rows": 683,
+      "per_coset_failures": 16,
+      "failure_rows": [
+        {"P": [2,0,0,0], "v": 1, "m": 3, "C_dd": -17592186044416, "coset": "dd=1", "excess": 8796093022208},
+        {"P": [2,0,4,0], "v": 1, "m": 3, "C_dd": -17592186044416, "coset": "dd=0", "excess": -8796093022208},
+        {"P": [6,0,0,0], "v": 1, "m": 3, "C_dd": -17592186044416, "coset": "dd=1", "excess": 8796093022208},
+        {"P": [6,0,4,0], "v": 1, "m": 3, "C_dd": -17592186044416, "coset": "dd=0", "excess": -8796093022208},
+        {"P": [10,0,0,0], "v": 1, "m": 3, "C_dd": -17592186044416, "coset": "dd=1", "excess": 8796093022208},
+        {"P": [10,0,4,0], "v": 1, "m": 3, "C_dd": -17592186044416, "coset": "dd=0", "excess": -8796093022208},
+        {"P": [14,0,0,0], "v": 1, "m": 3, "C_dd": -17592186044416, "coset": "dd=1", "excess": 8796093022208},
+        {"P": [14,0,4,0], "v": 1, "m": 3, "C_dd": -17592186044416, "coset": "dd=0", "excess": -8796093022208},
+        {"P": [3,0,0,0], "v": 0, "m": 4, "C_dd": 17592186044416, "coset": "dd=1", "excess": -8796093022208},
+        {"P": [3,0,4,0], "v": 0, "m": 4, "C_dd": -17592186044416, "coset": "dd=1", "excess": 8796093022208},
+        {"P": [7,0,0,0], "v": 0, "m": 4, "C_dd": -17592186044416, "coset": "dd=1", "excess": 8796093022208},
+        {"P": [7,0,4,0], "v": 0, "m": 4, "C_dd": 17592186044416, "coset": "dd=1", "excess": -8796093022208},
+        {"P": [11,0,0,0], "v": 0, "m": 4, "C_dd": 17592186044416, "coset": "dd=1", "excess": -8796093022208},
+        {"P": [11,0,4,0], "v": 0, "m": 4, "C_dd": -17592186044416, "coset": "dd=1", "excess": 8796093022208},
+        {"P": [15,0,0,0], "v": 0, "m": 4, "C_dd": -17592186044416, "coset": "dd=1", "excess": 8796093022208},
+        {"P": [15,0,4,0], "v": 0, "m": 4, "C_dd": 17592186044416, "coset": "dd=1", "excess": -8796093022208}
+      ],
+      "excess_magnitude_each": 8796093022208,
+      "excess_magnitude_power": "2^43",
+      "C_dd_magnitude": "2^44 = 17592186044416",
+      "failure_shape": "P = (H,0,B,0), H = 2 mod 4 (v=1) or 3 mod 4 (v=0), B in {0,4}, D = 0; (alpha,beta) = (0,0) in Exc(m); coset dd-constant",
+      "pairing_mechanisms": {
+        "v1_m3": "B_2-flip partner: C_dd EQUAL, coset constant FLIPS (m=3 constant sees Y1=B_2); excesses +2^43/-2^43 cancel",
+        "v0_m4": "B_2-flip partner: coset constant EQUAL, C_dd FLIPS (sign = (-1)^(H_2 XOR B_2) exact on all 8 rows)",
+        "off_census": "A_2 flips the SIGN of C_dd at fixed magnitude ((2,0,0,0): -2^44; (2,4,0,0): +2^44) but A_2-partners are not regenerating; D_2 or D_3 nonzero kills the bias"
+      },
+      "aggregate_census_transport": {
+        "per_stratum_Ssel_equals_Srho_cyl": {"v0": true, "v1": true, "v2": true, "v3": true, "v4": true},
+        "total_excess_per_stratum": 0
+      },
+      "all_other_rows_transport": 667,
+      "chain_censuses": {
+        "at_3to4": {"v0": {"lifts": 512, "ratio": "1"}, "v1": {"lifts": 64, "ratio": "1"}, "v2": {"lifts": 8, "ratio": "9/8"}, "v3": {"lifts": 2, "ratio": "73/64"}},
+        "at_4to5": {"v0": {"lifts": 4096, "ratio": "1"}, "v1": {"lifts": 512, "ratio": "1"}, "v2": {"lifts": 64, "ratio": "9/8"}, "v3": {"lifts": 8, "ratio": "73/64"}, "v4": {"lifts": 2, "ratio": "585/512"}}
+      },
+      "deep_E_cascade": {
+        "deep_parent_cylinder_ratio_3to4": "73/64",
+        "deep_parent_cylinder_ratio_4to5": "585/512",
+        "newborn_births_state_ratios_4to5": ["4681/4096", "4679/4096"],
+        "comment": "SVL exact at the E=0 all-even deep center (1 + sum_{k<=w-1} 8^-k); the dd-carrier level advances from E^3 to E^4, one level per width"
+      }
+    }
+  },
+  "measure_controls": {
+    "l4_total": "2^56 exact",
+    "l4_route_recertification": "character-route rebuild reproduces all 16384 cached entries, 0 mismatches",
+    "l5_total": "1180591620717411303424 = 2^70 exact",
+    "l5_negative_masses": 0,
+    "projection_5to4_mismatches": 0,
+    "projection_5to4_total": 16384,
+    "l5_direct_convolution_spot_checks": {"states": 8, "mismatches": 0, "states_checked": ["children of (2,0,0,0) tups 0..5", "(1,0,0,0)", "(21,13,11,7)"]}
+  },
+  "negative_controls": {
+    "NC1_kernel_membership": {"parent": [2,0,0,0], "transition": "3to4", "C_dd": -137438953472, "dd0_half_excess": -68719476736, "dd1_half_excess": 68719476736, "both_fail_transport": true, "automaton_coset_transports": true, "comment": "kernel/annihilator-coset selection fails by exactly C_dd/2; excess formula confirmed"},
+    "NC2_exc_biased_vs_regen": {"transition": "3to4", "exc2_class_parents": 64, "with_nonzero_C_dd": 8, "regen_overlap": 0, "comment": "at 3->4 the Exc^biased class (D=0 rows, C_dd=+2^37) never overlaps the regenerating class; at 4->5 it does (8+8 rows)"},
+    "NC3_equal_dd_not_the_rule": "all 16 failure cosets are dd-constant; no equal-dd coset exists with normal (1,0,0,0); any dd-balancing rule contradicts the death-positive census itself"
+  },
+  "support_census_for_G8": {
+    "note": "handoff to the concurrent G8 agent",
+    "at_3to4": {"rows": 123, "in_scope_support_subset_of_0_chid": true, "support_histogram": {"[]": 107, "[1]": 4, "[3]": 6, "[8]": 4, "[2,4,6,8,10,12,14]": 1, "[8,10,13,15]": 1}},
+    "at_4to5": {"rows": 843, "support_histogram": {"[]": 793, "[1]": 20, "[3]": 18, "[8]": 10, "[2,4,6,8,10,12,14]": 1, "[8,10,13,15]": 1},
+      "single_character_but_not_dd_in_scope": [
+        {"P": [5,0,0,0], "char": "dd XOR a", "coef": 87960930222080, "comment": "+5*2^44; H=5 = 1 mod 4 unit low-flat"},
+        {"P": [13,0,0,0], "char": "dd XOR a", "coef": -87960930222080, "comment": "-5*2^44"},
+        {"P_examples_h_char": [[1,0,2,8], [1,0,4,0], [1,4,0,0], [9,0,4,0], [9,4,4,0]], "char": "h", "coef_range": "2^50..2^55 exact signed integers"}
+      ],
+      "implication": "single-character support holds at unit level but the character is chi_d only on the H_1=1 low-flat class; G8 scope must exclude H=1 mod 4 low-flat unit parents or weaken chi_d to 'the unique biased digit character'; out-of-scope oddab parents (A or B odd, v>=1) carry {dd XOR a} (18 rows)"
+    }
+  },
+  "negative_knowledge": [
+    "NK1: the literal G12 universal per-coset transport statement is FALSE: 16 exact counterexamples at 4->5 (excess exactly +-2^43 each); do not promote per-coset transport from precision-4 data",
+    "NK2: 'dd-constant cosets occur exactly when the parent dd coefficient is zero' is FALSE at general width: the Exc(m>=3) class (alpha,beta)=(0,0) has dd-constant cosets for ALL its parents and 8+8 of them carry C_dd != 0; the precision-4 equivalence was the m=2 accident Exc(2)={(0,1)}",
+    "NK3: per-coset transport is NOT the mechanism of the chain-mass law at general width; census-level transport via exact partner pairing is; any G13 promotion quoting per-coset neutrality is unsound beyond width 4",
+    "NK4: G8 scope evidence — see support_census_for_G8"
+  ],
+  "ledger": {
+    "proved_general": [
+      "Theorem A: affine-selection mass formula and transport criterion (any width, any support, any affine selection)",
+      "Corollary A.1: transversality sufficient always, necessary iff |Vperp|=2",
+      "Corollary A.2: codim-1 reduction — transport <=> C_N = 0; the constraint normal is the unique dangerous character",
+      "Theorem C core: chi_d in Vperp <=> (alpha,beta) in Exc(m) given the direction-law form; Exc(2)={(0,1)}, Exc(m>=3)={(0,0)}",
+      "failure-excess formula sel - cyl/2 = (C_N/2)(-1)^{<N,t0>} at codim 1"
+    ],
+    "proved_finite": [
+      "L4 exhaustive: 123/123 transport rows pass, 0 transversality failures; 11 curated rows reproduced exactly",
+      "L5 exhaustive: 683 in-scope rows, 16 exact failures (anatomy above), 667 pass; census-level transport exact in all 5 strata; chain ratios 1, 1, 9/8, 73/64, 585/512",
+      "strip-pullback re-verification 1312/1312 rows at m in {2,3,4}",
+      "L5 measure certifications (L4-route 0/16384, projection 0/16384, direct convolution 8/8, total 2^70)",
+      "negative controls NC1-NC3"
+    ],
+    "hypotheses": [
+      "H1 = G8 (concurrent, another agent): support subset of {0, chi_d} on transport-scope cylinders — used only to replace C_N by C_{chi_d}",
+      "H2 = direction law at m >= 5 (canonical form) — inherited G11 debt"
+    ],
+    "open": [
+      "general-width dd-bias law: which parents have C_dd != 0 (G9-class); exact width-4/5 censuses here are its finite base",
+      "general pairing/cancellation theorem behind census-level transport (mechanism drafted in note section 5.3)",
+      "direction law at m >= 5 and the all-width kappa/flatness law (G11)",
+      "general birth/deep death-positive-lift coset laws (death-region laws proved all-L in DEATH_BOUNDARY_CLASSIFICATION Thms 2-3; death-positive-lift systems finite here)",
+      "m >= 5 transport picture entirely unmeasured"
+    ]
+  },
+  "integrity": "no existing repo file edited; no commits; no inverse-limit or cryptographic claims; scope = uniform-bit rank-one xor-digit model only",
+  "all_exact_checks_pass": true
+}

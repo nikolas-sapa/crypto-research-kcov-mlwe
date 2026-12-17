@@ -1,0 +1,635 @@
+{
+ "experiment": "G15 atom aggregation theorem: exact validation battery",
+ "date": "2026-12-16",
+ "branch": "research/kcov-iv-invariance-20261216",
+ "theorem": {
+  "statement": "For every L >= 3 and every stratum 1 <= v <= L, the sum over positive-mass death-positive states S in stratum v at width L of devShare_v(S) = (dead stratum-v child mass) - T_S*|Death_v(S)|/16 equals exactly -2^(9L-2v+12) in mass units at width L+1, i.e. -2^-(5L+v+1) in conditional within-stratum normalization; conditional form proved at general (v,L) modulo labeled hypotheses H1 (census weight law), H2 (single-character support, G8-refined), H3 (digit-bias mass law Z_dd in {0,+2^(7L+16)} on DP cylinders, G9-refined); validated exactly at transitions 2->3, 3->4, 4->5, 5->6.",
+  "reduction_identity": "dev(S) = c_dd(S) * Z_dd(S) under H2; c_dd = -1/2 (aligned chain), -1/4 (D=0 birth), -1/16 (deep stratum-L share), 0 (mixed normals)",
+  "normalization": "conditional values divide by the geometric stratum capacity 2^(14(L+1)-(v+1)), the convention of the repo ladder artifacts (results/invlim2_critical_ladder.json); the ACTUAL measure mass of the top stratum v=W at width W is exactly double the geometric value (2^(14W-W) vs 2^(14W-W-1)) for every checked width W=2..6, and the doubling exactly compensates the geometric series' missing 2^-W so stratum masses sum to 2^(14W)",
+  "mass_law": "Z_dd(S) = 2^(8-L) * sum_psi (-1)^{psi.k0(S)} W_inc(kappa^eta(psi))^2 (Lemma 4, proved general, certified 8704 states at L=3,4)",
+  "hypotheses": {
+   "H1_census_weight": "sum over biased DP in stratum v of (-kappa_v) = 2^(2(L-v)-4), realized as aligned chain count 2^(2(L-v)-3) (v<=L-2), D=0 birth (v=L-1), deep state (v=L); G11/G13-shaped residue",
+   "H2_support": "child-pattern Walsh support of every positive-mass DP cylinder subset of {0, chi_dd}; G8-refined",
+   "H3_bias_value": "Z_dd(S) in {0, +2^(7L+16)} on positive-mass DP cylinders at v>=1; three-valued {0,+-2^(7L+16)} on all supported all-even v>=1 states; G9-refined"
+  }
+ },
+ "checks": {
+  "measure_crossval_L3": {
+   "pass": true,
+   "detail": {
+    "mismatches": 0,
+    "total": 4398046511104,
+    "expected_total": 4398046511104
+   }
+  },
+  "measure_crossval_L4": {
+   "pass": true,
+   "detail": {
+    "mismatches": 0,
+    "total": 72057594037927936,
+    "expected_total": 72057594037927936
+   }
+  },
+  "stratum_masses_L2": {
+   "pass": true,
+   "detail": "geometric 2^-(v+1) for v<W; top stratum v=W doubled (deep saturation); sums to 2^(14L)"
+  },
+  "stratum_masses_L3": {
+   "pass": true,
+   "detail": "geometric 2^-(v+1) for v<W; top stratum v=W doubled (deep saturation); sums to 2^(14L)"
+  },
+  "stratum_masses_L4": {
+   "pass": true,
+   "detail": "geometric 2^-(v+1) for v<W; top stratum v=W doubled (deep saturation); sums to 2^(14L)"
+  },
+  "aggregate_identity_L2": {
+   "pass": true,
+   "detail": {
+    "0": true,
+    "1": true,
+    "2": true
+   }
+  },
+  "main_term_law_L2": {
+   "pass": true,
+   "detail": {
+    "0": true,
+    "1": true,
+    "2": true
+   }
+  },
+  "dead_equals_ladder_law_L2": {
+   "pass": true,
+   "detail": {
+    "0": true,
+    "1": true,
+    "2": true
+   }
+  },
+  "aggregate_identity_L3": {
+   "pass": true,
+   "detail": {
+    "0": true,
+    "1": true,
+    "2": true,
+    "3": true
+   }
+  },
+  "main_term_law_L3": {
+   "pass": true,
+   "detail": {
+    "0": true,
+    "1": true,
+    "2": true,
+    "3": true
+   }
+  },
+  "dead_equals_ladder_law_L3": {
+   "pass": true,
+   "detail": {
+    "0": true,
+    "1": true,
+    "2": true,
+    "3": true
+   }
+  },
+  "support_subset_dd_L3": {
+   "pass": true,
+   "detail": "v>=1 DP cylinders (H2 scope); non-DP supported states may carry extra chars and contribute 0 deviation"
+  },
+  "Z_three_valued_L3": {
+   "pass": true,
+   "detail": "Z in {0,+-2^37}"
+  },
+  "DP_Z_nonneg_L3": {
+   "pass": true,
+   "detail": "DP => Z in {0,+2^(7L+16)}"
+  },
+  "census_count_law_L3": {
+   "pass": true,
+   "detail": {
+    "1": 2,
+    "2": 1,
+    "3": 1
+   }
+  },
+  "census_weight_law_L3": {
+   "pass": true,
+   "detail": "sum(-kappa)=2^(2(L-v)-4)"
+  },
+  "aggregate_identity_L4": {
+   "pass": true,
+   "detail": {
+    "0": true,
+    "1": true,
+    "2": true,
+    "3": true,
+    "4": true
+   }
+  },
+  "main_term_law_L4": {
+   "pass": true,
+   "detail": {
+    "0": true,
+    "1": true,
+    "2": true,
+    "3": true,
+    "4": true
+   }
+  },
+  "dead_equals_ladder_law_L4": {
+   "pass": true,
+   "detail": {
+    "0": true,
+    "1": true,
+    "2": true,
+    "3": true,
+    "4": true
+   }
+  },
+  "support_subset_dd_L4": {
+   "pass": true,
+   "detail": "v>=1 DP cylinders (H2 scope); non-DP supported states may carry extra chars and contribute 0 deviation"
+  },
+  "Z_three_valued_L4": {
+   "pass": true,
+   "detail": "Z in {0,+-2^44}"
+  },
+  "DP_Z_nonneg_L4": {
+   "pass": true,
+   "detail": "DP => Z in {0,+2^(7L+16)}"
+  },
+  "census_count_law_L4": {
+   "pass": true,
+   "detail": {
+    "1": 8,
+    "2": 2,
+    "3": 1,
+    "4": 1
+   }
+  },
+  "census_weight_law_L4": {
+   "pass": true,
+   "detail": "sum(-kappa)=2^(2(L-v)-4)"
+  },
+  "psi_identity_L3": {
+   "pass": true,
+   "detail": {
+    "n_ok": 512,
+    "n_total": 512,
+    "n_fail": 0
+   }
+  },
+  "psi_identity_L4": {
+   "pass": true,
+   "detail": {
+    "n_ok": 8192,
+    "n_total": 8192,
+    "n_fail": 0
+   }
+  },
+  "aggregate_identity_L5": {
+   "pass": true,
+   "detail": {
+    "0": true,
+    "1": true,
+    "2": true,
+    "3": true,
+    "4": true,
+    "5": true
+   }
+  },
+  "main_term_law_L5": {
+   "pass": true,
+   "detail": {}
+  },
+  "census_count_law_L5": {
+   "pass": true,
+   "detail": {
+    "0": 44,
+    "1": 32,
+    "2": 8,
+    "3": 2,
+    "4": 1,
+    "5": 1
+   }
+  },
+  "ladder_reproduction_through_precision7": {
+   "pass": true,
+   "detail": {
+    "rows_ok": 25,
+    "rows_total": 25,
+    "bad": []
+   }
+  },
+  "negative_controls": {
+   "pass": true,
+   "detail": {
+    "NC1_wrong_exponent_absolute": true,
+    "NC1b_wrong_exponent_conditional": true,
+    "NC2_deep_total_is_twice_share": true,
+    "NC4_v0_Z_differs_from_nonunit_law": true
+   }
+  }
+ },
+ "transitions": {
+  "2": {
+   "0": {
+    "n_dp": 6,
+    "n_biased": 2,
+    "dev": -1073741824,
+    "pred_dev": -1073741824,
+    "agg_ok": true,
+    "uniform_cond": "1/8",
+    "main_law": "1/8",
+    "main_ok": true,
+    "dead_cond": "255/2048",
+    "law_d": "255/2048",
+    "dead_eq_law": true
+   },
+   "1": {
+    "n_dp": 2,
+    "n_biased": 0,
+    "dev": -268435456,
+    "pred_dev": -268435456,
+    "agg_ok": true,
+    "uniform_cond": "1/32",
+    "main_law": "1/32",
+    "main_ok": true,
+    "dead_cond": "127/4096",
+    "law_d": "127/4096",
+    "dead_eq_law": true
+   },
+   "2": {
+    "n_dp": 1,
+    "n_biased": 0,
+    "dev": -67108864,
+    "pred_dev": -67108864,
+    "agg_ok": true,
+    "uniform_cond": "9/1024",
+    "main_law": "9/1024",
+    "main_ok": true,
+    "dead_cond": "71/8192",
+    "law_d": "71/8192",
+    "dead_eq_law": true
+   }
+  },
+  "3": {
+   "0": {
+    "n_dp": 48,
+    "n_biased": 4,
+    "dev": -549755813888,
+    "pred_dev": -549755813888,
+    "agg_ok": true,
+    "uniform_cond": "1/16",
+    "main_law": "1/16",
+    "main_ok": true,
+    "dead_cond": "4095/65536",
+    "law_d": "4095/65536",
+    "dead_eq_law": true
+   },
+   "1": {
+    "n_dp": 8,
+    "n_biased": 2,
+    "dev": -137438953472,
+    "pred_dev": -137438953472,
+    "agg_ok": true,
+    "uniform_cond": "1/64",
+    "main_law": "1/64",
+    "main_ok": true,
+    "dead_cond": "2047/131072",
+    "law_d": "2047/131072",
+    "dead_eq_law": true
+   },
+   "2": {
+    "n_dp": 2,
+    "n_biased": 1,
+    "dev": -34359738368,
+    "pred_dev": -34359738368,
+    "agg_ok": true,
+    "uniform_cond": "9/2048",
+    "main_law": "9/2048",
+    "main_ok": true,
+    "dead_cond": "1151/262144",
+    "law_d": "1151/262144",
+    "dead_eq_law": true
+   },
+   "3": {
+    "n_dp": 1,
+    "n_biased": 1,
+    "dev": -8589934592,
+    "pred_dev": -8589934592,
+    "agg_ok": true,
+    "uniform_cond": "73/65536",
+    "main_law": "73/65536",
+    "main_ok": true,
+    "dead_cond": "583/524288",
+    "law_d": "583/524288",
+    "dead_eq_law": true
+   }
+  },
+  "4": {
+   "0": {
+    "n_dp": 384,
+    "n_biased": 12,
+    "dev": -281474976710656,
+    "pred_dev": -281474976710656,
+    "agg_ok": true,
+    "uniform_cond": "1/32",
+    "main_law": "1/32",
+    "main_ok": true,
+    "dead_cond": "65535/2097152",
+    "law_d": "65535/2097152",
+    "dead_eq_law": true
+   },
+   "1": {
+    "n_dp": 64,
+    "n_biased": 8,
+    "dev": -70368744177664,
+    "pred_dev": -70368744177664,
+    "agg_ok": true,
+    "uniform_cond": "1/128",
+    "main_law": "1/128",
+    "main_ok": true,
+    "dead_cond": "32767/4194304",
+    "law_d": "32767/4194304",
+    "dead_eq_law": true
+   },
+   "2": {
+    "n_dp": 8,
+    "n_biased": 2,
+    "dev": -17592186044416,
+    "pred_dev": -17592186044416,
+    "agg_ok": true,
+    "uniform_cond": "9/4096",
+    "main_law": "9/4096",
+    "main_ok": true,
+    "dead_cond": "18431/8388608",
+    "law_d": "18431/8388608",
+    "dead_eq_law": true
+   },
+   "3": {
+    "n_dp": 2,
+    "n_biased": 1,
+    "dev": -4398046511104,
+    "pred_dev": -4398046511104,
+    "agg_ok": true,
+    "uniform_cond": "73/131072",
+    "main_law": "73/131072",
+    "main_ok": true,
+    "dead_cond": "9343/16777216",
+    "law_d": "9343/16777216",
+    "dead_eq_law": true
+   },
+   "4": {
+    "n_dp": 1,
+    "n_biased": 1,
+    "dev": -1099511627776,
+    "pred_dev": -1099511627776,
+    "agg_ok": true,
+    "uniform_cond": "585/4194304",
+    "main_law": "585/4194304",
+    "main_ok": true,
+    "dead_cond": "4679/33554432",
+    "law_d": "4679/33554432",
+    "dead_eq_law": true
+   }
+  }
+ },
+ "biased_dp_states": {
+  "2": {
+   "0": [
+    [
+     1,
+     0,
+     0,
+     2
+    ],
+    [
+     3,
+     0,
+     0,
+     2
+    ]
+   ],
+   "1": [],
+   "2": []
+  },
+  "3": {
+   "0": [
+    [
+     1,
+     0,
+     0,
+     4
+    ],
+    [
+     5,
+     0,
+     0,
+     4
+    ],
+    [
+     3,
+     0,
+     2,
+     4
+    ],
+    [
+     7,
+     0,
+     2,
+     4
+    ]
+   ],
+   "1": [
+    [
+     2,
+     0,
+     2,
+     0
+    ],
+    [
+     6,
+     0,
+     2,
+     0
+    ]
+   ],
+   "2": [
+    [
+     4,
+     0,
+     0,
+     0
+    ]
+   ],
+   "3": [
+    [
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "4": {
+   "0": [
+    [
+     1,
+     0,
+     0,
+     8
+    ],
+    [
+     9,
+     0,
+     0,
+     8
+    ],
+    [
+     3,
+     4,
+     0,
+     8
+    ],
+    [
+     7,
+     4,
+     0,
+     8
+    ],
+    [
+     11,
+     4,
+     0,
+     8
+    ],
+    [
+     15,
+     4,
+     0,
+     8
+    ],
+    [
+     5,
+     0,
+     4,
+     8
+    ],
+    [
+     13,
+     0,
+     4,
+     8
+    ],
+    [
+     3,
+     4,
+     4,
+     8
+    ],
+    [
+     7,
+     4,
+     4,
+     8
+    ],
+    [
+     11,
+     4,
+     4,
+     8
+    ],
+    [
+     15,
+     4,
+     4,
+     8
+    ]
+   ],
+   "1": [
+    [
+     2,
+     4,
+     0,
+     0
+    ],
+    [
+     6,
+     4,
+     0,
+     0
+    ],
+    [
+     10,
+     4,
+     0,
+     0
+    ],
+    [
+     14,
+     4,
+     0,
+     0
+    ],
+    [
+     2,
+     4,
+     4,
+     0
+    ],
+    [
+     6,
+     4,
+     4,
+     0
+    ],
+    [
+     10,
+     4,
+     4,
+     0
+    ],
+    [
+     14,
+     4,
+     4,
+     0
+    ]
+   ],
+   "2": [
+    [
+     4,
+     0,
+     4,
+     0
+    ],
+    [
+     12,
+     0,
+     4,
+     0
+    ]
+   ],
+   "3": [
+    [
+     8,
+     0,
+     0,
+     0
+    ]
+   ],
+   "4": [
+    [
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  }
+ },
+ "all_exact_checks_pass": true,
+ "failed_checks": []
+}
