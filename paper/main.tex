@@ -964,6 +964,9 @@ The six computed rows are exactly the cases \(s=1,\ldots,6\). Exact rational eva
 \]
 These predictions are consequences of the theorem, not additional empirical evidence.
 
+\paragraph{Scope of the relaxation floor.}
+The floor \(9/20\) is a statement about fixed-precision relaxations as the sample count grows; it is not an exact acceptance rate at any finite precision, and it is not an inverse-limit statement. In the companion fixed-sample analysis of the same model, the rank-one \(m=1\) inverse limit has the exact constants \(4/7\) (unit stratum), \(3923/8680\) (nonunit stratum), and \(1269/2480\) (total), while the two-sample inverse limit remains a conditional candidate around \(9088/19685\). None of the claims of this paper depends on those constants, and the relaxation law above is unaffected by them; conversely, the relaxation floor must not be read as an exact acceptance rate for fixed samples.
+
 
 \begin{theorem}[Two-sample precision-four bound]\label{thm:m2-bound}
 Let \(n\ge4\) be a power of two and let \(m=2\). In the random branch, suppose the public vectors \(a_i,b_i\) are uniform and independent of the covariance distribution. Then, for every covariance distribution, the exact quadratic-consistency test has random-branch acceptance probability at most
