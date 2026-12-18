@@ -1,0 +1,396 @@
+{
+ "layer": "g4_critical_final",
+ "note": "notes/kcov3/G4_CRITICAL_FINAL.md",
+ "generated": "2026-12-18",
+ "arithmetic": "exact integer (Python ints, XOR/parity); no floats; no C",
+ "determinism_protocol": "two seeded battery runs, identical configuration; JSONs compared modulo wall_secs",
+ "seeds": {
+  "S1_random_points": 20261218,
+  "S2b_fresh_cells": "7000 + 10*t + p0",
+  "S3_e6_repro": "13*<L of cell key> + 5 per cell",
+  "S3_R1C_protocol": 7,
+  "S3_R1D_protocol": 88,
+  "e6_committed_GT_rng": 4242
+ },
+ "all_exact_checks_pass": true,
+ "failures": [],
+ "failure_list_policy": "append-only: union of both runs; never removed",
+ "determinism": {
+  "runs_compared": 2,
+  "identical_modulo_wall_secs": true,
+  "run1_wall_secs": 3412.2,
+  "run2_wall_secs": 3393.7
+ },
+ "S1": {
+  "pts": 3000,
+  "gt": 182,
+  "crit": 425,
+  "stair": 2316,
+  "fside": 259,
+  "lowr": 1471
+ },
+ "S2_cells": 38,
+ "S2_complete_all": true,
+ "S2b_cells": 8,
+ "S3": {
+  "e6_repro": {
+   "cells": 48,
+   "all_match": true,
+   "detail_n": 48
+  },
+  "R3_repro": {
+   "match": true,
+   "npts": 8192,
+   "gt_checked": 8192,
+   "tau_distribution": {
+    "-1": 2048,
+    "0": 2048,
+    "1": 4096
+   }
+  },
+  "R1C_repro_all_match": true,
+  "R1D_repro_all_match": true
+ },
+ "S4_included_in_S2_S3_value_sets": true,
+ "S5": {
+  "cells": [
+   {
+    "kind": "offline_disp",
+    "t": 2,
+    "p0": 1,
+    "r": 2,
+    "L": 3,
+    "nv": 4,
+    "pts": 16,
+    "zeros": 0,
+    "bad": 0
+   },
+   {
+    "kind": "offline_disp",
+    "t": 3,
+    "p0": 1,
+    "r": 3,
+    "L": 3,
+    "nv": 6,
+    "pts": 64,
+    "zeros": 0,
+    "bad": 0
+   },
+   {
+    "kind": "offline_disp",
+    "t": 3,
+    "p0": 2,
+    "r": 3,
+    "L": 3,
+    "nv": 7,
+    "pts": 128,
+    "zeros": 0,
+    "bad": 0
+   },
+   {
+    "kind": "offline_disp",
+    "t": 3,
+    "p0": 2,
+    "r": 4,
+    "L": 3,
+    "nv": 8,
+    "pts": 256,
+    "zeros": 0,
+    "bad": 0
+   },
+   {
+    "kind": "offline_disp",
+    "t": 3,
+    "p0": 2,
+    "r": 4,
+    "L": 4,
+    "nv": 8,
+    "pts": 256,
+    "zeros": 0,
+    "bad": 0
+   },
+   {
+    "kind": "offline_disp",
+    "t": 3,
+    "p0": 1,
+    "r": 5,
+    "L": 4,
+    "nv": 8,
+    "pts": 256,
+    "zeros": 0,
+    "bad": 0
+   },
+   {
+    "kind": "offline_disp",
+    "t": 3,
+    "p0": 1,
+    "r": 5,
+    "L": 5,
+    "nv": 8,
+    "pts": 256,
+    "zeros": 0,
+    "bad": 0
+   },
+   {
+    "kind": "offline_disp",
+    "t": 4,
+    "p0": 2,
+    "r": 4,
+    "L": 4,
+    "nv": 9,
+    "pts": 512,
+    "zeros": 0,
+    "bad": 0
+   },
+   {
+    "kind": "offline_disp",
+    "t": 4,
+    "p0": 3,
+    "r": 5,
+    "L": 4,
+    "nv": 11,
+    "pts": 2048,
+    "zeros": 0,
+    "bad": 0
+   },
+   {
+    "kind": "offline_disp",
+    "t": 4,
+    "p0": 3,
+    "r": 6,
+    "L": 4,
+    "nv": 12,
+    "pts": 4096,
+    "zeros": 0,
+    "bad": 0
+   },
+   {
+    "kind": "offline_disp",
+    "t": 4,
+    "p0": 1,
+    "r": 7,
+    "L": 5,
+    "nv": 11,
+    "pts": 2048,
+    "zeros": 0,
+    "bad": 0
+   },
+   {
+    "kind": "offline_disp",
+    "t": 5,
+    "p0": 3,
+    "r": 6,
+    "L": 4,
+    "nv": 13,
+    "pts": 8192,
+    "zeros": 0,
+    "bad": 0
+   },
+   {
+    "kind": "offline_disp",
+    "t": 5,
+    "p0": 2,
+    "r": 6,
+    "L": 4,
+    "nv": 12,
+    "pts": 4096,
+    "zeros": 0,
+    "bad": 0
+   },
+   {
+    "kind": "offline_disp",
+    "t": 5,
+    "p0": 4,
+    "r": 8,
+    "L": 5,
+    "nv": 16,
+    "pts": 65536,
+    "zeros": 0,
+    "bad": 0
+   },
+   {
+    "kind": "offline_disp",
+    "t": 5,
+    "p0": 2,
+    "r": 8,
+    "L": 5,
+    "nv": 14,
+    "pts": 16384,
+    "zeros": 0,
+    "bad": 0
+   },
+   {
+    "kind": "offline_disp",
+    "t": 5,
+    "p0": 1,
+    "r": 8,
+    "L": 5,
+    "nv": 13,
+    "pts": 8192,
+    "zeros": 0,
+    "bad": 0
+   },
+   {
+    "kind": "offline_disp",
+    "t": 4,
+    "p0": 2,
+    "r": 5,
+    "L": 4,
+    "nv": 10,
+    "pts": 1024,
+    "zeros": 0,
+    "bad": 0
+   }
+  ],
+  "p01_law": [
+   {
+    "t": 2,
+    "L": 4,
+    "nv": 5,
+    "zero_bad": 0,
+    "ell_bad": 0
+   },
+   {
+    "t": 3,
+    "L": 5,
+    "nv": 7,
+    "zero_bad": 0,
+    "ell_bad": 0
+   },
+   {
+    "t": 4,
+    "L": 6,
+    "nv": 9,
+    "zero_bad": 0,
+    "ell_bad": 0
+   },
+   {
+    "t": 5,
+    "L": 7,
+    "nv": 11,
+    "zero_bad": 0,
+    "ell_bad": 0
+   },
+   {
+    "t": 6,
+    "L": 8,
+    "nv": 13,
+    "zero_bad": 0,
+    "ell_bad": 0
+   }
+  ],
+  "G3_symbolic": [
+   {
+    "t": 2,
+    "p0": 1,
+    "r": 3,
+    "L": 3,
+    "pts": 32,
+    "bad": 0
+   },
+   {
+    "t": 3,
+    "p0": 1,
+    "r": 4,
+    "L": 4,
+    "pts": 128,
+    "bad": 0
+   },
+   {
+    "t": 3,
+    "p0": 2,
+    "r": 5,
+    "L": 4,
+    "pts": 512,
+    "bad": 0
+   },
+   {
+    "t": 2,
+    "p0": 1,
+    "r": 2,
+    "L": 3,
+    "pts": 16,
+    "bad": 0
+   },
+   {
+    "t": 3,
+    "p0": 2,
+    "r": 4,
+    "L": 3,
+    "pts": 256,
+    "bad": 0
+   },
+   {
+    "t": 4,
+    "p0": 1,
+    "r": 5,
+    "L": 4,
+    "pts": 512,
+    "bad": 0
+   },
+   {
+    "t": 4,
+    "p0": 3,
+    "r": 7,
+    "L": 5,
+    "pts": 8192,
+    "bad": 0
+   },
+   {
+    "t": 4,
+    "p0": 2,
+    "r": 6,
+    "L": 4,
+    "pts": 2048,
+    "bad": 0
+   }
+  ],
+  "degprobe_4_3_7": {
+   "nvar": 13,
+   "zero_anf_degree": 5,
+   "zero_monomials": 92,
+   "dp0_anf_degree": 5,
+   "dp0_monomials": 94
+  },
+  "degprobe_3_2_5": {
+   "nvar": 9,
+   "zero_anf_degree": 3,
+   "zero_monomials": 16,
+   "dp0_anf_degree": 3,
+   "dp0_monomials": 12
+  }
+ },
+ "controls": {
+  "e6_committed_census_repro": {
+   "cells": 48,
+   "all_match": true,
+   "points": 2134656
+  },
+  "R3_cell_repro": {
+   "match": true,
+   "npts": 8192,
+   "gt_checked": 8192,
+   "tau_distribution": {
+    "-1": 2048,
+    "0": 2048,
+    "1": 4096
+   }
+  },
+  "R1C_repro_all_match": true,
+  "R1D_repro_all_match": true,
+  "degprobe_3_2_5": {
+   "nvar": 9,
+   "zero_anf_degree": 3,
+   "zero_monomials": 16,
+   "dp0_anf_degree": 3,
+   "dp0_monomials": 12
+  },
+  "degprobe_4_3_7": {
+   "nvar": 13,
+   "zero_anf_degree": 5,
+   "zero_monomials": 92,
+   "dp0_anf_degree": 5,
+   "dp0_monomials": 94
+  }
+ }
+}
