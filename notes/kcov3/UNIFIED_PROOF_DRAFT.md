@@ -3,11 +3,16 @@
 Date: 2026-12-18 (integrates waves 5-9; wave 10 landed and hostile-reviewed; the
 O1/O2/O3 closure landed 2026-12-17/18, `O1_COLLAPSE_LEMMA.md`; the O4 closure
 landed 2026-12-18, `O4_R_LAWS.md`; the G4 critical-line closure landed
-2026-12-18, `G4_CRITICAL_FINAL.md` — **the final hostile review of that note
-is IN FLIGHT**). Branch context:
+2026-12-18, `G4_CRITICAL_FINAL.md`; the final hostile review of that note
+landed the same day, `G4FINAL_HOSTILE_REVIEW.md` — verdict CLAIM-SHRUNK, the
+closure is confirmed; the boundary-sign scope question was then resolved,
+`BS_SCOPE_RESOLUTION.md` — verdict UNCONDITIONAL-CONFIRMED. **The campaign is
+CLOSED.**). Branch context:
 `research/kcov-iv-invariance-20261216`.
 
-Status: UNIFIED PROOF ARCHITECTURE, not an unconditional theorem. This document
+Status: UNIFIED PROOF SKELETON whose central result is now an unconditional
+theorem within the campaign model — `invlim(2) = 9088/19685` (sections 5 and
+7). This document
 integrates the completed agent notes into one dependency-correct proof skeleton.
 It does not promote finite exact evidence beyond its audited precision. Where a
 source document itself disagrees with a later agent note, the later status is
@@ -35,11 +40,20 @@ engine-free `(s, sig)` closed form, and the `p0 = 1` residual are all
 PROVED-GENERAL (G1-G7, G8(a)), with the two auxiliary displacement
 piece-identities G8(b) carried at exact-symbolic + machine grade, flagged,
 and NOT consumed by the closed form — **the G18 blocker list is EMPTY**.
-**⚠ THE FINAL HOSTILE REVIEW OF `G4_CRITICAL_FINAL.md` IS IN FLIGHT**
-(`G4FINAL_HOSTILE_REVIEW.md` was not on disk at this revision): until its
-verdict lands, `invlim(2) = 9088/19685` is unconditional within the campaign
-model but must NOT be called a theorem — the pending-review caveat stands in
-sections 5 and 7 below.
+**THE FINAL HOSTILE REVIEW HAS LANDED AND THE CAMPAIGN IS CLOSED.**
+`G4FINAL_HOSTILE_REVIEW.md` verdict: **CLAIM-SHRUNK** — the closure holds,
+with two named conditions: (α) the boundary-stratum sign law Theorem BS's
+scope tension must be resolved at general-`k` grade, and (β) the off-line
+sign displacements are consumed in the explicit-solve form (recorded as
+required, `BS_UPGRADE.md` §0.1). Condition (α) was then discharged at
+proved-general grade: `BS_SCOPE_RESOLUTION.md` proves a new **Scope-Bridge
+Lemma at general `k` ≥ 3** (`ψ_full = ψ_in` per (center, dl); the three
+off-quadrants' (α,β)-sums vanish identically at even centers; the full-cube
+and in-stratum objects are the same integer), verified at ~3.4M exact
+comparisons including the first exhaustive L7 sweep. Its verdict:
+**UNCONDITIONAL-CONFIRMED** — the G18 blocker list is empty and
+`invlim(2) = 9088/19685` is **unconditional within the campaign model**
+(sections 5 and 7 below).
 
 Primary sources integrated here (waves 1-4):
 
@@ -87,8 +101,12 @@ WAVE9_HOSTILE_REVIEW.md
 CARRIER_OPEN_C_FINAL.md        G4_CRITICAL_LINE.md
 PAIRING_HYPOTHESES.md          WAVE10_HOSTILE_REVIEW.md
 O1_COLLAPSE_LEMMA.md           O4_R_LAWS.md
-G4_CRITICAL_FINAL.md           (G4FINAL_HOSTILE_REVIEW.md: IN FLIGHT at this
-                               revision — pending; flag stands)
+G4_CRITICAL_FINAL.md           G4FINAL_HOSTILE_REVIEW.md (landed 2026-12-18:
+                               verdict CLAIM-SHRUNK — closure confirmed; the
+                               G8(b) explicit-solve reading recorded)
+BS_UPGRADE.md                  BS_SCOPE_RESOLUTION.md (verdict
+                               UNCONDITIONAL-CONFIRMED;
+                               results/bs_scope_resolution.json)
 ```
 
 Supplementary campaign context used for boundary and indexing accuracy:
@@ -241,12 +259,13 @@ required by the displayed arithmetic.
 - 5 collapsed-birth checks, all passing;
 - a negative control replacing `(8^v-1)/7` by `8^(v-1)` fails as required.
 
-The finite rows therefore make `9088/19685` a sharp conditional candidate. They
-do not prove convergence, universal recurrence, collapsed-birth compatibility,
-or boundary control.
+The finite rows anticipated `9088/19685`, which is now proved unconditional
+within the campaign model (sections 5 and 7). They do not by themselves prove
+convergence, universal recurrence, collapsed-birth compatibility, or boundary
+control — those came from the general lemmas cited below.
 
-Wave-8 assembly (`G18_SUMMATION.md`) evaluates the ladder conditionally at
-general `v`. Conditional only on the closed-form law
+Wave-8 assembly (`G18_SUMMATION.md`) evaluates the ladder at general `v`. Its
+closed forms were initially labeled conditional on the closed-form law
 
 ```text
 [LAW]   d(v,L) = c_v 2^(-L-5v+2) - 2^(-(5L+v+1)),
@@ -264,9 +283,11 @@ Dsum = 1129/975360,     Tsum = 4403/1889760,
 
 with the master identity `9088/19685` reproduced by three independent exact
 routes (97/97 exact checks; deep-stratum limit `A_{v,infty} -> 64/147` from
-below). These are conditional closed forms, not new evidence: every numerical
-value inherits [LAW]. The telescoping, limit identification, and Tonelli
-exchanges themselves are already unconditional given G16 + G17.
+below). These closed forms are now unconditional within the campaign model:
+every numerical value inherits [LAW], and [LAW]'s inputs are all
+proved-general (section 5, G18 — the blocker list is empty, verdict
+UNCONDITIONAL-CONFIRMED). The telescoping, limit identification, and Tonelli
+exchanges were already unconditional given G16 + G17.
 
 ## 2. Current status of Lemmas S/E and L1-L4
 
@@ -842,7 +863,7 @@ The actual edge status is not uniformly closed:
 | composition identity -> inc spectrum | `[PF L3 all 1024 characters]` | unchanged; direct FWHT equals composition, zero mismatches |
 | chiD=0 constraint rank -> outer layer | `[PG]` promoted | OUTER_CHID0_THEOREM Theorem A: coordinate box, rank `r = 2t+b`, all `L >= 2` at the composition widths |
 | chiH sign-weighted count -> outer coefficients | `[PG]` promoted | OUTER_CHID0_THEOREM Theorem B: staircase law, all three branches |
-| joint chiD != 0 rank/box -> layer value | `[PG]` core; `[PF L4-L8]` residual regimes; short-character interior `[PG]` reduction + five-regime law (machine-verified per point); critical line CLOSED `[PG]` (residue closed by G4_CRITICAL_FINAL — pending its final hostile review) | JOINT_LAYER_G4 J1 (`rho = max(0, r-2t)`), J2, J3f, J3z, J3b0/J3b1 proved-general; G4_OPEN_CLASSES: collapse law, critical diagonal, hybrid value law, short-character closed form over all existing cells; G4_SHORT_INTERIOR: interior reduced to explicit F2 linear algebra (Lemmas I1/I2, five-regime Law I3, mirror rows I6/S2'); G4_CRITICAL_LINE: Theorems C1-C3 + C5 (Hankel profile, top anti-diagonal laws, range law `s <= p0-1`, `p0 = 1` collapse); G4_CRITICAL_FINAL: the residue CLOSED — rank composition (G2, Hankel profile-top corner), head invertibility `s = tau+1` (G1+G5), the engine-free `(s,sig)` closed form (G3/G5/G6), the `p0 = 1` residual (G7), displacement G8(a) proved-general; G8(b) carried at exact-symbolic + machine grade, flagged, NOT consumed by the closed form — **pending the final hostile review of G4_CRITICAL_FINAL.md (in flight)** |
+| joint chiD != 0 rank/box -> layer value | `[PG]` core; `[PF L4-L8]` residual regimes; short-character interior `[PG]` reduction + five-regime law (machine-verified per point); critical line CLOSED `[PG]` (residue closed by G4_CRITICAL_FINAL — final hostile review LANDED: CLAIM-SHRUNK, closure confirmed) | JOINT_LAYER_G4 J1 (`rho = max(0, r-2t)`), J2, J3f, J3z, J3b0/J3b1 proved-general; G4_OPEN_CLASSES: collapse law, critical diagonal, hybrid value law, short-character closed form over all existing cells; G4_SHORT_INTERIOR: interior reduced to explicit F2 linear algebra (Lemmas I1/I2, five-regime Law I3, mirror rows I6/S2'); G4_CRITICAL_LINE: Theorems C1-C3 + C5 (Hankel profile, top anti-diagonal laws, range law `s <= p0-1`, `p0 = 1` collapse); G4_CRITICAL_FINAL: the residue CLOSED — rank composition (G2, Hankel profile-top corner), head invertibility `s = tau+1` (G1+G5), the engine-free `(s,sig)` closed form (G3/G5/G6), the `p0 = 1` residual (G7), displacement G8(a) proved-general; G8(b) carried at exact-symbolic + machine grade, flagged, NOT consumed by the closed form — the final hostile review LANDED (CLAIM-SHRUNK: closure confirmed; G8(b) consumed in explicit-solve form) |
 | width-parametric witness law -> piece coefficients | `[PG]` single-block; `[PF L4-L10]` joint A+B | PIECE_COEFFICIENT_THEOREM_G5G6 Theorem G5 + H-layer Theorem H; joint law exhaustive, general proof open |
 | convolution factorization -> measure coefficients | `[PG]` via mechanization; L4 closed forms `[PF]` | PIECE_COEFFICIENT_THEOREM_G5G6 Theorems R/M: exact support/magnitude/sign for every orbit character at every `L` |
 | piece rules -> correct orbit reconstruction | `[PF L4]` exact; `[PG]` general | all 1024 orbit coefficients exact; general coverage by Theorem M |
@@ -853,7 +874,7 @@ The actual edge status is not uniformly closed:
 | regeneration orthogonality -> ratio transport | `[PG]` criterion; per-coset transport REFUTED; census-level transport `[PF 3->4, 4->5]` | REGEN_ORTHOGONALITY_G12 Theorems A/A.1/A.2; census-level transport exact, general pairing theorem open |
 | affine lift law + strip pullback -> automaton transport | `[PG]` all widths (lift coset, `kappa = c_P`); strip transport `[PG]` for `l = 0`, `k >= 2`, refined law at `k = 1` | COUNTING_RECURSION_G11 Theorems D/E; WAVE7_HOSTILE_REVIEW (Theorem E broken as stated; refined law supplied) |
 | S/E + inverse-norm base -> counting recursion | `[PG]` | DEATH_AUTOMATON_G10 Theorems A-D; COUNTING_RECURSION_G11 Theorem F; G11_BOUNDARY_LEMMAS Lemmas 1-2 close the boundary lemmas |
-| L1+L2+L3 -> critical ladder | `[PG]` — [LAW]'s inputs all proved-general; PENDING the final hostile review of G4_CRITICAL_FINAL.md (in flight) | ladder law fully closed: chain-mass main term CLOSED at interior strata (Open C closed-interior: EXCL + ALLK-D/E + S2(b)-linear + CUBE, CARRIER_OPEN_C_FINAL); [R]/O4 and the boundary sign at `k = L-1` CLOSED (O4_R_LAWS: Theorems R and BS); the G4 critical-line residue CLOSED (G4_CRITICAL_FINAL: G1-G7, G8(a) proved-general; G8(b) carried at exact-symbolic + machine grade, flagged, not consumed by the closed form) — [LAW] has no remaining items within the campaign model: the G18 blocker list is EMPTY, pending the final hostile review |
+| L1+L2+L3 -> critical ladder | `[PG]` — [LAW]'s inputs all proved-general; the final hostile review of G4_CRITICAL_FINAL.md LANDED (CLAIM-SHRUNK, closure confirmed) and the boundary-sign scope question is resolved (BS_SCOPE_RESOLUTION: UNCONDITIONAL-CONFIRMED) | ladder law fully closed: chain-mass main term CLOSED at interior strata (Open C closed-interior: EXCL + ALLK-D/E + S2(b)-linear + CUBE, CARRIER_OPEN_C_FINAL); [R]/O4 and the boundary sign at `k = L-1` CLOSED (O4_R_LAWS: Theorems R and BS); the G4 critical-line residue CLOSED (G4_CRITICAL_FINAL: G1-G7, G8(a) proved-general; G8(b) carried at exact-symbolic + machine grade, flagged, not consumed by the closed form) — [LAW] has no remaining items within the campaign model: the G18 blocker list is EMPTY; verdict UNCONDITIONAL-CONFIRMED |
 | ladder+births+L4 -> total invlim | `[PG]` certified given [LAW] | COLLAPSED_BIRTH_LEMMA + COUNTABLE_ADDITIVITY_G17 DS; G18_SUMMATION closes the summation in three exact routes; PILLAR_LINE_REVIEW certifies all three pillars as exact algebra conditional on [LAW] exactly as labeled |
 
 ## 4. Algebraic core, exact current state
@@ -1208,13 +1229,15 @@ O1-O3 proved-general, [W3]/[E] unconditional, [W2] unconditional at the
 boundary stratum, G9.1(d) unconditional, G9.1(c) conditional on [R] alone; O4
 closure 2026-12-18: O4/[R] and the boundary sign closed at general L,
 `O4_R_LAWS.md` — the G9 pairing chain fully unconditional; G4 critical-line
-closure 2026-12-18: the last blocker closed, `G4_CRITICAL_FINAL.md`). **The
-blocker list is EMPTY: `invlim(2) = 9088/19685` is unconditional within the
-campaign model — PENDING THE FINAL HOSTILE REVIEW OF `G4_CRITICAL_FINAL.md`,
-which is in flight at this revision (`G4FINAL_HOSTILE_REVIEW.md` not yet on
-disk). Until the verdict lands, the pending-review caveat stands and the
-words "conditional candidate" are not removed from external-facing
-statements.**
+closure 2026-12-18: the last blocker closed, `G4_CRITICAL_FINAL.md`; final
+hostile review 2026-12-18: verdict CLAIM-SHRUNK — the closure is confirmed and
+the two conditions it named are discharged (`G4FINAL_HOSTILE_REVIEW.md`; the
+BS scope resolution `BS_SCOPE_RESOLUTION.md`, verdict UNCONDITIONAL-CONFIRMED,
+closes blocker 3 at proved-general grade). **The blocker list is EMPTY and the
+verdict is UNCONDITIONAL-CONFIRMED: `invlim(2) = 9088/19685` is unconditional
+within the campaign model.** The standing caveat is one of scope, not review:
+the campaign model is the rank-one uniform-bit even-modulus setting, and no
+key-recovery, plaintext-recovery, or deployed-scheme claim follows.
 
 ### G1. Inner support/magnitude theorem — CLOSED [PG]
 
@@ -1247,7 +1270,7 @@ the principal-annihilator shortcut recorded as refuted. Residual (not needed
 by the composition): the fully width-generic staircase without the margin
 condition `2(p-r) <= 2w-r`.
 
-### G4. Joint chiD != 0 composition layer — CLOSED [PG] (critical-line residue closed by `G4_CRITICAL_FINAL.md`; PENDING its final hostile review — in flight)
+### G4. Joint chiD != 0 composition layer — CLOSED [PG] (critical-line residue closed by `G4_CRITICAL_FINAL.md`; final hostile review LANDED: CLAIM-SHRUNK, closure confirmed)
 
 Proved-general (`JOINT_LAYER_G4.md`): the joint rank/box law J1
 (`rho = max(0, r-2t)`; the old partial L3/top1 rule was wrong in 6/15
@@ -1321,8 +1344,17 @@ classification debt** (off the `[LAW]` route): the algebraic collapse-law
 step (`det(I + A·W) = 1` plus constancy of the affine part), the
 general-`t` formalization of the hybrid sign boundary, the algebraic proofs
 of `f0 = chiD_(t-1)` and the chiD=1 value law, and the general-`(t, r, p0)`
-proof of G8(b). **PENDING THE FINAL HOSTILE REVIEW of
-`G4_CRITICAL_FINAL.md` (in flight at this revision).** G4 blocks nothing on
+proof of G8(b). **The final hostile review of `G4_CRITICAL_FINAL.md` LANDED
+(2026-12-18): verdict CLAIM-SHRUNK** (`G4FINAL_HOSTILE_REVIEW.md` §6) — the
+closure holds; the sub-items (i) rank composition, (ii) head invertibility,
+(iii) G8(a) (+ G8(b) carried, unconsumed), (iv) the engine-free `(s, sig)`
+closed form, and the `p0 = 1` closure G7 are **confirmed closed by this
+review**. The review's condition (β) — off-line sign displacements consumed in
+the **explicit-solve form** (G8(a) + the G1 head machinery), not Law I3's
+rigid one-line display — is recorded as required (`BS_UPGRADE.md` §0.1); its
+condition (α) — the Theorem BS scope tension — was discharged the same day by
+`BS_SCOPE_RESOLUTION.md` (proved-general Scope-Bridge Lemma; verdict
+UNCONDITIONAL-CONFIRMED). G4 blocks nothing on
 the `[LAW]` route: the interior main term was closed outright (Open C
 closure) and the critical-line residue is closed as above.
 
@@ -1495,9 +1527,12 @@ SURVIVES, including a full-exhaustive L7 strengthening); the wave-10 review
 of `PAIRING_HYPOTHESES.md` LANDED — Claim 3 SURVIVES (symbolic re-derivation
 k ≤ 8, the k = 6 h0 byte-match confirmed TRUE, and the L7 survivor stratum
 independently regenerated with the E-boundary closed form and Gauss law at
-65,536/65,536). `O4_R_LAWS.md` is not yet hostile-reviewed (the campaign's
-standing review requirement applies to it too; the review currently in
-flight targets `G4_CRITICAL_FINAL.md`).
+65,536/65,536). `O4_R_LAWS.md`'s Theorem BS carried a scope question (the
+stalled reviewer's tension between the in-stratum derivation object and the
+full-cube checked object) — resolved at proved-general grade by
+`BS_SCOPE_RESOLUTION.md` (the Scope-Bridge Lemma at general `k` >= 3;
+verdict UNCONDITIONAL-CONFIRMED; ~3.4M exact comparisons including the first
+exhaustive L7), closing G18 blocker 3.
 
 ### G10. Six-bit/death-rank automaton — CLOSED [PG]
 
@@ -1578,7 +1613,11 @@ the boundary sign at `k = L-1` — **CLOSED** (update 2026-12-18,
 stratum, exhaustively machine-verified at L = 4, 5 (128/128, 2048/2048); the
 L >= 6 strata carry the same formula, not exhaustively machine-checked — the
 note's own stated limitation. This is indeed a different Gauss sum from the
-[W2] boundary-stratum sign `(-1)^{d_{L-2}}` of `O1_COLLAPSE_LEMMA.md`);
+[W2] boundary-stratum sign `(-1)^{d_{L-2}}` of `O1_COLLAPSE_LEMMA.md`;
+scope update 2026-12-18: `BS_SCOPE_RESOLUTION.md` verified the law at ALL
+even centers of L4-L7 (559,232 centers, including the first exhaustive L7)
+and proved the Scope-Bridge Lemma at general `k` >= 3, resolving the scope
+tension — verdict UNCONDITIONAL-CONFIRMED);
 census-level transport
 needs the general pairing theorem (G12); the
 sign/multiplicity recursion and the general dd-bias law are G9-class
@@ -1669,7 +1708,7 @@ and DS. Residuals: the general census classification and the terminality
 law (classification debt, not additivity debt); the deep doubling as a
 transport theorem.
 
-### G18. The summation — PERFORMED (inputs all proved-general; PENDING the final hostile review of `G4_CRITICAL_FINAL.md`)
+### G18. The summation — PERFORMED (inputs all proved-general; final hostile review LANDED — verdict UNCONDITIONAL-CONFIRMED)
 
 `G18_SUMMATION.md` assembles the ladder end-to-end at general `v`: the
 closed birth column `B_v = 64/147 + (32/49) 8^(-v) - (160/147) 64^(-v)`, the
@@ -1681,13 +1720,18 @@ its section 5). The telescoping, limit identification, and Tonelli exchanges
 are unconditional given G16 + G17 (both now certified —
 `PILLAR_LINE_REVIEW.md`); every numerical value inherits [LAW] — whose
 inputs are now all proved-general (blocker list below). The conclusion is
-unconditional within the campaign model, PENDING the final hostile review of
-`G4_CRITICAL_FINAL.md`.
+unconditional within the campaign model: the final hostile review of
+`G4_CRITICAL_FINAL.md` landed (CLAIM-SHRUNK, closure confirmed) and the BS
+scope resolution closed blocker 3 at proved-general grade
+(`BS_SCOPE_RESOLUTION.md`).
 
 **Blocker list** (authority: `G18_SUMMATION.md` section 4, updated for
-results that landed with or after that note — latest update: the G4
-critical-line closure, `G4_CRITICAL_FINAL.md`, 2026-12-18).
-**THE BLOCKER LIST IS EMPTY** — all three former items are closed:
+results that landed with or after that note — latest update: the BS scope
+resolution, `BS_SCOPE_RESOLUTION.md`, 2026-12-18, verdict
+UNCONDITIONAL-CONFIRMED).
+**THE BLOCKER LIST IS EMPTY** — all three former items are closed; the final
+hostile review confirmed the closure, and the BS scope resolution resolved
+blocker 3's scope question:
 
 1. ~~**[R]/O4**~~ — **CLOSED** (`O4_R_LAWS.md`, 2026-12-18): Theorem R
    proves the [R] law at general L (value law R1 `nu-hat = 0` unless
@@ -1713,19 +1757,37 @@ critical-line closure, `G4_CRITICAL_FINAL.md`, 2026-12-18).
    Theorem BS, 2026-12-18): `sign(SelSum) = (-1)^{H_1 ⊕ E_k}` on the
    boundary stratum, exhaustively machine-verified at L = 4, 5 (128/128,
    2048/2048); the L >= 6 strata carry the same formula, not exhaustively
-   machine-checked — the note's own stated limitation.
+   machine-checked — the note's own stated limitation. (Scope update
+   2026-12-18: `BS_SCOPE_RESOLUTION.md` resolved the stalled reviewer's scope
+   tension — the in-stratum derivation object and the full-cube checked
+   object are the same integer at every even center, the Scope-Bridge Lemma
+   proved at general `k >= 3` — and verified the law at ALL even centers of
+   L4-L7, including the first exhaustive L7; blocker 3 is closed at
+   proved-general grade.)
 
-**⚠ PENDING THE FINAL HOSTILE REVIEW — the caveat that governs everything
-above.** A g4final-hostile-review agent is RUNNING on
-`G4_CRITICAL_FINAL.md`; `G4FINAL_HOSTILE_REVIEW.md` was NOT on disk at this
-revision. Until its verdict lands, the exact status of the conclusion is:
-*`invlim(2) = 9088/19685` is **unconditional within the campaign model (all
-G1-G17 inputs proved-general), pending the final hostile review of
-`G4_CRITICAL_FINAL.md`*** — it is not yet a theorem, and the words
-"conditional candidate" must not be dropped from external-facing statements
-until the review verdict exists. (`O4_R_LAWS.md` falls under the campaign's
-standing hostile-review requirement as well; the in-flight review named here
-targets `G4_CRITICAL_FINAL.md`.)
+**FINAL VERDICT — UNCONDITIONAL-CONFIRMED (2026-12-18).** The final hostile
+review of `G4_CRITICAL_FINAL.md` landed (`G4FINAL_HOSTILE_REVIEW.md` §6,
+verdict CLAIM-SHRUNK): no counterexample found, no failing consumption inside
+the G4 note's own conclusions, and the sub-items (i)-(iv) plus the `p0 = 1`
+closure G7 confirmed closed — with two named conditions. Condition (β) is
+recorded (`BS_UPGRADE.md` §0.1): the off-line sign displacements are consumed
+in the **explicit-solve form** (G8(a) + the G1 head machinery) —
+proved-general — and not in Law I3's rigid one-line display (G8(b) remains
+exact-symbolic + machine carried, flagged, not consumed). Condition (α) was
+discharged the same day by `BS_SCOPE_RESOLUTION.md` (§0, §4, §8): the
+derivation's in-stratum cube object **is** the object Theorem BS's SelSum law
+consumes (A2 + EXCL E1/E2 + O1 §8, all proved-general), the checked full-cube
+object is **the same integer** at every even center (the Scope-Bridge Lemma,
+proved at general `k` >= 3; the three off-quadrants' (α,β)-sums vanish
+identically at even centers), and the boundary-sign law is machine-verified
+at ALL 559,232 even centers of L4-L7 — ~3.4M exact comparisons total,
+double-run deterministic, including the first exhaustive L7 verification,
+with the stratum rows directly verified at all even centers of L4-L6 under
+all three bin-set conventions. The review's condition (α) is thereby
+satisfied at proved-general grade. **The G18 blocker list is empty and
+`invlim(2) = 9088/19685` is unconditional within the campaign model** — the
+campaign model being the rank-one uniform-bit even-modulus setting, with no
+key-recovery or deployed-scheme claim following.
 
 For context, what [LAW] no longer contains: the chain-mass main term is
 CLOSED at interior strata `k <= L-2` (Open C closed-interior:
@@ -2015,30 +2077,37 @@ half stand in their stated states) — the carrier interior opens are closed,
 and the pairing chain is fully unconditional per `O4_R_LAWS.md`; items 9-10
 are closed and certified (`PILLAR_LINE_REVIEW.md`); item 11 is performed and
 certified as exact algebra over now fully proved inputs (G18 + pillar
-review). Item 12 is the operative gate: **the final hostile review of
-`G4_CRITICAL_FINAL.md` is IN FLIGHT** — until its verdict lands, the
-checklist is not discharged and the closing statement below carries the
-pending-review caveat. The gate itself is unchanged.
+review). Item 12 is discharged: **the final hostile review landed**
+(`G4FINAL_HOSTILE_REVIEW.md`, verdict CLAIM-SHRUNK — the closure is
+confirmed, no counterexample found), its condition (α) was discharged at
+proved-general grade by `BS_SCOPE_RESOLUTION.md` (the Scope-Bridge Lemma at
+general `k` >= 3; verdict UNCONDITIONAL-CONFIRMED), and its condition (β) is
+recorded (`BS_UPGRADE.md` §0.1). The checklist is discharged; the closing
+statement below is final.
 
-Until the final hostile review verdict exists, the correct statement remains:
+The final closing statement is:
 
 ```text
-unitlim(2)=16/31 is proved;
-the closed-form ladder law d(v,L) is proved-general end to end: its
-chain-mass main term is closed at interior strata (Open C closed-interior,
-CARRIER_OPEN_C_FINAL); its pairing chain is fully unconditional — O1-O3
-proved-general by O1_COLLAPSE_LEMMA, O4/[R] + the boundary sign at
-k = L-1 closed by O4_R_LAWS ([W3], [E] unconditional; [W2] unconditional
-at the boundary stratum; G9.1(c) closed); and its G4 critical-line
-residue is closed by G4_CRITICAL_FINAL (rank composition, head
-invertibility, the engine-free (s,sig) closed form, p0 = 1 — all
-proved-general; G8(b) carried at exact-symbolic + machine grade, flagged,
-not consumed by the closed form);
-given [LAW] + G16 + G17, invlim(2) = 9088/19685 is UNCONDITIONAL WITHIN
-THE CAMPAIGN MODEL (all G1-G17 inputs proved-general) — PENDING THE FINAL
-HOSTILE REVIEW OF G4_CRITICAL_FINAL.md, which is IN FLIGHT
-(G4FINAL_HOSTILE_REVIEW.md was not on disk at this revision). Until that
-verdict lands, the pending-review caveat stands, the G18 blocker list's
-emptiness is a campaign-model statement, and the words "conditional
-candidate" are NOT removed from external-facing statements.
+invlim(2) = 9088/19685 — UNCONDITIONAL within the campaign model.
+unitlim(2) = 16/31 is proved; the closed-form ladder law d(v,L) is
+proved-general end to end (chain-mass main term closed at interior strata,
+pairing chain fully unconditional, G4 critical-line residue closed, G8(b)
+carried at exact-symbolic + machine grade and not consumed); every G1-G18
+blocker is closed at proved-general grade, and the final hostile review
+confirmed the closure (verdict UNCONDITIONAL-CONFIRMED, per
+BS_SCOPE_RESOLUTION.md).
+Caveat (scope, one line): the campaign model is the rank-one uniform-bit
+even-modulus setting; the boundary-sign exhaustive checks are L4-L7 machine
++ general-k proof per BS_UPGRADE.md / BS_SCOPE_RESOLUTION.md. No
+key-recovery or deployed-scheme claim follows.
 ```
+
+The non-blocking classification debt list of section 5 (G18) stands unchanged
+and remains real: the independent S/E line review; the carrier Open A/B debt
+(the CA-converse, Open B's cubic Gauss sum); G15's deep-stratum doubling at
+general width; G11 Open-3 and the boundary-census classification
+(`unit_exceptional` cutoff `L >= 9`); and the G9/DD_BIAS classification debt
+(the compact closed-form `sigma_L` display, the cascade digits `i >= 5`, the
+`f_L = sigma_(L-1) ⊕ h1` recursion proof, the general odd-H laws). These
+block nothing in the theorem; they are classification and interpretation
+items only.

@@ -1,0 +1,377 @@
+{
+ "note": "notes/kcov3/BS_SCOPE_RESOLUTION.md",
+ "campaign": "kcov3",
+ "branch": "research/kcov-iv-invariance-20261216",
+ "date": "2026-12-18",
+ "target_claim": "Theorem BS (BS_UPGRADE.md / O4_R_LAWS.md section 8): boundary stratum k = L-1, sign(SelSum) = (-1)^(H_1 XOR E_k), support iff E_{<k} = 0, |SelSum| = 2^(14L-3k)",
+ "tension": "BS_UPGRADE sections 4-6 derive the IN-STRATUM cube sum (alpha, beta in F2^(k-1)) while every numeric check (n8_boundary.py, bs_core.selsum_spec_checks) verifies the FULL-CUBE graph sum (alpha, beta in F2^k, 4x larger); certified boundary checks never touch off-graph stratum characters.",
+ "verdict": "UNCONDITIONAL-CONFIRMED",
+ "disposition": {
+  "derivation_object": "in-stratum cube Gauss sum G_in (alpha, beta < 2^(k-1))",
+  "statement_consumes": "the boundary stratum's survivor (SelSum) sum = stratum-bin sum at even centers (A2, proved-general); survivor set = in-stratum h*-graph (EXCL E1/E2 proved-general at the boundary incl.; O1 sec8 unconditional) => the derivation's object IS the statement's object",
+  "checks_object": "full-cube graph sum G_full (alpha, beta < 2^k), 4x larger",
+  "reduction": "Scope-Bridge Lemma (proved here, general k >= 3): psi_full == psi_in per (center, dl) (i=0/j=0 terms die on the even scope A_0 = B_0 = 0; i=k-1/j=k-1 terms die by sigma-negative-index; corner sigma_{1-k} = 0) => the off-quadrant (alpha,beta)-sums vanish identically => G_full == G_in at every even center: the checks verified the theorem's own integer",
+  "offgraph_absorption": "mixed h0-pairs = exactly the h*-pairs (EXCL E2, general; O1 sec8 for the h*-pair itself); all other pairs both-nonzero with opposite measured values (A1, general; census 349184/349184 pairs, 0 bothzero, 0 violations); they cancel at even centers; no individual off-graph bin zeros exist or are needed - both prior retractions correct and mechanized",
+  "stratum_rows_newly_checked": "complete stratum bin sets (off-graph characters included) vs the law at ALL even centers L4/L5/L6, three bin-set conventions (S_E census/SVL, S_D O1-ambient, S_C pairing-slice): 0 bad",
+  "prior_retractions": "both correct (L7 onezero re-interpretation; off-graph individual-bin zeros)",
+  "residual_machine_grade_off_theorem": "off-quadrant h*-pair mixedness at general k (EXCL converse at full-cube points) rests on S2(b) linear-part identity at full-cube points: machine-certified (full cubes k<=4, symbolic k<=8, exhaustive GRAPH-W L4-L6); not consumed by Theorem BS under the census convention",
+  "consequence": "G18 blocker 3 closed at proved-general grade with the scope resolved; with G4FINAL_HOSTILE_REVIEW sec6(beta) recorded (BS_UPGRADE sec 0.1), invlim(2) = 9088/19685 is unconditional within the campaign model"
+ },
+ "verification": {
+  "code": "~/scratch/bs_scope/bs_scope_core.py + bs_scope_battery.py (from scratch; no prior checker code reused; certified DATA reused read-only for xval only)",
+  "all_exact_checks_pass": true,
+  "failures_run1": 0,
+  "failures_run2": 0,
+  "double_run_determinism_pass": true,
+  "runs_identical_modulo_timings": true,
+  "sections": {
+   "fwht_selftest": {
+    "bad": 0,
+    "checked": 7
+   },
+   "xval_hstar": {
+    "bad": 0,
+    "checked": 4608
+   },
+   "sym_series.sigmaW": {
+    "bad": 0,
+    "checked": 30
+   },
+   "sym_series.decimation": {
+    "bad": 0,
+    "checked": 30
+   },
+   "sym_series.hankel_full": {
+    "bad": 0,
+    "checked": 30
+   },
+   "sym_series.hankel_instratum": {
+    "bad": 0,
+    "checked": 30
+   },
+   "sign_table_xval": {
+    "bad": 0,
+    "checked": 16
+   },
+   "sym_wform.k3": {
+    "bad": 0,
+    "checked": 2048
+   },
+   "sym_wform.k4": {
+    "bad": 0,
+    "checked": 65536
+   },
+   "sym_wform.k5": {
+    "bad": 0,
+    "checked": 262144
+   },
+   "sym_wform.k6": {
+    "bad": 0,
+    "checked": 524288
+   },
+   "sym_elim.k3": {
+    "bad": 0,
+    "checked": 4096
+   },
+   "sym_elim.k4": {
+    "bad": 0,
+    "checked": 131072
+   },
+   "sym_elim.k5": {
+    "bad": 0,
+    "checked": 524288
+   },
+   "sym_elim.k6": {
+    "bad": 0,
+    "checked": 1048576
+   },
+   "sym_elaw.E_stab": {
+    "bad": 0,
+    "checked": 10368
+   },
+   "sym_elaw.affine": {
+    "bad": 0,
+    "checked": 10368
+   },
+   "sym_elaw.E_law": {
+    "bad": 0,
+    "checked": 10368
+   },
+   "sym_elaw.constant": {
+    "bad": 0,
+    "checked": 10368
+   },
+   "sym_elaw.constant_on_support": {
+    "bad": 0,
+    "checked": 354
+   },
+   "sym_elaw.dl_sum": {
+    "bad": 0,
+    "checked": 10368
+   },
+   "num_law": {
+    "bad": 0,
+    "checked": 559232,
+    "L4_centers": 128,
+    "L4_bad": 0,
+    "L4_eq_bad": 0,
+    "L4_support_count": 16,
+    "L4_support_expected": 16,
+    "L5_centers": 2048,
+    "L5_bad": 0,
+    "L5_eq_bad": 0,
+    "L5_support_count": 128,
+    "L5_support_expected": 128,
+    "L6_centers": 32768,
+    "L6_bad": 0,
+    "L6_eq_bad": 0,
+    "L6_support_count": 1024,
+    "L6_support_expected": 1024,
+    "L7_centers": 524288,
+    "L7_bad": 0,
+    "L7_eq_bad": 0,
+    "L7_support_count": 8192,
+    "L7_support_expected": 8192
+   },
+   "num_offcube": {
+    "bad": 0,
+    "checked": 39936,
+    "L4_pairs": 1024,
+    "L4_bad": 0,
+    "L5_pairs": 32768,
+    "L5_bad": 0,
+    "L6_pairs": 4096,
+    "L6_bad": 0,
+    "L7_pairs": 2048,
+    "L7_bad": 0
+   },
+   "num_spec": {
+    "bad": 0,
+    "checked": 0,
+    "L4_graph_points": 512,
+    "L4_graph_mag_bad": 0,
+    "L4_graph_sign_bad": 0,
+    "L4_partner_bad": 0,
+    "L4_Z_E_checked": 128,
+    "L4_Z_E_bad": 0,
+    "L4_Z_E_support": 16,
+    "L4_Z_D_checked": 128,
+    "L4_Z_D_bad": 0,
+    "L4_Z_D_support": 16,
+    "L4_Z_C_checked": 128,
+    "L4_Z_C_bad": 0,
+    "L4_Z_C_support": 16,
+    "L4_SelSum_checked": 128,
+    "L4_SelSum_bad": 0,
+    "L4_SelSum_eq_bad": 0,
+    "census_D_L4": {
+     "mixed": 128,
+     "bothzero": 0,
+     "both_nonzero": 896,
+     "mixed_expected": 128,
+     "bad": 0
+    },
+    "census_C_L4": {
+     "mixed": 512,
+     "bothzero": 0,
+     "both_nonzero": 3584,
+     "mixed_expected": 512,
+     "bad": 0
+    },
+    "L5_graph_points": 4096,
+    "L5_graph_mag_bad": 0,
+    "L5_graph_sign_bad": 0,
+    "L5_partner_bad": 0,
+    "L5_Z_E_checked": 2048,
+    "L5_Z_E_bad": 0,
+    "L5_Z_E_support": 128,
+    "L5_Z_D_checked": 2048,
+    "L5_Z_D_bad": 0,
+    "L5_Z_D_support": 128,
+    "L5_Z_C_checked": 2048,
+    "L5_Z_C_bad": 0,
+    "L5_Z_C_support": 128,
+    "L5_SelSum_checked": 2048,
+    "L5_SelSum_bad": 0,
+    "L5_SelSum_eq_bad": 0,
+    "census_D_L5": {
+     "mixed": 1024,
+     "bothzero": 0,
+     "both_nonzero": 15360,
+     "mixed_expected": 1024,
+     "bad": 0
+    },
+    "census_C_L5": {
+     "mixed": 4096,
+     "bothzero": 0,
+     "both_nonzero": 61440,
+     "mixed_expected": 4096,
+     "bad": 0
+    },
+    "L6_graph_points": 32768,
+    "L6_graph_mag_bad": 0,
+    "L6_graph_sign_bad": 0,
+    "L6_partner_bad": 0,
+    "L6_Z_E_checked": 32768,
+    "L6_Z_E_bad": 0,
+    "L6_Z_E_support": 1024,
+    "L6_Z_D_checked": 32768,
+    "L6_Z_D_bad": 0,
+    "L6_Z_D_support": 1024,
+    "L6_Z_C_checked": 32768,
+    "L6_Z_C_bad": 0,
+    "L6_Z_C_support": 1024,
+    "L6_SelSum_checked": 32768,
+    "L6_SelSum_bad": 0,
+    "L6_SelSum_eq_bad": 0,
+    "census_D_L6": {
+     "mixed": 8192,
+     "bothzero": 0,
+     "both_nonzero": 253952,
+     "mixed_expected": 8192,
+     "bad": 0
+    }
+   },
+   "num_spec.graph": {
+    "bad": 0,
+    "checked": 37376
+   },
+   "num_spec.Z_E": {
+    "bad": 0,
+    "checked": 34944
+   },
+   "num_spec.Z_D": {
+    "bad": 0,
+    "checked": 34944
+   },
+   "num_spec.Z_C": {
+    "bad": 0,
+    "checked": 34944
+   },
+   "num_spec.SelSum": {
+    "bad": 0,
+    "checked": 34944
+   },
+   "num_spec.census_D": {
+    "bad": 0,
+    "checked": 3
+   },
+   "num_spec.census_C": {
+    "bad": 0,
+    "checked": 2
+   }
+  },
+  "headline_counts": {
+   "num_law_even_centers_G_law": {
+    "L4": 128,
+    "L5": 2048,
+    "L6": 32768,
+    "L7": 524288,
+    "total": 559232,
+    "bad": 0,
+    "G_full_eq_G_in_bad": 0,
+    "support_counts": {
+     "L4": 16,
+     "L5": 128,
+     "L6": 1024,
+     "L7": 8192
+    }
+   },
+   "stratum_rows_all_even_centers": {
+    "Z_E": {
+     "L4": 128,
+     "L5": 2048,
+     "L6": 32768,
+     "bad": 0
+    },
+    "Z_D": {
+     "L4": 128,
+     "L5": 2048,
+     "L6": 32768,
+     "bad": 0
+    },
+    "Z_C": {
+     "L4": 128,
+     "L5": 2048,
+     "L6": 32768,
+     "bad": 0
+    }
+   },
+   "selsum_object": {
+    "L4": 128,
+    "L5": 2048,
+    "L6": 32768,
+    "bad": 0,
+    "eq_fullcube_bad": 0
+   },
+   "graph_w_law_and_partner_zeros": {
+    "L4": 512,
+    "L5": 4096,
+    "L6": 32768,
+    "bad": 0
+   },
+   "h0_pair_census": {
+    "mixed_D": {
+     "L4": 128,
+     "L5": 1024,
+     "L6": 8192
+    },
+    "mixed_C": {
+     "L4": 512,
+     "L5": 4096
+    },
+    "both_nonzero_pairs_all_opposite_signed": true,
+    "bothzero_pairs": 0,
+    "bad": 0,
+    "total_pairs": 349184
+   },
+   "symbolic_wform_both_scopes": {
+    "k3_all": 2048,
+    "k4_all": 65536,
+    "k5_sampled": 262144,
+    "k6_sampled": 524288,
+    "bad": 0
+   },
+   "symbolic_elim_scope_bridge_boxed": {
+    "k3_all": 4096,
+    "k4_all": 131072,
+    "k5_sampled": 524288,
+    "k6_sampled": 1048576,
+    "bad": 0
+   },
+   "symbolic_elaw": {
+    "centers": 10368,
+    "bad": 0
+   },
+   "series_identities_k3_7": {
+    "sigmaW": 30,
+    "decimation": 30,
+    "hankel_full": 30,
+    "hankel_instratum": 30,
+    "bad": 0
+   },
+   "certified_L4_sign_table_xval": {
+    "rows": 16,
+    "bad": 0
+   },
+   "own_hstar_vs_certified_scan": {
+    "points": 4608,
+    "bad": 0
+   },
+   "offcube_per_dl_vanishing": {
+    "L4_all": 1024,
+    "L5_all": 32768,
+    "L6": 4096,
+    "L7": 2048,
+    "bad": 0
+   }
+  }
+ },
+ "errata_found": [
+  "own checker: 3-limb split truncated bits >= 96 of negative i128 spec values (stratum rows); fixed to 4-limb exact",
+  "own checker: in-stratum truth-table destination indexing included the delta-block offset; fixed",
+  "own checker: c-series convention (exclusive h*-list vs inclusive W-form convention) changed the full-cube edge entry l_beta_{k-1} = W_k by dl_0; inclusive is correct (verified exactly at k=3,4 against certified-h* depths: 1024/1024 and all 2048x16)",
+  "BS_UPGRADE sec 1 prose: character field offsets misstated (b at 2^(2L-1), d at 2^(3L-2) per the certified lib.pack; disjointness - the only property consumed - holds)",
+  "BS_UPGRADE sec 2 machine note: conflates the full-cube FWHT object with the derivation's in-stratum sum; now justified by the proved Scope-Bridge Lemma"
+ ]
+}

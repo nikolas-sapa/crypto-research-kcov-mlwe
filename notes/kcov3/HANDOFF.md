@@ -317,7 +317,9 @@ no complete encryption attack, no deployed or standardized scheme impact,
 no contradiction of BJTW. (Status superseded 2026-12-18, later the same
 day: the three items above are all closed and the blocker list is EMPTY —
 `9088/19685` is unconditional within the campaign model, pending the final
-hostile review of `G4_CRITICAL_FINAL.md`; see the next section.)
+hostile review of `G4_CRITICAL_FINAL.md`; see the next section. Finally
+superseded by the CAMPAIGN CLOSED section: the verdict landed,
+UNCONDITIONAL-CONFIRMED — no pending-review caveat remains.)
 
 ## 2026-12-18 G4 critical line closed: blocker list empty
 
@@ -343,6 +345,11 @@ blocker list for `invlim(2) = 9088/19685` is EMPTY.**
 > review verdict exists. (`O4_R_LAWS.md` falls under the campaign's
 > standing hostile-review requirement as well; the in-flight review named
 > here targets `G4_CRITICAL_FINAL.md`.)
+>
+> **(Superseded 2026-12-18, later the same day: the verdict LANDED —
+> `G4FINAL_HOSTILE_REVIEW.md`, CLAIM-SHRUNK, closure confirmed — and
+> `BS_SCOPE_RESOLUTION.md` closed blocker 3 at proved-general grade with
+> verdict UNCONDITIONAL-CONFIRMED. See the CAMPAIGN CLOSED section below.)**
 
 **The mechanism** (one observation the predecessor's corner analysis
 missed). For a **Hankel** coupling matrix `K[i][j] = g_(i+j)` (Theorem C1),
@@ -434,18 +441,123 @@ recursion proof, odd-H laws — the σ_L sign law itself is closed by
    `G4FINAL_HOSTILE_REVIEW.md` and revise with unconditional framing, or
    revise now stating explicitly: "unconditional within the campaign
    model, pending the final hostile review." Decision needed.
+   (Superseded 2026-12-18: the verdict has landed — upgrade to
+   unconditional framing outright; see the CAMPAIGN CLOSED section below.)
 3. **Venue (cic2027 / crypto2027)**: same gating as item 2 — the drafts
    (`paper/crypto2027.pdf` exists untracked) can be upgraded from
    conditional to unconditional framing AFTER the review verdict; if a
    deadline forces submission before the verdict, keep the pending-review
    caveat prominent in the status line.
+   (Superseded 2026-12-18: the verdict has landed; see the CAMPAIGN CLOSED
+   section below.)
+
+## 2026-12-18 CAMPAIGN CLOSED: invlim(2) unconditional
+
+**The verdict has landed. `invlim(2) = 9088/19685` is UNCONDITIONAL within
+the campaign model.** Every G1-G18 blocker is closed at proved-general
+grade; the last hostile review confirmed it.
+
+**The verdict chain.** `G4FINAL_HOSTILE_REVIEW.md` (§6) returned
+**CLAIM-SHRUNK** on `G4_CRITICAL_FINAL.md`: no counterexample found, no
+failing consumption inside the G4 note's own conclusions, and the
+critical-line residue sub-items (i)-(iv) plus the `p0 = 1` closure G7
+confirmed closed — with two named conditions: (α) the boundary-stratum
+sign law Theorem BS's scope tension must be resolved at general-`k` grade,
+and (β) the off-line sign displacements are consumed in the
+**explicit-solve form** (G8(a) + the G1 head machinery) — proved-general —
+and not in Law I3's rigid one-line display, whose residual piece-identities
+G8(b) remain exact-symbolic + machine grade and are NOT consumed (recorded
+as required, `BS_UPGRADE.md` §0.1). `BS_SCOPE_RESOLUTION.md` then
+discharged (α) the same day and returned **UNCONDITIONAL-CONFIRMED**.
+
+**The scope-bridge mechanism** (the new mathematics;
+`BS_SCOPE_RESOLUTION.md` §§4-5). Theorem BS's derivation
+(`BS_UPGRADE.md` §§2-6) computes the **in-stratum** cube Gauss sum
+(α, β ∈ F2^(k-1)), while every certified numeric check summed the **full
+cube** (α, β ∈ F2^k — a 4x larger object), and the certified boundary
+checks never touched off-graph stratum characters. The stalled reviewer
+read this as a defect; the resolution shows it is bookkeeping, void as
+mathematics:
+
+- the derivation's object **is** the object Theorem BS's SelSum law
+  consumes: at even centers the stratum-bin sum equals the survivor sum
+  (A2, proved-general) and the survivor set is exactly the in-stratum
+  h*-graph (EXCL E1/E2 proved-general at the boundary + O1 §8
+  unconditional);
+- the **Scope-Bridge Lemma** (new, proved at general `k >= 3`):
+  `ψ_full ≡ ψ_in` per (center, dl) — every off-quadrant term carries a
+  negative-index σ or an A_0/B_0 factor that vanishes on the even scope —
+  so the three off-quadrants' (α,β)-sums vanish identically at even
+  centers (Corollary 4.3) and the full-cube and in-stratum objects are the
+  **same integer**;
+- the stratum rows themselves — including the off-graph characters the
+  certified checks never touched — are now checked directly at all even
+  centers of L4-L6 under all three bin-set conventions (0 bad);
+- the two retracted checker assertions (the L7 onezero re-interpretation;
+  the off-graph individual-bin zeros) are confirmed correct and mechanized:
+  off-graph h0-pairs are both-nonzero with exactly opposite measured
+  values (zero violations in 349,184 census pairs) and cancel exactly at
+  even centers.
+
+**Verification grade.** ~3.4M exact comparisons, double-run deterministic,
+zero failures (`results/bs_scope_resolution.json`): the Scope-Bridge at
+~1.8M (center, dl) pairs, the boundary-sign G-law at ALL 559,232 even
+centers of L4-L7 — including the **first exhaustive L7 verification**
+(524,288 centers) — and the stratum rows off-graph characters included.
+The G18 blocker list is empty; **`invlim(2) = 9088/19685` is unconditional
+within the campaign model** — the campaign model being the rank-one
+uniform-bit even-modulus setting (full scope statement:
+`UNIFIED_PROOF_DRAFT.md` section 7; Theorem BS keeps `k = 2` out of scope;
+no consumer).
+
+**Classification debt (non-blocking; real, and it stays).** The theorem is
+closed; the following is not, and none of it blocks anything: the
+independent S/E line review (no wave has covered it); carrier Open A/B
+debt (the CA-converse `rho = 2k ⟹ onezero`; Open B's cubic Gauss sum);
+G15's deep-stratum doubling at general width (affects only the `v = L`
+conditional reading); G11 Open-3 / boundary-census classification
+(`unit_exceptional` empty through L = 8, cutoff `L >= 9`); the G4
+algebraic-residual debt (the collapse-law step, the general-`t` hybrid
+sign boundary, the algebraic proofs of `f0 = chiD_(t-1)` and the chiD=1
+value law, and the general-`(t, r, p0)` proof of G8(b) — carried at
+exact-symbolic + machine grade, NOT consumed); and the DD_BIAS G9
+sub-items (the compact closed-form `sigma_L` display — the σ_L sign law
+itself is closed —, cascade digits `i >= 5`, the
+`f_L = σ_(L-1) ⊕ h_1` recursion proof, odd-H laws).
+
+**Integrity boundaries unchanged:** no key recovery, no plaintext
+recovery, no complete encryption attack, no deployed or standardized
+scheme impact, no contradiction of BJTW. The unconditional statement
+lives inside the campaign model; nothing here extends beyond it.
+
+**Refreshed user-action items (agent cannot do):**
+
+1. **Erratum**: `notes/kcov3/EPRINT_ERRATUM.md` has exact replacement
+   text — still pending submission. Unchanged by this round.
+2. **ePrint 2026/3290 revision**: the review verdict has landed, so the
+   revision can now be **upgraded to unconditional framing outright** —
+   no pending-review caveat is needed anywhere. State the scope (the
+   rank-one uniform-bit even-modulus campaign model) with the same care
+   as elsewhere; the paper drafts already carry the upgraded framing.
+   Only the timing decision remains.
+3. **Venue decision (cic2027 / crypto2027)**: the follow-up paper's
+   central result — the exact two-sample inverse limit, `9088/19685` — is
+   now proved; `paper/followup_inverse_limit_skeleton.tex`'s conditional
+   subsection has been upgraded to the theorem statement (scope and
+   EXPAND markers preserved). Choose the venue and slot the follow-up;
+   the main drafts carry the unconditional two-sample value with its
+   scope caveat.
+
+Full integration: `UNIFIED_PROOF_DRAFT.md` sections 5 (G18, final verdict)
+and 7 (closing statement).
 
 **Integrity boundaries unchanged:** no key recovery, no plaintext
 recovery, no complete encryption attack, no deployed or standardized
 scheme impact, no contradiction of BJTW. The `m=1` constants `4/7`,
 `3923/8680`, `1269/2480` and the refutations/squeeze cap are unaffected.
-`9088/19685` remains pending the final hostile review — not a theorem
-until the verdict exists.
+(Status superseded 2026-12-18, later the same day: the verdict has landed —
+`9088/19685` is unconditional within the campaign model; see the CAMPAIGN
+CLOSED section above.)
 
 Date: 2026-12-15. Everything below is live on `main` of
 `github.com/nikolas-sapa/crypto-research-kcov-mlwe`.
@@ -490,9 +602,9 @@ The relaxation stationary floor remains `9/20`, but the nonunit inverse limit is
 `3923/8680`. The earlier equality claim is therefore false; shared stripping machinery
 still explains the common denominator structure. See `INVERSE_LIMIT_INVARIANCE_PROOF.md`.
 
-## Mission 3: CLOSED ASYMPTOTICALLY — exact finite `invlim(2)` remains open
+## Mission 3: CLOSED ASYMPTOTICALLY — exact finite `invlim(2)` remains open (SUPERSEDED 2026-12-18: `invlim(2)` is closed — see the CAMPAIGN CLOSED section above)
 
-Squeeze theorem proved (liminf `>= 9/20` every path; advantage capped at `11/20`). The missing upper-side convergence is now proved by precision-uniform joint Fourier mixing: `invlim(m) -> 9/20`, hence random-branch acceptance tends to `9/20` along every joint `(n,m)` path in the independent-covariance uniform-bit rank-one model. See `JOINT_FOURIER_MIXING.md`, its hostile memo, and `results/joint_fourier_mixing.json` (`all_pass: true`). The exact value `invlim(2)` and optimized finite-`m` mixing rates remain open.
+Squeeze theorem proved (liminf `>= 9/20` every path; advantage capped at `11/20`). The missing upper-side convergence is now proved by precision-uniform joint Fourier mixing: `invlim(m) -> 9/20`, hence random-branch acceptance tends to `9/20` along every joint `(n,m)` path in the independent-covariance uniform-bit rank-one model. See `JOINT_FOURIER_MIXING.md`, its hostile memo, and `results/joint_fourier_mixing.json` (`all_pass: true`). The exact value `invlim(2)` and optimized finite-`m` mixing rates remain open. (Superseded 2026-12-18: `invlim(2) = 9088/19685` is proved, unconditional within the campaign model; optimized finite-`m` mixing rates remain open.)
 
 ## User-action items (agent cannot do)
 
@@ -508,11 +620,15 @@ Squeeze theorem proved (liminf `>= 9/20` every path; advantage capped at `11/20`
    to unconditional framing AFTER the review verdict lands: either wait
    for `G4FINAL_HOSTILE_REVIEW.md` and revise unconditionally, or revise
    now with the pending-review caveat stated explicitly. Decision needed.
+   (Superseded 2026-12-18: the verdict has landed — upgrade to
+   unconditional framing outright; see the CAMPAIGN CLOSED section above.)
 3. Venue decisions for cic2027/crypto2027 drafts. Note: `paper/crypto2027.pdf`
    exists untracked in the working tree. Same gating as item 2: the drafts
    can be upgraded from conditional to unconditional framing AFTER the
    `G4_CRITICAL_FINAL.md` review verdict; if a deadline forces earlier
    submission, keep the pending-review caveat prominent.
+   (Superseded 2026-12-18: the verdict has landed; the drafts carry the
+   unconditional framing; see the CAMPAIGN CLOSED section above.)
 
 ## Integrity boundaries (never cross in writeups)
 

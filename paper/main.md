@@ -1,7 +1,7 @@
 <!--
 ARCHIVAL WORKING DRAFT. The canonical paper draft is paper/main.tex. This Markdown file is retained for provenance and may lag the TeX manuscript.
 
-STATUS UPDATE (inverse-limit constants): the m=1 nonunit stratum and total inverse-limit constants quoted in older revisions of this file (`3/7` sharp conjecture) are superseded. The proved constants are: unit stratum `4/7`, nonunit stratum `3923/8680`, total `1269/2480`. The two-sample inverse limit remains a conditional candidate (`9088/19685`), not a theorem. The relaxation stationary floor `9/20` is a separate quantity and is unaffected.
+STATUS UPDATE (inverse-limit constants): the m=1 nonunit stratum and total inverse-limit constants quoted in older revisions of this file (`3/7` sharp conjecture) are superseded. The proved constants are: unit stratum `4/7`, nonunit stratum `3923/8680`, total `1269/2480`. The two-sample inverse limit is proved as `9088/19685`, unconditionally within the campaign model — the rank-one uniform-bit even-modulus setting (final verdict UNCONDITIONAL-CONFIRMED, `notes/kcov3/BS_SCOPE_RESOLUTION.md`; closing statement in `notes/kcov3/UNIFIED_PROOF_DRAFT.md` section 7). The relaxation stationary floor `9/20` is a separate quantity and is unaffected.
 -->
 
 # Exact Covariance Leakage at Ramified Points: Decision Attacks on Known-Covariance Ring/Module-LWE at Even Moduli
@@ -292,7 +292,7 @@ Potential countermeasures include avoiding even moduli, hiding or randomizing ex
 
 Principal open problems:
 
-1. Finish the asymptotic exact-consistency rate proof. The unit-H stratum is proved to have limiting rate `4/7`, and the nonunit stratum constant is proved as `3923/8680` (total `1269/2480`), superseding the earlier `3/7` conjecture; see the companion inverse-limit analysis. The exact two-sample constant remains conditionally assembled around the candidate `9088/19685` and is not yet a theorem.
+1. Finish the asymptotic exact-consistency rate proof. The unit-H stratum is proved to have limiting rate `4/7`, and the nonunit stratum constant is proved as `3923/8680` (total `1269/2480`), superseding the earlier `3/7` conjecture; see the companion inverse-limit analysis. The exact two-sample constant is proved as `9088/19685`, unconditionally within the campaign model (the rank-one uniform-bit even-modulus setting).
 2. Determine whether any efficient distribution-independent nonlinear improvement over `1/4` exists.
 3. Extend nonlinear consistency to multiple samples and module rank. Small-dimension module analysis indicates that the strong effect is primarily rank one: rank two retains only a small uniform-bit residue, while rank three and higher are close to parity saturation in the tested rectangular one-sample model.
 4. Analyze approximate or randomized padding descriptors.

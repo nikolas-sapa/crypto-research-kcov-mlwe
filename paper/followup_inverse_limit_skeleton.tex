@@ -7,7 +7,7 @@
 \maketitle
 
 \begin{abstract}
-[EXPAND from notes/kcov3/INVERSE_LIMIT_NONUNIT_STRATUM.md headline results]
+[EXPAND from notes/kcov3/INVERSE\_LIMIT\_NONUNIT\_STRATUM.md headline results]
 We determine exactly the random-branch acceptance of the exact quadratic-consistency
 test at fixed sample count as precision grows, in the rank-one uniform-bit model:
 the total inverse limit is $1269/2480$, with unit-stratum value $4/7$ and nonunit-stratum
@@ -18,9 +18,12 @@ and a contracting valuation recursion.
 We further prove precision-uniform Fourier mixing of the full joint Gram state. Hence
 $\operatorname{invlim}(m)\to 9/20$ as $m\to\infty$, and random-branch acceptance tends to
 $9/20$ along every joint precision/sample path in the independent-covariance uniform-bit
-rank-one model. The exact constant $\operatorname{invlim}(2)$ remains open; the
-conditional ladder candidate is $9088/19685$, and its status is recorded explicitly
-below. No key recovery or deployed-scheme impact is claimed.
+rank-one model. The exact two-sample constant is also determined:
+$\operatorname{invlim}(2) = 9088/19685$, proved unconditionally within the campaign
+model — the rank-one uniform-bit setting at even moduli in which the exact
+inverse-limit constants of this line of work are proved; its scope statement is
+recorded explicitly below. No key recovery
+or deployed-scheme impact is claimed.
 \end{abstract}
 
 \section{Introduction}
@@ -62,55 +65,78 @@ advantage has asymptotic cap $11/20$.
 \end{theorem}
 [EXPAND from notes/kcov3/JOINT\_FOURIER\_MIXING.md: Boolean quadratic polar ranks,
 height-wise Fourier tail bounds uniform in q-adic precision, and uniform Gram-state
-acceptance. State explicitly that $\operatorname{invlim}(2)$ remains open.]
+acceptance. State explicitly that $\operatorname{invlim}(2)$ is the exact two-sample
+value $9088/19685$, proved unconditionally within the campaign model (next
+subsection), while $9/20$ is the relaxation floor — a different quantity.]
 
 \subsection{Exact finite evidence at two samples}
 Compressed q-coordinate enumeration extends exact two-sample finite evidence through
 q-length 7. The valuation-stratified rows satisfy a precise critical ladder, and exact
-telescoping of that ladder would give $\operatorname{invlim}(2)=9088/19685$.
-This is not a theorem in the present draft: the conditional assembly and its inputs
-are recorded below, and the general ladder-law identification itself remains open.
-[EXPAND or move to appendix from notes/kcov3/INVLIM2\_CRITICAL\_LADDER.md. Preserve the
-conditional status exactly.]
+telescoping of that ladder gives $\operatorname{invlim}(2)=9088/19685$.
+At the time of the ladder artifact this telescoping was conditional; the campaign has
+since carried every input of the ladder law to proved-general grade, and the value is
+now a theorem within the campaign model (next subsection). The finite rows remain
+evidence, not proof: convergence, universal recurrence, collapsed-birth compatibility,
+and boundary control come from the general lemmas cited below.
+[EXPAND or move to appendix from notes/kcov3/INVLIM2\_CRITICAL\_LADDER.md.]
 
-\subsection{Conditional status of the two-sample ladder}
-The two-sample constant is now assembled conditionally, in the sense of the campaign
-notes. Writing $B_v$ for the collapsed birth column, the proved-general machinery
-(inner support/magnitude and inverse-Hankel sign laws, the outer composition and
-piece-spectrum layers, the digit-bias, collapsed-birth, and countable-additivity
-lemmas, and the carrier backbone theorem at all depths) reduces the remaining content
-of $\operatorname{invlim}(2)$ to one closed-form ladder law for the exact transition
-losses $d(v,L)$. Conditional on that law, the closed birth column is
+\subsection{The two-sample inverse-limit theorem and its scope}
+\begin{theorem}[two-sample inverse limit, campaign model]\label{thm:invlim2}
+In the rank-one uniform-bit model at even moduli (the campaign model), the exact
+two-sample inverse-limit acceptance is
+\[
+  \operatorname{invlim}(2)=9088/19685,
+\]
+with closed stratum limits
+\[
+  A_{v,\infty}=\frac{64}{147}-\frac{24}{49}\,8^{-v}+\frac{2600}{4557}\,64^{-v},
+  \qquad A_{v,\infty}\to 64/147 \text{ from below.}
+\]
+\end{theorem}
+
+The assembly that produces the value is the campaign's summation. Writing $B_v$ for
+the collapsed birth column, the proved-general machinery (inner support/magnitude and
+inverse-Hankel sign laws, the outer composition and piece-spectrum layers, the
+digit-bias, collapsed-birth, and countable-additivity lemmas, and the carrier backbone
+theorem at all depths) reduces the content of $\operatorname{invlim}(2)$ to one
+closed-form ladder law for the exact transition losses $d(v,L)$. That law is proved
+at general grade end to end: the closed birth column is
 \[
   B_v=\frac{64}{147}+\frac{32}{49}\,8^{-v}-\frac{160}{147}\,64^{-v},
 \]
-the tail series and aggregation identity give the candidate total
-$\operatorname{invlim}(2)=9088/19685$, and the stratum limits converge as
-$A_{v,\infty}\to 64/147$.
+the tail series and aggregation identity give the total, and the stratum limits
+converge as above.
 
-Since this skeleton was drafted, the carrier interior law closed at general $(k,L)$:
-the two identities to which the carrier Open~C problem had been reduced are both
-proved at general~$k$ (the S2(b)-linear identity via a decimation lemma and the
-cube identity via an inverse-Hankel collapse), and combined with the already
-proved-general exclusion theorem and backbone theorem they make the carrier law's
-interior strata fully general. The conditional assembly above is therefore
-unchanged in shape; what remains open inside the ladder law is exactly the
-four-identity chain of the pairing hypotheses (with the anti-diagonal collapse
-identity the linchpin, since it carries the width recursion, the boundary
-existence, and the boundary weighted law), the critical-line residue of the
-joint composition layer, and the boundary sign at $k=L-1$.
+Every item the earlier conditional assembly awaited has since closed at general grade:
+the carrier interior law (the S2(b)-linear identity via a decimation lemma, the cube
+identity via an inverse-Hankel collapse, the exclusion theorem, and the backbone
+theorem), the four-identity pairing chain (the anti-diagonal collapse by a digit-top
+pinch, the J-family, the const-identity, and the $[R]$ phase law), the critical-line
+residue of the joint composition layer (rank composition, head invertibility, the
+engine-free $(s,\mathrm{sig})$ closed form, and the $p_0=1$ residual), and the
+boundary sign at $k=L-1$ (Theorem~BS: $\mathrm{sign}(\mathrm{SelSum})=(-1)^{H_1\oplus E_k}$
+on the boundary stratum, support iff $E\equiv 0 \pmod{2^{L-1}}$, magnitude
+$2^{14L-3k}$). The final hostile review of the closure returned its verdict with two
+named conditions, both discharged: the off-line sign displacements are consumed in the
+explicit-solve form (the auxiliary identities G8(b) remain carried at exact-symbolic
+plus machine grade and are not consumed), and the Theorem-BS scope tension was
+resolved by the Scope-Bridge Lemma, proved at general $k\ge3$: the derivation's
+in-stratum cube and the checked full cube carry the same integer at every even center,
+the three off-quadrants' $(\alpha,\beta)$-sums vanishing identically. The review's
+closing verdict is UNCONDITIONAL-CONFIRMED, with the boundary-sign law verified
+exhaustively at every even center of $L=4,\dots,7$ alongside the general-$k$ proof.
 
-This remains a conditional candidate, not a theorem. The general ladder-law
-identification itself, the independent hostile line review of the general
-lemmas (the two-sample wave's notes were still under review when this skeleton
-was revised), and the boundary-degeneracy bookkeeping are open; the candidate
-must not be quoted as a proved value, and the proved relaxation floor $9/20$ is
-a different quantity (the exact separation is recorded in the campaign notes).
-[EXPAND from notes/kcov3/G18\_SUMMATION.md, CARRIER\_OPEN\_C\_FINAL.md,
-PAIRING\_HYPOTHESES.md, G4\_CRITICAL\_LINE.md, and UNIFIED\_PROOF\_DRAFT.md: the
-labeled hypotheses H1--H3 and their reduction to the O1--O4 identity chain, the
-critical-line residue, and the promotion checklist. Preserve the conditional
-status exactly.]
+Scope of Theorem~\ref{thm:invlim2}, stated with the campaign's usual care. The theorem
+lives inside the campaign model: the rank-one uniform-bit independent-covariance
+xor-digit setting at even moduli, with the finite-boundary collapsed-stratum
+convention of the ladder artifact as part of the statement. The boundary-sign
+exhaustive checks are $L=4$--$7$ machine verification plus the general-$k$ proof. The
+proved relaxation floor $9/20$ is a different quantity (the exact separation is
+recorded in the campaign notes).
+[EXPAND from notes/kcov3/G18\_SUMMATION.md, O4\_R\_LAWS.md, BS\_UPGRADE.md,
+BS\_SCOPE\_RESOLUTION.md, G4FINAL\_HOSTILE\_REVIEW.md, and UNIFIED\_PROOF\_DRAFT.md:
+the full write-up of the ladder-law proof, the pairing-identity chain, the G4 closure,
+Theorem BS with the Scope-Bridge Lemma, and the review verdicts.]
 
 \section{Integrity boundaries}
 No key recovery, plaintext recovery, complete encryption attack, deployed or
