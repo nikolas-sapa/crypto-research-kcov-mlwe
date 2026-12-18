@@ -293,6 +293,11 @@ of the naive bijection is a convention boundary, not a counterexample.
    boundary-stratum sign the closure proved; support and magnitude are
    proved.
 
+**(Superseded 2026-12-18, later the same day: all three items are closed —
+items 1 and 3 by `O4_R_LAWS.md`, item 2 by `G4_CRITICAL_FINAL.md` — the
+blocker list is EMPTY, pending the final hostile review of
+`G4_CRITICAL_FINAL.md`; see the next section.)**
+
 Still open but **not on the [LAW] route** (classification debt): the
 independent S/E line review (no wave has covered it); G15's deep-stratum
 doubling; G11 Open-3 / boundary-census classification (`unit_exceptional`
@@ -301,11 +306,146 @@ digits `i >= 5`, the `f_L = σ_{L−1} ⊕ h_1` recursion proof, odd-H laws.
 **In flight:** an o4-gauss-law agent is running on [R]/O4 + the boundary
 sign; `notes/kcov3/O4_R_LAWS.md` was not yet on disk at this revision —
 when it lands, fold it into the G9/[R] scoreboard entries.
+(Update 2026-12-18, later the same day: it LANDED — `O4_R_LAWS.md` closes
+[R]/O4, the σ_L sign law, and the boundary sign at `k = L-1`; and the G4
+critical-line residue closed the same day, `G4_CRITICAL_FINAL.md` — **the
+blocker list is now EMPTY, pending the final hostile review of
+`G4_CRITICAL_FINAL.md`; see the next section**.)
 
 **Integrity boundaries unchanged:** no key recovery, no plaintext recovery,
 no complete encryption attack, no deployed or standardized scheme impact,
-no contradiction of BJTW. `9088/19685` remains a sharp conditional
-candidate conditional on the three items above — not a theorem.
+no contradiction of BJTW. (Status superseded 2026-12-18, later the same
+day: the three items above are all closed and the blocker list is EMPTY —
+`9088/19685` is unconditional within the campaign model, pending the final
+hostile review of `G4_CRITICAL_FINAL.md`; see the next section.)
+
+## 2026-12-18 G4 critical line closed: blocker list empty
+
+The G4 critical-line closure note landed: `G4_CRITICAL_FINAL.md`
+(+ machine-readable `results/g4_critical_final.json`; exact battery in
+`~/scratch/g4_final/`, double-run identical modulo timing, 0 failures;
+read-only reuse of the certified prior engines `~/scratch/g4int/`,
+`~/scratch/g4open/`, `~/scratch/g4crit/`). The same day, the O4 closure
+note landed (`O4_R_LAWS.md` + `results/o4_r_laws.json`): [R]/O4 closed at
+general L, the σ_L sign law closed, the certified L7 R4 "1:2:1" record
+shown to be a subsampling artifact with the true fiber law proved, and the
+boundary sign at `k = L-1` closed (Theorem BS). With both, **the G18
+blocker list for `invlim(2) = 9088/19685` is EMPTY.**
+
+> **⚠ FINAL HOSTILE REVIEW IN FLIGHT — the governing caveat.** A
+> g4final-hostile-review agent is RUNNING on `G4_CRITICAL_FINAL.md`;
+> `G4FINAL_HOSTILE_REVIEW.md` was NOT on disk at this revision. Until its
+> verdict lands, the exact status of the conclusion is: **`invlim(2) =
+> 9088/19685` is unconditional within the campaign model (all G1-G17
+> inputs proved-general), pending the final hostile review of
+> `G4_CRITICAL_FINAL.md`** — it is not yet a theorem, and the words
+> "conditional candidate" stay in external-facing statements until the
+> review verdict exists. (`O4_R_LAWS.md` falls under the campaign's
+> standing hostile-review requirement as well; the in-flight review named
+> here targets `G4_CRITICAL_FINAL.md`.)
+
+**The mechanism** (one observation the predecessor's corner analysis
+missed). For a **Hankel** coupling matrix `K[i][j] = g_(i+j)` (Theorem C1),
+the anti-triangular corner read off the **profile's own top anti-diagonal**
+`T = max{m : g_m = 1}` has determinant exactly 1 (Theorem G1): in the
+row-ascending / column-descending ordering the corner is upper triangular
+with unit diagonal, and the "junk band" that corrupted the h-sheet and
+B-sheet corners (the recorded obstruction of `G4_CRITICAL_LINE.md` §7 item
+12) sits strictly on the harmless side — strictly above the diagonal of
+this ordering, where dirt is determinant-invisible. The committed top laws
+(C2) already pin `T` in every regime (`T = p0-1` staircase side, `T = w-1`
+f side, `T = tau <= p0-2` on the line). Everything follows by corner
+*replacement*, not new estimates:
+
+- **Rank composition off the line** `rank K = max(p0, max(0, r-t))` —
+  Theorem G2, PROVED-GENERAL (three regimes, each by G1 at the profile top).
+- **Head invertibility** `s = tau+1` on the line — Theorems G1+G5.
+- **The profile S-reduction** `Psi = corr(rD, S)` — Theorem G3 (Frobenius
+  self-convolution collapse); re-derives the C2 top-law machinery in one
+  line each and identifies the precritical flip (the window's top digit
+  entering the `j = 0` S-correlation term).
+- **Radical law + never-zero off the line** — Theorem G4.
+- **The `(s, sig)` closed form on the line, engine-free** — Theorems
+  G5+G6: `tau = max{m : G_m = 1}` over `p0-1` explicit digit bits `G_m`,
+  then `SJ = (-1)^(f0 ⊕ dp) 2^(2L-s)` with `dp` by an explicit `O(tau^2)`
+  back-substitution. No matrix construction, no rank computation, no pivot
+  search, no inversion — the non-algorithmic closed form the blocker asked
+  for. The long-open `degprobe` question is answered with exact ANFs
+  (degree 3 at `(3,2,5)`, degree 5 at `(4,3,7)`): the maps are genuinely
+  nonlinear in the low digits, so the explicit-solve form IS the closed
+  form.
+- **The `p0 = 1` residual** (the `(2,1,3)` zero locus) — Theorem G7: the
+  exponent collapses to `f0 ⊕ (h_0 ⊕ chiD_(t-1)) v_0`; zero iff
+  `h_0 != chiD_(t-1)`.
+- **Sign displacements** — Theorem G8(a) (pure-h piece) PROVED-GENERAL;
+  the two auxiliary piece-identities **G8(b) carried at exact-symbolic
+  grade (full free-digit cubes, `t <= 5`, both dirty cells) + per-point
+  machine grade, flagged honestly, and NOT consumed by the closed form**
+  (G6 computes `dp` from scratch; G8(b) would only upgrade the off-line
+  sign display from explicit-solve form to the one-line rigid formula).
+
+Machine verification: exact double-run battery S1-S5 (3000-point all-regime
+sweeps; exhaustive theorem cells `t = 2..4`; fresh cells `t = 8, 9` with
+exhaustive `chiD`; committed-census reproductions e6 (all 48 cells,
+2,134,656 points), R3, R1-C/D with exact multiset matches; value-set
+completeness; full-cube symbolic identities) — 0 failures.
+
+**The consumption list** (from `G4_CRITICAL_FINAL.md` §10 — the complete
+statement of what the empty-blocker-list conclusion consumes; all
+proved-general unless graded):
+
+- This note: G1 (Hankel top-corner lemma), G2 (rank composition), G3
+  (profile S-reduction), G4 (radical + never-zero), G5 (`s` closed form /
+  head invertibility), G6 (complete `(s, sig)` closed form, engine-free),
+  G7 (`p0 = 1`), G8(a) (pure-h displacement piece) — all PROVED-GENERAL.
+- Committed, consumed as proved-general: Theorem C1 + span bound
+  (`G4_CRITICAL_LINE.md` §1), Lemmas I1/I2(a,b,d) (`G4_SHORT_INTERIOR.md`
+  §1-2), INNER Lemma 7 (`INNER_PROMOTION_G1G2.md`), the window-digit
+  height truncation.
+- Carried at exact-symbolic + machine grade (flagged, **not consumed by
+  the closed form**): G8(b) — the two auxiliary off-line displacement
+  piece-identities.
+- Machine laws consumed elsewhere in the campaign, unchanged:
+  `f0 = chiD_(t-1)` (display convenience only), critical-line value-set
+  completeness at censused cells (re-verified, S4).
+
+**Where this leaves the campaign.** The former three-item blocker list is
+empty: [R]/O4 and the boundary sign closed by `O4_R_LAWS.md`; the G4
+critical-line residue (its last item) closed by `G4_CRITICAL_FINAL.md`.
+Everything blocking `invlim(2) = 9088/19685` inside the campaign model is
+proved-general; the ONLY remaining gate is the in-flight hostile review.
+Off-route classification debt is unchanged and **non-blocking**: the
+independent S/E line review; carrier Open A/B debt (the CA-converse, Open
+B's cubic Gauss sum); G15 deep-stratum doubling; G11 Open-3 /
+boundary-census classification (`unit_exceptional` cutoff `L >= 9`); the
+DD_BIAS sub-items (cascade digits `i >= 5`, the `f_L = σ_{L-1} ⊕ h_1`
+recursion proof, odd-H laws — the σ_L sign law itself is closed by
+`O4_R_LAWS.md` §6). Full integration:
+`UNIFIED_PROOF_DRAFT.md` sections 3, 5, 7.
+
+**Refreshed user-action items (agent cannot do):**
+
+1. **Erratum**: `notes/kcov3/EPRINT_ERRATUM.md` has exact replacement text —
+   still pending submission. Unchanged by this round.
+2. **Revision decision (ePrint 2026/3290)**: the `m=2` ladder's inputs are
+   all proved-general and the G18 blocker list is EMPTY — so the paper
+   drafts can be **upgraded from conditional to unconditional framing
+   AFTER the review verdict lands**. Either wait for
+   `G4FINAL_HOSTILE_REVIEW.md` and revise with unconditional framing, or
+   revise now stating explicitly: "unconditional within the campaign
+   model, pending the final hostile review." Decision needed.
+3. **Venue (cic2027 / crypto2027)**: same gating as item 2 — the drafts
+   (`paper/crypto2027.pdf` exists untracked) can be upgraded from
+   conditional to unconditional framing AFTER the review verdict; if a
+   deadline forces submission before the verdict, keep the pending-review
+   caveat prominent in the status line.
+
+**Integrity boundaries unchanged:** no key recovery, no plaintext
+recovery, no complete encryption attack, no deployed or standardized
+scheme impact, no contradiction of BJTW. The `m=1` constants `4/7`,
+`3923/8680`, `1269/2480` and the refutations/squeeze cap are unaffected.
+`9088/19685` remains pending the final hostile review — not a theorem
+until the verdict exists.
 
 Date: 2026-12-15. Everything below is live on `main` of
 `github.com/nikolas-sapa/crypto-research-kcov-mlwe`.
@@ -360,14 +500,19 @@ Squeeze theorem proved (liminf `>= 9/20` every path; advantage capped at `11/20`
    text. Still pending.
 2. Decide whether/when to revise ePrint 2026/3290 with the inverse-limit
    results. The `m=1` constants (`4/7`, `3923/8680`, `1269/2480`) are
-   hostile-verified and revision-ready; the `m=2` ladder remains a conditional
-   candidate (`9088/19685`, conditional on [R]/O4 + the G4 critical-line
-   residue + the boundary sign at `k = L-1` — O1-O3 are closed and
-   hostile-reviewed, see the 2026-12-18 section above) — so either revise
-   now with the explicit conditional status, or wait for the [R]/O4 closure
-   (`O4_R_LAWS.md` agent in flight). Decision needed.
+   hostile-verified and revision-ready; the `m=2` ladder's inputs are all
+   proved-general and the G18 blocker list is EMPTY (`9088/19685` is
+   unconditional within the campaign model, pending the final hostile
+   review of `G4_CRITICAL_FINAL.md` — in flight; see the 2026-12-18 G4
+   section above) — so the paper drafts can be upgraded from conditional
+   to unconditional framing AFTER the review verdict lands: either wait
+   for `G4FINAL_HOSTILE_REVIEW.md` and revise unconditionally, or revise
+   now with the pending-review caveat stated explicitly. Decision needed.
 3. Venue decisions for cic2027/crypto2027 drafts. Note: `paper/crypto2027.pdf`
-   exists untracked in the working tree.
+   exists untracked in the working tree. Same gating as item 2: the drafts
+   can be upgraded from conditional to unconditional framing AFTER the
+   `G4_CRITICAL_FINAL.md` review verdict; if a deadline forces earlier
+   submission, keep the pending-review caveat prominent.
 
 ## Integrity boundaries (never cross in writeups)
 

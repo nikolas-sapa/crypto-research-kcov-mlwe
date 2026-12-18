@@ -1,0 +1,1578 @@
+{
+ "task": "BS_UPGRADE: Theorem BS (boundary sign at k=L-1) upgraded to proved-general per G4FINAL_HOSTILE_REVIEW section 6",
+ "date": "2026-12-18",
+ "branch": "research/kcov-iv-invariance-20261216",
+ "note": "notes/kcov3/BS_UPGRADE.md",
+ "battery": "~/scratch/bs_upgrade/bs_core.py (CLI: --symbolic [--kmin --kmax] | --numeric L4|L5|L6|L7|ALL | --xval | --all)",
+ "arithmetic": "exact (Python ints, numpy uint8/int64 bit ops; no floats; 3-way 32-bit split-exact where totals exceed 2^62)",
+ "double_run_determinism": {
+  "symbolic_k2_8": true,
+  "numeric_L4": true,
+  "numeric_L5": true,
+  "numeric_L6": true,
+  "numeric_L7": true,
+  "xval": true,
+  "method": "result JSONs identical modulo elapsed-time fields (wall_secs, polar_secs, fwht_secs); verified first-hand on every section (L6/L7 run 2 = num_L6_r2/num_L7_r2)"
+ },
+ "sections": {
+  "symbolic_k2_8": {
+   "runs_agree": true,
+   "all_pass": true,
+   "failures": 0,
+   "detail": {
+    "sym_series": {
+     "k2": {
+      "tsinv_bad": 0,
+      "tsinv_checked": 3,
+      "dec_bad": 0,
+      "dec_checked": 2,
+      "khat1_bad": 0
+     },
+     "k3": {
+      "tsinv_bad": 0,
+      "tsinv_checked": 5,
+      "dec_bad": 0,
+      "dec_checked": 3,
+      "khat1_bad": 0
+     },
+     "k4": {
+      "tsinv_bad": 0,
+      "tsinv_checked": 7,
+      "dec_bad": 0,
+      "dec_checked": 4,
+      "khat1_bad": 0
+     },
+     "k5": {
+      "tsinv_bad": 0,
+      "tsinv_checked": 9,
+      "dec_bad": 0,
+      "dec_checked": 5,
+      "khat1_bad": 0
+     },
+     "k6": {
+      "tsinv_bad": 0,
+      "tsinv_checked": 11,
+      "dec_bad": 0,
+      "dec_checked": 6,
+      "khat1_bad": 0
+     },
+     "k7": {
+      "tsinv_bad": 0,
+      "tsinv_checked": 13,
+      "dec_bad": 0,
+      "dec_checked": 7,
+      "khat1_bad": 0
+     },
+     "k8": {
+      "tsinv_bad": 0,
+      "tsinv_checked": 15,
+      "dec_bad": 0,
+      "dec_checked": 8,
+      "khat1_bad": 0
+     }
+    },
+    "sym_boxed": {
+     "k2": {
+      "boxedA_bad": 0,
+      "boxedA_checked": 0,
+      "boxedB_bad": 0,
+      "boxedB_checked": 0,
+      "boxedC_bad": 0,
+      "lambda_bad": 0,
+      "lambda_checked": 2,
+      "gamma_bad": 0,
+      "gamma_checked": 1
+     },
+     "k3": {
+      "boxedA_bad": 0,
+      "boxedA_checked": 1,
+      "boxedB_bad": 0,
+      "boxedB_checked": 1,
+      "boxedC_bad": 0,
+      "lambda_bad": 0,
+      "lambda_checked": 12,
+      "gamma_bad": 0,
+      "gamma_checked": 4
+     },
+     "k4": {
+      "boxedA_bad": 0,
+      "boxedA_checked": 2,
+      "boxedB_bad": 0,
+      "boxedB_checked": 2,
+      "boxedC_bad": 0,
+      "lambda_bad": 0,
+      "lambda_checked": 36,
+      "gamma_bad": 0,
+      "gamma_checked": 9
+     },
+     "k5": {
+      "boxedA_bad": 0,
+      "boxedA_checked": 3,
+      "boxedB_bad": 0,
+      "boxedB_checked": 3,
+      "boxedC_bad": 0,
+      "lambda_bad": 0,
+      "lambda_checked": 80,
+      "gamma_bad": 0,
+      "gamma_checked": 16
+     },
+     "k6": {
+      "boxedA_bad": 0,
+      "boxedA_checked": 4,
+      "boxedB_bad": 0,
+      "boxedB_checked": 4,
+      "boxedC_bad": 0,
+      "lambda_bad": 0,
+      "lambda_checked": 150,
+      "gamma_bad": 0,
+      "gamma_checked": 25
+     },
+     "k7": {
+      "boxedA_bad": 0,
+      "boxedA_checked": 5,
+      "boxedB_bad": 0,
+      "boxedB_checked": 5,
+      "boxedC_bad": 0,
+      "lambda_bad": 0,
+      "lambda_checked": 252,
+      "gamma_bad": 0,
+      "gamma_checked": 36
+     },
+     "k8": {
+      "boxedA_bad": 0,
+      "boxedA_checked": 6,
+      "boxedB_bad": 0,
+      "boxedB_checked": 6,
+      "boxedC_bad": 0,
+      "lambda_bad": 0,
+      "lambda_checked": 392,
+      "gamma_bad": 0,
+      "gamma_checked": 49
+     }
+    },
+    "sym_formula_p": {
+     "k2": {
+      "full": {
+       "theoremB_bad": 0,
+       "theoremB_checked": 9,
+       "lemmaA_linear_bad": 0,
+       "lemmaA_linear_checked": 6,
+       "theoremF_bad": 0,
+       "theoremC_bad": 0,
+       "theoremC_checked": 5,
+       "theoremD_bad": 0,
+       "efull_bad": 0,
+       "efull_checked": 10
+      },
+      "instratum": {
+       "theoremB_bad": 0,
+       "theoremB_checked": 9,
+       "lemmaA_linear_bad": 0,
+       "lemmaA_linear_checked": 6,
+       "theoremF_bad": 0,
+       "theoremC_bad": 0,
+       "theoremC_checked": 5,
+       "theoremD_bad": 0,
+       "efull_bad": 0,
+       "efull_checked": 10
+      }
+     },
+     "k3": {
+      "full": {
+       "theoremB_bad": 0,
+       "theoremB_checked": 16,
+       "lemmaA_linear_bad": 0,
+       "lemmaA_linear_checked": 8,
+       "theoremF_bad": 0,
+       "theoremC_bad": 0,
+       "theoremC_checked": 7,
+       "theoremD_bad": 0,
+       "efull_bad": 0,
+       "efull_checked": 13
+      },
+      "instratum": {
+       "theoremB_bad": 0,
+       "theoremB_checked": 16,
+       "lemmaA_linear_bad": 0,
+       "lemmaA_linear_checked": 8,
+       "theoremF_bad": 0,
+       "theoremC_bad": 0,
+       "theoremC_checked": 7,
+       "theoremD_bad": 0,
+       "efull_bad": 0,
+       "efull_checked": 13
+      }
+     },
+     "k4": {
+      "full": {
+       "theoremB_bad": 0,
+       "theoremB_checked": 25,
+       "lemmaA_linear_bad": 0,
+       "lemmaA_linear_checked": 10,
+       "theoremF_bad": 0,
+       "theoremC_bad": 0,
+       "theoremC_checked": 9,
+       "theoremD_bad": 0,
+       "efull_bad": 0,
+       "efull_checked": 16
+      },
+      "instratum": {
+       "theoremB_bad": 0,
+       "theoremB_checked": 25,
+       "lemmaA_linear_bad": 0,
+       "lemmaA_linear_checked": 10,
+       "theoremF_bad": 0,
+       "theoremC_bad": 0,
+       "theoremC_checked": 9,
+       "theoremD_bad": 0,
+       "efull_bad": 0,
+       "efull_checked": 16
+      }
+     },
+     "k5": {
+      "full": {
+       "theoremB_bad": 0,
+       "theoremB_checked": 36,
+       "lemmaA_linear_bad": 0,
+       "lemmaA_linear_checked": 12,
+       "theoremF_bad": 0,
+       "theoremC_bad": 0,
+       "theoremC_checked": 11,
+       "theoremD_bad": 0,
+       "efull_bad": 0,
+       "efull_checked": 19
+      },
+      "instratum": {
+       "theoremB_bad": 0,
+       "theoremB_checked": 36,
+       "lemmaA_linear_bad": 0,
+       "lemmaA_linear_checked": 12,
+       "theoremF_bad": 0,
+       "theoremC_bad": 0,
+       "theoremC_checked": 11,
+       "theoremD_bad": 0,
+       "efull_bad": 0,
+       "efull_checked": 19
+      }
+     },
+     "k6": {
+      "full": {
+       "theoremB_bad": 0,
+       "theoremB_checked": 49,
+       "lemmaA_linear_bad": 0,
+       "lemmaA_linear_checked": 14,
+       "theoremF_bad": 0,
+       "theoremC_bad": 0,
+       "theoremC_checked": 13,
+       "theoremD_bad": 0,
+       "efull_bad": 0,
+       "efull_checked": 22
+      },
+      "instratum": {
+       "theoremB_bad": 0,
+       "theoremB_checked": 49,
+       "lemmaA_linear_bad": 0,
+       "lemmaA_linear_checked": 14,
+       "theoremF_bad": 0,
+       "theoremC_bad": 0,
+       "theoremC_checked": 13,
+       "theoremD_bad": 0,
+       "efull_bad": 0,
+       "efull_checked": 22
+      }
+     },
+     "k7": {
+      "full": {
+       "theoremB_bad": 0,
+       "theoremB_checked": 64,
+       "lemmaA_linear_bad": 0,
+       "lemmaA_linear_checked": 16,
+       "theoremF_bad": 0,
+       "theoremC_bad": 0,
+       "theoremC_checked": 15,
+       "theoremD_bad": 0,
+       "efull_bad": 0,
+       "efull_checked": 25
+      },
+      "instratum": {
+       "theoremB_bad": 0,
+       "theoremB_checked": 64,
+       "lemmaA_linear_bad": 0,
+       "lemmaA_linear_checked": 16,
+       "theoremF_bad": 0,
+       "theoremC_bad": 0,
+       "theoremC_checked": 15,
+       "theoremD_bad": 0,
+       "efull_bad": 0,
+       "efull_checked": 25
+      }
+     },
+     "k8": {
+      "full": {
+       "theoremB_bad": 0,
+       "theoremB_checked": 81,
+       "lemmaA_linear_bad": 0,
+       "lemmaA_linear_checked": 18,
+       "theoremF_bad": 0,
+       "theoremC_bad": 0,
+       "theoremC_checked": 17,
+       "theoremD_bad": 0,
+       "efull_bad": 0,
+       "efull_checked": 28
+      },
+      "instratum": {
+       "theoremB_bad": 0,
+       "theoremB_checked": 81,
+       "lemmaA_linear_bad": 0,
+       "lemmaA_linear_checked": 18,
+       "theoremF_bad": 0,
+       "theoremC_bad": 0,
+       "theoremC_checked": 17,
+       "theoremD_bad": 0,
+       "efull_bad": 0,
+       "efull_checked": 28
+      }
+     }
+    },
+    "sym_theorem_t": {
+     "k2": {
+      "coef_bad": 0,
+      "coef_checked": 2,
+      "note": "A_p/B_m/D_q coefficients are alpha_p/beta_m/delta_q on both sides by construction; no parameter cross-terms on either side"
+     },
+     "k3": {
+      "coef_bad": 0,
+      "coef_checked": 3,
+      "note": "A_p/B_m/D_q coefficients are alpha_p/beta_m/delta_q on both sides by construction; no parameter cross-terms on either side"
+     },
+     "k4": {
+      "coef_bad": 0,
+      "coef_checked": 4,
+      "note": "A_p/B_m/D_q coefficients are alpha_p/beta_m/delta_q on both sides by construction; no parameter cross-terms on either side"
+     },
+     "k5": {
+      "coef_bad": 0,
+      "coef_checked": 5,
+      "note": "A_p/B_m/D_q coefficients are alpha_p/beta_m/delta_q on both sides by construction; no parameter cross-terms on either side"
+     },
+     "k6": {
+      "coef_bad": 0,
+      "coef_checked": 6,
+      "note": "A_p/B_m/D_q coefficients are alpha_p/beta_m/delta_q on both sides by construction; no parameter cross-terms on either side"
+     },
+     "k7": {
+      "coef_bad": 0,
+      "coef_checked": 7,
+      "note": "A_p/B_m/D_q coefficients are alpha_p/beta_m/delta_q on both sides by construction; no parameter cross-terms on either side"
+     },
+     "k8": {
+      "coef_bad": 0,
+      "coef_checked": 8,
+      "note": "A_p/B_m/D_q coefficients are alpha_p/beta_m/delta_q on both sides by construction; no parameter cross-terms on either side"
+     }
+    }
+   }
+  },
+  "numeric_L4": {
+   "runs_agree": true,
+   "all_pass": true,
+   "failures": 0,
+   "detail": {
+    "num_norm_spectrum": {
+     "L4": {
+      "bad": 0,
+      "checked": 8
+     },
+     "L5": {
+      "bad": 0,
+      "checked": 16
+     },
+     "L6": {
+      "bad": 0,
+      "checked": 32
+     },
+     "L7": {
+      "bad": 0,
+      "checked": 64
+     }
+    },
+    "num_polar_vs_brute": {
+     "L4": {
+      "checked": 512,
+      "bad": 0,
+      "mode": "full"
+     },
+     "L5": {
+      "checked": 200,
+      "bad": 0,
+      "mode": "sample200"
+     }
+    },
+    "num_bs_L4": {
+     "graph_points": 512,
+     "graph_mag_bad": 0,
+     "graph_sign_bad": 0,
+     "partner_bad": 0,
+     "centers_checked": 128,
+     "centers_bad": 0,
+     "support_count": 16,
+     "support_expected": 16
+    },
+    "num_theorem_v": {
+     "k3": {
+      "checked": 24,
+      "bad": 0
+     },
+     "k4": {
+      "checked": 24,
+      "bad": 0
+     },
+     "k5": {
+      "checked": 24,
+      "bad": 0
+     },
+     "k6": {
+      "checked": 24,
+      "bad": 0
+     },
+     "k7": {
+      "checked": 24,
+      "bad": 0
+     },
+     "k8": {
+      "checked": 24,
+      "bad": 0
+     }
+    }
+   }
+  },
+  "numeric_L5": {
+   "runs_agree": true,
+   "all_pass": true,
+   "failures": 0,
+   "detail": {
+    "num_bs_L5": {
+     "graph_points": 4096,
+     "graph_mag_bad": 0,
+     "graph_sign_bad": 0,
+     "partner_bad": 0,
+     "centers_checked": 2048,
+     "centers_bad": 0,
+     "support_count": 128,
+     "support_expected": 128
+    }
+   }
+  },
+  "numeric_L6": {
+   "runs_agree": true,
+   "all_pass": true,
+   "failures": 0,
+   "detail": {
+    "num_bs_L6": {
+     "graph_points": 32768,
+     "graph_mag_bad": 0,
+     "graph_sign_bad": 0,
+     "partner_bad": 0,
+     "centers_checked": 32768,
+     "centers_bad": 0,
+     "support_count": 1024,
+     "support_expected": 1024
+    },
+    "num_L6_polar_xval": {
+     "checked": 32768,
+     "bad": 0
+    }
+   }
+  },
+  "numeric_L7": {
+   "runs_agree": true,
+   "all_pass": true,
+   "failures": 0,
+   "detail": {
+    "num_bs_L7": {
+     "graph_points": 262144,
+     "graph_mag_bad": 0,
+     "graph_rank_bad": 0,
+     "graph_partner_bad": 0,
+     "onezero_checked": 240,
+     "onezero_bad": 0,
+     "onezero_bothnz_pairs_hist": {
+      "0": 240
+     },
+     "centers_checked": 524288,
+     "centers_bad": 0,
+     "support_count": 8192,
+     "support_expected": 8192
+    }
+   },
+   "timing_fields_excluded": [
+    "polar_secs",
+    "fwht_secs"
+   ]
+  },
+  "xval": {
+   "runs_agree": true,
+   "all_pass": true,
+   "failures": 0,
+   "detail": {
+    "xval": {
+     "anf_hstar": {
+      "checked": 192,
+      "bad": 0
+     },
+     "o1_linf": {
+      "checked": 6960,
+      "bad": 0
+     }
+    }
+   }
+  },
+  "coordinator_num_L6": {
+   "artifact": "~/scratch/bs_upgrade/run_num_L6.json (corrected checker, run 1; run 2 = num_L6_r2.json; pre-fix artifact archived as run_num_L6.firstpass.json)",
+   "summary": {
+    "num_bs_L6": {
+     "graph_points": 32768,
+     "graph_mag_bad": 0,
+     "graph_sign_bad": 0,
+     "partner_bad": 0,
+     "centers_checked": 32768,
+     "centers_bad": 0,
+     "support_count": 1024,
+     "support_expected": 1024
+    },
+    "num_L6_polar_xval": {
+     "checked": 32768,
+     "bad": 0
+    }
+   },
+   "note": "graph 32768/32768 magnitude+sign, partner 0 bad, centers 32768/32768, support 1024/1024, polar xval 32768/32768 \u2014 against the certified l6_spec.bin"
+  },
+  "coordinator_num_L7": {
+   "artifact": "~/scratch/bs_upgrade/run_num_L7.json (corrected checker, run 1; run 2 = num_L7_r2.json; pre-fix artifact archived as run_num_L7.firstpass.json)",
+   "summary": {
+    "num_bs_L7": {
+     "graph_points": 262144,
+     "graph_mag_bad": 0,
+     "graph_rank_bad": 0,
+     "graph_partner_bad": 0,
+     "onezero_checked": 240,
+     "onezero_bad": 0,
+     "onezero_bothnz_pairs_hist": {
+      "0": 240
+     },
+     "centers_checked": 524288,
+     "centers_bad": 0,
+     "support_count": 8192,
+     "support_expected": 8192
+    }
+   },
+   "note": "no l7_spec.bin exists; L7 is the polar-Gauss measured-law route: graph 262144/262144 (magnitude, rank 2k, e0rad partner-zero), onezero 240/240 (certified mixed-pair law; bothnz hist 0 \u2014 off-graph pairs have rank 24 != 2k, so the counter is empty by design), SelSum at all 524288 even centers vs the law, support 8192/8192"
+  },
+  "first_pass_disposition": {
+   "L6_failures": 3,
+   "L7_failures": 240,
+   "disposition": "all first-pass failures were defects in this session's own checker assertions (off-graph individual-bin zeros: failure log 3; mis-stated onezero law: failure log 4), not data violations; corrected checker re-run green at both depths (double-run)"
+  }
+ },
+ "append_only_failure_log": [
+  {
+   "source": "coordinator run_num_L6.firstpass.json (pre-fix checker)",
+   "failure": "NUM-BS L=6: nonzero spec off graph chi=2105344"
+  },
+  {
+   "source": "coordinator run_num_L6.firstpass.json (pre-fix checker)",
+   "failure": "NUM-BS L=6: nonzero spec off graph chi=2170880"
+  },
+  {
+   "source": "coordinator run_num_L6.firstpass.json (pre-fix checker)",
+   "failure": "NUM-BS L=6: nonzero spec off graph chi=2236416"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(44,40,20)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(22,26,47)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(60,20,58)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(63,14,41)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(23,49,35)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(29,58,39)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(46,15,29)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(62,28,60)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(12,2,0)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(54,13,24)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(51,56,40)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(10,59,10)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(34,40,46)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(58,1,20)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(10,9,4)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(3,8,6)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(53,25,7)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(60,38,51)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(3,48,17)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(35,35,1)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(62,31,52)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(13,11,5)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(21,47,38)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(48,26,47)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(22,31,56)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(43,39,17)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(54,3,18)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(47,8,62)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(55,9,57)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(61,47,25)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(43,31,43)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(22,5,36)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(25,43,56)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(0,9,34)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(48,60,20)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(24,14,25)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(63,15,63)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(20,26,29)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(39,61,11)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(55,12,2)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(27,26,26)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(58,38,19)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(59,13,58)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(62,55,20)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(30,46,22)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(37,29,57)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(35,18,39)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(5,31,63)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(3,47,42)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(48,53,2)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(4,4,25)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(18,32,32)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(18,41,56)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(39,16,35)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(56,49,53)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(58,26,4)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(34,18,14)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(32,21,3)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(2,34,20)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(44,45,35)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(44,5,33)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(45,37,9)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(32,48,16)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(48,16,63)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(22,49,44)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(37,38,25)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(46,34,2)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(11,7,47)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(3,7,51)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(10,20,43)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(47,7,25)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(52,16,54)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(42,31,41)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(39,29,59)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(32,30,59)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(27,56,18)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(16,4,39)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(61,60,53)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(62,1,61)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(27,61,0)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(36,3,42)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(3,21,11)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(56,24,47)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(48,58,23)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(30,51,63)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(43,24,50)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(16,28,42)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(28,61,32)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(13,10,53)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(31,14,21)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(4,54,3)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(14,43,43)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(2,44,15)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(13,43,13)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(60,52,61)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(62,27,18)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(6,61,17)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(1,12,24)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(15,24,10)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(48,54,15)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(14,41,0)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(32,17,37)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(0,43,55)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(7,57,9)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(4,29,19)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(22,53,15)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(49,44,24)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(35,54,57)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(61,5,40)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(46,6,2)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(35,10,30)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(34,0,38)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(37,44,29)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(16,20,56)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(30,51,16)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(0,8,6)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(63,17,50)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(34,28,25)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(25,51,18)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(63,45,54)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(28,33,51)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(28,63,57)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(8,7,33)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(26,23,37)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(25,57,63)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(34,9,55)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(10,15,34)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(45,59,47)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(34,15,21)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(37,59,42)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(40,20,24)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(0,2,1)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(45,59,7)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(0,7,43)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(9,54,8)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(59,32,14)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(23,27,41)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(15,37,51)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(40,46,52)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(1,47,35)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(10,62,50)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(42,39,1)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(1,31,62)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(13,10,60)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(39,58,49)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(30,35,47)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(34,1,30)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(57,49,15)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(13,55,32)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(21,21,29)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(17,18,7)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(62,13,51)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(5,2,48)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(40,2,60)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(30,14,7)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(33,51,21)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(36,23,58)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(42,56,18)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(53,48,62)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(58,0,34)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(35,47,7)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(61,55,59)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(11,0,1)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(21,59,32)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(7,39,57)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(31,63,6)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(12,1,6)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(60,44,17)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(10,38,0)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(52,24,12)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(33,33,38)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(42,57,11)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(59,41,49)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(18,40,31)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(1,44,24)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(35,13,43)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(44,51,1)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(33,56,35)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(1,28,20)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(44,8,46)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(45,44,31)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(49,35,45)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(48,56,41)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(15,9,12)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(0,27,48)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(62,23,6)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(38,34,32)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(22,47,48)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(14,46,3)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(13,17,42)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(16,18,6)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(15,36,57)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(6,31,59)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(30,21,50)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(43,59,8)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(12,18,44)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(39,25,55)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(57,58,49)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(40,30,26)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(55,58,10)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(22,45,39)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(14,19,26)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(20,28,40)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(43,8,41)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(5,36,41)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(44,4,61)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(54,51,10)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(17,63,34)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(32,58,9)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(23,36,9)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(7,58,43)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(32,55,6)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(58,47,15)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(10,20,23)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(6,9,13)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(33,15,63)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(35,44,46)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(61,20,51)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(10,7,37)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(33,46,32)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(14,50,35)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(61,38,51)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(55,49,40)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(58,28,18)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(13,15,8)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(8,33,2)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(24,4,36)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(31,16,6)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(43,15,59)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(6,40,45)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(13,62,7)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(14,28,37)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(37,47,35)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(17,9,42)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(54,24,63)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(41,5,42)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(53,52,51)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(53,5,52)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(43,35,6)"
+  },
+  {
+   "source": "coordinator run_num_L7.firstpass.json (pre-fix checker)",
+   "failure": "NUM-L7 onezero violation at (a,b,dl)=(30,4,26)"
+  },
+  {
+   "source": "session history (pre-fix runs)",
+   "failure": "run_sym (pre-fix): 28 SYM-FP failures \u2014 LemmaA(b)-x/-y full-cube and E-FULL lin-x i=0 \u2014 checker h-layer convention bug (failure log 2), fixed; post-fix symbolic k=2..8: 0 bad (double run)"
+  },
+  {
+   "source": "session history (pre-fix runs)",
+   "failure": "err_L4_r1.log (pre-fix): 14 NUM-POLAR-BRUTE L=5 failures polar=0 brute=+-65536 (chi 170326, 233530, 201659, 189931, 154770, ...) \u2014 gauss_quad wrong zero-criteria (failure log 1), fixed; post-fix 300/300 stress + 512/512 L4 graph vs brute: 0 bad"
+  },
+  {
+   "source": "session history (pre-fix runs)",
+   "failure": "err_L4_r1.log (pre-fix): NUM-V k=2..6 failures (14) \u2014 my center-convention + hand-rolled-solve window bugs (failure log 5), fixed via certified o4core.nuhat_viaV; post-fix k=3..8: 0 bad"
+  },
+  {
+   "source": "session history (pre-fix runs)",
+   "failure": "err_L4_r1.log (pre-fix): NUM-V closed-side IndexError at k=8 (ahat window) \u2014 superseded by failure log 5 fix"
+  },
+  {
+   "source": "session history (pre-fix runs)",
+   "failure": "coordinator L6 first pass: 3 x 'nonzero spec off graph' \u2014 wrong auxiliary assertion (failure log 3), assertion removed; corrected re-run green (see sections.coordinator_num_L6)"
+  },
+  {
+   "source": "session history (pre-fix runs)",
+   "failure": "coordinator L7 first pass: 240 x onezero violation \u2014 my onezero law mis-stated (failure log 4), fixed to certified mixed-pair law; corrected re-run green (see sections.coordinator_num_L7)"
+  }
+ ],
+ "k2_exclusion": "Theorem BS needs k>=3 (L>=4); k=2 in-stratum cube degenerate; certified battery_o4 Theorem-V scope is k in [3,10); recorded residual k=2 convention discrepancy (0 vs 16 at center (0,0,0,2)) in BS_UPGRADE.md failure log 7",
+ "all_exact_checks_pass": true,
+ "verdict": "Theorem BS proved at general k (BS_UPGRADE.md sections 2-6); machine-verified symbolic k=2..8 full range, numeric L4-L7 (graph 512/4096/32768/262144, centers 128/2048/32768/524288), all exact, all double-run deterministic; append-only failure log records every failure emitted this session, all dispositioned as checker defects (none in the campaign machinery)"
+}

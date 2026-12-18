@@ -1,0 +1,152 @@
+{
+ "layer": "g4final_hostile_review",
+ "note_under_review": "notes/kcov3/G4_CRITICAL_FINAL.md (commit f31e2df)",
+ "reviewer_role": "adversarial (falsification, not agreement)",
+ "date": "2026-12-18",
+ "arithmetic": "exact (Python ints, numpy int64 bitwise, fractions.Fraction); no floats; no C; int64-safe by I1 truncation (no total approaches 2^62)",
+ "independence": "all code written from scratch from the primitive definitions (JOINT_LAYER_G4 \u00a70, INNER_PROMOTION Lemma 0-7, Lemma J0); author engines/battery NOT used",
+ "VERDICT": "CLAIM-SHRUNK",
+ "verdict_statement": "The G4 critical-line closure itself SURVIVES (all four sub-items i-iv confirmed proved-general; no counterexample in ~131k fresh exact checks incl. full free-digit cubes at fresh cells and fresh widths t=10..12). But the section-10 unconditionality claim overstates by two strictly-graded residues: (a) the blocker item it closes literally includes \"the sign-displacement proofs\", which are proved-general only in explicit-solve form \u2014 the rigid one-line display rests on G8(b) (exact-symbolic + machine, correctly flagged, not consumed by the closed form); (b) blocker 3 (boundary sign k=L-1) was closed by O4_R_LAWS Theorem BS at general-k derivation grade with exhaustive machine checks at L=4,5 ONLY (L>=6 unchecked) and without independent hostile review. Correct narrow statement below.",
+ "correct_narrow_statement": "invlim(2) = 9088/19685 is unconditional within the campaign model GIVEN: (alpha) the boundary-stratum sign law Theorem BS (O4_R_LAWS \u00a78) is upgraded to a line-by-line general-k written proof (or machine-verified beyond L=5), and (beta) all off-line sign displacements are consumed in the explicit-solve form (G8(a)+G1 head machinery) rather than Law I3's rigid one-line display (G8(b) open). Every other input on the G18 route is proved-general; the G4 residue sub-items (i)-(iv) are confirmed closed by this review.",
+ "my_checks": {
+  "all_exact_checks_pass": true,
+  "battery_points": 128160,
+  "battery_failures_run1": 0,
+  "battery_failures_run2": 0,
+  "determinism_double_run_identical_modulo_wall_secs": true,
+  "extra_p0_1_sweep": {
+   "p01_extra_pts": 120,
+   "p01_extra_failures": []
+  },
+  "counts": {
+   "A_2_1_3": 32,
+   "A_3_2_4": 256,
+   "A_3_1_5": 256,
+   "A_3_2_5": 512,
+   "A_5_4_3": 8192,
+   "B_r2_p01": 64,
+   "B_r3_p01": 128,
+   "B_r3_p02": 256,
+   "B_r4_p01": 256,
+   "B_r4_p02": 512,
+   "B_r4_p03": 1024,
+   "B_r5_p01": 512,
+   "B_r5_p02": 1024,
+   "B_r5_p03": 2048,
+   "B_r5_p04": 4096,
+   "B_r6_p01": 1024,
+   "B_r6_p02": 2048,
+   "B_r6_p03": 4096,
+   "B_r6_p04": 8192,
+   "B_r7_p01": 2048,
+   "B_r7_p02": 4096,
+   "B_r7_p03": 8192,
+   "B_r7_p04": 16384,
+   "C_L11_t10_r11_p01": 192,
+   "C_L11_t10_r12_p02": 384,
+   "C_L11_t10_r13_p03": 768,
+   "C_L11_t10_r11_p02": 384,
+   "C_L11_t10_r10_p02": 384,
+   "C_L11_t10_r12_p03": 768,
+   "C_L11_t10_r13_p02": 384,
+   "C_L11_t10_r14_p03": 768,
+   "C_L11_t10_r14_p02": 384,
+   "C_L12_t11_r12_p01": 192,
+   "C_L12_t11_r13_p02": 384,
+   "C_L12_t11_r14_p03": 768,
+   "C_L12_t11_r15_p04": 1152,
+   "C_L12_t11_r13_p03": 768,
+   "C_L12_t11_r14_p02": 384,
+   "C_L12_t11_r15_p03": 768,
+   "C_L13_t12_r13_p01": 192,
+   "C_L13_t12_r14_p02": 384,
+   "C_L13_t12_r15_p03": 768,
+   "C_L13_t12_r16_p04": 1152,
+   "C_L13_t12_r15_p02": 384,
+   "C_L13_t12_r16_p03": 768,
+   "C_L9_t8_r13_p05": 1152,
+   "C_L9_t8_r12_p05": 1152,
+   "C_L10_t9_r14_p05": 1152,
+   "C_L8_t7_r13_p06": 1152,
+   "C_L8_t7_r13_p07": 1152,
+   "C_L10_t9_r15_p06": 1152,
+   "D_L6_t5_p0_3": 32768,
+   "D_L6_t5_p0_2": 8192,
+   "D_L5_t4_p0_1": 512,
+   "D_L5_t4_p0_2": 2048
+  },
+  "degprobe_independent": {
+   "3_2_5": {
+    "free": 9,
+    "zero_deg": 3,
+    "zero_mono": 16,
+    "dp_deg": 3,
+    "dp_mono": 12
+   },
+   "4_3_7": {
+    "free": 13,
+    "zero_deg": 5,
+    "zero_mono": 92,
+    "dp_deg": 5,
+    "dp_mono": 94
+   }
+  }
+ },
+ "attack_1_corner_argument": {
+  "symbolic_rederivation": "G1 ordering argument re-derived by hand at general (t,r,p0): rows ascending i, columns descending j gives S[a][b]=g_(T+a-b); a>b => index>T => 0 (top hypothesis); a=b => g_T=1; a<b => junk band, strictly above the diagonal. Hypotheses (top exists, g=0 above top, T<=L-1) re-derived in all three regimes (r<=t: T=p0-1 with Psi=0; staircase: T=p0-1 via C1.1+C2.ii; f side: T=w-1 via C2.iii; line: T=tau<=p0-2 via C2.i) \u2014 all reduce to C1+C1.1+G3, each re-verified per point.",
+  "boundary_cases": "p0=1 (profile vanishes identically on the line; T=p0-1=0 off-line), p0=2 (one-bit formula), r=t+p0 with maximal tau=p0-2 (361 instances hit at fresh cells), r even/odd parity splits at every fresh t (C2 two-parity computations exercised). No failure mode found: no ordering or profile-top variant lets the junk band touch the corner diagonal, because the top identification is a theorem (verified per point as top_actual==claimed) and the ordering argument is then pure linear algebra (G1 standalone: 4000 random prescribed-top profiles, det=1 always).",
+  "obstruction_is_real": "The predecessor's recorded obstruction is genuine: at dirty stair cells the I4-corner submatrix of the FULL K is singular (found at (L,t,r,p0)=(4,3,5,3), chiD=8, c=16, chiH=8..11 and others), so the profile-top corner is a genuinely new argument, not a re-derivation."
+ },
+ "attack_2_consumption_audit": {
+  "traced": {
+   "C1 + span bound (G4_CRITICAL_LINE \u00a71)": "proved-general committed; proof re-checked line by line (Frobenius self-convolution, bijective reindexing); validated per point vs my ANF extraction",
+   "C1.1 band": "proved-general; re-derived via G3 (support of S); verified per point",
+   "C2 top laws": "proved-general committed; re-derived via G3 in this note; verified per point incl. both parities",
+   "I1 tail truncation": "proved-general committed; INDEPENDENTLY validated per point at every 2L<=16 battery point (full GT == truncated GT)",
+   "I2(a,b,d)": "proved-general committed; the ell closed form and evaluation re-validated per point against my from-scratch ANF extraction and ground truth",
+   "INNER Lemma 7": "proved-general; A_t*B=I certified at EVERY battery point (per chiD)",
+   "height truncation": "convention (c_k=0 for k>=r), consistent everywhere",
+   "G1-G7, G8(a)": "PROVED-GENERAL in the note; hand re-derivations above; all machine-confirmed",
+   "G8(b)": "NOT proved-general (exact-symbolic t<=5 + machine); correctly flagged by the note and NOT consumed by the closed form (dp computed from scratch in G6); verified per point in this review too (0 violations)"
+  },
+  "hunt_result": "No proved-finite or draft-grade input found inside the conclusions (i)-(iv) themselves. The two grade hazards sit in the WORDING of the blocker item and one block away: (a) blocker item 2 as written in G4_CRITICAL_LINE \u00a77 item 12/14, UNIFIED draft \u00a75 G18, HANDOFF, and O4_R_LAWS \u00a711 includes \"the sign-displacement proofs\" \u2014 those are closed only in explicit-solve form (rigid display = G8(b), open); (b) Theorem BS (O4_R_LAWS \u00a78) closes blocker 3 at derivation-grade with L=4,5-exhaustive machine checks only.",
+  "f0_machine_law": "correctly NOT consumed (display convenience only); G7 keeps f0 = alpha^T B beta by definition"
+ },
+ "attack_3_counterexample_hunt": {
+  "fresh_cells_t_10_12": "28 cells at L=t+1 (critical/stair/precritical/postcritical/f-deep, p0=1..4) plus odd-p0 strata p0=5,6,7 and boundary p0=L-1 (stair), ~19k points, every theorem asserted per point, GT exact via validated I1 truncation: 0 failures",
+  "full_free_digit_cubes": "exhaustive cells incl. (5,4,7,3) 8192 pts, (6,5,8,3) 32768 pts, (6,5,7,2) 8192 pts, (5,4,5,1), (5,4,6,2), (4,3,4,2), (4,3,5,1), (4,3,5,2), (3,2,3,1), plus all (L=5,t=4) regime cells \u2014 every theorem verified at ALL free-digit assignments: 0 failures",
+  "value_set_completeness_independent": "confirmed at ALL 10 exhaustively censused critical cells of this battery: set == {0} u {+-2^(2L-s), 0<=s<=p0-1} exactly",
+  "tau_multiplicity_law": "committed (4,3,7) law reproduced exactly ({-1:2048, 0:2048, 1:4096}); generalized: per (chiD,c) the law #{tau=k}=2^(k+1), #{tau=-1}=2 (h_0 free) \u2014 verified at all exhaustive cells; the committed \"tau=1 iff h_2!=rD_1\" is the p0=3 instance of the general on-line identity g_(p0-2)=h_(p0-1) XOR rD_1 (equivalently S_(r-2)=0 on the line), verified at 720 fresh points across t=4..12 incl. odd p0 (0 bad, 361 maximal-tau hits)",
+  "zero_locus_2_1_3": "exhaustive 32-point census: zero iff h_0 != chiD_(t-1), independent of c; 16/16 split; values {0, +-2^6}: exactly G7",
+  "counterexamples_found": "NONE"
+ },
+ "attack_4_g18_chain": {
+  "three_routes": {
+   "route1_G17_DS_aggregation": "9088/19685",
+   "route1_matches": true,
+   "route2_as_written_in_G18_s2_6": "9088/19685",
+   "route2_matches": true,
+   "route3_finite_v39_L39_plus_exact_tails": "9088/19685",
+   "route3_matches": true,
+   "target": "9088/19685",
+   "Dsum_closed_form_1129_975360": true,
+   "Tsum_closed_form_4403_1889760": true,
+   "base_facts": {
+    "d_1_1": "7/128 == 7/128: True",
+    "B_2": "57/128 == 57/128: True",
+    "Ainf_1": "95/248 == 95/248: True",
+    "Ainf_2": "6791/15872"
+   },
+   "separation_from_relaxation_floor": "919/78740"
+  },
+  "blocker_bookkeeping": "accurate: UNIFIED draft \u00a75 G18 named exactly three items ([R]/O4; G4 critical-line residue; boundary sign k=L-1); O1_COLLAPSE_LEMMA (O1/O2/O3 proved-general) + O4_R_LAWS (Theorem R general-L even-\u0124 scope; Theorem BS) closed items 1 and 3; G4_CRITICAL_FINAL closes item 2",
+  "residual_leans_on_route": [
+   "Theorem BS (O4_R_LAWS \u00a78): general-k derivation in compressed prose; machine-exhaustive at L=4,5 ONLY; L>=6 boundary strata carry the same formula unverified; O4_R_LAWS has not had independent hostile review \u2014 the one non-proved-general input ON the [LAW] route at f31e2df",
+   "G8(b): not consumed by any value statement, but the rigid one-line display of Law I3 remains non-proved-general; any downstream quotation of the rigid rows must be read in explicit-solve form",
+   "off-route classification debt (odd-\u0124 [R] scope exclusion, G11 Open-3, G15 deep doubling, carrier Open A/B) is RECORDED as non-blocking by UNIFIED draft/HANDOFF; this review did not re-audit those off-route claims (each carries its own ledger entry)"
+  ],
+  "route_steps_leaning_on_non_proved_general_facts": "none inside the summation algebra itself (\u00a72.2-2.6 is exact rational algebra, re-verified here symbolically to v=300+ and via exact geometric tails); the leans are exactly the two graded residues above, inherited through [LAW]"
+ },
+ "what_would_have_falsified_and_was_tested": "profile top misidentification (per point), junk-band contamination of the corner (per point + 4000 standalone profiles), head det != 1, off-line zeros, rank composition, closed-form vs GT disagreement, displacement laws, G7 locus, completeness failures, tau-law violations, ANF-degree mismatches, G18 route mismatches",
+ "no_repo_files_modified_other_than_deliverables": true
+}
