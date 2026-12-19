@@ -1,5 +1,18 @@
 # Submission checklist, 2026-12-18
 
+## Submitted
+
+- **2026-12-19: ePrint revision of 2026/3290 submitted.** Receipt URL:
+  <https://eprint.iacr.org/update> ("Your update was received").
+  Receipt screenshot: [eprint-2026-3290-revision-receipt-2026-12-19.jpg](eprint-2026-3290-revision-receipt-2026-12-19.jpg).
+  Uploaded `eprint-2026-3290-revision.pdf` (28 pages, with diagrams).
+  The revision form has a single PDF upload field only; no source-archive
+  upload field exists, so `eprint-2026-3290-revision-source.tar.gz` was not
+  uploaded to ePrint.
+  Public page checked the same day: <https://eprint.iacr.org/2026/3290>
+  already shows the revised version ("2026-12-19: last of 3 revisions"),
+  with the major-revision note including `invlim(2) = 9088/19685`.
+
 ## Recommended sequence
 
 1. Author reviews the revised proof and PDF, including the new two-sample
