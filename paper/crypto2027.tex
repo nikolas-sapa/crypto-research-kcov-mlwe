@@ -2,6 +2,9 @@
 
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
 \usepackage[hidelinks]{hyperref}
 \pagestyle{plain}
 
@@ -14,6 +17,7 @@
 \newcommand{\real}{\mathsf{real}}
 \newcommand{\rand}{\mathsf{rand}}
 \newcommand{\concat}{\mathbin{\|}}
+\input{diagrams}
 
 \title{Exact Covariance Leakage at Ramified Points:\\
 Decision Attacks on Known-Covariance Ring/Module-LWE at Even Moduli}
@@ -176,7 +180,22 @@ At \(d=1\), decisional KCov-RLWE is distinguishable for every even modulus and e
 In the square HNF game \(m=d\), the natural decisional covariance experiment is distinguishable at every even modulus with exact advantage \(2^{-(d+1)}\). For fixed \(d\) this is a nonzero constant; it is exponentially small as \(d\) grows.
 \end{corollary}
 
-The power-of-two restriction on \(n\) is not needed in Theorem~\ref{thm:parity}: evaluation at \(X=1\) modulo 2 exists for every positive \(n\). It is essential only for the nilpotent local-ring coordinate used in the next two sections.
+\begin{figure}[t]
+\centering
+\kcDiagramPipeline
+\caption{The two branches of the rank-one covariance game at even moduli, after
+reduction modulo \(2\). Both branches pass through the augmentation map
+\(\aug\) at \(X=1\), where conjugation is invisible and
+\(\aug(z\bar z)=\aug(z)\), and through the parity gate; the exact
+quadratic-consistency test is the nonlinear stage beyond it. Real-branch
+acceptance is exact completeness; the uniform-branch figures are the proved
+acceptance probabilities of Theorem~\ref{thm:parity} (parity stage) and of
+the campaign-model two-sample inverse limit (quadratic stage). The figure is
+decision-level only: no key recovery is claimed or implied.}
+\label{fig:pipeline}
+\end{figure}
+
+The power-of-two restriction on \(n\) is not needed in Theorem~\ref{thm:parity}: evaluation at \(X=1\) modulo 2 exists for every positive \(n\). It is essential only for the nilpotent local-ring coordinate used in the next two sections. Figure~\ref{fig:pipeline} summarizes the two branches and the position of the augmentation map and the parity gate within them.
 
 \subsection{Row-space characterization}
 
@@ -947,7 +966,23 @@ As the relaxation precision grows, the stationary relaxation acceptance rates co
 The formal limiting advantage curve associated with these relaxations is therefore \(1-9/20=11/20\). This is not itself an exact-test asymptotic advantage: for a fixed dimension only precisions not exceeding that dimension are available, and exact full-precision random acceptance may be lower than every relaxation value. The present theorem does not determine that separate quantity.
 \end{corollary}
 
-The six computed rows are exactly the cases \(s=1,\ldots,6\). Exact rational evaluation of the recurrence in the reproduction artifact agrees with all six rows, and exhaustive parameter censuses at \(s=1,2,3,4\) give accepted parameter-triple counts exactly twice the subgroup accepting counts \(19,267,3979,61323\). The theorem also predicts the next two rows:
+\begin{figure}[t]
+\centering
+\kcDiagramRelax
+\caption{The stationary relaxation law
+\(\rho_s=9/20+1/(7\cdot2^{s-1})+1/(1120\cdot16^{s-1})\) of
+Theorem~\ref{thm:six-rung-law}. Filled markers: the six computed rows
+(\(s\le6\)); open markers: the theorem's predictions at \(s=7,8\). Dashed
+line: the relaxation floor \(9/20\). Dash-dotted line: the exact two-sample
+inverse limit \(9088/19685\), a fixed-sample quantity of the campaign model
+(\(\rho_s<9088/19685\) for \(s\ge5\)). The two reference levels are distinct
+quantities: the relaxation values are fixed-precision limits as the sample
+count grows and must not be read as exact full-precision acceptance rates.
+All plotted coordinates are exact evaluations of the law.}
+\label{fig:relax}
+\end{figure}
+
+The six computed rows are exactly the cases \(s=1,\ldots,6\); they are displayed in Figure~\ref{fig:relax} together with the theorem's predictions at \(s=7,8\). Exact rational evaluation of the recurrence in the reproduction artifact agrees with all six rows, and exhaustive parameter censuses at \(s=1,2,3,4\) give accepted parameter-triple counts exactly twice the subgroup accepting counts \(19,267,3979,61323\). The theorem also predicts the next two rows:
 \[
   s=7:\frac{242790283}{536870912},\qquad
   s=8:\frac{3875057547}{8589934592}.
@@ -956,6 +991,40 @@ These predictions are consequences of the theorem, not additional empirical evid
 
 \paragraph{Scope of the relaxation floor.}
 The floor \(9/20\) is a statement about fixed-precision relaxations as the sample count grows; it is not an exact acceptance rate at any finite precision, and it is not an inverse-limit statement. In the companion fixed-sample analysis of the same model, the rank-one \(m=1\) inverse limit has the exact constants \(4/7\) (unit stratum), \(3923/8680\) (nonunit stratum), and \(1269/2480\) (total), and the two-sample inverse limit is \(9088/19685\), proved unconditionally within that campaign model — the rank-one uniform-bit setting at even moduli. None of the claims of this paper depends on those constants, and the relaxation law above is unaffected by them; conversely, the relaxation floor must not be read as an exact acceptance rate for fixed samples.
+
+\paragraph{The valuation-strata ladder.}
+Figure~\ref{fig:ladder} displays the valuation-strata precision ladder behind
+the two-sample constant. Writing \(d(v,L)\) for the exact transition loss at
+birth valuation \(v\) and cylinder depth \(L\), the collapsed-birth recurrence
+\(B_{v+1}=B_v-d(v,v)\) starts from the exact base fact \(B_1=1/2\), and
+countable additivity over the valuation strata (each of mass \(2^{-(v+1)}\))
+telescopes the tail series into the stratum limits
+\(A_{v,\infty}=B_v-\sum_{L\ge v}d(v,L)\). Both columns are exact in closed
+form,
+\[
+  B_v=\frac{64}{147}+\frac{32}{49}\,8^{-v}-\frac{160}{147}\,64^{-v},
+  \qquad
+  A_{v,\infty}=\frac{64}{147}-\frac{24}{49}\,8^{-v}+\frac{2600}{4557}\,64^{-v},
+\]
+and converge to the common limit \(64/147\) from below; the mass-weighted
+aggregate over all strata is the total \(\operatorname{invlim}(2)=9088/19685\).
+The scope remains the rank-one uniform-bit even-modulus campaign model, and
+the results are decision-level.
+
+\begin{figure}[t]
+\centering
+\kcDiagramLadder
+\caption{The valuation-strata precision ladder of the two-sample campaign
+model on a common linear scale (units of acceptance probability). Filled
+markers: the collapsed birth column \(B_v\); open markers: the stratum limits
+\(A_{v,\infty}\); dashed line: the common limit \(64/147\), approached from
+below by both columns. All displayed values are the exact closed forms
+\(B_v=64/147+(32/49)8^{-v}-(160/147)64^{-v}\) and
+\(A_{v,\infty}=64/147-(24/49)8^{-v}+(2600/4557)64^{-v}\) for \(v\ge1\); the
+unit stratum (\(v=0\)) is the proved constant \(A_{0,\infty}=16/31\). No
+numerical value is rounded.}
+\label{fig:ladder}
+\end{figure}
 
 
 \begin{theorem}[Two-sample precision-four bound]\label{thm:m2-bound}

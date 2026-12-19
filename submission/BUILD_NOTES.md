@@ -96,3 +96,21 @@ the staged copies packed into the tarball.
 conversion only. It is not submission-ready because its main body is over
 the expected 30-page limit, and it predates the closing theorem. Do not
 submit this file as-is.
+
+## 2026-12-18 diagrams + refreeze
+
+- `paper/diagrams.tex` (NEW, shared by all papers): four TikZ/pgfplots figures —
+  valuation-strata ladder (exact fractions at every rung), relaxation-law plot
+  (rho_s series vs the 9/20 floor vs the exact 9088/19685), game pipeline
+  (real/uniform branches), and the G1-G18 proof-dependency graph (main.tex only;
+  excluded from the anonymous CiC draft). Every number in every figure is exact
+  (computed with fractions.Fraction; nothing rounded).
+- All four papers rebuilt; page counts: ePrint revision 28 pp, CiC draft 33 pp
+  (bib from p. 32), crypto2027 LNCS draft 37 pp (still overlength, not
+  submission-ready), skeleton 4 pp.
+- Both source tarballs regenerated WITH diagrams.tex (paper/ prefix structure
+  preserved) and extraction-tested: both rebuild to byte-identical-size PDFs.
+- SHA256SUMS regenerated over all 10 package files after the rebuild freeze;
+  independently re-verified (all OK).
+- Anonymity re-scan on the copied cic2027 PDF: clean (metadata hidden, zero
+  identity-leak hits).

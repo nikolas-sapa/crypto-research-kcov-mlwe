@@ -2,7 +2,11 @@
 % Expansion marks [EXPAND:] indicate sections to be written from notes/kcov3/.
 % Compile target: same class/style as main.tex. Status: skeleton, not for submission.
 \documentclass{iacrcc}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
 \title{Exact Inverse-Limit Asymptotics of Quadratic Consistency for Known-Covariance Ring/Module-LWE at Even Moduli}
+\input{diagrams}
 \begin{document}
 \maketitle
 
@@ -63,6 +67,22 @@ $\operatorname{invlim}(m)\to 9/20$ as $m\to\infty$, and along every joint path
 $(n,m)\to(\infty,\infty)$, $\mathrm{acc}(n,m)\to 9/20$. Thus the exact-test distinguishing
 advantage has asymptotic cap $11/20$.
 \end{theorem}
+
+\begin{figure}[t]
+\centering
+\kcDiagramRelax
+\caption{The stationary relaxation law
+$\rho_s=9/20+1/(7\cdot2^{s-1})+1/(1120\cdot16^{s-1})$. Filled markers: the six
+computed rows ($s\le6$); open markers: the law's predictions at $s=7,8$.
+Dashed line: the relaxation floor $9/20$. Dash-dotted line: the exact
+two-sample inverse limit $9088/19685$ (Theorem~\ref{thm:invlim2}), a
+fixed-sample quantity ($\rho_s<9088/19685$ for $s\ge5$). The two reference
+levels are distinct quantities: the relaxation values are fixed-precision
+limits as the sample count grows and must not be read as exact
+full-precision acceptance rates. All plotted coordinates are exact
+evaluations of the law.}
+\label{fig:relax}
+\end{figure}
 [EXPAND from notes/kcov3/JOINT\_FOURIER\_MIXING.md: Boolean quadratic polar ranks,
 height-wise Fourier tail bounds uniform in q-adic precision, and uniform Gram-state
 acceptance. State explicitly that $\operatorname{invlim}(2)$ is the exact two-sample
@@ -125,6 +145,27 @@ in-stratum cube and the checked full cube carry the same integer at every even c
 the three off-quadrants' $(\alpha,\beta)$-sums vanishing identically. The review's
 closing verdict is UNCONDITIONAL-CONFIRMED, with the boundary-sign law verified
 exhaustively at every even center of $L=4,\dots,7$ alongside the general-$k$ proof.
+
+Figure~\ref{fig:ladder} displays the valuation-strata precision ladder behind
+the theorem: the collapsed birth column $B_v$, the stratum limits
+$A_{v,\infty}$, and their common limit $64/147$, all in the exact closed forms
+of Theorem~\ref{thm:invlim2}.
+
+\begin{figure}[t]
+\centering
+\kcDiagramLadder
+\caption{The valuation-strata precision ladder of the two-sample campaign
+model (Theorem~\ref{thm:invlim2}) on a common linear scale (units of
+acceptance probability). Filled markers: the collapsed birth column $B_v$;
+open markers: the stratum limits $A_{v,\infty}$; dashed line: the common
+limit $64/147$, approached from below by both columns. All displayed values
+are the exact closed forms
+$B_v=64/147+(32/49)8^{-v}-(160/147)64^{-v}$ and
+$A_{v,\infty}=64/147-(24/49)8^{-v}+(2600/4557)64^{-v}$ for $v\ge1$; the
+unit stratum ($v=0$) is the proved constant $A_{0,\infty}=16/31$. No
+numerical value is rounded.}
+\label{fig:ladder}
+\end{figure}
 
 Scope of Theorem~\ref{thm:invlim2}, stated with the campaign's usual care. The theorem
 lives inside the campaign model: the rank-one uniform-bit independent-covariance

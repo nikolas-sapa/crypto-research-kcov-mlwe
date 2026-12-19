@@ -138,32 +138,29 @@
 \begin{tikzpicture}[x=1cm,y=1cm,
   box/.style={draw,rounded corners=1pt,align=center,font=\scriptsize,
               inner sep=3pt,minimum height=1.05cm},
-  lab/.style={font=\scriptsize,align=center},
+  lab/.style={font=\scriptsize,align=left},
   arr/.style={->,>=stealth}]
-  \node[box,text width=2.0cm] (srcR) at (0,1.45)
+  \node[box,text width=1.9cm] (srcR) at (0,1.6)
     {real branch\\ $b=[A\,|\,I_m]x$\\ $E=x^\star x$};
-  \node[box,text width=2.0cm] (srcU) at (0,-1.45)
+  \node[box,text width=1.9cm] (srcU) at (0,-1.2)
     {uniform branch\\ $A$ uniform, $b\leftarrow\mathcal U$\\ $E=(x')^\star x'$};
-  \node[box,text width=2.1cm] (red) at (3.55,0)
+  \node[box,text width=1.9cm] (red) at (3.15,0)
     {reduce mod $2$\\ $\aug(z\bar z)=\aug(z)$};
-  \node[lab,anchor=south] at (3.55,0.75)
+  \node[lab,anchor=south west] at (1.55,0.75)
     {$\aug\colon\Rring_2\to\F_2$ at $X=1$ (conjugation invisible)};
-  \node[box,text width=2.2cm] (gate) at (7.15,0)
+  \node[box,text width=2.3cm] (gate) at (6.45,0)
     {parity gate $D_{\aug}$\\ $c_1=\cdots=c_d=1$\\ $\beta=\varepsilon$};
-  \node[box,text width=2.5cm] (quad) at (10.85,0)
+  \node[box,text width=2.4cm] (quad) at (9.8,0)
     {exact quadratic\\ consistency\\ (norm preimage)};
   \draw[arr] (srcR.east) -- (red.150);
-  \node[lab,anchor=south] at (1.85,0.62) {$\alpha_{ij},\beta_i,\varepsilon$};
   \draw[arr] (srcU.east) -- (red.210);
-  \node[lab,anchor=north] at (1.85,-0.62) {$\alpha_{ij},\beta_i,\varepsilon$};
   \draw[arr] (red.east) -- (gate.west);
   \draw[arr] (gate.east) -- (quad.west);
-  \node[lab,anchor=west] at (7.15,-1.05)
-    {real: gate $2^{-d}$, then $\beta=\varepsilon$ always\\
-     uniform: accept $2^{-(d+1)}$};
-  \node[lab,anchor=west] at (10.85,-1.05)
-    {real: accepts (real-complete)\\
-     uniform, campaign model $m=2$: $9088/19685$};
+  \node[lab,anchor=north west] at (-1.05,-2.5)
+    {real branch: gate passed with probability $2^{-d}$, then $\beta=\varepsilon$ always;\\
+     the quadratic test accepts (real-complete)\\[2pt]
+     uniform branch: acceptance $2^{-(d+1)}$ at the parity stage;\\
+     campaign model, $m=2$: $9088/19685$};
 \end{tikzpicture}%
 }
 
@@ -192,8 +189,8 @@
   \node[stage] (s8) at (0,-5.95)
     {closed-form ladder law $d(v,L)=c_v2^{-L-5v+2}-2^{-(5L+v+1)}$, $c_v=(8^v-1)/7$};
   \node[stage] (s9) at (0,-6.8)
-    {\textbf{G16, G17}\ \ collapsed births $B_{v+1}=B_v-d(v,v)$; boundary control, countable additivity};
-  \node[stage] (s10) at (0,-7.65)
+    {\textbf{G16, G17}\ \ collapsed births; boundary control and countable additivity};
+  \node[stage,line width=0.7pt] (s10) at (0,-7.65)
     {\textbf{G18}\ \ exact summation: $\operatorname{invlim}(2)=9088/19685$};
   \foreach \a/\b in {s1/s2,s2/s3,s3/s4,s4/s5,s5/s6,s6/s7,s7/s8,s8/s9,s9/s10} {
     \draw[arr] (\a.south) -- (\b.north);
