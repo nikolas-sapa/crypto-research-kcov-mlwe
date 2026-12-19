@@ -9,6 +9,7 @@ Draft text:
 Additional appendix-level disclosure may be required if reviewers or editors consider entire sections machine-generated. Relevant material:
 
 - Exact stationary relaxation law subsection and proof expansion in `paper/main.tex`.
+- Two-sample inverse-limit theorem subsection (`thm:invlim2`) and its proof sketch in the CiC draft, integrating the closing campaign result (`invlim(2) = 9088/19685`) from the repository notes.
 - Posterior reweighting subsection.
 - Validation scripts and machine-readable artifacts in `experiments/` and `results/`.
 - Editorial integration in abstract, contributions, limitations, and conclusion.
