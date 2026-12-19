@@ -4,7 +4,7 @@ Do not submit verbatim without author approval. CiC policy requires accurate dis
 
 Draft text:
 
-> Generative AI assistance (Devin CLI, SWE-2.1 Max, Cognition) was used during the research and writing process to derive and formalize portions of the exact stationary relaxation proof, implement and run exact validation artifacts, draft the posterior-noise exposition, edit the manuscript, and prepare submission-format conversions. The authors are responsible for the correctness and presentation of the final paper. No generative AI system is an author.
+> Generative AI assistance (Devin CLI, SWE-2.1 Max, Cognition; and Mistral Vibe, Mistral AI, for the later research campaign that proved the two-sample inverse-limit theorem) was used during the research and writing process to derive and formalize portions of the exact stationary relaxation proof, prove the two-sample inverse-limit result and its supporting chain, implement and run exact validation artifacts, draft the posterior-noise exposition, edit the manuscript, and prepare submission-format conversions. The authors are responsible for the correctness and presentation of the final paper. No generative AI system is an author.
 
 Additional appendix-level disclosure may be required if reviewers or editors consider entire sections machine-generated. Relevant material:
 

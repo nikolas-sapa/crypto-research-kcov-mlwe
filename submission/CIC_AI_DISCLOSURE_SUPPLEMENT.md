@@ -1,6 +1,6 @@
 # CiC AI-use disclosure supplement, draft for author review
 
-Tool: Devin CLI, powered by SWE-2.1 Max, Cognition.
+Tool: Devin CLI, powered by SWE-2.1 Max, Cognition (original research and paper); Mistral Vibe, Mistral AI (closing campaign: two-sample inverse-limit theorem and supporting chain).
 
 ## Nature of use
 

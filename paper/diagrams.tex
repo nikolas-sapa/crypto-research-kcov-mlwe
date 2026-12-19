@@ -1,0 +1,202 @@
+% diagrams.tex — shared TikZ/pgfplots figure bodies for the KCov papers.
+% Each figure is exposed as a parameterless command; the papers supply the
+% float, caption, and label. Requires \usepackage{tikz} and
+% \usepackage{pgfplots} (with compat >= 1.18) in the including document.
+% All numeric constants are exact: coordinates are decimals of the exact
+% rationals computed with Python integer/Fraction arithmetic, and every
+% printed mathematical value is an exact fraction.
+%
+% \kcDiagramLadder     valuation-strata precision ladder (B_v, A_{v,infty} -> 64/147)
+% \kcDiagramRelax      stationary relaxation law rho_s vs floor 9/20 and 9088/19685
+% \kcDiagramPipeline   real/uniform branches, augmentation map, parity gate, quadratic test
+% \kcDiagramDependency proof-dependency graph G1-G18 (ePrint/main versions only)
+
+\providecommand{\aug}{\operatorname{aug}}
+\providecommand{\Rring}{R}
+\providecommand{\F}{\mathbb F}
+
+% ---------------------------------------------------------------- ladder ---
+% Common linear scale: acceptance value x is drawn at (x - 0.38)/0.14 * 10.8 cm.
+% Positions (exact): A_0 = 16/31 -> 10.5014;  B_1 = 1/2 -> 9.2571;
+% A_1 = 95/248 -> 0.2364;  B_2 = 57/128 -> 5.0384;  A_2 -> 3.6921;
+% B_3 -> 4.3698;  A_3 -> 4.1981;  B_4 -> 4.2840;  A_4 -> 4.2625;
+% B_5 -> 4.2733;  A_5 -> 4.2706;  B_6 -> 4.2719;  A_6 -> 4.2716;
+% B_7 -> 4.2717;  A_7 -> 4.2717;  64/147 -> 4.2717.
+% Ruler ticks: 0.40 -> 1.5429;  0.42 -> 3.0857;  0.44 -> 4.6286;
+% 0.46 -> 6.1714;  0.48 -> 7.7143;  0.50 -> 9.2571;  0.52 -> 10.8000.
+\newcommand{\kcDiagramLadder}{%
+\begin{tikzpicture}[x=1cm,y=1cm,line cap=round]
+  % ruler
+  \draw[gray!60] (0,0) -- (10.8,0);
+  \foreach \x/\l in {1.5429/{0.40},3.0857/{0.42},4.6286/{0.44},6.1714/{0.46},7.7143/{0.48},9.2571/{0.50},10.8/{0.52}} {
+    \draw[gray!60] (\x,0) -- (\x,-0.09);
+    \node[above,font=\scriptsize,text=gray!60] at (\x,0.04) {$\l$};
+  }
+  % common-limit dashed line at 64/147
+  \draw[dashed,gray] (4.2717,0.12) -- (4.2717,-7.05);
+  \node[font=\scriptsize,anchor=south] at (4.2717,0.62)
+    {$B_\infty=A_{v,\infty}=\tfrac{64}{147}$};
+  % rungs, v = 0..7 (rung v at y = -0.55 - 0.9 v)
+  \foreach \y in {-0.55,-1.45,-2.35,-3.25,-4.15,-5.05,-5.95,-6.85} {
+    \draw[gray!35] (0,\y) -- (10.8,\y);
+  }
+  \node[anchor=east,font=\scriptsize] at (-0.15,-0.55) {$v=0$};
+  \node[anchor=east,font=\scriptsize] at (-0.15,-1.45) {$v=1$};
+  \node[anchor=east,font=\scriptsize] at (-0.15,-2.35) {$v=2$};
+  \node[anchor=east,font=\scriptsize] at (-0.15,-3.25) {$v=3$};
+  \node[anchor=east,font=\scriptsize] at (-0.15,-4.15) {$v=4$};
+  \node[anchor=east,font=\scriptsize] at (-0.15,-5.05) {$v=5$};
+  \node[anchor=east,font=\scriptsize] at (-0.15,-5.95) {$v=6$};
+  \node[anchor=east,font=\scriptsize] at (-0.15,-6.85) {$v=7$};
+  % markers: filled = collapsed birth B_v, open = stratum limit A_{v,infty}
+  \draw (10.5014,-0.55) circle (1.8pt);  % A_0 = 16/31 (unit stratum, proved)
+  \fill (9.2571,-1.45) circle (1.8pt);   % B_1 = 1/2
+  \draw (0.2364,-1.45) circle (1.8pt);   % A_1 = 95/248
+  \fill (5.0384,-2.35) circle (1.8pt);   % B_2 = 57/128
+  \draw (3.6921,-2.35) circle (1.8pt);   % A_2 = 6791/15872
+  \fill (4.3698,-3.25) circle (1.8pt);   % B_3
+  \draw (4.1981,-3.25) circle (1.8pt);   % A_3
+  \fill (4.2840,-4.15) circle (1.8pt);   % B_4
+  \draw (4.2625,-4.15) circle (1.8pt);   % A_4
+  \fill (4.2733,-5.05) circle (1.8pt);   % B_5
+  \draw (4.2706,-5.05) circle (1.8pt);   % A_5
+  \fill (4.2719,-5.95) circle (1.8pt);   % B_6
+  \draw (4.2716,-5.95) circle (1.8pt);   % A_6
+  \fill (4.2717,-6.85) circle (1.8pt);   % B_7
+  \draw (4.2717,-6.85) circle (1.8pt);   % A_7
+  % exact-fraction labels: v = 0,1,2 above/below their ticks;
+  % v >= 3 as a two-line side block right of the (nearly coincident) markers
+  \node[anchor=south east,font=\scriptsize] at (10.5014,-0.47) {$A_{0,\infty}=\tfrac{16}{31}$};
+  \node[anchor=south east,font=\scriptsize] at (9.2571,-1.37) {$B_1=\tfrac12$};
+  \node[anchor=north west,font=\scriptsize] at (0.2364,-1.53) {$A_{1,\infty}=\tfrac{95}{248}$};
+  \node[anchor=south,font=\scriptsize] at (5.0384,-2.27) {$B_2=\tfrac{57}{128}$};
+  \node[anchor=north,font=\scriptsize] at (3.6921,-2.43) {$A_{2,\infty}=\tfrac{6791}{15872}$};
+  \node[anchor=west,font=\tiny,align=left] at (4.75,-3.25)
+    {$B_3=\tfrac{3577}{8192}$\\[1pt]$A_{3,\infty}=\tfrac{441287}{1015808}$};
+  \node[anchor=west,font=\tiny,align=left] at (4.75,-4.15)
+    {$B_4=\tfrac{228345}{524288}$\\[1pt]$A_{4,\infty}=\tfrac{28296647}{65011712}$};
+  \node[anchor=west,font=\tiny,align=left] at (4.75,-5.05)
+    {$B_5=\tfrac{14609401}{33554432}$\\[1pt]$A_{5,\infty}=\tfrac{1811420615}{4160749568}$};
+  \node[anchor=west,font=\tiny,align=left] at (4.75,-5.95)
+    {$B_6=\tfrac{934964217}{2147483648}$\\[1pt]$A_{6,\infty}=\tfrac{115934401991}{266287972352}$};
+  \node[anchor=west,font=\tiny,align=left] at (4.75,-6.85)
+    {$B_7=\tfrac{59837410297}{137438953472}$\\[1pt]$A_{7,\infty}=\tfrac{7419829589447}{17042430230528}$};
+  % legend
+  \fill (1.0,-7.55) circle (1.8pt);
+  \node[anchor=west,font=\scriptsize] at (1.15,-7.55) {collapsed birth $B_v$};
+  \draw (4.6,-7.55) circle (1.8pt);
+  \node[anchor=west,font=\scriptsize] at (4.75,-7.55) {stratum limit $A_{v,\infty}$};
+  \node[anchor=west,font=\scriptsize,text=gray] at (7.6,-7.55) {common limit $\tfrac{64}{147}$};
+\end{tikzpicture}%
+}
+
+% ---------------------------------------------------------------- relax ----
+% rho_s = 9/20 + 1/(7*2^(s-1)) + 1/(1120*16^(s-1)), exact decimals:
+% s=1: 19/32 = 0.59375          s=5: 962443/2097152   = 0.458928585052
+% s=2: 267/512 = 0.521484375    s=6: 15249291/33554432 = 0.454464286566
+% s=3: 3979/8192 = 0.485717773438   s=7: 242790283/536870912 = 0.452232142910
+% s=4: 61323/131072 = 0.467857360840 s=8: 3875057547/8589934592 = 0.451116071432
+% floor 9/20 = 0.45;  exact two-sample inverse limit 9088/19685 = 0.461671323343.
+\newcommand{\kcDiagramRelax}{%
+\begin{tikzpicture}
+\begin{axis}[
+  width=10.6cm, height=6.4cm,
+  xlabel={relaxation rung $s$},
+  ylabel={stationary random-branch acceptance $\rho_s$},
+  xmin=0.3, xmax=8.7, ymin=0.443, ymax=0.615,
+  xtick={1,2,3,4,5,6,7,8},
+  ytick={0.44,0.46,0.48,0.50,0.52,0.54,0.56,0.58,0.60},
+  y tick label style={/pgf/number format/fixed,/pgf/number format/precision=2},
+  tick label style={font=\scriptsize},
+  label style={font=\small},
+  legend style={font=\scriptsize,cells={anchor=west},draw=gray!60,fill=white,inner sep=2pt},
+  legend pos=north east,
+]
+  \addplot[only marks,mark=*,mark size=1.7pt]
+    coordinates {(1,0.59375)(2,0.521484375)(3,0.485717773438)
+                 (4,0.467857360840)(5,0.458928585052)(6,0.454464286566)};
+  \addlegendentry{computed rows $\rho_s$ ($s\le6$)}
+  \addplot[only marks,mark=o,mark size=1.7pt]
+    coordinates {(7,0.452232142910)(8,0.451116071432)};
+  \addlegendentry{theorem-predicted ($s=7,8$)}
+  \addplot[dashdotted,domain=0.3:8.7,samples=2]
+    {0.461671323343};
+  \addlegendentry{exact two-sample inverse limit $\tfrac{9088}{19685}$ (campaign model)}
+  \addplot[dashed,domain=0.3:8.7,samples=2]
+    {0.45};
+  \addlegendentry{relaxation floor $\tfrac{9}{20}$}
+  \node[anchor=south,font=\scriptsize] at (axis cs:1,0.59375) {$\tfrac{19}{32}$};
+  \node[anchor=south,font=\scriptsize] at (axis cs:2,0.521484375) {$\tfrac{267}{512}$};
+  \node[anchor=south east,font=\scriptsize] at (axis cs:3,0.485717773438) {$\tfrac{3979}{8192}$};
+  \node[anchor=south east,font=\scriptsize] at (axis cs:4,0.467857360840) {$\tfrac{61323}{131072}$};
+\end{axis}
+\end{tikzpicture}%
+}
+
+% -------------------------------------------------------------- pipeline ---
+\newcommand{\kcDiagramPipeline}{%
+\begin{tikzpicture}[x=1cm,y=1cm,
+  box/.style={draw,rounded corners=1pt,align=center,font=\scriptsize,
+              inner sep=3pt,minimum height=1.05cm},
+  lab/.style={font=\scriptsize,align=center},
+  arr/.style={->,>=stealth}]
+  \node[box,text width=2.0cm] (srcR) at (0,1.45)
+    {real branch\\ $b=[A\,|\,I_m]x$\\ $E=x^\star x$};
+  \node[box,text width=2.0cm] (srcU) at (0,-1.45)
+    {uniform branch\\ $A$ uniform, $b\leftarrow\mathcal U$\\ $E=(x')^\star x'$};
+  \node[box,text width=2.1cm] (red) at (3.55,0)
+    {reduce mod $2$\\ $\aug(z\bar z)=\aug(z)$};
+  \node[lab,anchor=south] at (3.55,0.75)
+    {$\aug\colon\Rring_2\to\F_2$ at $X=1$ (conjugation invisible)};
+  \node[box,text width=2.2cm] (gate) at (7.15,0)
+    {parity gate $D_{\aug}$\\ $c_1=\cdots=c_d=1$\\ $\beta=\varepsilon$};
+  \node[box,text width=2.5cm] (quad) at (10.85,0)
+    {exact quadratic\\ consistency\\ (norm preimage)};
+  \draw[arr] (srcR.east) -- (red.150);
+  \node[lab,anchor=south] at (1.85,0.62) {$\alpha_{ij},\beta_i,\varepsilon$};
+  \draw[arr] (srcU.east) -- (red.210);
+  \node[lab,anchor=north] at (1.85,-0.62) {$\alpha_{ij},\beta_i,\varepsilon$};
+  \draw[arr] (red.east) -- (gate.west);
+  \draw[arr] (gate.east) -- (quad.west);
+  \node[lab,anchor=west] at (7.15,-1.05)
+    {real: gate $2^{-d}$, then $\beta=\varepsilon$ always\\
+     uniform: accept $2^{-(d+1)}$};
+  \node[lab,anchor=west] at (10.85,-1.05)
+    {real: accepts (real-complete)\\
+     uniform, campaign model $m=2$: $9088/19685$};
+\end{tikzpicture}%
+}
+
+% ------------------------------------------------------------ dependency ---
+% Proof-dependency order of the campaign-model constant, following the
+% proof architecture of the repository notes (gap scoreboard G1-G18).
+\newcommand{\kcDiagramDependency}{%
+\begin{tikzpicture}[x=1cm,y=1cm,
+  stage/.style={draw,rounded corners=1pt,align=center,font=\scriptsize,
+                text width=10.6cm,inner sep=3pt},
+  arr/.style={->,>=stealth,gray}]
+  \node[stage] (s1) at (0,0)
+    {\textbf{G1, G2}\ \ inner exponential sums: support/magnitude, inverse-Hankel sign};
+  \node[stage] (s2) at (0,-0.85)
+    {\textbf{G3, G4}\ \ outer composition layers ($\chi_D=0$; joint $\chi_D\neq0$, critical line)};
+  \node[stage] (s3) at (0,-1.7)
+    {\textbf{G5, G6}\ \ width-parametric piece coefficients and inc-piece spectra};
+  \node[stage] (s4) at (0,-2.55)
+    {\textbf{G7}\ \ annihilator orbit assembly (cylinder moments)};
+  \node[stage] (s5) at (0,-3.4)
+    {\textbf{G8, G9}\ \ digit marginals; digit-bias zero/sign law};
+  \node[stage] (s6) at (0,-4.25)
+    {\textbf{G13, G14, G15}\ \ carrier enhancement; death boundary; correction atom};
+  \node[stage] (s7) at (0,-5.1)
+    {\textbf{G10, G11, G12}$^*$\ \ six-bit automaton; counting recursion; ratio transport$^*$};
+  \node[stage] (s8) at (0,-5.95)
+    {closed-form ladder law $d(v,L)=c_v2^{-L-5v+2}-2^{-(5L+v+1)}$, $c_v=(8^v-1)/7$};
+  \node[stage] (s9) at (0,-6.8)
+    {\textbf{G16, G17}\ \ collapsed births $B_{v+1}=B_v-d(v,v)$; boundary control, countable additivity};
+  \node[stage] (s10) at (0,-7.65)
+    {\textbf{G18}\ \ exact summation: $\operatorname{invlim}(2)=9088/19685$};
+  \foreach \a/\b in {s1/s2,s2/s3,s3/s4,s4/s5,s5/s6,s6/s7,s7/s8,s8/s9,s9/s10} {
+    \draw[arr] (\a.south) -- (\b.north);
+  }
+\end{tikzpicture}%
+}
